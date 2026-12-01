@@ -2,6 +2,11 @@
 
 **Author:** Babuni.dev
 
+## Rokur visual continuity — approved 2026-12-01
+
+- [x] Correct the identified obsolete anatomy in encounter 20126 (D-072).
+- [ ] Review the existing Disheartened Rokur painting and Rokur portraits for incompatible legacy anatomy; replace affected artwork to match fire-only canon. Verify before release.
+
 ## Base game content completion — planned 2026-11-25
 
 - [x] Record creative approval and artwork handoff for Round 1 Social encounter [20233 — A Name Upon the Wind](encounter-drafts/20233.md) (documentation only, 2026-11-27); artwork, activation and remaining metadata pending.
