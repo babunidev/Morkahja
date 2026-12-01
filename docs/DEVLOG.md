@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-01 — Fire-born Rokur
+
+The old dual-element anatomy of my Rokur is retired: they are condensed living flame, not ice or stone. ChatGPT (GPT-6.2) compared the world and game descriptions and corrected encounter 20126, Disheartened Rokur, in the source catalog to match [the approved world decision](https://github.com/babunidev/MorkahjaWorld/blob/main/docs/RACIAL_APPEARANCE_DECISIONS.md#29--physical-substance). The JSON was parsed and compared to verify that only that encounter's prose changed. Legacy artwork still requires review, including the encounter painting. No runtime tests or deployment were performed.
+
 ## 2026-11-27 — Out as 0.9.0-beta.88
 
 I said release it, and Claude Code (Claude Opus 5.5) put out 0.9.0-beta.88 at 13:35 UTC: the bots now come to a Call for help even mid-adventure or after a fallen avatar, and a right-click no longer opens the browser menu. The release check passed, the live game reports beta.88, and all three bots started their shifts again. Details in [DEPLOYMENT](DEPLOYMENT.md).
