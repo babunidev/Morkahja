@@ -718,3 +718,10 @@ Babuni rejected Claude Code's proposals of a chance to save a charge and of usin
 - The bot adventurers play in shifts and wait on the welcome screen in between, where they answer Call for help: Varrokh 7 min play / 7 min rest, Sylvaen 9 / 5, Thalyss 5 / 9. They must handle the level-up and every button a player presses.
 - Defaults chosen by the AI: the shifts follow the clock in one staggered 14-minute cycle (Varrokh from minute 0, Sylvaen from 5, Thalyss from 7) so at least one bot always plays and one always rests; a shift ends after the current encounter; flyers stay hidden behind a panel and show again on closing, except the lore gem's flight.
 
+## D-072 — Rokur physical substance (2026-12-01)
+
+**Decided by:** Babuni. **Documented and text corrected by:** ChatGPT (GPT-6.2).
+
+Rokur consist of living condensed fire, anchored by the Heartfire, with circulating thermal energy and ember currents. Their volcanic-looking surfaces are not literal stone. The retired dual-element anatomy is excluded from current descriptions and artwork. Cold climates remain an external thermal counterbalance. See the [world decision record](https://github.com/babunidev/MorkahjaWorld/blob/main/docs/RACIAL_APPEARANCE_DECISIONS.md#29--physical-substance).
+
+Encounter 20126 (Disheartened Rokur) has been corrected in the source catalog. Its existing painting and other legacy portraits require visual review and replacement where inconsistent. No deployment or artwork change is claimed.
