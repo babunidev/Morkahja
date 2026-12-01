@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-01 — Rokur fire-only anatomy
+
+- Corrected the prose of encounter 20126, Disheartened Rokur, to describe condensed fire and volcanic-looking surfaces rather than the retired anatomy. JSON parsed and compared; other encounter data unchanged. Recorded D-072 and pending visual review. ChatGPT (GPT-6.2). No runtime tests, artwork changes or deployment.
+
 ## 2026-11-27 — No browser context menu in the app
 
 - **Babuni's report:** a right-click opens the browser's menu inside the app.
