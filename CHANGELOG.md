@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-02 — Complete Verdani portrait audit
+
+- Individually inspected and recorded 164 remaining registered Verdani portraits and reassessed portrait 9, matching original WebP blob SHAs. Verdani coverage is 168/168 (163 compatible, five ambiguous: 9, 365, 366, 423 and 516). Cumulative 517/923 inspected, 509 compatible, eight ambiguous, 406 pending. Updated [visual register](docs/data/racial_visual_review.csv), review report and roadmap. ChatGPT (GPT-6.2). Documentation only; no artwork, game data, runtime tests or deployment changes.
+
 ## 2026-12-02 — Complete Grimnir portrait audit
 
 - Individually inspected and recorded all 137 remaining registered Grimnir portraits, matching original WebP blob SHAs. Grimnir coverage is 168/168 (166 compatible, two ambiguous: 118 and 192). Cumulative 353/923 inspected, 349 compatible, four ambiguous, 570 pending. Updated [visual register](docs/data/racial_visual_review.csv), review report and roadmap. ChatGPT (GPT-6.2). Documentation only; no artwork, game data, runtime tests or deployment changes.
