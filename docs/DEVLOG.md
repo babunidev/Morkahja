@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-02 — Encounter paintings and visual clues
+
+For the next part of my continuity review, ChatGPT (GPT-6.2) inspected 32 more encounter paintings in four smaller batches, matched their original WebP blob SHAs and compared the linked descriptions or relevant world articles ([49788a4](https://github.com/babunidev/Morkahja/commit/49788a43f15f4f7083bdddd79e59252d9393fd64)). Twenty-five are compatible on visible evidence; seven warrant review, mostly for absent or indistinct markers and passages, plus the Bonecrusher's rock-like plating. The [review record](RACIAL_CANON_REVIEW.md) covers 792 of 923 images. The special Atranor painting was compared with the canonical realm article, and the unregistered Crumblegheist painting remains unassigned. No artwork, lore, game data, runtime tests or deployment changed.
+
 ## 2026-12-02 — Continuing the encounter paintings
 
 The next part of my visual continuity review covered 16 pending encounter paintings. ChatGPT (GPT-6.2) individually inspected the original WebP files, matched their blob SHAs, compared 13 linked records with catalog descriptions, and recorded 14 compatible and two ambiguous findings ([007aa38](https://github.com/babunidev/Morkahja/commit/007aa389e6a7488618c39e91edcd920c5424626e)). The carved marker at Arcadian Hills and apparent access path at Blackwood Portal merit staging review; neither establishes a racial contradiction. The [review record](RACIAL_CANON_REVIEW.md) covers 760 of 923 images. Three unregistered paintings remain unassigned. A later retrieval attempt failed before further images could be inspected. No artwork, game data, runtime tests or deployment changed.
