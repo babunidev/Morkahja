@@ -241,6 +241,23 @@ The linked Liani Guardian painting depicts the canonical emerald fur and jade-li
 
 Cumulative coverage: 856/923 (686 portrait files and 170 encounter paintings), 803 compatible, 53 ambiguous and 67 pending. No artwork, lore, gameplay, runtime or deployment changes.
 
+## Remaining encounter audit — fifth continuation, 2026-12-02
+
+ChatGPT (GPT-6.2) inspected 32 additional original WebP paintings in four batches of eight, matching each blob SHA to the [asset register](data/racial_visual_review.csv) ([60a7c7c](https://github.com/babunidev/Morkahja/commit/60a7c7c8da59af5834da4c65a04790cd532d2c0b)). Thirty-one catalog-linked paintings were compared with descriptions; one unregistered forest sanctuary painting remains unassigned. Canon comparisons included [Relics and Enigmas](https://github.com/babunidev/MorkahjaWorld/blob/main/Objects/Relics_and_Enigmas.md), [Frostweaver Relics](https://github.com/babunidev/MorkahjaWorld/blob/main/Objects/Frostweaver_Relics.md), [Nagar](https://github.com/babunidev/MorkahjaWorld/blob/main/Creatures/Nagar.md) and [Vale Landmarks](https://github.com/babunidev/MorkahjaWorld/blob/main/Places/Vale_Landmarks.md). Results: 26 compatible on visible evidence and six ambiguous.
+
+| Asset | Finding |
+| --- | --- |
+| mysterious_cube | Rough opaque-looking stone and irregular edges differ from the precise translucent cube with a nebulous core. |
+| mystic_hearth_s_seal | Solid-looking engraved door panels rather than a woven magical veil revealing the hearth. |
+| mystical_vale | Carved K and focal boulder not clearly discernible. |
+| nerevals_sanctuary | Guardian not visible; the single unlit restoration symbol cannot be distinguished. |
+| radiant_heath | Carved M and focal rock not clearly discernible. |
+| seal_of_nekalos | Painting agrees with the canonical crystalline inscription table, but the separate upright crystal in the catalog wording is not discernible; retain both sources pending review. |
+
+Additional brow horns on the Nagar Boar, Charger and Humpback are visible but do not establish another identity or a universal anatomical rule. The Spirit Stag's blue arrow and crystalline antlers, the Slumbering Ogru beneath the willow, and the linked Sarga Lioness's pale greenish eyes match their descriptions. The older faun/dworv terminology in Sunlit Dell and Shadowed Hollow remains a separately recorded lore question. No confirmed racial contradiction was found.
+
+Cumulative coverage: 888/923 (686 portrait files and 202 encounter paintings), 829 compatible, 59 ambiguous and 35 pending. No artwork, lore, gameplay, runtime or deployment changes.
+
 ## Continuing visual review
 
 Review individual images using the register, checking the recorded blob SHA before relying on an earlier assessment. Prioritize Rokur, Grimnir eyes, Aevis ears and wings, Verdani fish-like anatomy, and catalog paintings that depict the four peoples or their corrupted manifestations. Blue flame is valid for Rokur, and cold surroundings are not anatomical ice. Gem-like patterns are valid for Grimnir; do not infer an iris from a highlight alone. Botanical markings, water effects and organic armor are valid for Verdani; wing-shaped air magic and feathered accessories do not necessarily imply Aevis wings. Head-and-shoulder crops cannot establish height or unseen limb anatomy.
@@ -249,5 +266,5 @@ Only an explicit visible conflict warrants a replacement proposal. Record ambigu
 
 ## Verification and release boundary
 
-JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. The cumulative 67 pending encounter inspections and 53 ambiguous findings remain open.
+JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. The cumulative 35 pending encounter inspections and 59 ambiguous findings remain open.
 
