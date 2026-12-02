@@ -1853,7 +1853,7 @@
     "mSolutionInventoryType": 1,
     "mSolutionName": "Celestial Brew",
     "mSolutionRewardType": 42,
-    "mSolutionText": "Using their affinity with the air, Aevis can masterfully blend ingredients, enhancing flavors to create dishes that taste otherworldly and can even provide minor magical effects.",
+    "mSolutionText": "Using their affinity with the air, Aevis can masterfully blend ingredients, enhancing flavors to create dishes that taste otherworldly and can even provide minor magical effects. The aromas released during preparation also nourish the Aevis.",
     "mSolutionType": 33,
     "mSolutionUses": 3,
     "mSolutionIconFrameless": true
@@ -1908,7 +1908,7 @@
     "mSolutionInventoryType": 1,
     "mSolutionName": "Lustrous Gaze",
     "mSolutionRewardType": 43,
-    "mSolutionText": "With eyes reflecting the glint of gems, Grimnir track prey, ensuring they can't escape the hunter's reach.",
+    "mSolutionText": "With gemstone-like eyes, Grimnir track prey, ensuring they can't escape the hunter's reach.",
     "mSolutionType": 29,
     "mSolutionUses": 3,
     "mSolutionIconFrameless": true
@@ -1963,7 +1963,7 @@
     "mSolutionInventoryType": 1,
     "mSolutionName": "Mineral Mend",
     "mSolutionRewardType": 43,
-    "mSolutionText": "Grimnir infuse wounds with the healing energy of the minerals, the flesh binds and rejuvenates with the resilience of bedrock.",
+    "mSolutionText": "Grimnir channel healing energy through suitable minerals, mending fractures and restoring coherence to a wounded living mineral body.",
     "mSolutionType": 21,
     "mSolutionUses": 3,
     "mSolutionIconFrameless": true
@@ -1974,7 +1974,7 @@
     "mSolutionInventoryType": 1,
     "mSolutionName": "Lavastone Culinary",
     "mSolutionRewardType": 43,
-    "mSolutionText": "Cooking with geothermal warmth and precious Skyland spices, Grimnir dishes invigorate, tasting like the very heart of the earth.",
+    "mSolutionText": "Cooking with geothermal warmth and precious Skyland spices, Grimnir enrich ordinary dishes with minerals that replenish their living bodies.",
     "mSolutionType": 33,
     "mSolutionUses": 3,
     "mSolutionIconFrameless": true
@@ -2073,7 +2073,7 @@
     "mSolutionInventoryType": 1,
     "mSolutionName": "Caldera Culinary",
     "mSolutionRewardType": 40,
-    "mSolutionText": "Rokur utilize volcanic heat for cooking, imbuing dishes with a unique blend of smoky flavors and elemental energy.",
+    "mSolutionText": "Rokur use volcanic heat, smoke and spices to enrich ordinary dishes with flavor and elemental nourishment.",
     "mSolutionType": 33,
     "mSolutionUses": 3,
     "mSolutionIconFrameless": true
@@ -2150,7 +2150,7 @@
     "mSolutionInventoryType": 1,
     "mSolutionName": "Aquaflavor Elixir",
     "mSolutionRewardType": 41,
-    "mSolutionText": "Infuse dishes with magically enhanced water, elevating flavors and imparting unique, rejuvenating properties to the meal.",
+    "mSolutionText": "Verdani enrich dishes with magically enhanced waters of differing qualities, deepening flavor and imparting restorative nourishment.",
     "mSolutionType": 33,
     "mSolutionUses": 3,
     "mSolutionIconFrameless": true
