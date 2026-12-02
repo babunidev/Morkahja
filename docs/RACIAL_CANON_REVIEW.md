@@ -225,6 +225,22 @@ The ice trolls are distinct creatures, and Frostlace's racial identity is not es
 
 Cumulative coverage: 824/923 (686 portrait files and 138 encounter paintings), 776 compatible, 48 ambiguous and 99 pending. No artwork, lore, gameplay, runtime or deployment changes.
 
+## Remaining encounter audit — fourth continuation, 2026-12-02
+
+ChatGPT (GPT-6.2) inspected 32 additional original WebP paintings in four batches of eight, matching each blob SHA to the [asset register](data/racial_visual_review.csv) ([a2c5242](https://github.com/babunidev/Morkahja/commit/a2c52426d5fce1642db0b97994203b8171939a10)). Seventeen normal catalog-linked paintings were compared with encounter descriptions. The special level-up image (ID 2) is absent from that catalog and was assessed for visible anatomy only. Fourteen unregistered paintings remain unassigned; comparisons where applicable used [Wolves and Liani](https://github.com/babunidev/MorkahjaWorld/blob/main/Creatures/Wolves_and_Liani.md), [Frostwind Landmarks](https://github.com/babunidev/MorkahjaWorld/blob/main/Places/Frostwind_Landmarks.md) and [Ohgar](https://github.com/babunidev/MorkahjaWorld/blob/main/Places/Ohgar.md). Results: 27 compatible on visible evidence and five ambiguous.
+
+| Asset | Finding |
+| --- | --- |
+| im_encounter_fight_sarga_lioness | Unregistered tawny lioness has amber-orange rather than green eyes, if intended as Sarga Lioness. |
+| im_encounter_fight_youngredeye | Unregistered wolf has brown-grey fur and amber-reddish eyes; the Redeye's russet coat and crimson eyes are not clear. |
+| lumbering_necrobrute | Luminous blue eyes differ from the described empty dark sockets; no original Ogru identity established. |
+| magic_source | Large portal-like vortex dominates the painting rather than the described small gently shimmering fount; no actual portal inferred. |
+| magical_glens | Carved A on the focal mossy stone is not discernible. |
+
+The linked Liani Guardian painting depicts the canonical emerald fur and jade-like eyes. The unregistered Giant painting depicts a rock monolith, consistent with the landmark if intended; the Walker image does not establish movement or a living giant. Kaldric and Lyria are depicted as spectral figures, not evidence of ordinary racial anatomy. No confirmed racial contradiction was found.
+
+Cumulative coverage: 856/923 (686 portrait files and 170 encounter paintings), 803 compatible, 53 ambiguous and 67 pending. No artwork, lore, gameplay, runtime or deployment changes.
+
 ## Continuing visual review
 
 Review individual images using the register, checking the recorded blob SHA before relying on an earlier assessment. Prioritize Rokur, Grimnir eyes, Aevis ears and wings, Verdani fish-like anatomy, and catalog paintings that depict the four peoples or their corrupted manifestations. Blue flame is valid for Rokur, and cold surroundings are not anatomical ice. Gem-like patterns are valid for Grimnir; do not infer an iris from a highlight alone. Botanical markings, water effects and organic armor are valid for Verdani; wing-shaped air magic and feathered accessories do not necessarily imply Aevis wings. Head-and-shoulder crops cannot establish height or unseen limb anatomy.
@@ -233,5 +249,5 @@ Only an explicit visible conflict warrants a replacement proposal. Record ambigu
 
 ## Verification and release boundary
 
-JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. The cumulative 99 pending encounter inspections and 48 ambiguous findings remain open.
+JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. The cumulative 67 pending encounter inspections and 53 ambiguous findings remain open.
 
