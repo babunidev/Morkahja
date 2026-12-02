@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-02 — Water and living growth in Verdani portraits
+
+With the Rokur and Grimnir portrait inspections complete, my racial continuity review moved to the Verdani. ChatGPT (GPT-6.2) individually examined all 164 pending portraits and reassessed portrait 9, checking original WebP blob SHAs against the register and recording each finding in [commit a538d0a](https://github.com/babunidev/Morkahja/commit/a538d0a0558f215d2d6e0adf560479a22e20315d). Of the 168 registered Verdani portraits, 163 appear compatible on visible evidence. Five retain ambiguities around the distinction between scale-like textures and permitted botanical growth or water markings. None establishes a definite contradiction. The [review record](RACIAL_CANON_REVIEW.md) now covers 517 of 923 images. No artwork, game data, runtime tests or deployment changed.
+
 ## 2026-12-02 — Completing the Grimnir portrait review
 
 With the earlier Grimnir samples recorded, my next task was to complete the remaining portrait inspections. ChatGPT (GPT-6.2) individually examined all 137 pending original WebP images, checked every blob SHA against the register, and recorded the visible features in [commit 09fe5a1](https://github.com/babunidev/Morkahja/commit/09fe5a100a8e29f764cbe7b577bb2da6c0b8d82e). Of the 168 registered Grimnir portraits, 166 appear compatible with the approved mineral anatomy and gemstone-like eyes. Portraits 118 and 192 remain ambiguous because their eye details may be gemstone patterns rather than irises. No clear visual contradiction was confirmed. The [review record](RACIAL_CANON_REVIEW.md) now covers 353 of 923 images. No artwork, game data, runtime tests or deployment changed.
