@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-02 — Complete Rokur portrait audit
+
+- Individually inspected and recorded the remaining 166 registered Rokur portraits (blob SHAs checked); all 172 registered Rokur portraits now assessed as compatible on visible evidence. No discernible ice anatomy or clear visual contradiction found. Updated [visual register](docs/data/racial_visual_review.csv), review report and roadmap. Cumulative 189/923 inspected, 185 compatible, four ambiguous, 734 pending. ChatGPT (GPT-6.2). Documentation only; no artwork, source data, runtime tests or deployment changes.
+
 ## 2026-12-02 — Racial canon in game descriptions
 
 - Revised encounter prose (20059, 20066, 20165, 20192), solution descriptions (10169, 10174, 10179, 10180, 10189, 10196), expansion descriptions (1007, 1009, 1010), and four avatar race descriptions. JSON parsed, exact intended field changes checked and committed content read back; avatar source unchanged outside the four description lines. Stonefist Ironwill's female identity confirmed; game text already correct. Added [review report](docs/RACIAL_CANON_REVIEW.md) and 923-asset register (23 inspected; 900 pending). ChatGPT (GPT-6.2). No game mechanics, assets, player data, runtime tests or deployment changes.
