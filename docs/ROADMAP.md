@@ -10,7 +10,8 @@
 - [x] Inventory all 923 portrait/encounter WebP assets and inspect an initial 23 images.
 - [x] Complete individual audit of all 172 registered Rokur portraits; no clear visual canon conflicts found.
 - [x] Complete individual audit of all 168 registered Grimnir portraits (166 compatible, two ambiguous).
-- [ ] Complete remaining 570 individual image inspections, resolve four ambiguous findings, and obtain approval for any required replacements. See [review register](data/racial_visual_review.csv).
+- [x] Complete individual audit of all 168 registered Verdani portraits (163 compatible, five ambiguous).
+- [ ] Complete remaining 406 individual image inspections, resolve eight ambiguous findings, and obtain approval for any required replacements. See [review register](data/racial_visual_review.csv).
 - [ ] Verify runtime rendering and release separately; source changes are committed, not verified as deployed.
 
 ## Base game content completion — planned 2026-11-25
