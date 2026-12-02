@@ -146,6 +146,40 @@ Portraits 213 and 218 share an identical original blob SHA. Both registered entr
 
 Cumulative outcomes: 663 compatible, 23 ambiguous, 237 pending. All 681 registered racial portraits have been inspected. The remaining inspections comprise five unregistered portraits and 232 encounter paintings. No artwork or game data changed.
 
+## Extra portraits and high-priority encounter audit — 2026-12-02
+
+ChatGPT (GPT-6.2) inspected five unregistered portraits (682–686) and all 53 remaining high-priority encounter paintings, verifying original WebP blob SHAs. The encounter paintings were compared with their linked records in [the encounter catalog](../server/game/encountersdata.json) and the approved racial anatomy. The individual findings are recorded in [the register](data/racial_visual_review.csv) ([77d9c46](https://github.com/babunidev/Morkahja/commit/77d9c46d1907ee0bc950c52780fe39d51137f012)).
+
+The five unregistered portraits have fire-aligned appearances. IDs 682–684 appear compatible with Rokur appearance if that is their intended identity. IDs 685–686 show monstrous facial or horn-like features, leaving ordinary racial appearance versus corruption or adornment unresolved. No racial assignment, registration, activation or deletion was made.
+
+Of the 53 encounter paintings, 44 show no clear conflict on visible evidence and nine warrant creative review. The latter are primarily staging and text-to-image discrepancies rather than confirmed racial anatomy violations.
+
+| Asset | Finding |
+| --- | --- |
+| aevis_lady | Youthful-looking face and vivid effects versus elderly, faded appearance. |
+| cinderheart_vanguard | Strong fissure and weapon glow versus depleted flame. |
+| drained_aevis | Extensive luminous effects versus fading radiance. |
+| fight_corrupted_tempest_wildheart | Dark green-blue hair and woodland versus crimson hair and storm-swept terrain. |
+| flameheart_purifier | Broad flames around several trunks versus localized controlled fire. |
+| help_heal_cauterized_rokur | Visible flame versus spent fire and thin smoke. |
+| help_heal_downed_aevis | Extensive atmospheric effects versus nearly absent magic. |
+| raided_verdani_village | Largely intact-looking settlement versus shattered and blackened homes. |
+| skyheart_drifter | Strong luminous effects versus fragile fading radiance; ear partly obscured. |
+
+Corrupted manifestations were assessed against their own descriptions, not treated as ordinary anatomy. Architectural and object paintings do not establish racial anatomy; distant or obscured details remain unverified. These are review observations, not author-approved replacements or changes to the lore.
+
+| Population | Inspected | Total |
+| --- | ---: | ---: |
+| Grimnir portraits | 168 | 168 |
+| Verdani portraits | 168 | 168 |
+| Aevis portraits | 173 | 173 |
+| Rokur portraits | 172 | 172 |
+| Unregistered portraits | 5 | 5 |
+| Encounter paintings | 58 | 237 |
+| **Total** | **744** | **923** |
+
+Cumulative outcomes: 710 compatible on visible evidence (including conditional assessments of three unregistered portraits), 34 ambiguous, 179 pending encounter paintings. All portrait files and all high-priority encounter paintings have been inspected. No artwork or game data changed.
+
 ## Continuing visual review
 
 Review individual images using the register, checking the recorded blob SHA before relying on an earlier assessment. Prioritize Rokur, Grimnir eyes, Aevis ears and wings, Verdani fish-like anatomy, and catalog paintings that depict the four peoples or their corrupted manifestations. Blue flame is valid for Rokur, and cold surroundings are not anatomical ice. Gem-like patterns are valid for Grimnir; do not infer an iris from a highlight alone. Botanical markings, water effects and organic armor are valid for Verdani; wing-shaped air magic and feathered accessories do not necessarily imply Aevis wings. Head-and-shoulder crops cannot establish height or unseen limb anatomy.
@@ -154,5 +188,5 @@ Only an explicit visible conflict warrants a replacement proposal. Record ambigu
 
 ## Verification and release boundary
 
-JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. The cumulative 237 pending visual inspections and 23 ambiguous findings remain open.
+JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. The cumulative 179 pending encounter inspections and 34 ambiguous findings remain open.
 
