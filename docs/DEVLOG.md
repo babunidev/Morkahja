@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-02 — Bringing the four peoples into the game
+
+With the racial canon integrated into my world archive, ChatGPT (GPT-6.2) scanned the game catalogs, reviewed both encounter drafts, and revised four encounter texts, six solution descriptions, three expansion descriptions and the four avatar-creation descriptions. Stonefist Ironwill is female; the game already described her correctly, and the world entry now agrees. The JSON changes were checked against the intended text fields, committed and read back; the avatar source comparison matched outside the four description lines. The [review record](RACIAL_CANON_REVIEW.md) inventories 923 WebP files, with 23 individually inspected, four ambiguous findings and 900 awaiting inspection. No artwork was replaced. No build, runtime tests or deployment were performed.
+
 ## 2026-12-01 — Fire-born Rokur
 
 The old dual-element anatomy of my Rokur is retired: they are condensed living flame, not ice or stone. ChatGPT (GPT-6.2) compared the world and game descriptions and corrected encounter 20126, Disheartened Rokur, in the source catalog to match [the approved world decision](https://github.com/babunidev/MorkahjaWorld/blob/main/docs/RACIAL_APPEARANCE_DECISIONS.md#29--physical-substance). The JSON was parsed and compared to verify that only that encounter's prose changed. Legacy artwork still requires review, including the encounter painting. No runtime tests or deployment were performed.
