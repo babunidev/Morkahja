@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-02 — Complete Grimnir portrait audit
+
+- Individually inspected and recorded all 137 remaining registered Grimnir portraits, matching original WebP blob SHAs. Grimnir coverage is 168/168 (166 compatible, two ambiguous: 118 and 192). Cumulative 353/923 inspected, 349 compatible, four ambiguous, 570 pending. Updated [visual register](docs/data/racial_visual_review.csv), review report and roadmap. ChatGPT (GPT-6.2). Documentation only; no artwork, game data, runtime tests or deployment changes.
+
 ## 2026-12-02 — Continue Grimnir portrait audit
 
 - Inspected 27 additional Grimnir portraits and rechecked IDs 83 and 192 against the original WebP files and registered blob SHAs. All 27 new inspections and 83 are compatible on visible evidence; 192 remains ambiguous. Updated [visual register](docs/data/racial_visual_review.csv), report and roadmap: 216/923 inspected, 213 compatible, three ambiguous, 707 pending. ChatGPT (GPT-6.2). Documentation only; no artwork, game data, runtime tests or deployment changes.
