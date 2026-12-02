@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-02 — Continuing the encounter paintings
+
+The next part of my visual continuity review covered 16 pending encounter paintings. ChatGPT (GPT-6.2) individually inspected the original WebP files, matched their blob SHAs, compared 13 linked records with catalog descriptions, and recorded 14 compatible and two ambiguous findings ([007aa38](https://github.com/babunidev/Morkahja/commit/007aa389e6a7488618c39e91edcd920c5424626e)). The carved marker at Arcadian Hills and apparent access path at Blackwood Portal merit staging review; neither establishes a racial contradiction. The [review record](RACIAL_CANON_REVIEW.md) covers 760 of 923 images. Three unregistered paintings remain unassigned. A later retrieval attempt failed before further images could be inspected. No artwork, game data, runtime tests or deployment changed.
+
 ## 2026-12-02 — From portraits to encounter paintings
 
 With the registered racial portraits inspected, my continuity review turned to the five extra portraits and the high-priority encounter paintings. ChatGPT (GPT-6.2) individually examined 58 original WebP files, verified each blob SHA, compared linked paintings with the encounter descriptions and recorded the findings in [commit 77d9c46](https://github.com/babunidev/Morkahja/commit/77d9c46d1907ee0bc950c52780fe39d51137f012). Three extra portraits appear compatible with Rokur appearance if intended, while two monstrous-looking forms lack a confirmed identity. Nine encounter paintings warrant closer creative review, especially where the depicted intensity of elemental magic differs from exhaustion described in the text, or the scenery differs from the described event. The [review record](RACIAL_CANON_REVIEW.md) now covers 744 of 923 images. No artwork, racial assignments, game data, runtime tests or deployment changed.
