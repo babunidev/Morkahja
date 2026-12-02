@@ -12,6 +12,10 @@
 - **Audio:** dashboard and in-game playlists, music controls and effects; preserve music contributor attribution.
 - **Supporting records:** original May–June log at the end of `docs/DEVLOG.md`, source comments, tests, game data, and Git commits.
 
+## Canonical racial descriptions
+
+The four peoples' canonical appearance and physiology are maintained in [MorkahjaWorld](https://github.com/babunidev/MorkahjaWorld/blob/main/Races/Races_Index.md). The [downstream racial canon review](RACIAL_CANON_REVIEW.md) documents the 2 December 2026 source-text corrections, the asset inventory and the limits of visual verification. Gameplay metadata does not establish anatomy.
+
 ## Creative provenance
 
 Babuni.dev is the world and game project's original author and creative director. Individual imported content items should retain any separately evidenced illustrator, composer or other third-party credit. The original journal supplies dated **development evidence**, not a license to invent lore or to assign unrecorded writing to AI.
