@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-02 — Completing the Aevis portrait review
+
+The last registered racial portrait group in my continuity review was the Aevis. ChatGPT (GPT-6.2) individually examined all 169 pending original WebP portraits, verified their blob SHAs and recorded the findings in [commit 4f123e6](https://github.com/babunidev/Morkahja/commit/4f123e623df7114ac2c3c1a387e5ec59ea467228). All 173 Aevis portraits have now been inspected, with 158 compatible and 15 ambiguous. The remaining uncertainties concern rounded-looking or partly obscured ears and one horn-like silhouette, not confirmed wings. Two portrait IDs, 213 and 218, share an identical image blob. All 681 registered racial portraits are now inspected; the [review record](RACIAL_CANON_REVIEW.md) covers 686 of 923 assets. No artwork, game data, runtime tests or deployment changed.
+
 ## 2026-12-02 — Water and living growth in Verdani portraits
 
 With the Rokur and Grimnir portrait inspections complete, my racial continuity review moved to the Verdani. ChatGPT (GPT-6.2) individually examined all 164 pending portraits and reassessed portrait 9, checking original WebP blob SHAs against the register and recording each finding in [commit a538d0a](https://github.com/babunidev/Morkahja/commit/a538d0a0558f215d2d6e0adf560479a22e20315d). Of the 168 registered Verdani portraits, 163 appear compatible on visible evidence. Five retain ambiguities around the distinction between scale-like textures and permitted botanical growth or water markings. None establishes a definite contradiction. The [review record](RACIAL_CANON_REVIEW.md) now covers 517 of 923 images. No artwork, game data, runtime tests or deployment changed.
