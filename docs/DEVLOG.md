@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-02 — From portraits to encounter paintings
+
+With the registered racial portraits inspected, my continuity review turned to the five extra portraits and the high-priority encounter paintings. ChatGPT (GPT-6.2) individually examined 58 original WebP files, verified each blob SHA, compared linked paintings with the encounter descriptions and recorded the findings in [commit 77d9c46](https://github.com/babunidev/Morkahja/commit/77d9c46d1907ee0bc950c52780fe39d51137f012). Three extra portraits appear compatible with Rokur appearance if intended, while two monstrous-looking forms lack a confirmed identity. Nine encounter paintings warrant closer creative review, especially where the depicted intensity of elemental magic differs from exhaustion described in the text, or the scenery differs from the described event. The [review record](RACIAL_CANON_REVIEW.md) now covers 744 of 923 images. No artwork, racial assignments, game data, runtime tests or deployment changed.
+
 ## 2026-12-02 — Completing the Aevis portrait review
 
 The last registered racial portrait group in my continuity review was the Aevis. ChatGPT (GPT-6.2) individually examined all 169 pending original WebP portraits, verified their blob SHAs and recorded the findings in [commit 4f123e6](https://github.com/babunidev/Morkahja/commit/4f123e623df7114ac2c3c1a387e5ec59ea467228). All 173 Aevis portraits have now been inspected, with 158 compatible and 15 ambiguous. The remaining uncertainties concern rounded-looking or partly obscured ears and one horn-like silhouette, not confirmed wings. Two portrait IDs, 213 and 218, share an identical image blob. All 681 registered racial portraits are now inspected; the [review record](RACIAL_CANON_REVIEW.md) covers 686 of 923 assets. No artwork, game data, runtime tests or deployment changed.
