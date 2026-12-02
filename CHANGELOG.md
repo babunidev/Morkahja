@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-02 — Racial canon in game descriptions
+
+- Revised encounter prose (20059, 20066, 20165, 20192), solution descriptions (10169, 10174, 10179, 10180, 10189, 10196), expansion descriptions (1007, 1009, 1010), and four avatar race descriptions. JSON parsed, exact intended field changes checked and committed content read back; avatar source unchanged outside the four description lines. Stonefist Ironwill's female identity confirmed; game text already correct. Added [review report](docs/RACIAL_CANON_REVIEW.md) and 923-asset register (23 inspected; 900 pending). ChatGPT (GPT-6.2). No game mechanics, assets, player data, runtime tests or deployment changes.
+
 ## 2026-12-01 — Rokur fire-only anatomy
 
 - Corrected the prose of encounter 20126, Disheartened Rokur, to describe condensed fire and volcanic-looking surfaces rather than the retired anatomy. JSON parsed and compared; other encounter data unchanged. Recorded D-072 and pending visual review. ChatGPT (GPT-6.2). No runtime tests, artwork changes or deployment.
