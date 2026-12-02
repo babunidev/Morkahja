@@ -191,6 +191,24 @@ The unregistered Verdani-like and Grimnir-like paintings appear compatible if th
 
 Cumulative coverage: 760/923 assets inspected (686 portrait files and 74 encounter paintings), 724 compatible, 36 ambiguous and 163 pending. A subsequent retrieval attempt did not return inspectable images; those assets remain pending. No artwork, lore, gameplay, runtime or deployment changes.
 
+## Remaining encounter audit — second continuation, 2026-12-02
+
+ChatGPT (GPT-6.2) inspected 32 further pending encounter paintings in four batches of eight, matching every original WebP blob SHA to the [asset register](data/racial_visual_review.csv) ([49788a4](https://github.com/babunidev/Morkahja/commit/49788a43f15f4f7083bdddd79e59252d9393fd64)). Thirty linked paintings were compared with the encounter catalog. The special Atranor image (ID 1, absent from that catalog) was compared with the [canonical realm article](https://github.com/babunidev/MorkahjaWorld/blob/main/Places/Atranor.md), and the unregistered Crumblegheist Barbarian painting with the [corrupted peoples article](https://github.com/babunidev/MorkahjaWorld/blob/main/Creatures/Corrupted_Peoples.md). The latter remains unassigned. The results are 25 compatible on visible evidence and seven ambiguous, none a confirmed racial contradiction.
+
+| Asset | Finding |
+| --- | --- |
+| bucolic_dale | Carved J and central marker not clearly discernible. |
+| captivating_downs | Carved O and its focal stone not discernible. |
+| combat_nagar_bonecrusher | Pale flank, horns and red eye fit, but rock-like plates and dorsal spikes differ from described white bristles; creature-design review. |
+| dreamy_valley | The blocked passage and high opening between leaning boulders are not apparent. |
+| enchanted_gardens | Carved H not clearly discernible. |
+| enigmatic_prairies | Ancient tree and luminous moss-covered marker not apparent. |
+| ethereal_glades | Carved R not clearly discernible. |
+
+The landscape findings concern staging and visual clues, not new lore or racial anatomy. The Atranor painting shows the reflective dark plain, celestial sky, pillars and suspended landscapes consistent with the realm. The Crumblegheist's mineral fragments and heavy armor-like silhouette fit the corrupted manifestation if intended. No identity or catalog assignment was established.
+
+Cumulative coverage: 792/923 (686 portrait files and 106 encounter paintings), 749 compatible, 43 ambiguous and 131 pending. No artwork, lore, gameplay, runtime or deployment changes.
+
 ## Continuing visual review
 
 Review individual images using the register, checking the recorded blob SHA before relying on an earlier assessment. Prioritize Rokur, Grimnir eyes, Aevis ears and wings, Verdani fish-like anatomy, and catalog paintings that depict the four peoples or their corrupted manifestations. Blue flame is valid for Rokur, and cold surroundings are not anatomical ice. Gem-like patterns are valid for Grimnir; do not infer an iris from a highlight alone. Botanical markings, water effects and organic armor are valid for Verdani; wing-shaped air magic and feathered accessories do not necessarily imply Aevis wings. Head-and-shoulder crops cannot establish height or unseen limb anatomy.
@@ -199,5 +217,5 @@ Only an explicit visible conflict warrants a replacement proposal. Record ambigu
 
 ## Verification and release boundary
 
-JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. The cumulative 163 pending encounter inspections and 36 ambiguous findings remain open.
+JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. The cumulative 131 pending encounter inspections and 43 ambiguous findings remain open.
 
