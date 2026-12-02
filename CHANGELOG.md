@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-02 — Inspect extra portraits and high-priority encounters
+
+- Individually inspected five unregistered portraits and all 53 remaining high-priority encounter paintings, verified original blob SHAs and compared linked encounters with catalog text. Recorded 47 compatible and 11 ambiguous additional findings in [the register](docs/data/racial_visual_review.csv) ([77d9c46](https://github.com/babunidev/Morkahja/commit/77d9c46d1907ee0bc950c52780fe39d51137f012)). Cumulative 744/923 inspected, 710 compatible, 34 ambiguous, 179 pending. ChatGPT (GPT-6.2). Documentation only; no racial assignments, artwork, game data, runtime tests or deployment changes.
+
 ## 2026-12-02 — Complete Aevis portrait audit
 
 - Individually inspected and recorded 169 remaining registered Aevis portraits, matching original WebP blob SHAs. Aevis coverage is 173/173 (158 compatible, 15 ambiguous); all 681 registered racial portraits are now inspected. Cumulative 686/923 inspected, 663 compatible, 23 ambiguous, 237 pending. Noted identical blob for portraits 213 and 218 without changing either entry. Updated [visual register](docs/data/racial_visual_review.csv), review report and roadmap. ChatGPT (GPT-6.2). Documentation only; no artwork, game data, runtime tests or deployment changes.
