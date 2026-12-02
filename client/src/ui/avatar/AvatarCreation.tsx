@@ -70,10 +70,10 @@ type AvatarRole = (typeof ROLES)[number];
 type AvatarGender = (typeof GENDERS)[number];
 
 const RACE_DESCRIPTIONS: Record<AvatarRace, string> = {
-  Grimnir: 'The Grimnir are earthborn stone-forgers of immense craft and resilience. With bodies of mineral and metal, they shape vast Skylands into drifting cities of carved rock, crystalline frameworks, and living architecture. Masters of creation and communal artistry, they build, travel, and thrive among the open skies of Morkahja.',
-  Verdani: 'The Verdani are water-born Bloomkin of graceful form and fluid spirit. Shaped from living water into elegant, horned humanoids, they move with flowing poise and shifting beauty. Masters of hydromancy, healing, and song, they cultivate oasis-gardens across Evergrove, shaping desert life into balanced, shimmering sanctuaries of harmony and renewal.',
-  Aevis: 'The Aevis are wind-born scholars of exquisite refinement, their forms light and ever-shifting like breath given shape. They dwell in vast subterranean cities where air is carefully guided through crystal channels and stone spires. Masters of magic, architecture, and thought, they live with disciplined grace beneath the world’s surface.',
-  Rokur: 'The Rokur, known as the Embersworn, are fire-born elemental beings manifested in towering humanoid form. With bodies of living flame shaped by will and discipline, they dwell in mountain citadels and hearth-lit halls. Masters of endurance and unity, they forge, endure, and thrive through communal strength and ritual firecraft rites.',
+  Grimnir: 'The Grimnir are earthborn stone-forgers, compact and powerful humanoids of living mineral, metal and crystal. Their varied mineral surfaces and gemstone eyes reflect their elemental nature. Masters of creation and communal artistry, they shape vast Skylands into drifting cities of carved rock and living architecture.',
+  Verdani: 'The Verdani are water-born Bloomkin, graceful horned humanoids formed from living water. Their appearances range from delicate humanoid features to faun-like forms and living botanical growth. All originate from Evergrove, where hydromancy, healing and song transform the desert into shimmering oasis-gardens.',
+  Aevis: 'The Aevis are wind-born scholars of exquisite refinement, tall humanoids of living atmospheric matter with pointed ears and gently moving hair. They dwell in vast excavated subterranean cities, where carefully guided air sustains their bodies and rest. Masters of magic, architecture and thought, they live with disciplined grace beneath the world’s surface.',
+  Rokur: 'The Rokur, known as the Embersworn, are athletic humanoids of condensed living fire. Their surfaces may resemble cooled lava, with ember currents revealing the flame within. They dwell in mountain citadels and hearth-lit halls, where the cold helps regulate their heat. They honor endurance, unity and ritual firecraft.',
 };
 
 const ROLE_DESCRIPTIONS: Record<AvatarRole, string> = {
