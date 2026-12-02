@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-02 — Encounter paintings, seals and inscriptions
+
+For the next part of my continuity review, ChatGPT (GPT-6.2) inspected 32 additional original WebP paintings, matching their blob SHAs and comparing linked descriptions or relevant world articles ([60a7c7c](https://github.com/babunidev/Morkahja/commit/60a7c7c8da59af5834da4c65a04790cd532d2c0b)). Twenty-six are compatible on visible evidence and six warrant review, including the Mysterious Cube, two sanctuary seals, the K and M markers, and the separate crystal described at the Seal of Nekalos. The latter painting matches the canonical inscription table; the catalog wording remains open for review. One unregistered forest sanctuary image remains unassigned. The [review record](RACIAL_CANON_REVIEW.md) covers 888 of 923 images. No artwork, lore, game data, runtime tests or deployment changed.
+
 ## 2026-12-02 — Further encounter paintings and mountain alternatives
 
 For the next part of my continuity review, ChatGPT (GPT-6.2) inspected 32 additional original WebP paintings, matching their blob SHAs and comparing linked descriptions or relevant world articles ([a2c5242](https://github.com/babunidev/Morkahja/commit/a2c52426d5fce1642db0b97994203b8171939a10)). Twenty-seven are compatible on visible evidence; five warrant review, including the eye and coat colors of two unregistered creature alternatives, the Necrobrute's eyes, the Magic Source composition and the Magical Glens marker. Fourteen unregistered paintings remain unassigned, and the special level-up image was assessed only for visible anatomy. The [review record](RACIAL_CANON_REVIEW.md) covers 856 of 923 images. No artwork, lore, game data, runtime tests or deployment changed.
