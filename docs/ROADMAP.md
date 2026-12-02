@@ -12,7 +12,8 @@
 - [x] Complete individual audit of all 168 registered Grimnir portraits (166 compatible, two ambiguous).
 - [x] Complete individual audit of all 168 registered Verdani portraits (163 compatible, five ambiguous).
 - [x] Complete individual audit of all 173 registered Aevis portraits (158 compatible, 15 ambiguous).
-- [ ] Complete remaining 237 individual image inspections (five unregistered portraits and 232 encounter paintings), resolve 23 ambiguous findings, and obtain approval for any required replacements. See [review register](data/racial_visual_review.csv).
+- [x] Inspect five unregistered portraits and 53 remaining high-priority encounter paintings (no catalog assignments or artwork changes).
+- [ ] Complete remaining 179 encounter painting inspections, resolve 34 ambiguous findings, and obtain approval for any required replacements. See [review register](data/racial_visual_review.csv).
 - [ ] Verify runtime rendering and release separately; source changes are committed, not verified as deployed.
 
 ## Base game content completion — planned 2026-11-25
