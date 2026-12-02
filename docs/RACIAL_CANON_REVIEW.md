@@ -108,6 +108,24 @@ ChatGPT (GPT-6.2) individually inspected all 137 remaining registered Grimnir po
 
 Cumulative outcomes: 349 compatible, four ambiguous, 570 pending. The next registered portrait group is Verdani (164 pending); Aevis has 169 pending. No artwork or game data changed.
 
+## Verdani portrait audit — completed 2026-12-02
+
+ChatGPT (GPT-6.2) individually inspected all 164 remaining registered Verdani portraits and reassessed portrait 9, matching each original WebP blob SHA against the register. Newly reviewed IDs are 10–16, 358–407, 409–469 and 471–516. Individual observations are recorded in [the asset register](data/racial_visual_review.csv) ([a538d0a](https://github.com/babunidev/Morkahja/commit/a538d0a0558f215d2d6e0adf560479a22e20315d)).
+
+**Result:** All 168 registered Verdani portraits have been inspected: 163 compatible on visible evidence, five ambiguous (9, 365, 366, 423 and 516). Portrait 9 retains its earlier ambiguity; 365 has overlapping rounded forms on exposed upper arm, 366 has dense overlapping reflective marks on the chest and face, 423 has a repeating pattern on the exposed abdomen, and 516 has a fine repeating forehead texture. These may represent scale-like anatomy or permitted botanical growth, organic markings and water reflections; none establishes a confirmed contradiction. Horns, antlers, pointed or rounded ears, varied skin coloration, organic garments, fluid hair and water effects are compatible with decisions 39–51. Occluded features, exact heights and lower-limb anatomy are not inferred from crops. No replacement is authorized.
+
+| Population | Inspected | Total |
+| --- | ---: | ---: |
+| Grimnir portraits | 168 | 168 |
+| Verdani portraits | 168 | 168 |
+| Aevis portraits | 4 | 173 |
+| Rokur portraits | 172 | 172 |
+| Unregistered portraits | 0 | 5 |
+| Encounter paintings | 5 | 237 |
+| **Total** | **517** | **923** |
+
+Cumulative outcomes: 509 compatible, eight ambiguous, 406 pending. Aevis has 169 pending registered portraits. No artwork or game data changed.
+
 ## Continuing visual review
 
 Review individual images using the register, checking the recorded blob SHA before relying on an earlier assessment. Prioritize Rokur, Grimnir eyes, Aevis ears and wings, Verdani fish-like anatomy, and catalog paintings that depict the four peoples or their corrupted manifestations. Blue flame is valid for Rokur, and cold surroundings are not anatomical ice. Gem-like patterns are valid for Grimnir; do not infer an iris from a highlight alone. Botanical markings, water effects and organic armor are valid for Verdani; wing-shaped air magic and feathered accessories do not necessarily imply Aevis wings. Head-and-shoulder crops cannot establish height or unseen limb anatomy.
@@ -116,5 +134,5 @@ Only an explicit visible conflict warrants a replacement proposal. Record ambigu
 
 ## Verification and release boundary
 
-JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. The cumulative 570 pending visual inspections and four ambiguous findings remain open.
+JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. The cumulative 406 pending visual inspections and eight ambiguous findings remain open.
 
