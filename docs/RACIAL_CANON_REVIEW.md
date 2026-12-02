@@ -180,6 +180,17 @@ Corrupted manifestations were assessed against their own descriptions, not treat
 
 Cumulative outcomes: 710 compatible on visible evidence (including conditional assessments of three unregistered portraits), 34 ambiguous, 179 pending encounter paintings. All portrait files and all high-priority encounter paintings have been inspected. No artwork or game data changed.
 
+## Remaining encounter audit — continuation, 2026-12-02
+
+ChatGPT (GPT-6.2) individually inspected the next 16 pending encounter WebP files in register order, checking each source blob SHA and comparing the 13 catalog-linked paintings with their descriptions. Three unregistered paintings remain unassigned. The findings are recorded in [the asset register](data/racial_visual_review.csv) ([007aa38](https://github.com/babunidev/Morkahja/commit/007aa389e6a7488618c39e91edcd920c5424626e)): 14 compatible on visible evidence and two ambiguous staging observations.
+
+- **arcadian_hills (20081):** flower-covered hills and standing stones match the setting, but the carved A central to the encounter is not clearly discernible.
+- **blackwood_portal (20050):** the inscribed wooden door matches the description, but apparent steps or a path lead to it, unlike the described inaccessible elevated doorway.
+
+The unregistered Verdani-like and Grimnir-like paintings appear compatible if those are their intended identities; the third depicts a winged insect-like creature in a grotto. No new identities or catalog links are established. Landscapes and creatures outside the four peoples were assessed for visible correspondence only, not for unshown anatomy. No clear racial contradiction was found in this batch.
+
+Cumulative coverage: 760/923 assets inspected (686 portrait files and 74 encounter paintings), 724 compatible, 36 ambiguous and 163 pending. A subsequent retrieval attempt did not return inspectable images; those assets remain pending. No artwork, lore, gameplay, runtime or deployment changes.
+
 ## Continuing visual review
 
 Review individual images using the register, checking the recorded blob SHA before relying on an earlier assessment. Prioritize Rokur, Grimnir eyes, Aevis ears and wings, Verdani fish-like anatomy, and catalog paintings that depict the four peoples or their corrupted manifestations. Blue flame is valid for Rokur, and cold surroundings are not anatomical ice. Gem-like patterns are valid for Grimnir; do not infer an iris from a highlight alone. Botanical markings, water effects and organic armor are valid for Verdani; wing-shaped air magic and feathered accessories do not necessarily imply Aevis wings. Head-and-shoulder crops cannot establish height or unseen limb anatomy.
@@ -188,5 +199,5 @@ Only an explicit visible conflict warrants a replacement proposal. Record ambigu
 
 ## Verification and release boundary
 
-JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. The cumulative 179 pending encounter inspections and 34 ambiguous findings remain open.
+JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. The cumulative 163 pending encounter inspections and 36 ambiguous findings remain open.
 
