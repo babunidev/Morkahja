@@ -725,3 +725,9 @@ Babuni rejected Claude Code's proposals of a chance to save a charge and of usin
 Rokur consist of living condensed fire, anchored by the Heartfire, with circulating thermal energy and ember currents. Their volcanic-looking surfaces are not literal stone. The retired dual-element anatomy is excluded from current descriptions and artwork. Cold climates remain an external thermal counterbalance. See the [world decision record](https://github.com/babunidev/MorkahjaWorld/blob/main/docs/RACIAL_APPEARANCE_DECISIONS.md#29--physical-substance).
 
 Encounter 20126 (Disheartened Rokur) has been corrected in the source catalog. Its existing painting and other legacy portraits require visual review and replacement where inconsistent. No deployment or artwork change is claimed.
+
+## D-073 — Racial canon integration and Stonefist Ironwill (2026-12-02)
+
+**Decided by:** Babuni. **Source review and implementation:** ChatGPT (GPT-6.2).
+
+The approved 64 racial decisions and nourishment supplement govern game descriptions and future artwork; the canonical source is [MorkahjaWorld](https://github.com/babunidev/MorkahjaWorld/blob/main/docs/RACIAL_APPEARANCE_DECISIONS.md). Stonefist Ironwill is female, consistent with the existing encounter 20018. The conflicting world character entry was corrected, not the game encounter. The [downstream review](RACIAL_CANON_REVIEW.md) documents text corrections and the initial visual findings. No gameplay values or image files were changed. Ambiguous images and unresolved lore are not additional creative rulings.
