@@ -1,0 +1,68 @@
+# Racial canon — downstream content and visual review
+
+**Creative:** Babuni  
+**Date:** 2026-12-02  
+**Status:** Source-text integration pass committed; visual review in progress. No release or deployment verified.
+
+The new foundation for my four peoples belongs in the game as well as in the world archive. ChatGPT (GPT-6.2) compared the approved racial decisions with the current game catalogs, avatar descriptions, and approved encounter drafts. The task was to correct established inconsistencies, not to change how encounters, avatars, items or progression work.
+
+## Authority
+
+- [64 racial decisions and nourishment supplement](https://github.com/babunidev/MorkahjaWorld/blob/main/docs/RACIAL_APPEARANCE_DECISIONS.md).
+- [World-lore integration record](https://github.com/babunidev/MorkahjaWorld/blob/main/docs/RACIAL_CANON_INTEGRATION_PLAN.md).
+- Canonical race articles: [Aevis](https://github.com/babunidev/MorkahjaWorld/blob/main/Races/Aevis.md), [Grimnir](https://github.com/babunidev/MorkahjaWorld/blob/main/Races/Grimnir.md), [Rokur](https://github.com/babunidev/MorkahjaWorld/blob/main/Races/Rokur.md), [Verdani](https://github.com/babunidev/MorkahjaWorld/blob/main/Races/Verdani.md).
+
+## Text pass
+
+The catalog scan covered all 203 encounter records, 247 solution records and 15 expansion definitions (including the set-aside entry), using racial and anatomical terms to identify passages needing contextual review. This was a targeted canon scan rather than a full literary rewrite. All four avatar descriptions and both approved encounter drafts were read. No new encounters or items were activated.
+
+| Source | Changes | Commit |
+| --- | --- | --- |
+| [Encounters](../server/game/encountersdata.json) | 20059: remove unestablished Rokur perspiration; 20066: describe Grimnir mineral dehydration instead of sunburn; 20165: describe a withered elemental surface; 20192: keep the sanctuary within Ethera's Vale without inventing a woodland border with Evergrove. | [776db4f](https://github.com/babunidev/Morkahja/commit/776db4f617a77b80451b756e25bf26abbd90511c) |
+| [Solutions](../server/game/solutiondata.json) | 10169 Celestial Brew, 10174 Lustrous Gaze, 10179 Mineral Mend, 10180 Lavastone Culinary, 10189 Caldera Culinary, 10196 Aquaflavor Elixir: align nourishment, gemstone eyes and mineral healing. | [f2dcf78](https://github.com/babunidev/Morkahja/commit/f2dcf786ec5aad961fba437f197988601c330e7e) |
+| [Expansions](../server/game/expansiondata.json) | 1007 Evergrove shared origin, 1009 Celesterra regulated subterranean air, 1010 Fyrskar environmental counterbalance. | [834f500](https://github.com/babunidev/Morkahja/commit/834f5009f90b795ecb04ae6425944aa02ab1bc55) |
+| [Avatar creation](../client/src/ui/avatar/AvatarCreation.tsx) | All four race descriptions aligned with the approved appearance, substance and homeland. | [d0a6717](https://github.com/babunidev/Morkahja/commit/d0a6717501feae564559a22147f66e81850407b4) |
+| [20232](encounter-drafts/20232.md), [20233](encounter-drafts/20233.md) | Compatible specifications; no changes or activation. | — |
+
+Encounter 20126 already describes living fire in the current catalog. The current text for 20018 describes Stonefist Ironwill as female. Babuni confirmed this identity during the review; the conflicting [world character entry](https://github.com/babunidev/MorkahjaWorld/blob/main/People/Travellers_and_Witnesses.md#stonefist-ironwill) was corrected in the world repository at [6552a16](https://github.com/babunidev/MorkahjaWorld/commit/6552a169b457a4bbd403695bb58ac1213c16962a). No game encounter gender change was needed.
+
+Older faun/dworv terms in 20040–20041 and the relationship between the Nereval guardian's river mark and the healing rite remain distinct lore questions. The approved visual review did not settle them. No speculative geographical boundaries or exact body mechanisms were introduced.
+
+## Artwork inventory and actual visual review
+
+The complete [asset review register](data/racial_visual_review.csv) enumerates 923 existing WebP files in the two relevant directories, with source paths, blob SHAs, catalog associations, priorities, and review outcomes. It is an inventory, not evidence that every image has been viewed. The source snapshot is [d0a6717](https://github.com/babunidev/Morkahja/tree/d0a6717501feae564559a22147f66e81850407b4). All catalog-linked portrait and encounter WebP filenames were found.
+
+| Population | Registered entries | Files | Visually inspected this pass |
+| --- | ---: | ---: | ---: |
+| Grimnir portraits | 168 | 168 | 4 |
+| Verdani portraits | 168 | 168 | 4 |
+| Aevis portraits | 173 | 173 | 4 |
+| Rokur portraits | 172 | 172 | 6 |
+| Extra portraits (682–686) | 0 | 5 | 0 |
+| Encounter paintings | 203 encounters / 202 distinct filenames | 237 | 5 |
+| Total files | — | 923 | 23 |
+
+35 encounter paintings are not referenced by the present encounter catalog; five portrait files have no current portrait metadata. These are not necessarily unused elsewhere and were not deleted. The register preserves all entries, including unregistered assets, without activating or assigning them.
+
+19 inspected images appear compatible on visible evidence; four are marked for closer review, not confirmed violations. The remaining 900 have not been individually inspected in this pass.
+
+| Asset | Finding |
+| --- | --- |
+| [Disheartened Rokur](../client/public/game/encounterimages/disheartened_rokur.webp) | No discernible ice. Volcanic-looking surfaces are permitted for condensed fire. No replacement justified solely by the former description. |
+| [Skyshard Guardian](../client/public/game/encounterimages/skyshard_guardian.webp) | Feathered headpiece and flowing atmospheric effects do not establish anatomical wings. |
+| [Rokur Blacksmith](../client/public/game/encounterimages/rokur_blacksmith.webp) | Strong forge and body radiance despite the exhaustion described in the text. Review staging; not an established anatomical violation. |
+| [Thirsty Grimnir](../client/public/game/encounterimages/thirsty_grimnir.webp) | Mineral plates and luminous gem-like eyes; consistent with dehydration. |
+| [Stonefist / Wounded Grimnir](../client/public/game/encounterimages/help_heal_wounded_grimnir.webp) | Shared mineral-bodied image for 20018 and 20055. Both records are preserved; the painting is not itself the authority for the character's gender. |
+| Portraits 83 and 192 | Bright, small eye details could read as irises. Inspect original artwork before authorizing a correction. |
+| Portrait 9 | Blue surface pattern may read as scales or organic markings. Inspect original before classifying it as excluded fish-like anatomy. |
+
+## Continuing visual review
+
+Review individual images using the register, checking the recorded blob SHA before relying on an earlier assessment. Prioritize Rokur, Grimnir eyes, Aevis ears and wings, Verdani fish-like anatomy, and catalog paintings that depict the four peoples or their corrupted manifestations. Blue flame is valid for Rokur, and cold surroundings are not anatomical ice. Gem-like patterns are valid for Grimnir; do not infer an iris from a highlight alone. Botanical markings, water effects and organic armor are valid for Verdani; wing-shaped air magic and feathered accessories do not necessarily imply Aevis wings. Head-and-shoulder crops cannot establish height or unseen limb anatomy.
+
+Only an explicit visible conflict warrants a replacement proposal. Record ambiguity separately, preserve the original artistic intent, and obtain creative approval before replacement. New production should follow the canonical articles. No images were changed, generated or removed during this pass. The approved local painting for encounter 20232 is not claimed to have been uploaded or inspected here.
+
+## Verification and release boundary
+
+JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. The 900 pending visual inspections and four ambiguous sample findings remain open.
+
