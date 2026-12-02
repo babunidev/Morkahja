@@ -209,6 +209,22 @@ The landscape findings concern staging and visual clues, not new lore or racial 
 
 Cumulative coverage: 792/923 (686 portrait files and 106 encounter paintings), 749 compatible, 43 ambiguous and 131 pending. No artwork, lore, gameplay, runtime or deployment changes.
 
+## Remaining encounter audit — third continuation, 2026-12-02
+
+ChatGPT (GPT-6.2) inspected 32 further pending encounter paintings in four batches of eight, matching each original WebP blob SHA to the [asset register](data/racial_visual_review.csv) ([d5a6d6a](https://github.com/babunidev/Morkahja/commit/d5a6d6a6cdd0aab7cf37bdbcb3c476516d714e26)). Twenty-six catalog-linked paintings were compared with their descriptions; six unregistered paintings were assessed without assigning identities. Relevant canonical articles include [Rokur](https://github.com/babunidev/MorkahjaWorld/blob/main/Races/Rokur.md), [Everwinter Figures](https://github.com/babunidev/MorkahjaWorld/blob/main/People/Everwinter_Figures.md), [Everwinter Beings](https://github.com/babunidev/MorkahjaWorld/blob/main/Creatures/Everwinter_Beings.md) and [Wolves and Liani](https://github.com/babunidev/MorkahjaWorld/blob/main/Creatures/Wolves_and_Liani.md). Results: 27 compatible on visible evidence and five ambiguous.
+
+| Asset | Finding |
+| --- | --- |
+| feral_hollow | Plank-like entrance appears to close the natural hollow described in the text. |
+| flamecrazed_wanderer | Corrupted Rokur appearance fits; extensive surrounding flames differ in intensity from the brief flames and smoldering touches described. |
+| im_encounter_fight_embersnout | Unregistered alternative has a feline-like muzzle, elongated claws and less fiery coloration than the described Embersnout wolf, if intended. |
+| im_encounter_fight_lianforestguardian | Unregistered green wolf has yellow rather than jade eyes, if intended as the Liani Guardian. |
+| im_encounter_fight_lianpredator | Unregistered dark wolf with orange eyes differs from the emerald camouflage of the Liani Predator, if intended. |
+
+The ice trolls are distinct creatures, and Frostlace's racial identity is not established by the world article. The unregistered wearied-Rokur painting has no clear anatomical ice; pale hair, cold environmental lighting and external fire do not establish an elemental contradiction. The linked Flytrap Grotto painting and the unregistered `2_flytrap_grotto` share an identical blob SHA. Both files are retained and no catalog assignment was changed. No confirmed racial contradiction was found.
+
+Cumulative coverage: 824/923 (686 portrait files and 138 encounter paintings), 776 compatible, 48 ambiguous and 99 pending. No artwork, lore, gameplay, runtime or deployment changes.
+
 ## Continuing visual review
 
 Review individual images using the register, checking the recorded blob SHA before relying on an earlier assessment. Prioritize Rokur, Grimnir eyes, Aevis ears and wings, Verdani fish-like anatomy, and catalog paintings that depict the four peoples or their corrupted manifestations. Blue flame is valid for Rokur, and cold surroundings are not anatomical ice. Gem-like patterns are valid for Grimnir; do not infer an iris from a highlight alone. Botanical markings, water effects and organic armor are valid for Verdani; wing-shaped air magic and feathered accessories do not necessarily imply Aevis wings. Head-and-shoulder crops cannot establish height or unseen limb anatomy.
@@ -217,5 +233,5 @@ Only an explicit visible conflict warrants a replacement proposal. Record ambigu
 
 ## Verification and release boundary
 
-JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. The cumulative 131 pending encounter inspections and 43 ambiguous findings remain open.
+JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. The cumulative 99 pending encounter inspections and 48 ambiguous findings remain open.
 
