@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-02 — Continue Grimnir portrait audit
+
+- Inspected 27 additional Grimnir portraits and rechecked IDs 83 and 192 against the original WebP files and registered blob SHAs. All 27 new inspections and 83 are compatible on visible evidence; 192 remains ambiguous. Updated [visual register](docs/data/racial_visual_review.csv), report and roadmap: 216/923 inspected, 213 compatible, three ambiguous, 707 pending. ChatGPT (GPT-6.2). Documentation only; no artwork, game data, runtime tests or deployment changes.
+
 ## 2026-12-02 — Complete Rokur portrait audit
 
 - Individually inspected and recorded the remaining 166 registered Rokur portraits (blob SHAs checked); all 172 registered Rokur portraits now assessed as compatible on visible evidence. No discernible ice anatomy or clear visual contradiction found. Updated [visual register](docs/data/racial_visual_review.csv), review report and roadmap. Cumulative 189/923 inspected, 185 compatible, four ambiguous, 734 pending. ChatGPT (GPT-6.2). Documentation only; no artwork, source data, runtime tests or deployment changes.
