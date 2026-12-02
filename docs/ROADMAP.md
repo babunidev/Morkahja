@@ -13,7 +13,7 @@
 - [x] Complete individual audit of all 168 registered Verdani portraits (163 compatible, five ambiguous).
 - [x] Complete individual audit of all 173 registered Aevis portraits (158 compatible, 15 ambiguous).
 - [x] Inspect five unregistered portraits and 53 remaining high-priority encounter paintings (no catalog assignments or artwork changes).
-- [ ] Complete remaining 179 encounter painting inspections, resolve 34 ambiguous findings, and obtain approval for any required replacements. See [review register](data/racial_visual_review.csv).
+- [ ] Complete remaining 163 encounter painting inspections, resolve 36 ambiguous findings, and obtain approval for any required replacements. See [review register](data/racial_visual_review.csv).
 - [ ] Verify runtime rendering and release separately; source changes are committed, not verified as deployed.
 
 ## Base game content completion — planned 2026-11-25
