@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-02 — Further encounter paintings and mountain alternatives
+
+For the next part of my continuity review, ChatGPT (GPT-6.2) inspected 32 additional original WebP paintings, matching their blob SHAs and comparing linked descriptions or relevant world articles ([a2c5242](https://github.com/babunidev/Morkahja/commit/a2c52426d5fce1642db0b97994203b8171939a10)). Twenty-seven are compatible on visible evidence; five warrant review, including the eye and coat colors of two unregistered creature alternatives, the Necrobrute's eyes, the Magic Source composition and the Magical Glens marker. Fourteen unregistered paintings remain unassigned, and the special level-up image was assessed only for visible anatomy. The [review record](RACIAL_CANON_REVIEW.md) covers 856 of 923 images. No artwork, lore, game data, runtime tests or deployment changed.
+
 ## 2026-12-02 — Encounter paintings and older alternatives
 
 For the next part of my continuity review, ChatGPT (GPT-6.2) inspected 32 additional original WebP paintings, matching their blob SHAs and comparing linked descriptions or relevant world articles ([d5a6d6a](https://github.com/babunidev/Morkahja/commit/d5a6d6a6cdd0aab7cf37bdbcb3c476516d714e26)). Twenty-seven are compatible on visible evidence; five warrant review, including the entrance to Feral Hollow, the Flamecrazed Wanderer's intensity and three unregistered wolf alternatives. Two Flytrap Grotto files share the same image blob; both remain preserved. The [review record](RACIAL_CANON_REVIEW.md) covers 824 of 923 images. No racial identities were assigned to unregistered paintings, and no artwork, lore, game data, runtime tests or deployment changed.
