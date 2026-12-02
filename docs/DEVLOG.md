@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-02 — Encounter paintings and older alternatives
+
+For the next part of my continuity review, ChatGPT (GPT-6.2) inspected 32 additional original WebP paintings, matching their blob SHAs and comparing linked descriptions or relevant world articles ([d5a6d6a](https://github.com/babunidev/Morkahja/commit/d5a6d6a6cdd0aab7cf37bdbcb3c476516d714e26)). Twenty-seven are compatible on visible evidence; five warrant review, including the entrance to Feral Hollow, the Flamecrazed Wanderer's intensity and three unregistered wolf alternatives. Two Flytrap Grotto files share the same image blob; both remain preserved. The [review record](RACIAL_CANON_REVIEW.md) covers 824 of 923 images. No racial identities were assigned to unregistered paintings, and no artwork, lore, game data, runtime tests or deployment changed.
+
 ## 2026-12-02 — Encounter paintings and visual clues
 
 For the next part of my continuity review, ChatGPT (GPT-6.2) inspected 32 more encounter paintings in four smaller batches, matched their original WebP blob SHAs and compared the linked descriptions or relevant world articles ([49788a4](https://github.com/babunidev/Morkahja/commit/49788a43f15f4f7083bdddd79e59252d9393fd64)). Twenty-five are compatible on visible evidence; seven warrant review, mostly for absent or indistinct markers and passages, plus the Bonecrusher's rock-like plating. The [review record](RACIAL_CANON_REVIEW.md) covers 792 of 923 images. The special Atranor painting was compared with the canonical realm article, and the unregistered Crumblegheist painting remains unassigned. No artwork, lore, game data, runtime tests or deployment changed.
