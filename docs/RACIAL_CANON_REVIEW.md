@@ -2,7 +2,7 @@
 
 **Creative:** Babuni  
 **Date:** 2026-12-02  
-**Status:** Source-text integration pass committed; visual review in progress. No release or deployment verified.
+**Status:** Source-text integration pass committed; visual inventory inspection complete; ambiguity resolution open. No release or deployment verified.
 
 The new foundation for my four peoples belongs in the game as well as in the world archive. ChatGPT (GPT-6.2) compared the approved racial decisions with the current game catalogs, avatar descriptions, and approved encounter drafts. The task was to correct established inconsistencies, not to change how encounters, avatars, items or progression work.
 
@@ -258,7 +258,29 @@ Additional brow horns on the Nagar Boar, Charger and Humpback are visible but do
 
 Cumulative coverage: 888/923 (686 portrait files and 202 encounter paintings), 829 compatible, 59 ambiguous and 35 pending. No artwork, lore, gameplay, runtime or deployment changes.
 
-## Continuing visual review
+## Final encounter audit — inspection complete, 2026-12-02
+
+ChatGPT (GPT-6.2) inspected the final 35 original WebP files in five batches (8, 8, 8, 8, 3), matching each blob SHA to the [asset register](data/racial_visual_review.csv) ([f2f0bff](https://github.com/babunidev/Morkahja/commit/f2f0bff7c812aa1e392c98ca5c82cfaf0bc9c93a)). Twenty-five catalog-linked paintings were compared with descriptions and relevant lore. Ten unregistered paintings remain unassigned. Results: 32 compatible on visible evidence and three ambiguous.
+
+| Asset | Finding |
+| --- | --- |
+| the_hollow_choir | Face-like carvings and hanging wood fit the scene, but prominent trunks appear rooted at ground level rather than all trees suspended upside down. |
+| trade_hidden_market | Broad market scene fits; individual merchant identities and the nature of the dragon-like figure remain unestablished. Older terminology is not sufficient to assign identities. |
+| tranquil_wilds | Autumn landscape fits; the sleeping fox central to the encounter is not clearly discernible. |
+
+The linked Sylvan Sanctuary image and unregistered raw_encounter_forest_sylvansanctuary share blob d6ac1bf6c1802494e868611ffca74ba50cec7eef; both remain preserved. The linked Young Redeye painting depicts russet fur and crimson eyes. Jorvald's Frostweaver identity does not establish a racial assignment. No confirmed racial contradiction was found in the final batch.
+
+### Final inventory reconciliation
+
+| Category | Compatible | Ambiguous | Pending | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Portraits | 662 | 24 | 0 | 686 |
+| Encounter paintings | 199 | 38 | 0 | 237 |
+| Total | 861 | 62 | 0 | 923 |
+
+Counts include prior sample-status inspections (19 compatible and 3 ambiguous) and subsequent reviewed-status inspections (842 compatible and 59 ambiguous). All 923 inventoried files are now inspected; this is completion of inspection, not creative approval or resolution of the 62 ambiguities. No artwork, lore, catalog assignments, gameplay, runtime or deployment changes. The local encounter 20232 painting remains outside this verified repository inventory.
+
+## Remaining creative review
 
 Review individual images using the register, checking the recorded blob SHA before relying on an earlier assessment. Prioritize Rokur, Grimnir eyes, Aevis ears and wings, Verdani fish-like anatomy, and catalog paintings that depict the four peoples or their corrupted manifestations. Blue flame is valid for Rokur, and cold surroundings are not anatomical ice. Gem-like patterns are valid for Grimnir; do not infer an iris from a highlight alone. Botanical markings, water effects and organic armor are valid for Verdani; wing-shaped air magic and feathered accessories do not necessarily imply Aevis wings. Head-and-shoulder crops cannot establish height or unseen limb anatomy.
 
@@ -266,5 +288,5 @@ Only an explicit visible conflict warrants a replacement proposal. Record ambigu
 
 ## Verification and release boundary
 
-JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. The cumulative 35 pending encounter inspections and 59 ambiguous findings remain open.
+JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. All 923 inventoried files have been inspected; 62 ambiguous findings remain open for creative review.
 
