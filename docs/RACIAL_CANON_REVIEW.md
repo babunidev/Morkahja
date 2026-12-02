@@ -74,6 +74,22 @@ All 172 registered Rokur portraits have now been individually inspected, includi
 
 Cumulative outcomes: 185 compatible on visible evidence, four unresolved sample ambiguities, 734 pending. The initial-pass counts above are retained as historical evidence. No artwork or game data changed.
 
+## Grimnir portrait audit — partial continuation, 2026-12-02
+
+ChatGPT (GPT-6.2) retrieved and individually inspected 29 original Grimnir WebP files, verifying each blob SHA against the register. Of these, 27 had been pending (IDs 2–8 and 33–52); all appear compatible on visible evidence. Two earlier ambiguities were reassessed: 83 has irregular blue-gold gemstone reflections rather than a clearly defined iris and is now compatible; 192 retains an ambiguous violet eye detail. No anatomical conflict has been confirmed. Individual observations are recorded in the [register](data/racial_visual_review.csv) ([a3c5c89](https://github.com/babunidev/Morkahja/commit/a3c5c89fe2f2153ff7b48ecbfb8af417c1455c7a), status vocabulary normalized in [20d8a99](https://github.com/babunidev/Morkahja/commit/20d8a991fd9c052864c57fdb9e1e7a8f9be85bc4)).
+
+| Population | Inspected | Total |
+| --- | ---: | ---: |
+| Grimnir portraits | 31 | 168 |
+| Verdani portraits | 4 | 168 |
+| Aevis portraits | 4 | 173 |
+| Rokur portraits | 172 | 172 |
+| Unregistered portraits | 0 | 5 |
+| Encounter paintings | 5 | 237 |
+| **Total** | **216** | **923** |
+
+Cumulative outcomes: 213 compatible, three ambiguous, 707 pending. The 137 remaining Grimnir portraits are not yet inspected. The original source images were viewed at their repository resolution; no claim about unseen anatomy or internal substance is made. No artwork was altered.
+
 ## Continuing visual review
 
 Review individual images using the register, checking the recorded blob SHA before relying on an earlier assessment. Prioritize Rokur, Grimnir eyes, Aevis ears and wings, Verdani fish-like anatomy, and catalog paintings that depict the four peoples or their corrupted manifestations. Blue flame is valid for Rokur, and cold surroundings are not anatomical ice. Gem-like patterns are valid for Grimnir; do not infer an iris from a highlight alone. Botanical markings, water effects and organic armor are valid for Verdani; wing-shaped air magic and feathered accessories do not necessarily imply Aevis wings. Head-and-shoulder crops cannot establish height or unseen limb anatomy.
@@ -82,5 +98,5 @@ Only an explicit visible conflict warrants a replacement proposal. Record ambigu
 
 ## Verification and release boundary
 
-JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. The cumulative 734 pending visual inspections and four ambiguous sample findings remain open.
+JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. The cumulative 707 pending visual inspections and three ambiguous findings remain open.
 
