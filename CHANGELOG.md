@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-02 — Complete Aevis portrait audit
+
+- Individually inspected and recorded 169 remaining registered Aevis portraits, matching original WebP blob SHAs. Aevis coverage is 173/173 (158 compatible, 15 ambiguous); all 681 registered racial portraits are now inspected. Cumulative 686/923 inspected, 663 compatible, 23 ambiguous, 237 pending. Noted identical blob for portraits 213 and 218 without changing either entry. Updated [visual register](docs/data/racial_visual_review.csv), review report and roadmap. ChatGPT (GPT-6.2). Documentation only; no artwork, game data, runtime tests or deployment changes.
+
 ## 2026-12-02 — Complete Verdani portrait audit
 
 - Individually inspected and recorded 164 remaining registered Verdani portraits and reassessed portrait 9, matching original WebP blob SHAs. Verdani coverage is 168/168 (163 compatible, five ambiguous: 9, 365, 366, 423 and 516). Cumulative 517/923 inspected, 509 compatible, eight ambiguous, 406 pending. Updated [visual register](docs/data/racial_visual_review.csv), review report and roadmap. ChatGPT (GPT-6.2). Documentation only; no artwork, game data, runtime tests or deployment changes.
