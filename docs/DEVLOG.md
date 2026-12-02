@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-02 — Looking into gemstone eyes
+
+With my Rokur portrait review complete, the next part of the racial continuity work turned to the Grimnir. ChatGPT (GPT-6.2) individually examined 27 previously pending portraits and rechecked two earlier eye ambiguities against their original WebP files, verifying every blob SHA against the register. The new inspections show compatible mineral features and gemstone-like eyes; portrait 83 now appears compatible, while 192 remains ambiguous. The [review record](RACIAL_CANON_REVIEW.md) and [register](data/racial_visual_review.csv) now cover 216 of 923 images. No artwork was replaced, and no game data, runtime tests or deployment were changed.
+
 ## 2026-12-02 — The full Rokur portrait review
 
 With the fire-only anatomy of my Rokur established, the next part of the visual review was to inspect every registered Rokur portrait. ChatGPT (GPT-6.2) examined the remaining 166 images, matched their blob SHAs to the inventory, and documented each finding ([24d3085](https://github.com/babunidev/Morkahja/commit/24d308566b981533af7f10509c9d67e9b6afff14)). Together with the six previous samples, all 172 appear consistent with the approved visible anatomy. Cold scenery and volcanic-looking or blue-grey surfaces were not mistaken for anatomical ice. The total review now covers 189 of 923 files, with 185 compatible, four ambiguous and 734 pending. No artwork, gameplay values or source descriptions changed, and no build, test or deployment was performed.
