@@ -8,7 +8,8 @@
 - [x] Inspect Disheartened Rokur painting: no discernible ice; volcanic-looking surfaces are compatible with D-072. No replacement justified by that painting alone.
 - [x] Integrate the four peoples' approved canon into the game source descriptions and perform targeted catalog review. See [racial canon review](RACIAL_CANON_REVIEW.md).
 - [x] Inventory all 923 portrait/encounter WebP assets and inspect an initial 23 images.
-- [ ] Complete remaining 900 individual image inspections, resolve four ambiguous sample findings, and obtain approval for any required replacements. See [review register](data/racial_visual_review.csv).
+- [x] Complete individual audit of all 172 registered Rokur portraits; no clear visual canon conflicts found.
+- [ ] Complete remaining 734 individual image inspections, resolve four ambiguous sample findings, and obtain approval for any required replacements. See [review register](data/racial_visual_review.csv).
 - [ ] Verify runtime rendering and release separately; source changes are committed, not verified as deployed.
 
 ## Base game content completion — planned 2026-11-25
