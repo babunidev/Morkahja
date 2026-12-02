@@ -5,7 +5,11 @@
 ## Rokur visual continuity — approved 2026-12-01
 
 - [x] Correct the identified obsolete anatomy in encounter 20126 (D-072).
-- [ ] Review the existing Disheartened Rokur painting and Rokur portraits for incompatible legacy anatomy; replace affected artwork to match fire-only canon. Verify before release.
+- [x] Inspect Disheartened Rokur painting: no discernible ice; volcanic-looking surfaces are compatible with D-072. No replacement justified by that painting alone.
+- [x] Integrate the four peoples' approved canon into the game source descriptions and perform targeted catalog review. See [racial canon review](RACIAL_CANON_REVIEW.md).
+- [x] Inventory all 923 portrait/encounter WebP assets and inspect an initial 23 images.
+- [ ] Complete remaining 900 individual image inspections, resolve four ambiguous sample findings, and obtain approval for any required replacements. See [review register](data/racial_visual_review.csv).
+- [ ] Verify runtime rendering and release separately; source changes are committed, not verified as deployed.
 
 ## Base game content completion — planned 2026-11-25
 
