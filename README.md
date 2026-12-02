@@ -20,7 +20,7 @@ These are parts of a developing game, not an assertion that every system has pas
 | --- | --- |
 | The game idea | [Concept](docs/CONCEPT.md) · [Design](docs/DESIGN.md) |
 | Current work and unresolved risks | [Roadmap](docs/ROADMAP.md) · [Base-game content plan](docs/CONTENT_COMPLETION_PLAN.md) · [Deployment](docs/DEPLOYMENT.md) |
-| Code and data boundaries | [Architecture](docs/ARCHITECTURE.md) · [Content](docs/CONTENT.md) |
+| Code and data boundaries | [Architecture](docs/ARCHITECTURE.md) · [Content](docs/CONTENT.md) · [Racial canon review](docs/RACIAL_CANON_REVIEW.md) |
 | What changed | [Changelog](CHANGELOG.md) · [Encounter prose revision](docs/ENCOUNTER_REVISION.md) |
 | How the project evolved | [Development journal](docs/DEVLOG.md) |
 | Creative and technical decisions | [Decisions](docs/DECISIONS.md) · [AI collaboration](docs/AI_COLLABORATION.md) |
