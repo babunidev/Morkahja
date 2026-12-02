@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-02 — The full Rokur portrait review
+
+With the fire-only anatomy of my Rokur established, the next part of the visual review was to inspect every registered Rokur portrait. ChatGPT (GPT-6.2) examined the remaining 166 images, matched their blob SHAs to the inventory, and documented each finding ([24d3085](https://github.com/babunidev/Morkahja/commit/24d308566b981533af7f10509c9d67e9b6afff14)). Together with the six previous samples, all 172 appear consistent with the approved visible anatomy. Cold scenery and volcanic-looking or blue-grey surfaces were not mistaken for anatomical ice. The total review now covers 189 of 923 files, with 185 compatible, four ambiguous and 734 pending. No artwork, gameplay values or source descriptions changed, and no build, test or deployment was performed.
+
 ## 2026-12-02 — Bringing the four peoples into the game
 
 With the racial canon integrated into my world archive, ChatGPT (GPT-6.2) scanned the game catalogs, reviewed both encounter drafts, and revised four encounter texts, six solution descriptions, three expansion descriptions and the four avatar-creation descriptions. Stonefist Ironwill is female; the game already described her correctly, and the world entry now agrees. The JSON changes were checked against the intended text fields, committed and read back; the avatar source comparison matched outside the four description lines. The [review record](RACIAL_CANON_REVIEW.md) inventories 923 WebP files, with 23 individually inspected, four ambiguous findings and 900 awaiting inspection. No artwork was replaced. No build, runtime tests or deployment were performed.
