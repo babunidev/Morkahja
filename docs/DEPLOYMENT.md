@@ -176,6 +176,15 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
 
+## Production release — 2026-12-03, 11:35 UTC (0.9.0-beta.93: next encounter fades in smoothly after a level up or Atranor)
+
+Released under Babuni's standing instruction ("Always push it live"), after Babuni reported the missing fade. `main` at `b84f6823`.
+
+- **Before:** backend `50259c50` (beta.92), frontend `20261203-113225`. No uncommitted live files. The other Claude Code session working in this checkout held its releases until this one was live.
+- **Checks before the release:** `npm run release:check` exited 0 (client 55, server 80); client `tsc -b` clean after the patch note. Production build from a clean `git archive` of `b84f6823` with `VITE_SITE_URL=https://www.babuni.dev/Morkahja`. Uploads verified by `sha256sum -c` on the server (client `2ceccc67…`, bundle `b04ff26b…`, only `refs/heads/main` from `50259c50`).
+- **Release:** no database dump. Backend checked out `b84f6823`, health gate and content endpoint passed, frontend release `20261203-113505`. The live script `index-DqpBpRYx.js` contains `0.9.0-beta.93` and the picture decode step. API and bots online. Prune removed one frontend release and the uploads; disk 8.9 GB used, 27 GB free.
+- **Not yet checked live:** the fade after a real level up or Atranor.
+
 ## Production release — 2026-12-03, 11:32 UTC (0.9.0-beta.92: Round 1 encounters 20194, 20195, 20211, 20225, 20260 and item 10568)
 
 Released under Babuni's standing instruction ("Always push it live"); the brief's "no deploy without separate authorization" is covered by it. `main` at `50259c50`.
