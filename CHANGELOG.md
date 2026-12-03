@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Approve encounter 20260 painting (documentation only)
+
+- Recorded creative approval and verified local 1024 × 1024 RGB WebP (249,894 bytes) for The Ember Caravan in the encounter draft and ledger. ChatGPT (GPT-6.2); ChatGPT image generation (exact image model version not recorded). Binary upload, solution artwork and activation remain pending. No game data or release changes.
+
 ## 2026-12-03 — Approve encounter 20194 painting (documentation only)
 
 - Recorded creative approval and verified local 1024 × 1024 RGB WebP (255,440 bytes) for The Upward Stream in the encounter draft and ledger. ChatGPT (GPT-6.2); ChatGPT image generation (exact image model version not recorded). Binary upload and activation remain pending. No game data or release changes.
