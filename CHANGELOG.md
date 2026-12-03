@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Across the Shallows artwork approval (documentation only)
+
+- Recorded creative approval of corrected continuous-rope painting and verified local WebP metadata in specification, ledger and development log. Binary upload pending; no game data, assets or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
+
 ## 2026-12-03 — Aid encounter 20220 specification (documentation only)
 
 - Recorded approved Against the Wind, existing Windward Bulwark (10240) and Aid skills, and artwork direction. Updated production and decision documents. ChatGPT (GPT-6.2). No game data, assets, mechanics or deployment changes.

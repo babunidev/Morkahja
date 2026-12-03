@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Across the Shallows painting approval (20219)
+
+The corrected Across the Shallows painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) reviewed both repositories, the approved specification and three existing game paintings, then generated and revised the scene with ChatGPT image generation (image model version not recorded). At my direction the unsupported rope was replaced with a single continuous rope leading from the Grimnir's hand over the stepping stones and into the water. Pillow reopened `across_the_shallows.webp` as opaque RGB WebP, 1024 × 1024, 253,260 bytes (247.32 KiB); RIFF/WEBP signature verified. SHA-256 `f0d0784abb78f1fe4c6271689a86de0c003ac2c141edaa178f45c5e214647986`; Git blob SHA-1 `f781a4dd1233245409f94bba151549114c89f5a3`. Binary upload remains pending; no game data, repository artwork, map or deployment changes. Runtime tests not run.
+
 ## 2026-12-03 — Against the Wind: Round 2 Aid handoff
 
 The second encounter in my Round 2 Aid Batch B allocation is Against the Wind (20220), a Grimnir clothworker holding a windblown drying frame. ChatGPT (GPT-6.2) reviewed both repositories, checked unused ID 20220 and existing item and skill types against main 27407c5d, and recorded the [approved specification](encounter-drafts/20220.md). Windward Bulwark and existing Aid skills are reused. Documentation only; artwork, exact map placement, integration, static-data/runtime verification and deployment remain pending.
