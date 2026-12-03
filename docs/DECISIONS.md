@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-03 — Round 2 Combat Batch B specification
+
+For my Round 2 Combat production, the approved [The Unquenched Iron](encounter-drafts/20197.md) specification records a localized Fire enchantment, its narrative, existing Purge solutions, map proposal and artwork direction. My approval is for the specification and artwork handoff, not activation. ChatGPT (GPT-6.2) prepared and recorded the draft after reviewing both repositories. No new solution IDs, gameplay or taxonomy changes.
+
 ## 2026-12-03 — Threads of the Wind creative approval
 
 For my Round 2 Batch B Trade assignment, the approved [Threads of the Wind specification](encounter-drafts/20262.md) records the narrative, Aevis textile artisan, Meadowspun Thread (10571), existing Haggling skill and artwork direction. My approval covers the specification and artwork handoff, not activation. ChatGPT (GPT-6.2) prepared and recorded the draft. No new skill or gameplay mechanic.
