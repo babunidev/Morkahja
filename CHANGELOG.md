@@ -7,7 +7,7 @@
 - **Babuni's direction:** "Just do what makes sense" for the solutions of the three encounters that moved to Social / Performance.
 - **Encounters (`server/game/encountersdata.json`):** 20183 Harmonic Concert, 20185 Earthsinger's Challenge and 20186 Melody's Bloomwalker now have the same slot pattern as The Meadow Orchestra: slot B is their own instrument as primary item, with Performance item type 42; slot C takes Performance skill type 41; slots A and D are empty. Before, they mixed Inspiration (39/40) and Speechcraft (17/18) slots. Difficulty, texts, pictures and expansions are unchanged.
 - **Items (`server/game/solutiondata.json`):** the instruments 10233 Zephyrstring Lyre, 10235 Melody of Stonara and 10236 Nereval's Cascades change from Inspiration item (40) to Performance item (42). Each one is the primary item of only its own encounter. Slot matching reads the type from the catalog, so instruments players already own become Performance items too, and they no longer fit Inspiration slots. Other music-named items (Whistle Reed, Dreamy Lyre, Harmony Lyre and others) keep their types, because they serve Find, Travel and other jobs.
-- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Claude Code (Claude Opus 5.5). **Not released.**
+- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Claude Code (Claude Opus 5.5). **Released** in 0.9.0-beta.90 (2026-12-03, 10:18 UTC).
 
 
 ## 2026-12-03 — Envoy: an achievement for Social encounters
@@ -18,7 +18,7 @@
 - **Icon:** placeholder `client/public/UI/04_ACHIEVEMENTS/im_glyph_social.webp` (512 × 512 RGBA), made by Claude Code from the Helper glyph's outer ring with a drawn speech and music bubble. To be replaced by a painted glyph.
 - **Effect on progress:** solving a Social encounter now counts towards Envoy, no longer towards Trickster or Helper. Progress already earned in those chains is kept. Nothing was released, so no live player has Social solves yet.
 - **Tests:** `encounterSolveAchievements.test.ts` checks that type 6 maps to Envoy, its titles and the two-word limit; `dailyRewardService.test.ts` includes Envoy.
-- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Not tried in the browser. Claude Code (Claude Opus 5.5). **Not released.**
+- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Not tried in the browser. Claude Code (Claude Opus 5.5). **Released** in 0.9.0-beta.90 (2026-12-03, 10:18 UTC).
 
 
 ## 2026-12-03 — Eight existing encounters move to Social
@@ -27,7 +27,7 @@
 - **Game data (`server/game/encountersdata.json`):** family 6 (Social) for 20113 Cursed Liani, 20114 Liani Guardian, 20130 Everwinter Guardian and 20192 Nereval Elite (Speech, were Trick), 20126 Disheartened Rokur (Inspiration, was Help), and 20183 Harmonic Concert, 20185 Earthsinger's Challenge and 20186 Melody's Bloomwalker (subtype now Performance, were Help / Inspiration). IDs, texts, pictures, expansions, difficulty, follow-ups and slots are unchanged.
 - **Slots not changed:** the three music encounters still accept Inspiration (39/40) and Speechcraft (17/18) kinds, and their instruments 10233, 10235 and 10236 are still Inspiration items (40). Moving them to Performance 41/42 is left for Babuni to decide.
 - **Result:** Ethera's Vale now has 3 Speechcraft, 3 Inspiration and 3 Performance Social encounters. Solving one of the eight no longer counts towards Trickster or Helper.
-- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Claude Code (Claude Opus 5.5). **Not released.**
+- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Claude Code (Claude Opus 5.5). **Released** in 0.9.0-beta.90 (2026-12-03, 10:18 UTC).
 
 
 ## 2026-12-03 — Social is encounter family 6

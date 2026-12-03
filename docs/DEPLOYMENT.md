@@ -176,6 +176,15 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
 
+## Production release — 2026-12-03, 10:18 UTC (0.9.0-beta.90: eight existing encounters in Social, Performance solutions for the music encounters, Envoy achievement)
+
+Babuni: "Always push it live, please." From now on, finished changes are released without a separate approval. `main` at `a1c27f31`.
+
+- **Before:** backend `e74bb326`, frontend `20261203-095439`. `morkahja-deploy status` showed no uncommitted live files.
+- **Checks before the release:** `npm run release:check` on Nobara exited 0 (client 55, server 80). Uploads verified by `sha256sum -c` on the server (client `883af8a2…`, bundle `b07df3cc…`, only `refs/heads/main` from `e74bb326`).
+- **Release:** no database dump. Backend checked out `a1c27f31`, `npm ci`, health gate and content endpoint passed, frontend release `20261203-101801`. The live script `index-XHxJURHd.js` contains `0.9.0-beta.90`. The live content has 14 Social encounters; 20183, 20185 and 20186 take Performance items (42), and 10233 is type 42. The Envoy glyph `im_glyph_social.webp` answers 200. API and bots online; all three bots were ready again at 10:18. Prune removed one frontend release and the uploads; disk 8.9 GB used, 27 GB free.
+- **Not yet checked live:** an Envoy rank, or solving a music encounter with a Performance item.
+
 ## Production release — 2026-12-03, 09:54 UTC (0.9.0-beta.89: seven Round 1 encounters, Social family 6, Performance types 41/42, Rokur portraits 682–686, remade paintings, lore texts)
 
 Approved by Babuni ("release that to the live server so I can test it there"). `main` at `e74bb326`.

@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Out as 0.9.0-beta.90, and from now on always live
+
+I asked for every change to go live from now on. Claude Code (Claude Opus 5.5) released 0.9.0-beta.90 at 10:18 UTC: the eight older encounters in Social, the music encounters asking for Performance items, and the new Envoy achievement with its four ranks. The live game reports beta.90, and the bots were back within seconds. Details in [DEPLOYMENT](DEPLOYMENT.md).
+
+
 ## 2026-12-03 — Envoy
 
 Once Social became its own family, its encounters stopped counting for Trickster or Helper and earned nothing. Now they have their own achievement, Envoy, with four ranks: Kind Voice, Storyteller, Heartspeaker and Kindred Soul. Claude Code (Claude Opus 5.5) first suggested longer titles; I asked for one or two words, because players wear them on their avatars. It works like the other encounter achievements, including the daily gems. The icon is a placeholder Claude Code drew from the Helper glyph's ring, with a speech and music bubble, until a painted one is made. The release check passed. Not released yet.
