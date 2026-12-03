@@ -2,6 +2,11 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Social encounter 20242 specification (documentation only)
+
+- Added approved The First Journey specification and recorded its reserved solution and artwork handoff in the production ledger. No encounter activation, game data or artwork changes. ChatGPT (GPT-6.2).
+
+
 ## 2026-12-03 — Aevis Lady painting approval (documentation only)
 
 - Recorded creative approval of the replacement painting for encounter 20058 and verified local 1024 × 1024 RGB WebP (254,734 bytes; hashes recorded in the ledger). ChatGPT (GPT-6.2) and ChatGPT image generation (exact image model version not recorded). Binary replacement pending; no gameplay, game data or release changes.
