@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Threads of the Wind: approved artwork handoff
+
+The second Trade encounter in my Round 2 allocation explores Aevis textile craftsmanship and the exchange of surface-spun fibers. ChatGPT (GPT-6.2) reviewed both repositories, checked the full 215-encounter and 256-solution catalogs, confirmed IDs 20262 and 10571 were unused and Haggling 10002 remains the general Trade skill, and recorded the approved [specification](encounter-drafts/20262.md). The narrative and Meadowspun Thread are ready for artwork. Both Round 2 Trade writing tasks are complete; Round 3 requires Management confirmation. Documentation only; artwork, map integration, activation, static-data/runtime tests and deployment remain pending.
+
 ## 2026-12-03 — The Fractured Hand
 
 The Mender's Mineral Paste icon turned up, so Claude Code (Claude Opus 5.5) added the last Round 1 encounter: a Grimnir craftsman with a cracked stone palm by the western road. All thirteen Round 1 encounters are now in the game, and the Vale has 60 places, half of the planned 120.
