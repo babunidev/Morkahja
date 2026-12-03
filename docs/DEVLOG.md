@@ -2,6 +2,11 @@
 
 **Creative:** Babuni
 
+## 2026-12-03 — The Unfinished Carving: approved artwork handoff
+
+The first new Inspiration encounter in my Round 1 Social allocation is The Unfinished Carving (20240). Its approved narrative, the Firstwork Token (reserved 10442), existing Inspiration (10146) and Ancestors Muse (10046) skills, character and environment notes, and artwork requirements are now recorded in the [specification](encounter-drafts/20240.md). ChatGPT (GPT-6.2) reviewed both repositories, drafted the content for my approval, checked the IDs against the complete catalogs and recorded the specification and ledger status in commits `5d9062e8` and `ced43446`. Documentation only: artwork, map pin, remaining new-item data fields and Social taxonomy support are pending. No game data, gameplay code, runtime tests or deployment.
+
+
 ## 2026-12-03 — A Name Upon the Wind: painting approved
 
 For encounter 20233, my direction was to remake the earlier comic-like depiction as a loose oil painting using the newly established racial appearance canon. ChatGPT (GPT-6.2) reviewed the draft, both repositories and three existing Vale paintings; ChatGPT image generation (exact image model version not recorded) made the revised painting of a tall silver Aevis and a smaller horned, faun-like Verdani beside the stream. The remake received my creative approval. The [encounter draft](encounter-drafts/20233.md) and [production ledger](CONTENT_PRODUCTION_LEDGER.md) record the approved asset and its intended destination. Pillow decoded the local RGB WebP at 1024 × 1024, 250,328 bytes, with a genuine RIFF/WEBP header; the draft records both hashes. The local binary could not be transferred directly through the GitHub connection, and the intended game asset was absent on the remote. Documentation only; upload, solution 10441 artwork, activation, runtime verification and deployment remain pending.
