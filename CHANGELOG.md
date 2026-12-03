@@ -1,5 +1,10 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Aid encounter 20212 specification (documentation only)
+
+- Added approved The Fading Current specification and artwork handoff. Reuses Healing Elixir (10013) and existing Heal skills; no new solutions.
+- Updated ledger, completion plan, roadmap, decision record and development log. No game data, assets, mechanics or deployment changes. ChatGPT (GPT-6.2).
+
 ## 2026-12-03 — Combat encounter 20196 specification (documentation only)
 
 - Added approved The Borrowed Shadow specification and artwork handoff in the production ledger. Reuses Heartstone Torch and Purifying Cleanse; no new solution IDs. Combat Batch A writing complete. No encounter activation, game data, artwork or deployment changes. ChatGPT (GPT-6.2).

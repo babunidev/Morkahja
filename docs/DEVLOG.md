@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — The Fading Current: Round 2 Aid handoff
+
+The first Heal encounter in my Round 2 Batch A allocation is The Fading Current (20212), a Verdani healer with a disrupted water-pattern injury. ChatGPT (GPT-6.2) reviewed both repositories, checked the unused encounter ID and existing solution types against main 8c79b1bb, and recorded the [approved specification](encounter-drafts/20212.md). Healing Elixir and existing Heal skills are reused under the skill policy. Documentation only; artwork, map integration, activation, static-data/runtime verification and deployment remain pending.
+
 ## 2026-12-03 — The Borrowed Shadow: approved artwork handoff
 
 The first new Purge encounter in my Round 2 Combat allocation is The Borrowed Shadow (20196), a cursed roadside lantern near Dreamy Valley. Its approved narrative, existing Heartstone Torch and Purifying Cleanse solutions, map proposal and artwork direction are recorded in the [specification](encounter-drafts/20196.md). ChatGPT (GPT-6.2) reviewed both repositories, checked the unused encounter ID and existing solution types against main 8d8f8e99, and followed my approved skill reuse rule. Combat Batch A writing is complete. Artwork, map integration, activation, static-data/runtime verification and deployment remain pending.

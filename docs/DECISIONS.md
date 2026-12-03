@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-03 — First Round 2 Aid specification
+
+For my Round 2 Aid production, the approved [The Fading Current](encounter-drafts/20212.md) specification records a Verdani healer's injury, existing Healing Elixir and Heal skills, Water classification and proposed northern streambank location. ChatGPT (GPT-6.2) prepared and recorded the draft. Approval covers the specification and artwork handoff, not activation. No new skill, item or gameplay change.
+
 ## 2026-12-03 — Round 2 Combat Batch A specification
 
 For my Round 2 Combat production, the approved [The Borrowed Shadow](encounter-drafts/20196.md) specification records a localized Void curse, its narrative, existing Purge solutions, map proposal and artwork direction. My approval is for the specification and artwork handoff, not activation. ChatGPT (GPT-6.2) prepared and recorded the draft after reviewing both repositories. No new solution IDs, gameplay or taxonomy changes.

@@ -2,6 +2,8 @@
 
 ## Round 2 content production — 2026-12-03
 
+- [x] Record approved Aid Batch A encounter [20212 — The Fading Current](encounter-drafts/20212.md); artwork and integration pending. Aid 20219 and Nurture 20226 remain queued.
+
 - [x] Publish [active batch assignments](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production--2026-12-03) and synchronize the [ledger](CONTENT_PRODUCTION_LEDGER.md#active-round-2-queue--2026-12-03).
 - [ ] Complete remaining Round 1 integration (20210, missing icon 10376).
 - [x] Record Learn preservation reviews (20011/20074); retain newer Magic Source vortex pending narrative reconciliation.

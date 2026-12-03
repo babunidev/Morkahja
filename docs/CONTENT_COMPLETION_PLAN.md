@@ -9,6 +9,8 @@ The [active Round 2 plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production
 
 ## Scope and design direction
 
+**Round 2 Aid Batch A progress (2026-12-03):** [20212 — The Fading Current](encounter-drafts/20212.md) creatively approved and recorded for artwork handoff, reusing existing Heal solutions. One of three Batch A Aid specifications recorded; 20219 and 20226 remain queued. No catalog activation or quota change.
+
 **Round 2 Trade Batch A progress (2026-12-03):** [20261 — Waters of Distant Lands](encounter-drafts/20261.md) is creatively approved for artwork handoff, with Reedbound Flask (10570) and existing Haggling (10002). Trade creative coverage is 3/6, integrated coverage remains 2/6. Batch B awaits Management confirmation. No change to catalog quotas.
 
 ### 2026-12-03 — Skill production rule (approved)
