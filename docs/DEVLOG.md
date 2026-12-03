@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Harmonic Mending Crystal icon approval (10381)
+
+The Harmonic Mending Crystal received my creative approval. ChatGPT (GPT-6.2) reviewed both repositories and related paintings; ChatGPT image generation (image model version not recorded) produced the icon. Pillow reverified the local 512 × 512 RGBA WebP, 76,382 bytes, zero nontransparent pixels outside circle. SHA-256 `229bf89c2ed12b511ec4f384e0bc5bfcf80312c8bf7579636a285a22343f98ee`; expected Git blob SHA-1 `74b24cb2ff17ab0e7fa1698ab4ed66d7640c93b1`. See [20213](encounter-drafts/20213.md). Binary upload pending; no gameplay, runtime test or deployment change.
+
 ## 2026-12-03 — The Empty Place painting (20243)
 
 The encounter painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) reviewed both repositories, the approved specification, Verdani lore and three game paintings (Fey Greens, Verdani’s Vigil, Bread Beneath the Open Sky); ChatGPT image generation (image model version not recorded) produced the painting. Pillow reopened the actual local `the_empty_place.webp` as opaque RGB WebP, 1024 × 1024, 246,796 bytes (241.01 KiB); RIFF/WEBP signature verified. SHA-256 `11d242a993995c24de168284f4f69002241204e02032a6871e1e24c9d46521f2`; expected Git blob SHA-1 `d5753d9ecdd998c20c02eb5d01e0919cfee0eea8`. Intended destination: `client/public/game/encounterimages/the_empty_place.webp`. Antler shape, ceramic floral patterns and woven covering on the empty seat are artistic interpretations. Binary upload pending; no changes to game data, map, activation or deployment. Runtime tests not run.
