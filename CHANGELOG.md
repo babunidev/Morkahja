@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — A Promise in Passing artwork approval (documentation only)
+
+- Recorded creative approval and verified local WebP metadata for 20235 in the encounter specification, production ledger and development log. Binary upload pending; no game data, assets or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
+
 ## 2026-12-03 — Springwater Flask icon approval (documentation only)
 
 - Recorded creative approval and verified local WebP metadata for 10380 in the artwork standard, encounter specification, production ledger and development log. Binary upload pending; no game data, asset or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
