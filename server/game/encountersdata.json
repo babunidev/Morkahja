@@ -4465,6 +4465,28 @@
     "mEncounterElement": "Core",
     "mEncounterSubtype": "Learn"
   },
+  "20218": {
+    "mEncounterDifficulty": 1,
+    "mEncounterExpansion": 0,
+    "mEncounterFollow": 0,
+    "mEncounterID": 20218,
+    "mEncounterImageName": "the_wayward_wheel",
+    "mEncounterRewardAmount": 1,
+    "mEncounterRewardType": 2,
+    "mEncounterSolutiuonA": 0,
+    "mEncounterSolutiuonB": 10377,
+    "mEncounterSolutiuonC": 0,
+    "mEncounterSolutiuonD": 0,
+    "mEncounterSolutiuonTypeA": 0,
+    "mEncounterSolutiuonTypeB": 26,
+    "mEncounterSolutiuonTypeC": 25,
+    "mEncounterSolutiuonTypeD": 0,
+    "mEncounterText": "A wooden wheel turns slowly, stirring the muddy water beneath it.\n\nAlong the eastern road of Ethera's Vale, a small handcart leans awkwardly into a deep rut. Its cargo of earthen vessels shifts with every movement, accompanied by the gentle clinking of pottery.\n\nA Verdani woman stands beside the cart, her slender horns adorned with little copper rings. She examines the sunken wheel before carefully straightening one of the larger vessels.\n\n“Of all the places to settle down, it chooses here.”\n\nShe gathers her flowing garments and attempts to lift the cart. The wood creaks, but the wheel remains firmly embedded in the earth.\n\nWith a thoughtful expression, she places a flat stone beside the rut.\n\nBeyond the road, sunlight moves across the open meadows. A little stream of muddy water trickles between the spokes.",
+    "mEncounterTitle": "The Wayward Wheel",
+    "mEncounterType": 3,
+    "mEncounterElement": "Force",
+    "mEncounterSubtype": "Protect"
+  },
   "20232": {
     "mEncounterDifficulty": 1,
     "mEncounterExpansion": 0,

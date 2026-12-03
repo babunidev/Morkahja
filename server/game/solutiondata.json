@@ -2716,6 +2716,28 @@
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
   },
+  "10377": {
+    "mSolutionID": 10377,
+    "mSolutionIconName": "10377_roadkeepers_lever",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Roadkeeper's Lever",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A sturdy hardwood lever with an iron-shod tip and a leather-bound grip. Carried by travelers and roadkeepers, it provides the leverage needed to raise heavy burdens and free obstructed wheels.",
+    "mSolutionType": 26,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10378": {
+    "mSolutionID": 10378,
+    "mSolutionIconName": "10378_burdenlight",
+    "mSolutionInventoryType": 1,
+    "mSolutionName": "Burdenlight",
+    "mSolutionRewardType": 1,
+    "mSolutionText": "Channels magical energy into a gentle upward pressure beneath a heavy burden, lending support while it is lifted or moved.",
+    "mSolutionType": 25,
+    "mSolutionUses": 3,
+    "mSolutionIconFrameless": true
+  },
   "10440": {
     "mSolutionID": 10440,
     "mSolutionIconName": "10440_wordkeepers_stone",
