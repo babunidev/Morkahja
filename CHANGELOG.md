@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Waters of Distant Lands specification (documentation only)
+
+- Recorded approved encounter 20261 and reserved Trade item 10570 Reedbound Flask, existing Haggling skill assignment and artwork handoff in production tracking. No game data, assets, mechanics or deployment changes. ChatGPT (GPT-6.2).
+
 ## 2026-12-03 — Lovely Meadows specification (documentation only)
 
 - Recorded creative approval of the 20001 Open Lock conversion specification and updated the ledger, decisions, roadmap and development log.
