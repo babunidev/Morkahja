@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — The Fading Current painting approval (20212)
+
+The Fading Current painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) reviewed both repositories, the approved specification, game catalog and three existing paintings, and generated the scene through ChatGPT image generation (image model version not recorded). Pillow reopened `the_fading_current.webp` as opaque RGB WebP, 1024 × 1024, 253,334 bytes (247.40 KiB), with RIFF/WEBP signature verified. SHA-256 `71a33ee9c3f4885fd569ee01801f9244d6352b21c29f42e360819308456cdaa8`; Git blob SHA-1 `7a422f243c1d7228396bca8bc4d3529caa202df5`. The healer's specific facial features, horns, clothing and arrangement of medical supplies are artistic interpretations. Binary upload pending; no game data, repository image, map or deployment changes. Runtime tests not run.
+
 ## 2026-12-03 — Across the Shallows: Round 2 Aid handoff
 
 The second encounter in my Round 2 Aid Batch A allocation is Across the Shallows (20219). ChatGPT (GPT-6.2) reviewed both repositories, checked unused IDs 20219 and 10379 and existing Aid skill types against main 787da3ed, and recorded the [approved specification](encounter-drafts/20219.md). The Wayfarer's Lifeline is a new practical item; existing skills are reused. Documentation only; artwork, map integration, taxonomy migration, activation, static-data/runtime verification and deployment remain pending.
