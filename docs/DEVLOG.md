@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-03 — The Ember Caravan: approved artwork handoff
+
+The first new Trade encounter in my Round 1 allocation is The Ember Caravan (20260). Hidden Market stays as it is, including the approved western Vale placement and later canon-aligned wording. ChatGPT (GPT-6.2) reviewed both repositories, drafted the caravan narrative, Skyforged Ingot (10568) and Appraisal (10569), checked the complete catalogs and Trade classifications, and recorded the approved [specification](encounter-drafts/20260.md) and ledger status. Both Round 1 Trade writing tasks are complete. Documentation only; encounter and two solution artworks, map integration, activation, static-data/runtime verification and deployment remain pending.
+
 ## 2026-12-03 — Storyspark Tiles icon approved
 
 The new Inspiration item for A Tale Without an Ending received my creative approval. ChatGPT (GPT-6.2) researched the approved specification, Rokur storytelling traditions and existing game paintings; ChatGPT image generation (exact image model version not recorded) created three terracotta tiles with the approved road, bird and crescent motifs in reflected campfire light. The woven blanket and weathered edges are artistic interpretations. Pillow reopened the 512 × 512 RGBA WebP (78,768 bytes); no nontransparent pixels outside the circle, and 96 and 64 px previews reviewed during creation. Both hashes are recorded in the [specification](encounter-drafts/20241.md). The binary remains local because no direct transfer handoff is available. Approval documentation only; asset upload, game activation, runtime testing and deployment pending.
