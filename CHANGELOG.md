@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Springwater Flask icon approval (documentation only)
+
+- Recorded creative approval and verified local WebP metadata for 10380 in the artwork standard, encounter specification, production ledger and development log. Binary upload pending; no game data, asset or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
+
 ## 2026-12-03 — The First Shoots artwork approval withdrawn (documentation only)
 
 - Recorded rejection of the initial painting due to leg and hoof anatomy. Replacement awaiting creative approval; no asset or game-data change. ChatGPT (GPT-6.2).
