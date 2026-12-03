@@ -91,6 +91,11 @@ The encounter painting received my creative approval on 2026-12-03. ChatGPT (GPT
 
 **Creative:** Babuni
 
+## 2026-12-03 — The Empty Place: approved artwork handoff
+
+The second new Social encounter in my Round 2 Batch A allocation is The Empty Place (20243). Its approved narrative, existing Spiritkindle Amulet (10217) and Inspiration skill (10146), character, environment and artwork direction are recorded in the [specification](encounter-drafts/20243.md). ChatGPT (GPT-6.2) reviewed both repositories, checked the unused encounter ID and existing solution references against the remote catalogs, and recorded the specification and ledger in commits `81b01b2c` and `dab5a439`. Both solutions and their existing artwork are reused; no new solution IDs or skills. Documentation only: encounter artwork and map integration pending, unpublished local work requires developer recheck. No catalog changes, runtime tests or deployment.
+
+
 ## 2026-12-03 — A Bend in the Road: approved artwork handoff
 
 The first new Social encounter in my Round 2 Batch A allocation is A Bend in the Road (20234). Its approved narrative, the Deliberation Slate (reserved 10447), existing Convincing Speech skill (10129), character and environment notes, and artwork requirements are now recorded in the [specification](encounter-drafts/20234.md). ChatGPT (GPT-6.2) reviewed both repositories, drafted the content for my approval, checked the IDs against the current remote catalogs and recorded the specification and ledger status in commits `0f17bedb` and `112386e4`. The current skill policy is respected: one primary item and a category-only skill slot, with no new skill. Documentation only: artwork, map pin, item uses and icon filename are pending; unpublished local work requires a developer recheck. No game data, gameplay code, runtime tests or deployment.
