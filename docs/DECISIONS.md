@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Round 1 Combat encounter specifications
+
+For my Round 1 Combat production, the approved [The Upward Stream](encounter-drafts/20194.md) and [The Echoing Pillar](encounter-drafts/20195.md) specifications record their narratives, existing Purge solutions, elemental assignments, map proposals and artwork direction. My approval is for the specifications and artwork handoff, not activation. ChatGPT (GPT-6.2) prepared and recorded both drafts after reviewing both repositories. No new solution IDs, gameplay or taxonomy changes. Later Combat allocations remain subject to management reconciliation.
+
 ## 2026-12-03 — Round 1 Trade creative approval
 
 For my Round 1 Trade production, Hidden Market (20012) keeps its existing narrative, solutions and approved western Vale location. The approved [The Ember Caravan specification](encounter-drafts/20260.md) records its narrative, Skyforged Ingot and Appraisal, solution assignments and artwork direction. My approval is for the specification and artwork handoff, not activation. ChatGPT (GPT-6.2) prepared and recorded the draft; the newer dynamic rarity design supersedes its earlier fixed ordinary proposal. No game data or mechanics changed.

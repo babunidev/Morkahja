@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Combat encounter 20195 specification (documentation only)
+
+- Added approved The Echoing Pillar specification and artwork handoff in the production ledger. Reuses Stormqueller Amulet and Winds Cleansing; no new solution IDs. Both new Round 1 Combat specifications are recorded. No encounter activation, game data, artwork or deployment changes. ChatGPT (GPT-6.2).
+
 ## 2026-12-03 — Mysterious Cube painting approval (documentation only)
 
 - Recorded creative approval of the replacement painting for encounter 20074 and verified local 1024 × 1024 RGB WebP (240,718 bytes; hashes recorded in the ledger). ChatGPT (GPT-6.2) and ChatGPT image generation (exact image model version not recorded). Binary replacement pending; no narrative, gameplay, game data or release changes.
