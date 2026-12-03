@@ -1,5 +1,10 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-03 — Social encounter 20250 creative approval
+
+For Round 2 Batch A of my Social content production, the approved [Rhythm in Stone specification](encounter-drafts/20250.md) records the narrative, characters, environment, existing Performance solution assignments and artwork direction. My approval is for the specification and image handoff, not activation. ChatGPT (GPT-6.2) prepared and recorded the draft after reviewing both repositories. No new solution, gameplay or taxonomy changes.
+
+
 ## 2026-12-03 — The First Shoots creative approval
 
 For my Round 2 Aid production, the approved [The First Shoots](encounter-drafts/20226.md) specification records a Verdani gardener, Springwater Flask (10380), existing Nurture category, Nature classification and proposed location near Fey Greens. ChatGPT (GPT-6.2) drafted and recorded the specification. Approval covers the encounter and item specification and artwork handoff, not activation. The broader Nurture 10076 wording and suitability of race-specific culinary skills remain separate proposals; no new skill or gameplay rule. All three Batch A Aid encounter specifications are recorded.
