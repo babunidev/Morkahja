@@ -2,6 +2,11 @@
 
 **Creative:** Babuni
 
+## 2026-12-03 — The First Journey: approved artwork handoff
+
+The third new Inspiration encounter in my Round 1 Social allocation is The First Journey (20242). Its approved narrative, the Farshore Ribbon (reserved 10444), existing Inspiration skill (10146), character and environment notes, and artwork requirements are now recorded in the [specification](encounter-drafts/20242.md). ChatGPT (GPT-6.2) reviewed both repositories, drafted the content for my approval, checked the IDs against the complete catalogs and recorded the specification and ledger status in commits `c8da7b16` and `febdba8d`. Documentation only: artwork, map pin, remaining new-item data fields and Social taxonomy support are pending. No game data, gameplay code, runtime tests or deployment.
+
+
 ## 2026-12-03 — Aevis Lady painting approved
 
 For encounter 20058, the elderly Aevis humming in the glade received a new oil painting and my creative approval. ChatGPT (GPT-6.2) reviewed the implemented encounter, both repositories' instructions, the current Aevis appearance canon and four existing paintings. ChatGPT image generation (exact image model version not recorded) created the quieter scene, with faded silver-blue hues and age-visible features. Clothing and composition are artistic interpretations; the encounter's narrative and gameplay are unchanged. 1024 × 1024 opaque RGB WebP, 254,734 bytes (248.76 KiB), verified by reopening with Pillow and checking RIFF/WEBP signature. SHA-256 `ad75c6628b9b1af92fe90b9c5a49110b62def3a9579496c8029f9cded7de6cc8`; Git blob SHA-1 `ec922da695a25aa43ba09c6dceca7bb0bd2e79bd`. The approved file remains local: the GitHub connection has no direct local binary transfer handoff. The remote still contains the original painting (`1b2a867eef54eebf41535477efe9a639fcd9b75e`). The [production ledger](CONTENT_PRODUCTION_LEDGER.md#expansion-encounter-artwork--approved-replacements) records the approval and pending upload. Documentation only; no binary replacement, runtime tests or deployment.
