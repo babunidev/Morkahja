@@ -2,6 +2,11 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Social encounter 20240 specification (documentation only)
+
+- Added approved The Unfinished Carving specification and recorded its reserved solution and artwork handoff in the production ledger. No encounter activation, game data or artwork changes. ChatGPT (GPT-6.2).
+
+
 ## 2026-12-03 — Approve encounter 20233 painting
 
 - Recorded creative approval of the canon-based oil painting for A Name Upon the Wind in the encounter draft and production ledger. Verified the local 1024 × 1024 opaque RGB WebP (250,328 bytes; hashes recorded in the draft). ChatGPT (GPT-6.2) and ChatGPT image generation (exact image model version not recorded). Documentation only; binary upload, solution 10441 artwork, activation and runtime verification remain pending. No game data or release changes.
