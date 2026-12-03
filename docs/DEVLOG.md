@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Music encounters want music
+
+The three music encounters that just became Performance still asked for Inspiration and Speechcraft. I told Claude Code (Claude Opus 5.5) to do what makes sense, so now they work like The Meadow Orchestra: their own instrument solves them, and any Performance item or the Performance skill helps. The Zephyrstring Lyre, Melody of Stonara and Nereval's Cascades are Performance items now, including the ones players already carry. Not released yet.
+
+
 ## 2026-12-03 — Old encounters join Social
 
 ChatGPT (GPT-6.2) went through the seventeen older encounters that use speech or inspiration and found eight that are truly about talking, encouraging or music, among them Nereval Elite, Disheartened Rokur and the Harmonic Concert. I approved it, and Claude Code (Claude Opus 5.5) moved those eight into Social. Three of them, the Harmonic Concert, Earthsinger's Challenge and Melody's Bloomwalker, are now Performance. With them the Vale has exactly the Social mix I planned for Round 1: three encounters each of Speechcraft, Inspiration and Performance. The other nine stay where they are for now. Not released yet.

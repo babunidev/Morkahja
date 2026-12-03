@@ -2558,7 +2558,7 @@
     "mSolutionName": "Zephyrstring Lyre",
     "mSolutionRewardType": 2,
     "mSolutionText": "A lyre with strings spun from the essence of the elements, capable of summoning storms or calming breezes with its hauntingly beautiful melodies.",
-    "mSolutionType": 40,
+    "mSolutionType": 42,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
   },
@@ -2580,7 +2580,7 @@
     "mSolutionName": "Melody of Stonara",
     "mSolutionRewardType": 2,
     "mSolutionText": "A finely crafted flute made from dark, petrified wood, adorned with runes that pulse with earthen magic. Playing it invokes soothing melodies that resonate with the essence of the earth.",
-    "mSolutionType": 40,
+    "mSolutionType": 42,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
   },
@@ -2591,7 +2591,7 @@
     "mSolutionName": "Nereval's Cascades",
     "mSolutionRewardType": 2,
     "mSolutionText": "A flute, carved from azure crystal and adorned with vine-like engravings, its notes resonate with the clarity of flowing water, captivating the listener with sounds that echo the serene beauty of nature.",
-    "mSolutionType": 40,
+    "mSolutionType": 42,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
   },

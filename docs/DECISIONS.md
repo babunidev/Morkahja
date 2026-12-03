@@ -2,6 +2,15 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Music encounters use Performance solutions
+
+I left it to Claude Code (Claude Opus 5.5) to "do what makes sense" with the solutions of the three music encounters now in Social / Performance. Result: 20183, 20185 and 20186 take their own instrument (slot B) plus Performance items (42) and the Performance skill (41), and the instruments 10233, 10235 and 10236 are Performance items. Other music-named items keep their Find, Travel and other types.
+
+## 2026-12-03 — Envoy, the Social achievement
+
+Social encounters get their own achievement, like Combat, Trick and Aid. I chose the name Envoy and the rank titles Kind Voice, Storyteller, Heartspeaker and Kindred Soul. Achievement titles can be worn on an avatar, so they stay at one or two words. It uses the same thresholds and daily gem bonus as the other encounter achievements. The icon is a placeholder until a painted glyph is approved. Titles drafted with Claude Code (Claude Opus 5.5) and shortened on my request; implemented by Claude Code.
+
+
 ## 2026-12-03 — Eight existing encounters are Social
 
 I approved ChatGPT's (GPT-6.2) Social review. 20113, 20114, 20130 and 20192 move to Social / Speechcraft, 20126 to Social / Inspiration, and 20183, 20185 and 20186 to Social / Performance. Their IDs, texts, artwork, expansions and follow-ups stay the same. The nine others keep their families until the review of their expansion: 19671 and 20181 (Learn), 20136, 20167, 20175, 20182, 20184 and 20187 (Aid), and 20140 Misthowl (deferred to Everwinter). Implemented by Claude Code (Claude Opus 5.5).

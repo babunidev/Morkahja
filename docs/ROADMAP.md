@@ -2,6 +2,14 @@
 
 **Author:** Babuni.dev
 
+## Envoy achievement for Social — 2026-12-03
+
+- [x] Add the Envoy chain for Social (family 6): titles Kind Voice, Storyteller, Heartspeaker, Kindred Soul; same thresholds and daily gem bonus as Combatant/Trickster/Helper.
+- [ ] Replace the placeholder glyph `im_glyph_social.webp` with a painted, approved one.
+- [ ] Learn and Trade still have no encounter achievement.
+- [ ] Release (needs Babuni's approval).
+
+
 ## Round 1 skill consolidation — 2026-12-03
 
 - [x] Audit thirteen encounter specifications; withdraw 10569 and the 10378 creative proposal; broaden 10446 to general Performance. Preserve all narratives and category-only skill slots.
@@ -15,7 +23,7 @@
 - [x] Released in 0.9.0-beta.89 (2026-12-03, 09:54 UTC).
 - [x] Social is encounter family 6; the six new Social encounters use it (2026-12-03).
 - [x] Move eight older encounters to Social (decision 2026-12-03): 20113, 20114, 20130, 20192, 20126, 20183, 20185, 20186.
-- [ ] Decide whether the three music encounters (20183, 20185, 20186) and their instruments (10233, 10235, 10236) switch to Performance types 41/42.
+- [x] The three music encounters (20183, 20185, 20186) use Performance slots 42/41, and their instruments (10233, 10235, 10236) are Performance items (2026-12-03).
 - [ ] Review the other nine (19671, 20181, 20136, 20167, 20175, 20182, 20184, 20187, 20140) with their expansions.
 - [ ] Decide whether Social gets its own achievement chain (needs a glyph and four rank titles).
 - [ ] Move 20218 from Help/Protect to Aid once the Aid taxonomy is settled.

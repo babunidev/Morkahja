@@ -2,6 +2,25 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — The three music encounters take Performance solutions
+
+- **Babuni's direction:** "Just do what makes sense" for the solutions of the three encounters that moved to Social / Performance.
+- **Encounters (`server/game/encountersdata.json`):** 20183 Harmonic Concert, 20185 Earthsinger's Challenge and 20186 Melody's Bloomwalker now have the same slot pattern as The Meadow Orchestra: slot B is their own instrument as primary item, with Performance item type 42; slot C takes Performance skill type 41; slots A and D are empty. Before, they mixed Inspiration (39/40) and Speechcraft (17/18) slots. Difficulty, texts, pictures and expansions are unchanged.
+- **Items (`server/game/solutiondata.json`):** the instruments 10233 Zephyrstring Lyre, 10235 Melody of Stonara and 10236 Nereval's Cascades change from Inspiration item (40) to Performance item (42). Each one is the primary item of only its own encounter. Slot matching reads the type from the catalog, so instruments players already own become Performance items too, and they no longer fit Inspiration slots. Other music-named items (Whistle Reed, Dreamy Lyre, Harmony Lyre and others) keep their types, because they serve Find, Travel and other jobs.
+- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Claude Code (Claude Opus 5.5). **Not released.**
+
+
+## 2026-12-03 — Envoy: an achievement for Social encounters
+
+- **Babuni's decision:** Social (family 6) gets its own encounter achievement like Combatant, Trickster and Helper. Titles approved: chain **Envoy**; ranks **Kind Voice**, **Storyteller**, **Heartspeaker**, **Kindred Soul**, at most two words each because players can wear them as avatar titles.
+- **Server:** new chain `envoy` in `server/src/domain/achievements/encounterSolveAchievements.ts` for encounter type 6, with the same thresholds (50 / 250 / 1,000 / 5,000) and bronze/silver/gold overlays. It appears in the achievement list and snapshots (`achievementService.ts`), adds 1 gem per rank to the daily reward like the other chains (`achievementDailyReward.ts`, `dailyRewardService.ts`; maximum with every chain maxed rises from 116 to 120, still under the 300 cap), its titles become selectable avatar titles automatically, and the Scribes feed shows its icon.
+- **Client:** the achievement panel shows progress as "social encounters".
+- **Icon:** placeholder `client/public/UI/04_ACHIEVEMENTS/im_glyph_social.webp` (512 × 512 RGBA), made by Claude Code from the Helper glyph's outer ring with a drawn speech and music bubble. To be replaced by a painted glyph.
+- **Effect on progress:** solving a Social encounter now counts towards Envoy, no longer towards Trickster or Helper. Progress already earned in those chains is kept. Nothing was released, so no live player has Social solves yet.
+- **Tests:** `encounterSolveAchievements.test.ts` checks that type 6 maps to Envoy, its titles and the two-word limit; `dailyRewardService.test.ts` includes Envoy.
+- **Verification:** see the entry's commit; `npm run release:check` result recorded in the DEVLOG. Not tried in the browser. Claude Code (Claude Opus 5.5). **Not released.**
+
+
 ## 2026-12-03 — Eight existing encounters move to Social
 
 - **Babuni's direction:** approved ChatGPT's (GPT-6.2) Social review: eight of the seventeen older Speech and Inspiration encounters are about talking, encouraging or making music, so they move to Social. The other nine stay where they are; the review defers their changes to the expansions' own reviews, and Misthowl (20140) to the Everwinter review.
