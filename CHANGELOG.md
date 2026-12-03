@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Across the Shallows replacement artwork approval (documentation only)
+
+- Recorded creative approval and verified local WebP metadata of the replacement painting in the specification, production ledger and development log. Binary upload pending; no game data, assets or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
+
 ## 2026-12-03 — Across the Shallows artwork approval (documentation only)
 
 - Recorded creative approval of corrected continuous-rope painting and verified local WebP metadata in specification, ledger and development log. Binary upload pending; no game data, assets or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
