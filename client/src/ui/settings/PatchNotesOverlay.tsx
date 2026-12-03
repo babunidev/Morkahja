@@ -29,6 +29,20 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-94',
+    version: '0.9.0-beta.94',
+    period: '3 Dec 2026',
+    groups: [
+      {
+        title: "New in Ethera's Vale",
+        notes: [
+          'New encounter: The Fractured Hand, a Grimnir craftsman with a cracked stone palm by the western road.',
+          "New item: Mender's Mineral Paste, ground minerals and crystal dust that help living stone heal.",
+        ],
+      },
+    ],
+  },
+  {
     id: 'beta-93',
     version: '0.9.0-beta.93',
     period: '3 Dec 2026',

@@ -1,5 +1,13 @@
 # Morkahja — changelog
 
+## 2026-12-03 — The Fractured Hand completes Round 1
+
+- **Babuni's direction:** supplied the approved icon for 10376, the item that had held 20210 back.
+- **Encounter 20210 The Fractured Hand (`server/game/encountersdata.json`):** Help / Heal, Earth, Expansion 0, difficulty 1, random, reward items ×1. Slot B is **new item 10376 Mender's Mineral Paste** (Heal item 22, one use), slot C the Heal skill category (21). Text as in the specification. Map [435, 535], western trade road near Lovely Meadows.
+- **Artwork:** `the_fractured_hand.webp` (SHA-256 `3860dce7…`) and `10376_menders_mineral_paste.webp` (`549af585…`, 512 × 512 RGBA), both matching their approval records.
+- **Counts:** the Vale has 60 geographic records (58 random, 2 scripted), 50 % of 120. All thirteen Round 1 encounters are in the game. Tests, the map and the classification-script overrides were updated.
+- **Verification:** `npm run release:check` passed on the second run (client 55/55, server 80/80). The first run hit the known intermittent `roomService.test.ts:621` failure. Not tried in the browser. Claude Code (Claude Opus 5.5).
+
 ## 2026-12-03 — Aid encounter 20213 specification (documentation only)
 
 - Recorded approved Breath of Glass and Harmonic Mending Crystal (10381), existing Heal skills and artwork direction; updated production and decision documents. ChatGPT (GPT-6.2). No game data, assets, mechanics or deployment changes.

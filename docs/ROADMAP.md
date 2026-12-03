@@ -54,7 +54,7 @@
 - [ ] Decide whether Social gets its own achievement chain (needs a glyph and four rank titles).
 - [ ] Move 20218 from Help/Protect to Aid once the Aid taxonomy is settled.
 - [x] Integrate 20194, 20195, 20211, 20225 and 20260 with new item 10568 (2026-12-03).
-- [ ] Integrate 20210 The Fractured Hand once the approved icon `10376_menders_mineral_paste.webp` is in the downloads (painting `the_fractured_hand.webp` is there and verified).
+- [x] Integrate 20210 The Fractured Hand with item 10376 (2026-12-03).
 - [ ] `scripts/assign-encounter-element-subtype.mjs` is out of date: run now, it would change 118 element/subtype values set later in the Admin. Do not run it until its overrides are brought in line.
 
 ## Rokur visual continuity — approved 2026-12-01

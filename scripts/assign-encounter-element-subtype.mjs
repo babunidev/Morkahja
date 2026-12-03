@@ -85,6 +85,7 @@ const SUBTYPE_OVERRIDES = {
   // Round 1 new encounters, as in their approved specifications (2026-12-03).
   20194: 'Purge',
   20195: 'Purge',
+  20210: 'Heal',
   20211: 'Heal',
   20218: 'Protect',
   20225: 'Nurture',
@@ -122,6 +123,7 @@ const ELEMENT_OVERRIDES = {
   // Round 1 new encounters, as in their approved specifications (2026-12-03).
   20194: 'Water',
   20195: 'Air',
+  20210: 'Earth',
   20211: 'Nature',
   20218: 'Force',
   20225: 'Core',

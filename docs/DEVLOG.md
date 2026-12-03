@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — The Fractured Hand
+
+The Mender's Mineral Paste icon turned up, so Claude Code (Claude Opus 5.5) added the last Round 1 encounter: a Grimnir craftsman with a cracked stone palm by the western road. All thirteen Round 1 encounters are now in the game, and the Vale has 60 places, half of the planned 120.
+
 ## 2026-12-03 — Breath of Glass: Round 2 Aid handoff
 
 The first encounter in my Round 2 Aid Batch B allocation is Breath of Glass (20213), an Aevis with disrupted atmospheric cohesion. ChatGPT (GPT-6.2) reviewed both repositories, checked unused IDs 20213 and 10381 and existing Heal skill types against main 05067382, and recorded the [approved specification](encounter-drafts/20213.md). Harmonic Mending Crystal is a new item; existing skills are reused. Documentation only; artwork, exact map placement, integration, static-data/runtime verification and deployment remain pending.

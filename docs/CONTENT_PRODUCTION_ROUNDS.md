@@ -71,7 +71,7 @@ Within each round, rotate 04 Social → 03 Aid → 01 Combat → 02 Trick → 06
 | 06 Trade | 20260 Trade | 20261–20262 Trade | 20263–20264 Trade |
 | 05 Learn | Review two existing, no new task | 20256–20257 Learn | 20258–20259 Learn |
 
-**Round 1 integration status (2026-12-03):** in game data: 20194, 20195, 20211, 20218, 20225, 20232, 20233, 20240, 20241, 20242, 20249, 20260. Held: 20210 (approved icon 10376 not located). Released items: through 0.9.0-beta.91 for the first seven; the later five see [CHANGELOG](../CHANGELOG.md).
+**Round 1 integration status (2026-12-03):** all thirteen Round 1 encounters are in game data: 20194, 20195, 20210, 20211, 20218, 20225, 20232, 20233, 20240, 20241, 20242, 20249, 20260. Release status is in the [CHANGELOG](../CHANGELOG.md).
 
 ## Find-to-Climb audit
 

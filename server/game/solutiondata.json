@@ -2814,5 +2814,16 @@
     "mSolutionType": 4,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10376": {
+    "mSolutionID": 10376,
+    "mSolutionIconName": "10376_menders_mineral_paste",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Mender's Mineral Paste",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A fine mixture of ground minerals and shimmering crystal dust, preserved in a small earthen vessel. The paste is applied along fractures in living stone, supporting the natural restoration of its mineral structure.",
+    "mSolutionType": 22,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }

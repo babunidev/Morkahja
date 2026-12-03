@@ -4509,6 +4509,28 @@
     "mEncounterElement": "Air",
     "mEncounterSubtype": "Purge"
   },
+  "20210": {
+    "mEncounterDifficulty": 1,
+    "mEncounterExpansion": 0,
+    "mEncounterFollow": 0,
+    "mEncounterID": 20210,
+    "mEncounterImageName": "the_fractured_hand",
+    "mEncounterRewardAmount": 1,
+    "mEncounterRewardType": 2,
+    "mEncounterSolutiuonA": 0,
+    "mEncounterSolutiuonB": 10376,
+    "mEncounterSolutiuonC": 0,
+    "mEncounterSolutiuonD": 0,
+    "mEncounterSolutiuonTypeA": 0,
+    "mEncounterSolutiuonTypeB": 22,
+    "mEncounterSolutiuonTypeC": 21,
+    "mEncounterSolutiuonTypeD": 0,
+    "mEncounterText": "The rhythmic tapping of a chisel drifts across the meadow, interrupted by a sudden, brittle crack.\n\nBeside an old road, a Grimnir craftsman sits among neatly arranged tools and half-carved stone ornaments. A small fragment of crystal lies at his feet.\n\nHe turns his left hand toward the sunlight. A thin fracture runs across its mineral surface, breaking the delicate golden veins beneath.\n\n“Well, that was rather careless of me.”\n\nA quiet chuckle accompanies his words. He sets the chisel aside and examines the damaged hand with the same careful attention he gives his unfinished work.\n\n“Stone is patient. Fingers, somewhat less so.”\n\nHe rests his arm upon a folded cloth, leaving the fractured palm open. Beneath its crystalline edges, a faint golden light pulses unevenly.",
+    "mEncounterTitle": "The Fractured Hand",
+    "mEncounterType": 3,
+    "mEncounterElement": "Earth",
+    "mEncounterSubtype": "Heal"
+  },
   "20211": {
     "mEncounterDifficulty": 1,
     "mEncounterExpansion": 0,
