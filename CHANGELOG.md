@@ -2,6 +2,11 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Aevis Lady painting approval (documentation only)
+
+- Recorded creative approval of the replacement painting for encounter 20058 and verified local 1024 × 1024 RGB WebP (254,734 bytes; hashes recorded in the ledger). ChatGPT (GPT-6.2) and ChatGPT image generation (exact image model version not recorded). Binary replacement pending; no gameplay, game data or release changes.
+
+
 ## 2026-12-03 — Resonance Pendant icon approval (documentation only)
 
 - Recorded creative approval and verified local WebP for solution 10441 (512 × 512 RGBA, 79,658 bytes) in the production ledger, encounter specification and solution image standard. ChatGPT (GPT-6.2); ChatGPT image generation (exact image model version not recorded). Binary upload pending; no game data, runtime or deployment changes.

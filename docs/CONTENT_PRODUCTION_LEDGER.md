@@ -187,6 +187,16 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20264 | Trade | Trade | — | — | — | — | — | — |
 
 
+## Expansion encounter artwork — approved replacements
+
+This register tracks existing expansion encounter paintings only; it does not change Ethera's Vale quotas or authorize narrative/gameplay changes.
+
+| Encounter | Region | Asset | Creative approval | Integration |
+| --- | --- | --- | --- | --- |
+| 20058 — Aevis Lady | Celesterra (1009) | `client/public/game/encounterimages/aevis_lady.webp` | 2026-12-03 | Local WebP verified; binary upload pending. |
+
+20058: 1024 × 1024 opaque RGB WebP, 254,734 bytes (248.76 KiB), verified by reopening with Pillow and checking RIFF/WEBP signature. SHA-256 `ad75c6628b9b1af92fe90b9c5a49110b62def3a9579496c8029f9cded7de6cc8`; Git blob SHA-1 `ec922da695a25aa43ba09c6dceca7bb0bd2e79bd`. Remote original blob at review: `1b2a867eef54eebf41535477efe9a639fcd9b75e`. The approved replacement is not on the remote. See [development log](DEVLOG.md).
+
 ## Verification
 
 ChatGPT (GPT-6.2) parsed the pinned complete JSON catalogs, joined map assignments, checked primary and follow references, reviewed Vale slot and narrative findings against source lore and generated nonoverlapping reservations. No gameplay, JSON, art, expansion assignments, player data or deployment changed. Full creative approval, precise map review, runtime/static-data scripts and artwork checks remain outstanding.
