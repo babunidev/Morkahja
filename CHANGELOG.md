@@ -1,5 +1,11 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Round 2 content coordination (documentation only)
+
+- Published active Round 2 batch assignments, synchronized the completion plan and ledger, and recorded conditional Trick reservation 20266.
+- Preserved Round 1 approvals and the held 20210 integration; no game data, artwork, gameplay or release changes.
+- Verification: GitHub catalog and reservation review; no runtime tests.
+
 **Author:** Babuni.dev
 
 ## 2026-12-03 — Smooth encounter fade-in after a level up or Atranor (0.9.0-beta.93)
