@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — A Promise in Passing artwork approval (20235)
+
+The painting for A Promise in Passing received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) reviewed both repositories, the approved specification, Rokur and Verdani appearances, Captivating Downs lore and four existing game paintings (Captivating Downs, Where Two Roads Meet, A Name Upon the Wind and The Unfinished Carving). ChatGPT image generation (image model version not recorded) produced the unresolved farewell with a blank notebook. The seated Rokur, individual garments, hair, floral adornments and landscape composition are artistic interpretations. The avatar is absent. Pillow resized with Lanczos, converted to RGB and reopened the local `a_promise_in_passing.webp`: genuine RIFF/WEBP, 1024 × 1024, opaque RGB, 249,040 bytes (243.20 KiB), quality 81. SHA-256 `e83028e8e365a963da00f59c41a9e6fafeed44184d4ece32b91c00255a253fd5`; expected Git blob SHA-1 `b2ece1ef054068061b025f7ad33f845fcaf6faa8`. Binary upload pending; no game data, map, runtime test or deployment changes.
+
 ## 2026-12-03 — Springwater Flask icon approval (10380)
 
 The Springwater Flask received my creative approval. ChatGPT (GPT-6.2) reviewed both repositories and related paintings; ChatGPT image generation (image model version not recorded) produced the icon. Pillow reverified the local 512 × 512 RGBA WebP, 74,118 bytes, zero nontransparent pixels outside circle. SHA-256 `1e57ab6d7247d40e539ded6f3c062fff531821547a59977761863f2e11c35b8c`; expected Git blob SHA-1 `b90d3bc0b2b56bae3803a8ddc1c52052132c7dce`. See [20226](encounter-drafts/20226.md). Binary upload pending; no gameplay, runtime test or deployment change.
