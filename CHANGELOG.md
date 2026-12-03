@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Deliberation Slate icon approval (documentation only)
+
+- Recorded creative approval and verified local WebP metadata for 10447 in the production ledger, specification and solution image standard. Binary upload pending; no game data or release changes.
+
 ## 2026-12-03 — Aid encounter 20226 specification (documentation only)
 
 - Recorded approved The First Shoots and Springwater Flask (10380), existing Nurture skill category, and a separate proposed general skill wording review. Completed Aid Batch A encounter specifications. Updated production and decision documents. ChatGPT (GPT-6.2). No game data, assets, skill text, mechanics or deployment changes.
