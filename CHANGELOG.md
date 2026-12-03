@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Approve encounter 20211 painting (documentation only)
+
+- Recorded creative approval and verified local 1024 × 1024 RGB WebP (251,122 bytes) for A Fox Among the Reeds in the encounter draft and ledger. ChatGPT (GPT-6.2); ChatGPT image generation (exact image model version not recorded). Binary upload and activation remain pending. No game data or release changes.
+
 ## 2026-12-03 — Roadkeeper's Lever icon approval (documentation only)
 
 - Recorded creative approval and verified local WebP for solution 10377 (512 × 512 RGBA, 77,480 bytes) in the production ledger, encounter specification and solution image standard. ChatGPT (GPT-6.2); ChatGPT image generation (exact image model version not recorded). Binary upload pending; no game data, runtime or deployment changes.
