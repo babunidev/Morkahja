@@ -1,5 +1,10 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-03 — Social encounter 20243 creative approval
+
+For Round 2 Batch A of my Social content production, the approved [The Empty Place specification](encounter-drafts/20243.md) records the narrative, character, environment, existing Inspiration solution assignments and artwork direction. My approval is for the specification and image handoff, not activation. ChatGPT (GPT-6.2) prepared and recorded the draft after reviewing both repositories. No new solution, gameplay or taxonomy changes.
+
+
 ## 2026-12-03 — First Round 2 Aid specification
 
 For my Round 2 Aid production, the approved [The Fading Current](encounter-drafts/20212.md) specification records a Verdani healer's injury, existing Healing Elixir and Heal skills, Water classification and proposed northern streambank location. ChatGPT (GPT-6.2) prepared and recorded the draft. Approval covers the specification and artwork handoff, not activation. No new skill, item or gameplay change.
