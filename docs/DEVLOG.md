@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — A Bend in the Road (20234)
+
+The revised painting received my creative approval. At my direction the Grimnir sketches on his inward-facing board. ChatGPT image generation used Venerable Grimnir as a reference for his stone features. ChatGPT verified the opaque 1024 × 1024 RGB WebP with Pillow, including its RIFF/WEBP signature and size of 252,582 bytes.
+
 ## 2026-12-03 — Harmonic Mending Crystal icon approval (10381)
 
 The Harmonic Mending Crystal received my creative approval. ChatGPT (GPT-6.2) reviewed both repositories and related paintings; ChatGPT image generation (image model version not recorded) produced the icon. Pillow reverified the local 512 × 512 RGBA WebP, 76,382 bytes, zero nontransparent pixels outside circle. SHA-256 `229bf89c2ed12b511ec4f384e0bc5bfcf80312c8bf7579636a285a22343f98ee`; expected Git blob SHA-1 `74b24cb2ff17ab0e7fa1698ab4ed66d7640c93b1`. See [20213](encounter-drafts/20213.md). Binary upload pending; no gameplay, runtime test or deployment change.

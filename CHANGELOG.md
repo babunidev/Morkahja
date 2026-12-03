@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — A Bend in the Road (20234)
+
+Added the approved encounter painting at `client/public/game/encounterimages/a_bend_in_the_road.webp`. Artwork produced with ChatGPT image generation.
+
 ## 2026-12-03 — Harmonic Mending Crystal icon approval (documentation only)
 
 - Recorded creative approval and verified local WebP metadata for 10381 in the artwork standard, encounter specification, production ledger and development log. Binary upload pending; no game data, asset or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
