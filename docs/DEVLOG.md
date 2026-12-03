@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Lovely Meadows and Enchanted Glades cleared for integration
+
+The two approved Open Lock scenes can now move to developer integration. ChatGPT (GPT-6.2) checked the existing records, solution types and map positions against both repositories and confirmed the production allocation, keeping the two unresolved legacy Find candidates provisional. The new Open Lock reservation 20266 can proceed to creative drafting. No runtime tests, game data changes or deployment performed.
+
 ## 2026-12-03 — Round 2 Batch C opens
 
 All twenty creative assignments from Batches A and B are recorded, and the final batch can begin for Combat, Aid and Social. ChatGPT (GPT-6.2) checked the catalog and ledger: 60 geographic encounters integrated, 18 additional approved new specifications, nineteen of twenty encounter paintings approved. The Trick reservation remains held until classification reconciliation; the approved 10382 icon differs from the written item form. Documentation only; no runtime tests or deployment.
