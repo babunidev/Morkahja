@@ -2,6 +2,11 @@
 
 **Creative:** Babuni
 
+## 2026-12-03 — Five more Rokur, and old pictures gone
+
+Forty images sat in the game without being used. Claude Code (Claude Opus 5.5) found them: five portraits that had never been put in the catalog, so nobody could choose them, and 35 encounter pictures nothing pointed to. I said the portraits should be playable and the pictures were old and could go. The five portraits are fiery Rokur warriors, so they are now male Rokur Warriors in the avatar creation, named Krogoran, Throgion, Drakoriks, Vrakoriks and Krogoriso and priced 45–53 gems (Claude's picks for names and prices; I can change them). The 35 pictures are deleted. The game data check and all tests pass. Not released yet.
+
+
 ## 2026-12-03 — Creative decisions in the encounter catalog
 
 With my core artwork and lore decisions settled, ChatGPT (GPT-6.2) brought eleven encounter texts into agreement with the [approved world canon](https://github.com/babunidev/MorkahjaWorld/blob/main/docs/CREATIVE_REVIEW_2026-12-03.md). The JSON was parsed before and after editing; all non-text fields were compared and preserved. The 24 portraits, five illustrations and local assignment and duplicate review remain separate from this source-text pass. No mechanics, assets, runtime tests or deployment changed.

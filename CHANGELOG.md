@@ -2,6 +2,15 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Five new Rokur portraits; 35 old encounter pictures removed
+
+- **Babuni's direction:** the five portraits that had files but no catalog entry should be choosable in game; the 35 encounter pictures nothing used are old and can go.
+- **Portraits (`server/game/portraits.json`):** entries 682–686 added as male Rokur Warriors (`avatarRace` 4, `avatarRole` 3, `avatarGenderID` 1, `avatarType` 1): Krogoran (48 gems), Throgion (45), Drakoriks (50), Vrakoriks (53), Krogoriso (52). Race, role and gender were read from the artwork (fire-bodied, unarmed brawlers, matching 679–681); the names follow the existing Rokur stems and the gem prices sit in the range of the other bought portraits — both are Claude's picks, for Babuni to change. 685 and 686 are still on the separate portrait revision list.
+- **Encounter pictures (`client/public/game/encounterimages/`):** 35 files deleted (the `im_encounter_…`, `trick_climb_forest_…` and other unreferenced pictures, including the duplicates `2_flytrap_grotto` and `raw_encounter_forest_sylvansanctuary`). No encounter, expansion or code referenced them.
+- **Visual review register (`docs/data/racial_visual_review.csv`):** the 35 deleted pictures' rows removed; 682–686 now carry race Rokur and their catalog ID. 685 and 686 keep their "reviewed ambiguity" status (horn-like projections, skull-like face).
+- **Verification:** `node scripts/verify-static-game-data.mjs` passes; `npm test` passes (client 55, server 80); the local `/game-data/status` reports 687 portrait entries and the content the client loads ends with 686. Not tried in the browser. Claude Code (Claude Opus 5.5). **Not released.**
+
+
 ## 2026-12-03 — Integrate approved creative review into encounter text
 
 - Aligned eleven encounter descriptions (19001, 20011, 20012, 20040, 20041, 20050, 20093, 20134, 20151, 20153, 20192) with approved canon, including portal approach, Magic Source, crystalline seal, Necrobrute, Bonecrusher, sanctuary admission and peoples terminology. Preserved all non-text fields; JSON comparisons passed. Recorded creative resolution and deferred art review. ChatGPT (GPT-6.2). No mechanics, art, runtime tests or deployment changes.

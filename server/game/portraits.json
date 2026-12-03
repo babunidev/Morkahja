@@ -6129,6 +6129,51 @@
       "avatarRace": 4,
       "avatarRole": 3,
       "avatarType": 1
+    },
+    {
+      "avatarGems": 48,
+      "avatarGenderID": 1,
+      "avatarID": 682,
+      "avatarName": "Krogoran",
+      "avatarRace": 4,
+      "avatarRole": 3,
+      "avatarType": 1
+    },
+    {
+      "avatarGems": 45,
+      "avatarGenderID": 1,
+      "avatarID": 683,
+      "avatarName": "Throgion",
+      "avatarRace": 4,
+      "avatarRole": 3,
+      "avatarType": 1
+    },
+    {
+      "avatarGems": 50,
+      "avatarGenderID": 1,
+      "avatarID": 684,
+      "avatarName": "Drakoriks",
+      "avatarRace": 4,
+      "avatarRole": 3,
+      "avatarType": 1
+    },
+    {
+      "avatarGems": 53,
+      "avatarGenderID": 1,
+      "avatarID": 685,
+      "avatarName": "Vrakoriks",
+      "avatarRace": 4,
+      "avatarRole": 3,
+      "avatarType": 1
+    },
+    {
+      "avatarGems": 52,
+      "avatarGenderID": 1,
+      "avatarID": 686,
+      "avatarName": "Krogoriso",
+      "avatarRace": 4,
+      "avatarRole": 3,
+      "avatarType": 1
     }
   ]
 }
