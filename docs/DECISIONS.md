@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-03 — Threads of the Wind creative approval
+
+For my Round 2 Batch B Trade assignment, the approved [Threads of the Wind specification](encounter-drafts/20262.md) records the narrative, Aevis textile artisan, Meadowspun Thread (10571), existing Haggling skill and artwork direction. My approval covers the specification and artwork handoff, not activation. ChatGPT (GPT-6.2) prepared and recorded the draft. No new skill or gameplay mechanic.
+
 ## 2026-12-03 — Social encounter 20235 creative approval
 
 For Round 2 Batch B of my Social content production, the approved [A Promise in Passing specification](encounter-drafts/20235.md) records the narrative, characters, environment, existing Speechcraft solution assignments and artwork direction. My approval is for the specification and image handoff, not activation or a universal cultural rule. ChatGPT (GPT-6.2) prepared and recorded the draft after reviewing both repositories. No new solution, gameplay or taxonomy changes.
