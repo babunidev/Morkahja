@@ -176,6 +176,15 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
 
+## Production release — 2026-12-03, 19:47 UTC (0.9.0-beta.96: expansion unlock card scrolls again)
+
+Released under Babuni's standing instruction. `main` at `541f9cc1`.
+
+- **Before:** backend `763a7c78` (beta.95), frontend `20261203-165357`. No uncommitted live files.
+- **Build:** from a clean `git archive` of `541f9cc1` with `VITE_SITE_URL=https://www.babuni.dev/Morkahja`. `release:check` exited 0 (client 55, server 80) after the local test database container was started again. Uploads verified by `sha256sum -c` (client `8f3834e5…`, bundle `d9b4a02a…`); bundle only `refs/heads/main` from `763a7c78`.
+- **Release:** no database dump. Backend `541f9cc1`, health gate and content endpoint passed, frontend `20261203-194728`, script `index-BThqJlRb.js` contains `0.9.0-beta.96`. API and bots online. Disk 9.0 GB used, 27 GB free.
+- **Not yet checked live:** scrolling an unlock card in the browser.
+
 ## Production release — 2026-12-03, 16:53 UTC (0.9.0-beta.95: Round 2 Batches A and B, 18 encounters, ten items, 20001/20002 Open Lock revisions)
 
 Released under Babuni's standing instruction. `main` at `763a7c78`.
