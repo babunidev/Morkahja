@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Stonegrain Blend icon approval (documentation only)
+
+- Recorded creative approval and verified local WebP metadata for 10382 in the artwork standard, encounter specification, production ledger and development log. Flagged the bowl versus pouch discrepancy for reconciliation. No binary upload, game data, gameplay or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
+
 ## 2026-12-03 — Aid encounter 20227 specification (documentation only)
 
 - Recorded approved A Bowl of Earth and Stonegrain Blend (10382), existing Nurture skills and artwork direction. Completed Aid Batch B encounter specifications and updated production and decision documents. ChatGPT (GPT-6.2). No game data, assets, skill text, mechanics or deployment changes.
