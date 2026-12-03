@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-03 — The First Shoots creative approval
+
+For my Round 2 Aid production, the approved [The First Shoots](encounter-drafts/20226.md) specification records a Verdani gardener, Springwater Flask (10380), existing Nurture category, Nature classification and proposed location near Fey Greens. ChatGPT (GPT-6.2) drafted and recorded the specification. Approval covers the encounter and item specification and artwork handoff, not activation. The broader Nurture 10076 wording and suitability of race-specific culinary skills remain separate proposals; no new skill or gameplay rule. All three Batch A Aid encounter specifications are recorded.
+
 ## 2026-12-03 — Across the Shallows creative approval
 
 For my Round 2 Aid production, the approved [Across the Shallows](encounter-drafts/20219.md) specification records a cooperative stream crossing, Wayfarer's Lifeline (10379), existing Aid skills, Water classification and proposed map position. ChatGPT (GPT-6.2) drafted and recorded the specification. Approval covers the specification and artwork handoff, not activation. No new skill or gameplay rule.

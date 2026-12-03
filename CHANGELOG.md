@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Aid encounter 20226 specification (documentation only)
+
+- Recorded approved The First Shoots and Springwater Flask (10380), existing Nurture skill category, and a separate proposed general skill wording review. Completed Aid Batch A encounter specifications. Updated production and decision documents. ChatGPT (GPT-6.2). No game data, assets, skill text, mechanics or deployment changes.
+
 ## 2026-12-03 — The Fading Current artwork approval (documentation only)
 
 - Recorded creative approval and verified local WebP metadata in specification, ledger and development log. Binary upload pending; no game data, assets or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).

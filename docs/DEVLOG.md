@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — The First Shoots: Aid Batch A writing milestone
+
+The final encounter in my Round 2 Aid Batch A allocation is The First Shoots (20226), a Verdani gardener tending seedlings. ChatGPT (GPT-6.2) reviewed both repositories, checked unused IDs 20226 and 10380 and existing Nurture skill 10076 against main 534203af, and recorded the [approved specification](encounter-drafts/20226.md). Springwater Flask is a new item; no new skill. The broader general Nurture wording remains a separate proposal, and the suitability of existing culinary skills for plant care needs review. All three Aid Batch A specifications are recorded. Batch B awaits Management confirmation. Documentation only; artwork, exact map placement, integration, static-data/runtime tests and deployment remain pending.
+
 ## 2026-12-03 — The Fading Current painting approval (20212)
 
 The Fading Current painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) reviewed both repositories, the approved specification, game catalog and three existing paintings, and generated the scene through ChatGPT image generation (image model version not recorded). Pillow reopened `the_fading_current.webp` as opaque RGB WebP, 1024 × 1024, 253,334 bytes (247.40 KiB), with RIFF/WEBP signature verified. SHA-256 `71a33ee9c3f4885fd569ee01801f9244d6352b21c29f42e360819308456cdaa8`; Git blob SHA-1 `7a422f243c1d7228396bca8bc4d3529caa202df5`. The healer's specific facial features, horns, clothing and arrangement of medical supplies are artistic interpretations. Binary upload pending; no game data, repository image, map or deployment changes. Runtime tests not run.
