@@ -130,7 +130,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20207 | Trick | Climb | — | — | — | — | — | — |
 | 20208 | Trick | Climb | — | — | — | — | — | — |
 | 20209 | Trick | Climb | — | — | — | — | — | — |
-| 20210 | Aid | Heal | [The Fractured Hand](encounter-drafts/20210.md); 10376 new item, 10033 / 10059 / 10179 existing skills; western trade road near Lovely Meadows, Earth | 2026-11-26 | 2026-12-03 | [Specification only](encounter-drafts/20210.md) | Specification and ID checks; not runtime | Encounter painting pending. Solution 10376 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. |
+| 20210 | Aid | Heal | [The Fractured Hand](encounter-drafts/20210.md); 10376 new item, 10033 / 10059 / 10179 existing skills; western trade road near Lovely Meadows, Earth | 2026-11-26 | 2026-12-03 | [Specification only](encounter-drafts/20210.md) | Specification and ID checks; not runtime | Encounter painting creatively approved 2026-12-03; local WebP verified; repository upload pending (see specification). Solution 10376 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. |
 | 20211 | Aid | Heal | [A Fox Among the Reeds](encounter-drafts/20211.md); 10014 existing item, 10033 / 10055 / 10059 existing skills; southern Vale riverbank, Nature | 2026-12-03 | 2026-12-03 | [Specification only](encounter-drafts/20211.md) | Specification and ID checks; not runtime | Encounter painting pending; existing solution art reused |
 | 20212 | Aid | Heal | — | — | — | — | — | — |
 | 20213 | Aid | Heal | — | — | — | — | — | — |

@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Approve encounter 20210 painting (documentation only)
+
+- Recorded creative approval and verified local 1024 × 1024 RGB WebP (247,330 bytes (241.53 KiB)) for The Fractured Hand in the encounter draft and ledger. ChatGPT (GPT-6.2); ChatGPT image generation (exact image model version not recorded). Binary upload and activation remain pending. No game data or release changes.
+
 ## 2026-12-03 — Aid encounter 20218 specification (documentation only)
 
 - Added approved The Wayward Wheel specification, reserved Roadkeeper's Lever and Burdenlight, and artwork handoff in the production ledger. Three of four new Round 1 Aid specifications are recorded. No game data, artwork, activation or deployment changes. ChatGPT (GPT-6.2).

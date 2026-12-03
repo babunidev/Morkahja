@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-03 — The Fractured Hand: painting approved
+
+The painting for encounter 20210 received my creative approval. ChatGPT (GPT-6.2) reviewed both repositories, the approved draft, Grimnir anatomy and care, and three Vale paintings. ChatGPT image generation (exact image model version not recorded) depicted the craftsman with a fractured palm beside his tools and geometric ornaments. Pillow reopened the 1024 × 1024 opaque RGB WebP (247,330 bytes (241.53 KiB)); format and hashes were verified and recorded in the [draft](encounter-drafts/20210.md). Documentation only; binary upload, activation and runtime verification remain pending.
+
 ## 2026-12-03 — The Wayward Wheel: approved artwork handoff
 
 The new practical Aid encounter in my Round 1 allocation is The Wayward Wheel (20218). Its approved narrative, Roadkeeper's Lever (reserved 10377), Burdenlight (reserved 10378), existing Aid skills, proposed map position and artwork direction are recorded in the [specification](encounter-drafts/20218.md). ChatGPT (GPT-6.2) reviewed both repositories and checked the unused IDs and existing skill types against main a3f3fa15. Three of four new Round 1 Aid specifications are recorded. Documentation only; encounter and solution artwork, map integration, Aid taxonomy migration, activation, static-data/runtime verification and deployment remain pending.
