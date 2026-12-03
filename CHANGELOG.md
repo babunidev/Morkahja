@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Reedbound Flask icon approval (documentation only)
+
+- Recorded creative approval and verified local WebP metadata for 10570 in the artwork standard, encounter specification, production ledger and development log. Binary upload pending; no game data, asset or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
+
 ## 2026-12-03 — Beyond the Familiar corrected artwork approval (documentation only)
 
 - Recorded creative approval of corrected journal painting and verified local WebP metadata in specification, ledger and development log. Binary upload pending; no game data, asset or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
