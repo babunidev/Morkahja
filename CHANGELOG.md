@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Combat encounter 20197 specification (documentation only)
+
+- Added approved The Unquenched Iron specification and artwork handoff in the production ledger. Reuses Chillshard Gauntlet and Purge Magic; no new solution IDs. Combat Batch B writing complete. No encounter activation, game data, artwork or deployment changes. ChatGPT (GPT-6.2).
+
 ## 2026-12-03 — Threads of the Wind specification (documentation only)
 
 - Recorded approved encounter 20262 and reserved Trade item 10571 Meadowspun Thread, existing Haggling skill assignment and artwork handoff in production tracking. Both Round 2 Trade writing assignments recorded. No game data, assets, mechanics or deployment changes. ChatGPT (GPT-6.2).
