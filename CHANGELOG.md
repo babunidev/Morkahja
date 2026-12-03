@@ -32,6 +32,11 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Social encounter 20243 specification (documentation only)
+
+- Added approved The Empty Place specification and production ledger entry, reusing existing Inspiration item 10217 and skill 10146. No new solution or game data, artwork changes or activation. ChatGPT (GPT-6.2).
+
+
 ## 2026-12-03 — Social encounter 20234 specification (documentation only)
 
 - Added approved A Bend in the Road specification and recorded its reserved item and artwork handoff in the production ledger. Reuses Convincing Speech without modification. No encounter activation, game data or artwork changes. ChatGPT (GPT-6.2).
