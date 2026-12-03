@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Reading Celesterra's story
+
+Homecoming unlocked Celesterra for me, but its unlock card cut off the story halfway and wouldn't scroll. Claude Code (Claude Opus 5.5) found that the card's scroll area was laid out as a grid, which squeezed the card to the visible height so it clipped its own text. It made the scroll area a plain block, checked the layout in headless Chromium, and released the fix as 0.9.0-beta.96.
+
+
 ## 2026-12-03 — Not one right answer
 
 The question whether the Nurture skill should mention plants as well as cooking made me write down something I care about: an encounter shows a situation, not the one thing to do. If someone seems hungry you might cook for them, or you might inspire them; you might bring the gardener a meal instead of watering her seedlings. Claude Code (Claude Opus 5.5) recorded this as D-074 and closed the wording review without changing any skill.

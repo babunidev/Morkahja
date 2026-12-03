@@ -29,6 +29,14 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-96',
+    version: '0.9.0-beta.96',
+    period: '3 Dec 2026',
+    notes: [
+      'The card that appears when an expansion unlocks can be scrolled again, so its whole story can be read before you proceed.',
+    ],
+  },
+  {
     id: 'beta-95',
     version: '0.9.0-beta.95',
     period: '3 Dec 2026',

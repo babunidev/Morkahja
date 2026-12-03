@@ -1,5 +1,12 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Expansion unlock card scrolls again (0.9.0-beta.96)
+
+- **Babuni's report:** after Homecoming unlocked Celesterra, the unlock card cut off its text and could not be scrolled.
+- **Cause:** the card's scroll area (`client/src/ui/dashboard/ExpansionUnlockReveal.tsx`) was a CSS grid. Its only item, the card with `overflow: hidden`, was shrunk to the visible height and clipped its own text, so the scroll area had nothing to scroll. The scroll area is now a plain block, so the card keeps its full height and the area scrolls.
+- **Verification:** reproduced the layout in headless Chromium: visible/scrollable height 265/265 px before, 265/908 px after. `npx tsc -b` in client passed. Claude Code (Claude Opus 5.5).
+
+
 ## 2026-12-03 — Encounters stay open (D-074, documentation only)
 
 - **Babuni's decision:** encounter texts describe what *can* be done, not what *must* be done; any fitting skill category, item or idea may answer a scene. Recorded as D-074 in `docs/DECISIONS.md`.

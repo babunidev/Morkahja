@@ -69,12 +69,12 @@ const panelStyle: CSSProperties = {
   boxSizing: 'border-box',
 };
 
+// A block, not a grid: as a grid item the card (overflow hidden) was squeezed
+// to the panel height and clipped its own text, leaving nothing to scroll.
 const bodyStyle: CSSProperties = {
   minHeight: 0,
   overflowY: 'auto',
-  display: 'grid',
-  gap: 12,
-  alignContent: 'start',
+  display: 'block',
   scrollbarWidth: 'none',
 };
 
