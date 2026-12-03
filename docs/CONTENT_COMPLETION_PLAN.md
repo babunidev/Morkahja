@@ -5,6 +5,8 @@
 
 ## Scope and design direction
 
+**Round 1 Combat progress (2026-12-03):** [20194 — The Upward Stream](encounter-drafts/20194.md) is creatively approved and recorded for artwork handoff; one of two new Purge specifications is recorded. No catalog activation or quota change. The production ledger tracks 20195 as outstanding.
+
 **Round 1 Aid progress (2026-12-03):** [20210 — The Fractured Hand](encounter-drafts/20210.md) is creatively approved and recorded for artwork handoff; one of four new Aid specifications is recorded. No catalog activation or quota change. The [production ledger](CONTENT_PRODUCTION_LEDGER.md) tracks remaining tasks.
 
 ## 2026-11-27 — Dynamic encounter rarity (approved)

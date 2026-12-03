@@ -114,7 +114,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 
 | Reserved ID | Family | Subtype task | Concept / reserved solution IDs | Drafted | Approved | Committed | Verified | Artwork |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20194 | Combat | Purge | — | — | — | — | — | — |
+| 20194 | Combat | Purge | [The Upward Stream](encounter-drafts/20194.md); 10087 existing item, 10193 existing skill; Enchanted Glades, Water | 2026-11-26 | 2026-12-03 | [Specification only](encounter-drafts/20194.md) | Specification and ID checks; not runtime | Pending (encounter only; existing solution icons reused) |
 | 20195 | Combat | Purge | — | — | — | — | — | — |
 | 20196 | Combat | Purge | — | — | — | — | — | — |
 | 20197 | Combat | Purge | — | — | — | — | — | — |

@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Combat encounter 20194 specification (documentation only)
+
+- Added approved The Upward Stream specification and artwork handoff in the production ledger. Reuses Verdani Whip and Cleansing Wave; no new solution IDs. No encounter activation, game data, artwork or deployment changes. ChatGPT (GPT-6.2).
+
 ## 2026-12-03 — Aid encounter 20210 specification (documentation only)
 
 - Added approved The Fractured Hand specification, reserved Mender's Mineral Paste item and artwork handoff in the production ledger. No encounter activation, game data, artwork or deployment changes. ChatGPT (GPT-6.2).

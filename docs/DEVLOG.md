@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-03 — The Upward Stream: approved artwork handoff
+
+The first new Purge encounter in my Round 1 Combat allocation is The Upward Stream (20194), a magical disturbance in the Enchanted Glades. Its approved narrative, existing Verdani Whip and Cleansing Wave solutions, map proposal and artwork direction are recorded in the [specification](encounter-drafts/20194.md). ChatGPT (GPT-6.2) reviewed both repositories, checked the unused encounter ID and existing solution types against main fcc72e09, and aligned the rarity metadata with my later dynamic rarity decision. Documentation only; encounter artwork, map integration, activation, static-data/runtime verification and deployment remain pending.
+
 ## 2026-12-03 — The Fractured Hand: approved artwork handoff
 
 The first new Heal encounter in my Round 1 Aid allocation is The Fractured Hand (20210). Its approved narrative, Mender's Mineral Paste (reserved 10376), existing Heal skills and artwork direction are recorded in the [specification](encounter-drafts/20210.md). ChatGPT (GPT-6.2) reviewed both repositories, checked the updated Grimnir anatomy and distinct purpose from The Unfinished Carving, and confirmed the reserved IDs and skill types against main 7a4cbb98. Documentation only; artwork, map integration, activation, runtime/static-data verification and deployment remain pending.
