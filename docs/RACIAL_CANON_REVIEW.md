@@ -2,7 +2,7 @@
 
 **Creative:** Babuni  
 **Date:** 2026-12-02  
-**Status:** Source-text integration pass committed; visual inventory inspection complete; ambiguity resolution open. No release or deployment verified.
+**Status:** Canon and creative review complete; final artwork revisions author-reported complete locally. Remote revised binaries and release not verified.
 
 The new foundation for my four peoples belongs in the game as well as in the world archive. ChatGPT (GPT-6.2) compared the approved racial decisions with the current game catalogs, avatar descriptions, and approved encounter drafts. The task was to correct established inconsistencies, not to change how encounters, avatars, items or progression work.
 
@@ -299,4 +299,10 @@ The canonical archive now defines exhaustion as weakened elemental control, Faun
 
 The catalog text was aligned for encounters 19001, 20011, 20012, 20040, 20041, 20050, 20093, 20134, 20151, 20153, 20192: Magic Source, Blackwood Portal, Seal of Nekalos, Lumbering Necrobrute, Bonecrusher, both Nereval sanctuary encounters, Hidden Market, Auraglow Mireling, Shadowed Hollow and Sunlit Dell. Text changes preserve all non-text fields. JSON parsed before and after; each modified string was uniquely substituted and parsed records compared with the intended text changes and all unchanged non-text fields. The river's mark and healing are independent in lore; this text-only revision does not implement a new mechanical admission check.
 
-24 portraits and five encounter illustrations are queued for separate revision. The 40 unregistered files and five duplicate pairs remain intact pending local review. No artwork, assignments, mechanics, player data, runtime tests or deployment changes. The visual CSV remains the historical inspection register; the linked creative record is authoritative for subsequent decisions.
+At the time of this text pass, 24 portraits and five encounter illustrations were queued for separate revision, and the 40 unregistered files and five duplicate pairs remained intact pending local review. No artwork, assignments, mechanics, player data, runtime tests or deployment changes. The visual CSV remains the historical inspection register; the linked creative record is authoritative for subsequent decisions.
+
+## Final creative closure — 2026-12-03
+
+The creative confirms completion of the remaining portrait and encounter illustration revisions locally. The original 24 portrait and five illustration findings are retained as historical review evidence. Commit [05798c4](https://github.com/babunidev/Morkahja/commit/05798c4b3dccaefef456c5cff5c426f7a1040af6) removed 35 unused encounter images and registered portraits 682–686 as Rokur, rather than deleting them. That commit did not include revised image binaries; the remaining duplicate cleanup and completed revised artwork are author-reported, not independently verified on the remote or released. See the [completed world review](https://github.com/babunidev/MorkahjaWorld/blob/e150ef9ef81511d7d92c8aa045a9ff60cbc55f68/docs/CREATIVE_REVIEW_2026-12-03.md).
+
+The 15 optional lore topics are integrated in the world archive; no new game mechanics or artwork changes were made in this documentation pass. ChatGPT (GPT-6.2) rechecked the canonical sources and reconciled these records. The visual CSV retains inspection findings for surviving files, not a new inspection of the revised artwork.

@@ -16,7 +16,9 @@
 - [x] Complete individual inspection of all 923 inventoried artwork files (861 compatible, 62 ambiguous). See [review register](data/racial_visual_review.csv).
 - [x] Complete all 36 core creative review decisions ([approved record](https://github.com/babunidev/MorkahjaWorld/blob/main/docs/CREATIVE_REVIEW_2026-12-03.md)).
 - [x] Align encounter source text with the approved world lore; text-only JSON consistency check completed.
-- [ ] Revise 24 portraits and five encounter illustrations; review 40 unregistered files and five duplicate pairs locally.
+- [x] Complete all 15 optional lore decisions and integrate them in the [world archive](https://github.com/babunidev/MorkahjaWorld/blob/main/docs/CREATIVE_REVIEW_2026-12-03.md).
+- [x] Complete remaining portrait and encounter illustration revisions and duplicate review (creative confirms local completion; revised image binaries not independently verified on GitHub).
+- [x] Remove 35 unused encounter images and register five previously unregistered portraits as Rokur (game commit `05798c4`).
 - [ ] Verify runtime rendering and release separately; source changes are committed, not verified as deployed.
 
 ## Base game content completion — planned 2026-11-25

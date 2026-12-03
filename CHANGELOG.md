@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Close the racial appearance review
+
+- Recorded creative-confirmed completion of local artwork revisions and reconciled downstream review and roadmap with commit `05798c4` and the final world canon. No image, game data, gameplay or release changes in this documentation pass. ChatGPT (GPT-6.2). Revised image binaries and remaining duplicate cleanup not independently verified on the remote.
+
 ## 2026-12-03 — Five new Rokur portraits; 35 old encounter pictures removed
 
 - **Babuni's direction:** the five portraits that had files but no catalog entry should be choosable in game; the 35 encounter pictures nothing used are old and can go.
