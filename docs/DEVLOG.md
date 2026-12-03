@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Downloads sorted
+
+I asked Claude Code (Claude Opus 5.5) to go through my downloads and mark as approved whatever artwork the ledger was still waiting on. Most of it was already recorded. Three got their approval now: the corrected First Shoots with proper Verdani hooves, the Memoryglass icon and the new Enchanted Glades painting with the rune lock and the kingfisher. Still to come: the Fox and the Moon painting and the icon for Waters of Distant Lands.
+
+
 ## 2026-12-03 — Waters of Distant Lands painting (20261)
 
 The encounter painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) consulted both repositories, the approved specification, Verdani lore and three game paintings (Celestial Fields, The Upward Stream, Bread Beneath the Open Sky); ChatGPT image generation (image model version not recorded) produced the painting. Pillow reopened and verified the local `waters_of_distant_lands.webp` again at approval: opaque RGB WebP, 1024 × 1024, 246,542 bytes (240.76 KiB), RIFF/WEBP signature verified. SHA-256 `991128e925b9a9f08011ce036d0bc4551d73fda32b82e86a99532aba2b38d45b`; expected Git blob SHA-1 `7b4edefb549c0760304cb9806949b4cb384b56e3`. Intended destination: `client/public/game/encounterimages/waters_of_distant_lands.webp`. Bottle shapes, clothing, horn decorations and distant rock formations are artistic interpretations. Binary upload pending; no change to solution 10570 icon status, game data, map, activation or deployment. Runtime tests not run.

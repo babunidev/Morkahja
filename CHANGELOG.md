@@ -1,5 +1,18 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Three more artworks approved
+
+- **Babuni's direction:** check the downloads against the ledger and approve the images found there that had no approval yet.
+- **Checked:** 29 images from 13:00 on. 26 already had their approval recorded with a matching SHA-256 (or are the committed 20234 painting), counting duplicate "(1)" copies.
+- **Approved and recorded now (documentation only):**
+  - 20226 The First Shoots: replacement painting `the_first_shoots_revised.webp` with corrected Verdani legs and hooves (SHA-256 `d62a66fe…`). The withdrawn first painting stays out.
+  - 20257 A Memory in Water: item icon `10505_memoryglass.webp` (`9c3e6940…`, 512 × 512, transparent outside the circle).
+  - 20002 Enchanted Glades: replacement painting `enchanted_glades.webp` for the Open Lock revision (`7e1efba7…`). The game keeps its current picture until that revision is integrated.
+- **Not approved:** the older `10380_springwater_flask.webp` (`21eb19eb…`). The approved icon is the later copy `10380_springwater_flask (1).webp` (`1e57ab6d…`).
+- **Still missing from the downloads:** the 20251 The Fox and the Moon painting and the 10570 icon for 20261.
+- Updated the specifications' status lines and approval sections and `docs/CONTENT_PRODUCTION_LEDGER.md`. No game data, upload or release. Claude Code (Claude Opus 5.5).
+
+
 ## 2026-12-03 — Stone Listener icon approval (documentation only)
 
 - Recorded creative approval and verified local WebP metadata for 10504 in the artwork standard, encounter specification, production ledger and development log. Binary upload pending; no game data, asset or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
