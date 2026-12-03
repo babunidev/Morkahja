@@ -148,6 +148,11 @@ The encounter painting received my creative approval on 2026-12-03. ChatGPT (GPT
 
 **Creative:** Babuni
 
+## 2026-12-03 — Beyond the Familiar: approved artwork handoff
+
+The second new Social encounter in my Round 2 Batch B allocation is Beyond the Familiar (20244). Its approved narrative, existing Storyspark Tiles (10443) and Inspiration skill (10146), characters, environment and artwork direction are recorded in the [specification](encounter-drafts/20244.md). ChatGPT (GPT-6.2) reviewed both repositories, checked the unused encounter ID and existing solution references against the remote catalogs, and recorded the specification and ledger in commits `ed84314b` and `fe06a14f`. Both solutions and their existing artwork are reused. Documentation only: encounter painting, map integration and activation pending, unpublished local work requires developer recheck. No catalog changes by this handoff, runtime tests or deployment.
+
+
 ## 2026-12-03 — A Promise in Passing: approved artwork handoff
 
 The first new Social encounter in my Round 2 Batch B allocation is A Promise in Passing (20235). Its approved narrative, existing Wordkeeper's Stone (10440) and Convincing Speech skill (10129), characters, environment and artwork direction are recorded in the [specification](encounter-drafts/20235.md). ChatGPT (GPT-6.2) reviewed both repositories, checked the unused encounter ID and existing solution references against the remote catalogs, and recorded the specification and ledger in commits `4e59713e` and `f4545258`. Both solutions and their existing artwork are reused. Documentation only: encounter painting, map integration and activation pending, unpublished local work requires developer recheck. No catalog changes, runtime tests or deployment.
