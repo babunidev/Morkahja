@@ -2,6 +2,11 @@
 
 **Creative:** Babuni
 
+## 2026-12-03 — Tempestwailer Wildheart painting approved
+
+The replacement painting for encounter 20023 received my creative approval. ChatGPT image generation (exact image model version not recorded) created the crimson-haired Wildheart in a storm-swept landscape, correcting the earlier green-blue hair and woodland mismatch identified in the racial review. ChatGPT (GPT-6.2) verified the implemented encounter and the world archive's corrupted peoples entry after generation; the full pre-generation source and three-painting reference review was not completed. The approved composition uses a braced pose and violet magical currents rather than precisely reproducing the upright stance and dark currents of the narrative. 1024 × 1024 opaque RGB WebP, 246,060 bytes (240.29 KiB), verified by reopening with Pillow and checking RIFF/WEBP signature. SHA-256 `63e12fe2f426cb5b66fb472ff421aa3f6f8f8cecf85e5e7971e2b19d228bf490`; Git blob SHA-1 `691937a3a7c1b2d5661333479d7b3b688abc945b`. The [production ledger](CONTENT_PRODUCTION_LEDGER.md#expansion-encounter-artwork--approved-replacements) records approval and asset destination. Direct local binary transfer to GitHub remains unavailable; the remote contains the original painting (`28a36d22b18d9b8288a596f4060f3aeaa6e4831a`). Documentation only; no narrative, gameplay, binary replacement, runtime tests or deployment changes.
+
+
 ## 2026-12-03 — Firstwork Token icon approved
 
 The new Inspiration item for The Unfinished Carving received my creative approval. ChatGPT (GPT-6.2) researched the approved specification, Grimnir craftsmanship and existing game paintings; ChatGPT image generation (exact image model version not recorded) created the imperfect sandstone bird with uneven wings and visible carving marks. The wooden work surface and linen are artistic interpretations. Pillow reopened the 512 × 512 RGBA WebP (75,250 bytes); no nontransparent pixels outside the circle, and 96 and 64 px previews reviewed during creation. Both hashes are recorded in the [specification](encounter-drafts/20240.md). The binary remains local because no direct transfer handoff is available. Approval documentation only; asset upload, game activation, runtime testing and deployment pending.

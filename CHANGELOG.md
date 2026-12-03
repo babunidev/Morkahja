@@ -2,6 +2,11 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Tempestwailer Wildheart painting approval (documentation only)
+
+- Recorded creative approval of the replacement painting for encounter 20023 and verified local 1024 × 1024 RGB WebP (246,060 bytes; hashes recorded in the ledger). ChatGPT (GPT-6.2) and ChatGPT image generation (exact image model version not recorded). Binary replacement pending; no narrative, gameplay, game data or release changes.
+
+
 ## 2026-12-03 — Firstwork Token icon approval (documentation only)
 
 - Recorded creative approval and verified local WebP for solution 10442 (512 × 512 RGBA, 75,250 bytes) in the production ledger, encounter specification and solution image standard. ChatGPT (GPT-6.2); ChatGPT image generation (exact image model version not recorded). Binary upload pending; no game data, runtime or deployment changes.
