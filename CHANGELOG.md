@@ -1,5 +1,11 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Round 2 Batch B gate (documentation only)
+
+- Recorded completion of Batch A creative production and opened Batch B; two Batch B specifications already approved.
+- Preserved existing reservations, classification and integration holds. No game data or assets changed.
+- Verification: GitHub catalog and ledger review; no runtime tests or deployment.
+
 ## 2026-12-03 — Deliberation Slate icon approval (documentation only)
 
 - Recorded creative approval and verified local WebP metadata for 10447 in the production ledger, specification and solution image standard. Binary upload pending; no game data or release changes.
