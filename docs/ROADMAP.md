@@ -28,6 +28,7 @@
 - [x] Record creative approval and artwork handoff for Round 1 Combat encounter [20194 — The Upward Stream](encounter-drafts/20194.md) (documentation only, 2026-12-03); encounter artwork, map integration and activation pending. Existing solution icons reused.
 
 - [x] Record creative approval and artwork handoff for Round 1 Aid encounter [20210 — The Fractured Hand](encounter-drafts/20210.md) (documentation only, 2026-12-03); artwork, map integration and activation pending.
+- [x] Record Round 1 Trade preservation review and approved [20260 — The Ember Caravan](encounter-drafts/20260.md) specification (documentation only, 2026-12-03); encounter and both solution artworks, map integration and activation pending.
 
 - [x] Record creative approval and artwork handoff for Round 1 Social encounter [20249 — The Meadow Orchestra](encounter-drafts/20249.md) (documentation only, 2026-12-03). All six new Social specifications are recorded; legacy candidate reviews and approvals, artwork, activation and remaining metadata pending. Performance types and Social taxonomy support remain unimplemented.
 
