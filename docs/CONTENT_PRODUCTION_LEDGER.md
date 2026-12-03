@@ -2,6 +2,8 @@
 
 ## Active Round 2 queue — 2026-12-03
 
+**Current management gate — 2026-12-03, 13:22 CET:** Batch A CLOSED (10/10 creatively approved and recorded); Batch B OPEN (2/10 already approved: 20002 and 20257). Remaining authorized tasks: Combat 20197; Aid 20213, 20220, 20227; Social 20235, 20244, 20251; Trade 20262. Work one at a time; stop at Batch B boundary. Batch C and conditional 20266 remain held. Preserve pending Trick classification reconciliation, 20226 skill/map review, and 20210 missing-icon integration. No game-data change.
+
 Follow the [active Round 2 batch table](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production--2026-12-03), which supersedes historical allocations below. Batch A is open for Social (20234, 20243, 20250), Aid (20212, 20219, 20226), Combat (20196), Trade (20261). Learn (20256) follows recorded reviews of 20011/20074. Trick: 20001 Lovely Meadows and 20002 Enchanted Glades conversion specifications creatively approved 2026-12-03. Both conversion reviews recorded; the Trick-specific direction to continue did not open other batches. Management classification-path confirmation is still required before either game revision. Conditional new Open Lock reservation 20266 belongs only to Trick; hold until Management confirms classifications. 20265 remains held. Later batches require Management's confirmation. Record progress in the existing rows, not duplicate records.
 
 Round 1: 12/13 integrated; 20210 held for missing approved icon 10376. Current geographic source count 59, planned Round 1 count 60. Conditional Round 2 target 86 (26 new, two conversions); final 120 unchanged. All existing solution reservations and approved skill limits remain in force.
