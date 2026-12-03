@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — The Unquenched Iron revised painting (20197)
+
+After the initial painting, a more distinctive Rokur appearance was requested. The revised painting received my creative approval on 2026-12-03 and supersedes the first version. ChatGPT (GPT-6.2) reviewed both repositories, the approved specification, Rokur lore and three game paintings (Rokur Blacksmith, The Ember Caravan, Aetherion Forge); ChatGPT image generation (image model version not recorded) produced the original and revised paintings. The revised craftsman has ember-lit hair, a braided beard and individualized fire patterns; the scene and gameplay are unchanged. Pillow exported and reopened the revised `the_unquenched_iron.webp` as opaque RGB WebP, 1024 × 1024, 241,982 bytes (236.31 KiB), quality 85; RIFF/WEBP signature and file existence verified. SHA-256 `be386f6eb4c767e99e7d353525ee356e3c2feae1c04d413ff4b161769f763654`; expected Git blob SHA-1 `dce52a55edeac84599bf458fcf30c7677fc31f81`. Intended destination: `client/public/game/encounterimages/the_unquenched_iron.webp`. Hair, beard ornaments, facial features, work garments and golden enchantment patterns are artistic interpretations. Binary upload remains pending; the destination was absent from the remote repository at approval, and the available connector has no direct local-file transfer. No game data, map, activation or deployment change; runtime tests not run.
+
+
 ## 2026-12-03 — Downloads sorted
 
 I asked Claude Code (Claude Opus 5.5) to go through my downloads and mark as approved whatever artwork the ledger was still waiting on. Most of it was already recorded. Three got their approval now: the corrected First Shoots with proper Verdani hooves, the Memoryglass icon and the new Enchanted Glades painting with the rune lock and the kingfisher. Still to come: the Fox and the Moon painting and the icon for Waters of Distant Lands.
