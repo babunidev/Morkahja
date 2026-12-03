@@ -1,5 +1,10 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Beyond the Familiar corrected artwork approval (documentation only)
+
+- Recorded creative approval of corrected journal painting and verified local WebP metadata in specification, ledger and development log. Binary upload pending; no game data, asset or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
+
+
 ## 2026-12-03 — Three more artworks approved
 
 - **Babuni's direction:** check the downloads against the ledger and approve the images found there that had no approval yet.
