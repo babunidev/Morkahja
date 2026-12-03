@@ -2,6 +2,11 @@
 
 **Creative:** Babuni
 
+## 2026-12-03 — The Meadow Orchestra: approved artwork handoff
+
+The new Performance encounter in my Round 1 Social allocation is The Meadow Orchestra (20249). Its approved narrative, Meadow Drum (reserved 10445), Ensemble Playing skill (reserved 10446), characters, environment notes and artwork requirements are now recorded in the [specification](encounter-drafts/20249.md). ChatGPT (GPT-6.2) reviewed both repositories, drafted the content for my approval, checked the IDs against the complete catalogs and recorded the specification and ledger status in commits `c2b21203` and `4643c911`. All six new Round 1 Social specifications are now approved and recorded; legacy candidate approvals, artwork and activation remain separate. Documentation only: map pin, remaining solution data fields, Social family and numeric Performance types are pending. No game data, gameplay code, runtime tests or deployment.
+
+
 ## 2026-12-03 — Tempestwailer Wildheart painting approved
 
 The replacement painting for encounter 20023 received my creative approval. ChatGPT image generation (exact image model version not recorded) created the crimson-haired Wildheart in a storm-swept landscape, correcting the earlier green-blue hair and woodland mismatch identified in the racial review. ChatGPT (GPT-6.2) verified the implemented encounter and the world archive's corrupted peoples entry after generation; the full pre-generation source and three-painting reference review was not completed. The approved composition uses a braced pose and violet magical currents rather than precisely reproducing the upright stance and dark currents of the narrative. 1024 × 1024 opaque RGB WebP, 246,060 bytes (240.29 KiB), verified by reopening with Pillow and checking RIFF/WEBP signature. SHA-256 `63e12fe2f426cb5b66fb472ff421aa3f6f8f8cecf85e5e7971e2b19d228bf490`; Git blob SHA-1 `691937a3a7c1b2d5661333479d7b3b688abc945b`. The [production ledger](CONTENT_PRODUCTION_LEDGER.md#expansion-encounter-artwork--approved-replacements) records approval and asset destination. Direct local binary transfer to GitHub remains unavailable; the remote contains the original painting (`28a36d22b18d9b8288a596f4060f3aeaa6e4831a`). Documentation only; no narrative, gameplay, binary replacement, runtime tests or deployment changes.
