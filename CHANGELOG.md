@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Round 1 Trade specification (documentation only)
+
+- Recorded preservation approval for Hidden Market (20012), added approved The Ember Caravan (20260) specification with Skyforged Ingot (10568) and Appraisal (10569), and updated production tracking. No game data, artwork, mechanics or deployment changes. ChatGPT (GPT-6.2).
+
 ## 2026-12-03 — Storyspark Tiles icon approval (documentation only)
 
 - Recorded creative approval and verified local WebP for solution 10443 (512 × 512 RGBA, 78,768 bytes) in the production ledger, encounter specification and solution image standard. ChatGPT (GPT-6.2); ChatGPT image generation (exact image model version not recorded). Binary upload pending; no game data, runtime or deployment changes.
