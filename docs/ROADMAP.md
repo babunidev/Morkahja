@@ -1,5 +1,7 @@
 # Morkahja — evidence-based roadmap
 
+**Round 2 gate update (2026-12-03):** Batch A/B creative work complete; Batch C open for Combat, Aid and Social; conditional Trick assignment held. Round 1 integrated. Remaining artwork and integration tracked separately in the [ledger](CONTENT_PRODUCTION_LEDGER.md).
+
 **Round 2 gate update (2026-12-03, 13:22 CET):** Batch A creative tasks complete; Batch B open (2/10 approved). Batch C held. See [production rounds](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production--2026-12-03).
 
 ## Round 2 content production — 2026-12-03
