@@ -160,7 +160,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20237 | Social | Speechcraft | — | — | — | — | — | — |
 | 20238 | Social | Speechcraft | — | — | — | — | — | — |
 | 20239 | Social | Speechcraft | — | — | — | — | — | — |
-| 20240 | Social | Inspiration | — | — | — | — | — | — |
+| 20240 | Social | Inspiration | [The Unfinished Carving](encounter-drafts/20240.md); 10442 new item, 10146 and 10046 existing skills; Bucolic Dale, Earth | 2026-12-03 | 2026-12-03 | [Specification only](encounter-drafts/20240.md) | Specification and ID checks; not runtime | Pending |
 | 20241 | Social | Inspiration | — | — | — | — | — | — |
 | 20242 | Social | Inspiration | — | — | — | — | — | — |
 | 20243 | Social | Inspiration | — | — | — | — | — | — |
