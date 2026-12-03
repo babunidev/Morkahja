@@ -2,6 +2,11 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Mysterious Cube painting approval (documentation only)
+
+- Recorded creative approval of the replacement painting for encounter 20074 and verified local 1024 × 1024 RGB WebP (240,718 bytes; hashes recorded in the ledger). ChatGPT (GPT-6.2) and ChatGPT image generation (exact image model version not recorded). Binary replacement pending; no narrative, gameplay, game data or release changes.
+
+
 ## 2026-12-03 — Approve encounter 20242 painting
 
 - Recorded creative approval of The First Journey painting in the encounter draft and production ledger. Verified the local 1024 × 1024 opaque RGB WebP (245,906 bytes; hashes recorded in the draft). ChatGPT (GPT-6.2) and ChatGPT image generation (exact image model version not recorded). Documentation only; binary upload, activation and runtime verification remain pending. No game data or release changes.

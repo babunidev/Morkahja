@@ -94,7 +94,7 @@ All rows have legacy prose and artwork references in source; artwork quality/fil
 | 20186 | Melody's Bloomwalker | Social / Performance (candidate) | A:—/18; B:10236/40; C:—/39; D:—/17 | 1 / — / 2×1 | Dance invitation and flute type 40; Performance category approved; individual reclassification pending. |
 | 20192 | Nereval Elite | Social / Speechcraft | B:10243/18; C:—/17 | 1 / 19001 / 2×1 | Aquatic Emblem, guardian's mark; keep distinct from healing seal and preserve follow 19001. |
 | 20011 | Magic Source | Learn / Learn | B:—/2; C:—/1 | 1 / — / 1×2 | Magical fount; learning not guaranteed awakening; location interpretive. |
-| 20074 | Mysterious Cube | Learn / Learn | B:—/2; C:—/1 | 1 / — / 1×2 | Cube origin/purpose and exact location unresolved in lore. |
+| 20074 | Mysterious Cube | Learn / Learn | B:—/2; C:—/1 | 1 / — / 1×2 | Cube origin/purpose and exact location unresolved in lore. Replacement painting creatively approved 2026-12-03; local WebP verified; binary upload pending. |
 
 | 20012 | Hidden Market | Trade / Trade | B:—/4; C:—/3 | 1 / — / 2×1 | Approved base-game eligibility; no primary item, existing Trade lanes fit. Preserve underground market narrative; western Vale map pin approved and committed. Reviewed and preservation creatively approved 2026-12-03; retain current canon-aligned text and map. |
 
@@ -186,6 +186,10 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20263 | Trade | Trade | — | — | — | — | — | — |
 | 20264 | Trade | Trade | — | — | — | — | — | — |
 
+
+## Existing base-game encounter artwork — approved replacements
+
+20074 — Mysterious Cube: creative approval 2026-12-03; destination `client/public/game/encounterimages/mysterious_cube.webp`. 1024 × 1024 opaque RGB WebP, 240,718 bytes (235.08 KiB), verified by reopening with Pillow and checking RIFF/WEBP signature. SHA-256 `00affe76e9d4c349590784b275369d470bf73b47eedab7ec9cbc2fac92b5e72a`; Git blob SHA-1 `0d85c871b3500d2723e6e1c11ca9fbb2ff5e705c`. Original remote blob at review: `10eabf4d9a731325b9269b611edc70b19f526ede`. The replacement remains local. The cube's scale, golden light and particular markings are artistic interpretations; its origin, purpose and exact location remain unknown. Full repository and three-painting review was performed after generation, before recording approval. Artwork approval only, not a change to the Learn review or quota.
 
 ## Expansion encounter artwork — approved replacements
 
