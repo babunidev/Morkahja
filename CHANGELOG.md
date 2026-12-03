@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — A Promise in Passing corrected artwork approval (documentation only)
+
+- Recorded creative approval of corrected notebook painting v2 and superseded the initial painting; verified local WebP metadata in specification, ledger and development log. Binary upload pending; no game data, asset or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
+
 ## 2026-12-03 — The Grain of Stone artwork approval (documentation only)
 
 - Recorded creative approval of the revised Grimnir painting and verified local WebP metadata in the encounter specification, production ledger and development log. Binary upload and item 10504 artwork pending. No game data, assets or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
