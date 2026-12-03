@@ -22,6 +22,7 @@
 - [x] Record creative approval of [20002 Enchanted Glades](encounter-drafts/20002.md) conversion specification; both conversion reviews recorded, game revisions held.
 - [ ] Resolve Trick conversion and legacy classification decisions.
 - [x] Approve [20261 Waters of Distant Lands](encounter-drafts/20261.md) specification; Trade Batch A creative work complete; artwork and integration pending.
+- [x] Approve [20262 Threads of the Wind](encounter-drafts/20262.md) specification; both Round 2 Trade creative assignments complete; artwork and integration pending. Round 3 not opened.
 - [ ] Complete Batch A, then B and C after Management confirmation; track artwork and integration independently.
 - [x] Record creative approval and artwork handoff for Combat Batch A [20196 — The Borrowed Shadow](encounter-drafts/20196.md); documentation only, 2026-12-03. Existing solutions reused. Artwork, map integration and activation pending.
 - [ ] Reconcile final Combat/Trick allocations and verify Round 2 coverage (conditional target 86).
