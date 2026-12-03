@@ -169,7 +169,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20246 | Social | Inspiration | — | — | — | — | — | — |
 | 20247 | Social | Inspiration | — | — | — | — | — | — |
 | 20248 | Social | Inspiration | — | — | — | — | — | — |
-| 20249 | Social | Performance | [The Meadow Orchestra](encounter-drafts/20249.md); 10445 new item, 10446 new skill; Radiant Heath, Core | 2026-12-03 | 2026-12-03 | [Specification only](encounter-drafts/20249.md) | Specification and ID checks; not runtime; Performance types pending | Encounter painting creatively approved 2026-12-03; local WebP verified; repository upload pending (see specification). Solution 10445 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. Solution 10446 artwork pending. |
+| 20249 | Social | Performance | [The Meadow Orchestra](encounter-drafts/20249.md); 10445 new item, 10446 new skill; Radiant Heath, Core | 2026-12-03 | 2026-12-03 | [Specification only](encounter-drafts/20249.md) | Specification and ID checks; not runtime; Performance types pending | Encounter painting creatively approved 2026-12-03; local WebP verified; repository upload pending (see specification). Solution 10445 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. Solution 10446 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. |
 | 20250 | Social | Performance | — | — | — | — | — | — |
 | 20251 | Social | Performance | — | — | — | — | — | — |
 | 20252 | Social | Performance | — | — | — | — | — | — |
