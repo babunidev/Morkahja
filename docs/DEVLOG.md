@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Waters of Distant Lands painting (20261)
+
+The encounter painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) consulted both repositories, the approved specification, Verdani lore and three game paintings (Celestial Fields, The Upward Stream, Bread Beneath the Open Sky); ChatGPT image generation (image model version not recorded) produced the painting. Pillow reopened and verified the local `waters_of_distant_lands.webp` again at approval: opaque RGB WebP, 1024 × 1024, 246,542 bytes (240.76 KiB), RIFF/WEBP signature verified. SHA-256 `991128e925b9a9f08011ce036d0bc4551d73fda32b82e86a99532aba2b38d45b`; expected Git blob SHA-1 `7b4edefb549c0760304cb9806949b4cb384b56e3`. Intended destination: `client/public/game/encounterimages/waters_of_distant_lands.webp`. Bottle shapes, clothing, horn decorations and distant rock formations are artistic interpretations. Binary upload pending; no change to solution 10570 icon status, game data, map, activation or deployment. Runtime tests not run.
+
+
 ## 2026-12-03 — Stone Listener icon approval (10504)
 
 The Stone Listener received my creative approval. ChatGPT (GPT-6.2) reviewed both repositories and related paintings; ChatGPT image generation (image model version not recorded) produced the icon. Pillow reverified the local 512 × 512 RGBA WebP, 78,138 bytes, zero nontransparent pixels outside circle. SHA-256 `ebb22666f069251c1afa22cf14e08ace15a6bb1caff0aa60e0c44ee960dcbd39`; expected Git blob SHA-1 `31ab5aa25b420027c4a254426cf7f8767291b139`. See [20256](encounter-drafts/20256.md). Binary upload pending; no gameplay, runtime test or deployment change.
