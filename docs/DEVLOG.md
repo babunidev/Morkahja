@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — The First Shoots anatomy correction (20226)
+
+After initially approving the painting, a closer look at the legs and hooves led me to withdraw that approval and request anatomically correct Verdani limbs. The earlier painting must not be integrated. ChatGPT (GPT-6.2) rechecked the racial canon and used ChatGPT image generation (image model version not recorded) to revise the kneeling pose. Replacement artwork awaits creative review; this entry records the rejection, not approval of the replacement. Encounter narrative, item 10380, skill review and map status are unchanged. No binary upload or gameplay change.
+
 ## 2026-12-03 — The First Shoots painting approval (20226)
 
 The First Shoots painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) reviewed both repositories, the approved specification, Verdani anatomy, Fey Greens and the Vale, and three game paintings (The Wayward Wheel, Fey Greens and Bread Beneath the Open Sky). ChatGPT image generation (image model version not recorded) depicted the kneeling Verdani gardener tending a seedling beside an empty jug and other pots; clothing, hoofed anatomy and individual botanical details are artistic interpretations within the established lore. Pillow reopened the actual `the_first_shoots.webp` as opaque RGB WebP, 1024 × 1024, 250,944 bytes (245.06 KiB); RIFF/WEBP signature verified. SHA-256 `68df636400e4d30d5c3a8ac6cda5d18dc86064eae090ac5404b8a20e492c45ac`; expected Git blob SHA-1 `c2bcf0405ee50c9e9b417e9967f2b9abe49cf55d`. Intended destination: `client/public/game/encounterimages/the_first_shoots.webp`. Binary upload remains pending because the available connection cannot transfer the local file. Item 10380 artwork, Nurture skill review and exact map placement remain separate pending tasks. No game data, assets, mechanics, activation or deployment change; runtime tests not run.
