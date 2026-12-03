@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — The First Shoots artwork approval (documentation only)
+
+- Recorded creative approval and verified local WebP metadata in the encounter specification, production ledger and development log. Binary upload and item 10380 artwork pending. No game data, assets or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
+
 ## 2026-12-03 — Across the Shallows replacement artwork approval (documentation only)
 
 - Recorded creative approval and verified local WebP metadata of the replacement painting in the specification, production ledger and development log. Binary upload pending; no game data, assets or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
