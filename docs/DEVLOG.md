@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-03 — A Name Upon the Wind: painting approved
+
+For encounter 20233, my direction was to remake the earlier comic-like depiction as a loose oil painting using the newly established racial appearance canon. ChatGPT (GPT-6.2) reviewed the draft, both repositories and three existing Vale paintings; ChatGPT image generation (exact image model version not recorded) made the revised painting of a tall silver Aevis and a smaller horned, faun-like Verdani beside the stream. The remake received my creative approval. The [encounter draft](encounter-drafts/20233.md) and [production ledger](CONTENT_PRODUCTION_LEDGER.md) record the approved asset and its intended destination. Pillow decoded the local RGB WebP at 1024 × 1024, 250,328 bytes, with a genuine RIFF/WEBP header; the draft records both hashes. The local binary could not be transferred directly through the GitHub connection, and the intended game asset was absent on the remote. Documentation only; upload, solution 10441 artwork, activation, runtime verification and deployment remain pending.
+
 ## 2026-12-03 — The portraits stay
 
 ChatGPT's canon review left 24 portraits flagged for revision, mostly Aevis ears that look too round. Claude Code (Claude Opus 5.5) showed them to me one by one, with a zoomed look at the spot in question. After five I had seen enough: the ears could go on into the hair, the points are short but there, and these are small things. All portraits stay as they are. The flagged ones are on a "someday" list in the roadmap, with 253, whose round ear is in plain view, at the top.

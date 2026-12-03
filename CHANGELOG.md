@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Approve encounter 20233 painting
+
+- Recorded creative approval of the canon-based oil painting for A Name Upon the Wind in the encounter draft and production ledger. Verified the local 1024 × 1024 opaque RGB WebP (250,328 bytes; hashes recorded in the draft). ChatGPT (GPT-6.2) and ChatGPT image generation (exact image model version not recorded). Documentation only; binary upload, solution 10441 artwork, activation and runtime verification remain pending. No game data or release changes.
+
 ## 2026-12-03 — Close the racial appearance review
 
 - Recorded creative-confirmed completion of local artwork revisions and reconciled downstream review and roadmap with commit `05798c4` and the final world canon. No image, game data, gameplay or release changes in this documentation pass. ChatGPT (GPT-6.2). Revised image binaries and remaining duplicate cleanup not independently verified on the remote.
