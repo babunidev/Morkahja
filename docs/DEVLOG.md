@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Wayfarer's Fox icon approval (10448)
+
+The Wayfarer's Fox received my creative approval. ChatGPT (GPT-6.2) reviewed both repositories and related paintings; ChatGPT image generation (image model version not recorded) produced the icon. Pillow reverified the local 512 × 512 RGBA WebP, 79,040 bytes, zero nontransparent pixels outside circle. SHA-256 `bd7ef4373b42261a7ebf10249e299bd3a852b46a9810193eee7158d5092fe1d3`; expected Git blob SHA-1 `575c4cbe6918469d63ae646d3e116e9fcc735b6c`. See [20251](encounter-drafts/20251.md). Binary upload pending; no gameplay, runtime test or deployment change.
+
 ## 2026-12-03 — A Promise in Passing notebook correction (20235)
 
 After approving the initial painting, a closer look at the notebook led me to request a correction to its binding, page geometry and grip. The revised painting received my creative approval on 2026-12-03 and supersedes the initial version, which must not be integrated. ChatGPT (GPT-6.2) used ChatGPT image generation (image model version not recorded) to revise the notebook while retaining the surrounding composition. The embossed leather decoration is an artistic interpretation. Pillow reopened the actual local `a_promise_in_passing_v2.webp` as opaque RGB WebP, 1024 × 1024, 253,076 bytes (247.14 KiB), with RIFF/WEBP signature verified. SHA-256 `1228a30c3994479db119f5206badd1a6f009a48bcdf0ef4efb85d45e2d02814e`; expected Git blob SHA-1 `6fd727bfb9673edaba0b1dc636f1ccc8f3a320bc`. Intended repository destination: `client/public/game/encounterimages/a_promise_in_passing.webp`. Binary upload remains pending; no narrative, game data, map, activation or deployment change. Runtime tests not run.
