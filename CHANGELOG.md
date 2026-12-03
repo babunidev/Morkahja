@@ -1,5 +1,11 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Round 2 Batch C gate (documentation only)
+
+- Closed Batches A/B creative production and opened Batch C for Combat, Aid and Social; Trick reservation remains conditional.
+- Recorded current source count, pending artwork and 10382 visual discrepancy. No gameplay or asset changes.
+- Verification: GitHub catalog and ledger review; no runtime tests or deployment.
+
 ## 2026-12-03 — Stonegrain Blend icon approval (documentation only)
 
 - Recorded creative approval and verified local WebP metadata for 10382 in the artwork standard, encounter specification, production ledger and development log. Flagged the bowl versus pouch discrepancy for reconciliation. No binary upload, game data, gameplay or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
