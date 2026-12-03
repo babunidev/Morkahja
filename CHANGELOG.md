@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Approve encounter 20249 painting (documentation only)
+
+- Recorded creative approval of The Meadow Orchestra painting in the encounter draft and production ledger. Verified the local 1024 × 1024 opaque RGB WebP (253,994 bytes; hashes recorded in the draft). ChatGPT (GPT-6.2) and ChatGPT image generation (exact image model version not recorded). Binary upload, solution artwork, Performance support and activation remain pending. No game data or release changes.
+
 ## 2026-12-03 — Aid encounter 20211 specification (documentation only)
 
 - Added approved A Fox Among the Reeds specification and artwork handoff in the production ledger. Reuses existing Soothing Wrap and Heal skills. Both new Round 1 Heal specifications are recorded. No game data, artwork, activation or deployment changes. ChatGPT (GPT-6.2).
