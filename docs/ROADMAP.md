@@ -10,6 +10,7 @@
 - [x] Approve [20256 The Grain of Stone](encounter-drafts/20256.md) specification; artwork and integration pending.
 - [x] Approve [20257 A Memory in Water](encounter-drafts/20257.md) specification; Round 2 Learn writing complete, artwork and integration pending. Round 3 not opened.
 - [x] Record creative approval of [20001 Lovely Meadows](encounter-drafts/20001.md) conversion specification; game revision held.
+- [x] Record creative approval of [20002 Enchanted Glades](encounter-drafts/20002.md) conversion specification; both conversion reviews recorded, game revisions held.
 - [ ] Resolve Trick conversion and legacy classification decisions.
 - [x] Approve [20261 Waters of Distant Lands](encounter-drafts/20261.md) specification; Trade Batch A creative work complete; artwork and integration pending.
 - [ ] Complete Batch A, then B and C after Management confirmation; track artwork and integration independently.

@@ -9,6 +9,8 @@ The [active Round 2 plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production
 
 ## Scope and design direction
 
+**Round 2 Trick progress (2026-12-03):** [20001 — Lovely Meadows](encounter-drafts/20001.md) and [20002 — Enchanted Glades](encounter-drafts/20002.md) conversion specifications creatively approved. Both reviews recorded; source classifications and quota counts remain unchanged. Management must reconcile 20070/20084 and confirm the classification path before game revisions or conditional 20266 drafting. No new solutions or catalog activation.
+
 **Round 2 Learn progress (2026-12-03):** [20256 — The Grain of Stone](encounter-drafts/20256.md) and [20257 — A Memory in Water](encounter-drafts/20257.md) creatively approved and recorded for artwork handoff; reserved new items 10504 and 10505, existing skill 10001. Both new Round 2 Learn writing tasks complete; planned creative coverage 4/6, integrated coverage 2/6. Round 1 reviews recorded; Magic Source ending reconciliation remains pending. Learn-specific Batch B direction does not authorize other batches or Round 3. No catalog activation or quota change.
 
 **Round 2 Aid Batch A progress (2026-12-03):** [20212 — The Fading Current](encounter-drafts/20212.md) creatively approved and recorded for artwork handoff, reusing existing Heal solutions. One of three Batch A Aid specifications recorded; 20219 and 20226 remain queued. No catalog activation or quota change.

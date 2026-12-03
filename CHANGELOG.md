@@ -1,5 +1,10 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Enchanted Glades specification (documentation only)
+
+- Recorded creative approval of the 20002 Open Lock conversion specification; updated ledger, completion plan, decisions, roadmap and development log.
+- Preserved both current Find records, map locations, solutions and artwork; Management confirmation pending. Source references checked; no runtime tests or deployment.
+
 ## 2026-12-03 — Round 2 Learn writing (documentation only)
 
 - Recorded approved 20257 A Memory in Water specification, reserved item 10505 Memoryglass and existing skill 10001.

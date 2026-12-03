@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Enchanted Glades creative review
+
+The second proposed Open Lock conversion in my Round 2 Trick review makes a raised footbridge the encounter rather than another hidden treasure. ChatGPT (GPT-6.2) reviewed both repositories, checked the 20002 and 20178 records, solutions 10228, 10004 and 10005, and map placement at bcb653e0, and recorded the [approved specification](encounter-drafts/20002.md). Both Trick conversion reviews are complete. Management confirmation remains pending before any game-record revision or 20266 draft; no artwork generation, static-data/runtime tests or deployment.
+
 ## 2026-12-03 — A Memory in Water
 
 My second Round 2 Learn encounter explores how the same moment can be remembered differently. ChatGPT (GPT-6.2) reviewed both repositories, checked unused IDs 20257 and 10505 and existing Learn skill 10001 at 277109b2, and recorded the approved [specification](encounter-drafts/20257.md). Both Round 2 Learn writing assignments are recorded. The Learn-specific Batch B direction does not open other batches or Round 3. Documentation only; artwork, integration, static-data/runtime tests and deployment remain pending.
