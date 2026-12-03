@@ -9,6 +9,8 @@ The [active Round 2 plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production
 
 ## Scope and design direction
 
+**Round 2 Trade Batch A progress (2026-12-03):** [20261 — Waters of Distant Lands](encounter-drafts/20261.md) is creatively approved for artwork handoff, with Reedbound Flask (10570) and existing Haggling (10002). Trade creative coverage is 3/6, integrated coverage remains 2/6. Batch B awaits Management confirmation. No change to catalog quotas.
+
 ### 2026-12-03 — Skill production rule (approved)
 
 One unrestricted general skill per solution category, at most one skill for each race and each role in that category. These are limits, not requirements to fill all race/role slots. Learn and Trade follow the same principle; Haggling (10002) remains the sole general Trade skill. Reuse broad existing skills before proposing additions; ordinary actions do not need separate abilities. Items can be situation-specific. Skills are normally secondary category solutions with primary ID 0; a named primary skill is an exceptional, individually approved narrative decision (for example a genuinely specific linguistic ability), not a standard assignment. Do not add a role/race restriction to a general skill or create new skills to fill artwork or encounter quotas.
