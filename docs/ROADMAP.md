@@ -1,5 +1,7 @@
 # Morkahja — evidence-based roadmap
 
+**Round 2 gate update (2026-12-03, 13:22 CET):** Batch A creative tasks complete; Batch B open (2/10 approved). Batch C held. See [production rounds](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production--2026-12-03).
+
 ## Round 2 content production — 2026-12-03
 
 - [x] Record approved Aid Batch A encounter [20226 — The First Shoots](encounter-drafts/20226.md) and item 10380; all three Aid Batch A encounter specifications recorded.
