@@ -8,6 +8,7 @@
 - [ ] Complete remaining Round 1 integration (20210, missing icon 10376).
 - [x] Record Learn preservation reviews (20011/20074); retain newer Magic Source vortex pending narrative reconciliation.
 - [x] Approve [20256 The Grain of Stone](encounter-drafts/20256.md) specification; artwork and integration pending.
+- [x] Approve [20257 A Memory in Water](encounter-drafts/20257.md) specification; Round 2 Learn writing complete, artwork and integration pending. Round 3 not opened.
 - [x] Record creative approval of [20001 Lovely Meadows](encounter-drafts/20001.md) conversion specification; game revision held.
 - [ ] Resolve Trick conversion and legacy classification decisions.
 - [x] Approve [20261 Waters of Distant Lands](encounter-drafts/20261.md) specification; Trade Batch A creative work complete; artwork and integration pending.

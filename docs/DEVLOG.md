@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — A Memory in Water
+
+My second Round 2 Learn encounter explores how the same moment can be remembered differently. ChatGPT (GPT-6.2) reviewed both repositories, checked unused IDs 20257 and 10505 and existing Learn skill 10001 at 277109b2, and recorded the approved [specification](encounter-drafts/20257.md). Both Round 2 Learn writing assignments are recorded. The Learn-specific Batch B direction does not open other batches or Round 3. Documentation only; artwork, integration, static-data/runtime tests and deployment remain pending.
+
 ## 2026-12-03 — Lovely Meadows replacement painting (20001)
 
 The replacement painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) reviewed both repositories, the approved specification, existing encounter data and three game paintings, then generated the replacement using ChatGPT image generation (image model version not recorded). Pillow reopened the local `lovely_meadows.webp` as opaque RGB WebP, 1024 × 1024, 250,286 bytes (244.42 KiB); RIFF/WEBP signature verified. SHA-256 `3a89f6988e1b6702b085f2da1ca178116346c061ddb3b3a32e57aabc54c007ad`; Git blob SHA-1 `529312c1e1821cd0f50e20c889051a385425f56f`. The landscape retains distant rocky formations; the exact bronze door profile, hinges and mouse position are artistic interpretations. The replacement remains local until Management confirms the classification path and authorizes integration. No game record, live artwork, map or deployment changes; runtime tests not run.
