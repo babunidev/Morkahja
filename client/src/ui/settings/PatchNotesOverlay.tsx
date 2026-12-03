@@ -29,6 +29,19 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-93',
+    version: '0.9.0-beta.93',
+    period: '3 Dec 2026',
+    groups: [
+      {
+        title: 'Smoother play',
+        notes: [
+          'After a level up or Atranor, the next encounter fades in smoothly again instead of popping in. Every encounter picture now waits until it has loaded before it fades in.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'beta-92',
     version: '0.9.0-beta.92',
     period: '3 Dec 2026',

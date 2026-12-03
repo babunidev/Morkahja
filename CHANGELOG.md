@@ -2,6 +2,15 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Smooth encounter fade-in after a level up or Atranor (0.9.0-beta.93)
+
+- **Babuni's report:** after a level up, the next encounter didn't fade in as usual.
+- **Cause:** during a normal encounter the server has already prepared the next one, so the client preloads its picture. During a system event (level up, Atranor) the next encounter is drawn only when Continue is pressed, so its picture can't be preloaded. The 1-second cross-fade then started while the picture was still loading: the old picture faded out over an empty frame and the new one popped in.
+- **Fix (`client/src/ui/game/blocks/EncounterImageBlock.tsx`):** the cross-fade starts only once the new picture is loaded and decoded (`HTMLImageElement.decode()`), or after at most 2.5 s, so a slow connection never holds the game. Applies to every new encounter picture; no server change.
+- **Version:** 0.9.0-beta.93 with a patch note.
+- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). The fade itself was not checked in a browser. Claude Code (Claude Opus 5.5).
+
+
 ## 2026-12-03 — Five more Round 1 encounters
 
 - **Babuni's direction:** a developer brief (prepared with ChatGPT) to integrate the remaining six approved Round 1 encounters.

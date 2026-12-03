@@ -46,6 +46,21 @@ import { fadeTransition } from '../../transitions/fade.js';
 import { TITLE_INTRO_FADE_IN_MS, TITLE_INTRO_FADE_OUT_MS, TITLE_INTRO_HOLD_MS } from './titleIntro.js';
 
 const ENCOUNTER_IMAGE_RELEASE_BUFFER_MS = 100;
+/** Longest wait for a new encounter picture before the cross-fade starts anyway. */
+const ENCOUNTER_IMAGE_DECODE_WAIT_MS = 2500;
+
+/** Resolves once the picture is loaded and decoded, or failed (the missing-image card takes over). */
+function waitForImageDecoded(src: string): Promise<void> {
+  const image = new Image();
+  image.src = src;
+  if (typeof image.decode === 'function') {
+    return image.decode().catch(() => undefined);
+  }
+  return new Promise((resolve) => {
+    image.onload = () => resolve();
+    image.onerror = () => resolve();
+  });
+}
 const SYSTEM_EVENT_CHOICE_RETRY_MS = 400;
 const SYSTEM_EVENT_CHOICE_MAX_RETRIES = 12;
 
@@ -473,32 +488,49 @@ export function EncounterImageBlock({
       return undefined;
     }
 
+    // The cross-fade starts only once the new picture is decoded. After a
+    // level up or Atranor the next encounter is drawn on Continue, so its
+    // picture could not be preloaded; fading before it arrives made it pop in
+    // (Babuni, 2026-12-03). A slow picture still fades after at most
+    // ENCOUNTER_IMAGE_DECODE_WAIT_MS.
     let cancelled = false;
-    const startTimer = window.setTimeout(() => {
-      if (!cancelled) {
-        setTransitionImageSrc(imageSrc);
-        setCurrentImageFading(true);
+    const timers: number[] = [];
+    const startFade = () => {
+      if (cancelled) {
+        return;
       }
-    }, 0);
-    const finishTimer = window.setTimeout(() => {
-      if (!cancelled) {
-        setCurrentImageSrc(imageSrc);
-        setCurrentImageFading(false);
-        setUnderlayHoldSrc(imageSrc);
-        setTransitionImageSrc(null);
+      setTransitionImageSrc(imageSrc);
+      setCurrentImageFading(true);
+      timers.push(window.setTimeout(() => {
+        if (!cancelled) {
+          setCurrentImageSrc(imageSrc);
+          setCurrentImageFading(false);
+          setUnderlayHoldSrc(imageSrc);
+          setTransitionImageSrc(null);
+        }
+      }, ENCOUNTER_FADE_DURATION_MS));
+      timers.push(window.setTimeout(() => {
+        if (!cancelled) {
+          setUnderlayHoldSrc(null);
+        }
+      }, ENCOUNTER_FADE_DURATION_MS + ENCOUNTER_IMAGE_RELEASE_BUFFER_MS));
+    };
+
+    let started = false;
+    const startOnce = () => {
+      if (!started) {
+        started = true;
+        startFade();
       }
-    }, ENCOUNTER_FADE_DURATION_MS);
-    const releaseTimer = window.setTimeout(() => {
-      if (!cancelled) {
-        setUnderlayHoldSrc(null);
-      }
-    }, ENCOUNTER_FADE_DURATION_MS + ENCOUNTER_IMAGE_RELEASE_BUFFER_MS);
+    };
+    timers.push(window.setTimeout(startOnce, ENCOUNTER_IMAGE_DECODE_WAIT_MS));
+    void waitForImageDecoded(imageSrc).then(startOnce);
 
     return () => {
       cancelled = true;
-      window.clearTimeout(startTimer);
-      window.clearTimeout(finishTimer);
-      window.clearTimeout(releaseTimer);
+      for (const timer of timers) {
+        window.clearTimeout(timer);
+      }
     };
   }, [currentImageSrc, imageSrc]);
 
