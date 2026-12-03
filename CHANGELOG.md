@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Threads of the Wind corrected artwork approval (documentation only)
+
+- Recorded creative approval and verified local WebP metadata for 20262 after correcting the duplicated fingertip, in the encounter specification, production ledger and development log. Binary upload pending; no game data, asset or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
+
 ## 2026-12-03 — Against the Wind artwork approval (documentation only)
 
 - Recorded creative approval and verified local WebP metadata for 20220 in the encounter specification, production ledger and development log. Binary upload pending; no game data, asset or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
