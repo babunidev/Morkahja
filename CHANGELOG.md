@@ -93,6 +93,11 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Social encounter 20244 specification (documentation only)
+
+- Added approved Beyond the Familiar specification and production ledger entry, reusing existing Inspiration item 10443 and skill 10146. No new solution, game data, artwork changes or activation. ChatGPT (GPT-6.2).
+
+
 ## 2026-12-03 — Social encounter 20235 specification (documentation only)
 
 - Added approved A Promise in Passing specification and production ledger entry, reusing existing Speechcraft item 10440 and skill 10129. No new solution, game data, artwork changes or activation. ChatGPT (GPT-6.2).
