@@ -5,6 +5,8 @@
 
 ## Scope and design direction
 
+**Round 1 Trade progress (2026-12-03):** Hidden Market (20012) preservation review approved; [20260 — The Ember Caravan](encounter-drafts/20260.md) creatively approved for artwork handoff. Both Round 1 Trade writing tasks complete; catalog coverage remains 1/2 for the round until integration. See the [production ledger](CONTENT_PRODUCTION_LEDGER.md).
+
 **Round 1 Combat progress (2026-12-03):** [20194 — The Upward Stream](encounter-drafts/20194.md) is creatively approved and recorded for artwork handoff; one of two new Purge specifications is recorded. No catalog activation or quota change. The production ledger tracks 20195 as outstanding.
 
 **Round 1 Aid progress (2026-12-03):** [20210 — The Fractured Hand](encounter-drafts/20210.md) is creatively approved and recorded for artwork handoff; one of four new Aid specifications is recorded. No catalog activation or quota change. The [production ledger](CONTENT_PRODUCTION_LEDGER.md) tracks remaining tasks.
@@ -198,7 +200,7 @@ Review all 49 records, including narrative intent, primary item and secondary sk
 
 ### Trade
 
-- [ ] 20012 — Hidden Market (Trade; difficulty 1; approved base-game scope; approved map correction committed)
+- [x] 20012 — Hidden Market (Trade; difficulty 1; approved base-game scope; approved map correction committed; preservation review approved 2026-12-03)
 
 
 
