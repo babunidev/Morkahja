@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — A Bowl of Earth painting (20227)
+
+The encounter painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) reviewed both repositories, the approved specification, Grimnir anatomy and culinary care, Bucolic Dale and three game paintings (Nereval’s Sanctuary, Ailing Verdani, Enchanted Glades). ChatGPT image generation (image model version not recorded) produced the painting. Mineral coloration, hairstyles and clothing are artistic interpretations. Pillow resized with Lanczos, converted to RGB, exported at quality 81 and reopened the local `a_bowl_of_earth.webp`: opaque RGB WebP, 1024 × 1024, 252,746 bytes (246.82 KiB), RIFF/WEBP signature and file existence verified again at approval. SHA-256 `4e0493fcb0f37928fbc0b2d884d0dc9f6e88b5117dfee8da14a4f312b37fa709`; expected Git blob SHA-1 `18bab058783abf13e1a93775713a94362663453d`. Intended destination: `client/public/game/encounterimages/a_bowl_of_earth.webp`. Binary upload remains pending; the remote path was absent at approval and the connector has no direct local-file transfer. No narrative, gameplay, map, activation or deployment change; runtime tests not run. The separate 10382 bowl-versus-pouch reconciliation remains open. See [20227](encounter-drafts/20227.md).
+
 ## 2026-12-03 — Lovely Meadows and Enchanted Glades cleared for integration
 
 The two approved Open Lock scenes can now move to developer integration. ChatGPT (GPT-6.2) checked the existing records, solution types and map positions against both repositories and confirmed the production allocation, keeping the two unresolved legacy Find candidates provisional. The new Open Lock reservation 20266 can proceed to creative drafting. No runtime tests, game data changes or deployment performed.
