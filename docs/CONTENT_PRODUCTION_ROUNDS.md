@@ -2,6 +2,8 @@
 
 ## Active Round 2 production — 2026-12-03
 
+**Current management gate — 2026-12-03:** Batches A and B creative production are complete (20/20 recorded). Batch C is OPEN for Combat 20198, Aid 20214/20221/20228, Social 20236/20245/20252. Learn and Trade have completed Round 2. Trick 20266 remains conditional pending classification reconciliation; no new Trick draft until confirmed. Artwork: 19/20 encounter paintings approved, 20227 pending; nine new solution icons approved, 10382 bowl/pouch discrepancy unresolved. Source catalog has 60 geographic records, with all Round 1 integrated; 18 new Round 2 specifications approved, planned coverage 78. Older gates and source snapshots below are historical. No game-data change.
+
 **Management gate — 2026-12-03, 13:22 CET:** Batch A creative production is complete (10/10 approved specifications recorded). Batch B is OPEN for all families. Begin 20197, 20213/20220/20227, 20235/20244/20251 and 20262 in the listed order within each family. 20002 and 20257 are already approved; do not repeat them. Batch C remains closed. Trick classification reconciliation still applies to integration and 20266; 20226 Nurture skill suitability and exact map point remain integration checks. Artwork and technical integration are separate and do not block Batch B drafting.
 
 This section supersedes the historical Round 2/3 allocation below. Management has been authorized to publish the next production plan; individual encounter concepts, conversions and legacy reclassifications still require creative approval.
