@@ -80,6 +80,8 @@
 
 ## Base game content completion — planned 2026-11-25
 
+- [x] Record creative approval and artwork handoff for Round 2 Batch B Social encounter [20235 — A Promise in Passing](encounter-drafts/20235.md) (documentation only, 2026-12-03); encounter painting, map integration and activation pending.
+
 - [x] Record creative approval and artwork handoff for Round 2 Batch A Social encounter [20250 — Rhythm in Stone](encounter-drafts/20250.md) (documentation only, 2026-12-03); all three Batch A Social specifications recorded. Encounter paintings, asset uploads, map/data integration and verification pending; Batch B requires Management confirmation.
 
 - [x] Record creative approval and artwork handoff for Round 2 Batch A Social encounter [20243 — The Empty Place](encounter-drafts/20243.md) (documentation only, 2026-12-03); encounter painting, map integration and activation pending; existing solution artwork reused.
