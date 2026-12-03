@@ -1,5 +1,13 @@
 # Morkahja — evidence-based roadmap
 
+## Round 2 content production — 2026-12-03
+
+- [x] Publish [active batch assignments](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production--2026-12-03) and synchronize the [ledger](CONTENT_PRODUCTION_LEDGER.md#active-round-2-queue--2026-12-03).
+- [ ] Complete remaining Round 1 integration (20210, missing icon 10376).
+- [ ] Record Learn preservation reviews; resolve Trick conversion and legacy classification decisions.
+- [ ] Complete Batch A, then B and C after Management confirmation; track artwork and integration independently.
+- [ ] Reconcile final Combat/Trick allocations and verify Round 2 coverage (conditional target 86).
+
 **Author:** Babuni.dev
 
 ## Envoy achievement for Social — 2026-12-03
