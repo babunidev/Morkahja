@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Waters of Distant Lands: approved artwork handoff
+
+The next Trade encounter in my Round 2 allocation explores Verdani stewardship and preserved waters rather than another caravan or marketplace. ChatGPT (GPT-6.2) reviewed both repositories, checked the full 215-encounter and 256-solution catalogs, confirmed IDs 20261 and 10570 were unused and Haggling 10002 remains the general Trade skill, and recorded the approved [specification](encounter-drafts/20261.md). The narrative and Reedbound Flask are ready for artwork. Trade Batch A creative work is complete; Batch B requires Management confirmation. Documentation only; artwork, map integration, activation, static-data/runtime tests and deployment remain pending.
+
 ## 2026-12-03 — Lovely Meadows creative review
 
 For my first Round 2 Trick review, the existing meadow receives a concrete lock rather than another vague treasure rumor. ChatGPT (GPT-6.2) reviewed both repositories, checked the current 20001 record and existing solutions 10136, 10004 and 10007 at 0a34205f, and documented the approved [specification](encounter-drafts/20001.md). Management confirmation remains pending before any game-record revision; no artwork, static-data/runtime tests or deployment.
