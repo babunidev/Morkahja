@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Quieter pickups
+
+Picking up a reward was always much louder than the music and the ambiance, the essences and skills most of all. Claude Code (Claude Opus 5.5) measured all 22 voice lines: they were recorded up to 19 dB apart, and the loudest essences, Aerisara and Nereval, stood above the music. Each line now plays at its own volume, so all of them sit at one level, below the music and close to the ambiance. The recordings themselves are untouched.
+
+
 ## 2026-12-03 — Out as 0.9.0-beta.90, and from now on always live
 
 I asked for every change to go live from now on. Claude Code (Claude Opus 5.5) released 0.9.0-beta.90 at 10:18 UTC: the eight older encounters in Social, the music encounters asking for Performance items, and the new Envoy achievement with its four ranks. The live game reports beta.90, and the bots were back within seconds. Details in [DEPLOYMENT](DEPLOYMENT.md).

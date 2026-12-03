@@ -29,6 +29,19 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-91',
+    version: '0.9.0-beta.91',
+    period: '3 Dec 2026',
+    groups: [
+      {
+        title: 'Sound',
+        notes: [
+          'Picking up items, skills and essences is no longer louder than the music. All pickup voices now play at one even volume, below the music.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'beta-90',
     version: '0.9.0-beta.90',
     period: '3 Dec 2026',

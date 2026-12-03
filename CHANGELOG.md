@@ -2,6 +2,15 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Pickup and essence lines levelled
+
+- **Babuni's report:** the sound effects, above all when picking up rewards (essences and skills most of all), are far louder than the ambiance and music.
+- **Measured (EBU R128 integrated loudness, ffmpeg `ebur128`):** the 22 pickup and loss lines range from −26.4 to −7.7 LUFS. The loudest are the essences Aerisara (−7.7), Nereval (−8.2), Stonara (−10.4) and Solriel (−10.8), and skill lines 4 (−9.5) and 2 (−10.6). At the default sliders the music plays at about −32 LUFS and the ambiance at about −38; the loud lines landed at about −30, above both.
+- **Fix (`client/src/ui/sfx.ts`):** each line has its measured loudness in `VOICE_LOUDNESS_LUFS`. `voiceGain` plays it at a gain that brings it to −18 LUFS, which is about −40 at the default slider, near the ambiance and below the music. Quiet lines are raised by at most +6 dB. The loudest essence drops by 10 dB, typical essences by 4–8 dB and the two loud skill lines by 7–9 dB; addItem2, addItem3 and Ordius go up by 6 dB. Loss lines get the same treatment. The sound files are unchanged, and the sound-effect slider works as before.
+- **Tests:** `client/src/ui/sfx.test.ts` checks that every pickup and loss line has a measurement and ends at or below the target.
+- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Not listened to in the browser. Claude Code (Claude Opus 5.5).
+
+
 ## 2026-12-03 — The three music encounters take Performance solutions
 
 - **Babuni's direction:** "Just do what makes sense" for the solutions of the three encounters that moved to Social / Performance.

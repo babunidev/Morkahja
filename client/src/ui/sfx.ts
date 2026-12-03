@@ -61,6 +61,54 @@ export const ESSENCE_DEITY_SOUNDS: Readonly<Record<number, string>> = {
 
 const ESSENCE_INVENTORY_TYPE = 3;
 
+/**
+ * Measured loudness (EBU R128 integrated, LUFS) of each pickup and loss line
+ * (2026-12-03). The recordings range from -26 to -8 LUFS, so the loud ones
+ * (several essences, two skill lines) stood far above the music and ambiance.
+ * Each line is played at a gain that brings it to VOICE_TARGET_LUFS; quiet
+ * lines are raised by at most VOICE_MAX_BOOST. The files themselves are unchanged.
+ */
+export const VOICE_LOUDNESS_LUFS: Readonly<Record<string, number>> = {
+  'addItem1.mp3': -18.0,
+  'addItem2.mp3': -25.1,
+  'addItem3.mp3': -26.4,
+  'addSkill1.mp3': -18.4,
+  'addSkill2.mp3': -10.6,
+  'addSkill4.mp3': -9.5,
+  'essenceAeriel.mp3': -12.8,
+  'essenceAerisara.mp3': -7.7,
+  'essenceAetheria.mp3': -13.8,
+  'essenceFerrumis.mp3': -22.1,
+  'essenceFyraan.mp3': -13.8,
+  'essenceKhaotys.mp3': -11.8,
+  'essenceNereval.mp3': -8.2,
+  'essenceOrdius.mp3': -24.2,
+  'essenceSolriel.mp3': -10.8,
+  'essenceStonara.mp3': -10.4,
+  'essenceSylvanus.mp3': -12.9,
+  'essenceUmbrael.mp3': -19.1,
+  'looseEssence1.mp3': -13.0,
+  'looseEssence2.mp3': -11.6,
+  'looseEssence3.mp3': -14.0,
+  'looseEssence4.mp3': -14.1,
+};
+
+/** Where every pickup and loss line sits, before the sound-effect slider. */
+export const VOICE_TARGET_LUFS = -18;
+
+/** A quiet line is raised by at most this factor (+6 dB). */
+export const VOICE_MAX_BOOST = 2;
+
+/** Gain that levels a pickup or loss line; 1 for any other sound. */
+export function voiceGain(src: string): number {
+  const file = src.slice(src.lastIndexOf('/') + 1);
+  const loudness = VOICE_LOUDNESS_LUFS[file];
+  if (loudness === undefined) {
+    return 1;
+  }
+  return Math.min(VOICE_MAX_BOOST, 10 ** ((VOICE_TARGET_LUFS - loudness) / 20));
+}
+
 const activeSounds = new Map<string, HTMLAudioElement>();
 
 function clearActiveSound(src: string, audio: HTMLAudioElement): void {
@@ -138,7 +186,8 @@ export function rewardVoice(
 }
 
 export function playRewardPickupSound(inventoryType: number, solutionId: number): void {
-  playSfx(rewardVoice(inventoryType, solutionId), { overlap: true, scale: REWARD_PLAYBACK_SCALE });
+  const src = rewardVoice(inventoryType, solutionId);
+  playSfx(src, { overlap: true, scale: REWARD_PLAYBACK_SCALE * voiceGain(src) });
 }
 
 const ESSENCE_SOLUTION_TYPE = 15;
@@ -164,6 +213,6 @@ export function playLossSound(inventoryType: number, solutionType: number): bool
   if (!src) {
     return false;
   }
-  playSfx(src, { overlap: true });
+  playSfx(src, { overlap: true, scale: REWARD_PLAYBACK_SCALE * voiceGain(src) });
   return true;
 }

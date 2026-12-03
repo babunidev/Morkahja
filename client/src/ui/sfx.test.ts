@@ -12,6 +12,14 @@ import {
   ESSENCE_DEITY_SOUNDS,
   FOOTER_MENU_PLAYBACK_SCALE,
   REWARD_PLAYBACK_SCALE,
+  VOICE_LOUDNESS_LUFS,
+  VOICE_MAX_BOOST,
+  VOICE_TARGET_LUFS,
+  voiceGain,
+  ADD_ITEM_SOUNDS as ADD_ITEM_SOUNDS_FOR_GAIN,
+  ADD_SKILL_SOUNDS as ADD_SKILL_SOUNDS_FOR_GAIN,
+  ESSENCE_DEITY_SOUNDS as ESSENCE_DEITY_SOUNDS_FOR_GAIN,
+  LOSE_ESSENCE_SOUNDS as LOSE_ESSENCE_SOUNDS_FOR_GAIN,
   SOLUTION_PLAYBACK_SCALE,
   SOLUTION_SOUNDS,
   pickSolutionSound,
@@ -116,3 +124,14 @@ for (const url of [
   assert.ok(bytes.length > 1000, `${fileName(url)} is missing or empty`);
   assert.equal(bytes.subarray(0, 3).toString('latin1'), 'ID3', `${fileName(url)} is not an mp3`);
 }
+
+// Every pickup and loss line is levelled (2026-12-03): measured, and brought to the target.
+for (const src of [...ADD_ITEM_SOUNDS_FOR_GAIN, ...ADD_SKILL_SOUNDS_FOR_GAIN, ...Object.values(ESSENCE_DEITY_SOUNDS_FOR_GAIN), ...LOSE_ESSENCE_SOUNDS_FOR_GAIN]) {
+  const file = src.slice(src.lastIndexOf('/') + 1);
+  assert.ok(file in VOICE_LOUDNESS_LUFS, `${file} has a measured loudness`);
+  const levelled = VOICE_LOUDNESS_LUFS[file]! + 20 * Math.log10(voiceGain(src));
+  assert.ok(levelled <= VOICE_TARGET_LUFS + 0.01, `${file} is not above the target`);
+  assert.ok(voiceGain(src) <= VOICE_MAX_BOOST);
+}
+assert.ok(voiceGain('/UI/SFX/essenceAerisara.mp3') < 0.35, 'the loudest essence drops by about 10 dB');
+assert.equal(voiceGain('/UI/SFX/sfx_button_press.mp3'), 1, 'other sounds are unchanged');
