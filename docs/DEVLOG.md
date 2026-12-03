@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Against the Wind painting (20220)
+
+The encounter painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) reviewed both repositories, the approved specification, Grimnir anatomy and Ethera's Vale lore, and three game paintings (Weakened Grimnir, Thirsty Grimnir, The Meadow Orchestra). ChatGPT image generation (image model version not recorded) produced the painting. Clothing ornamentation and the exact drying-frame construction are artistic interpretations. Pillow resized with Lanczos, converted to RGB, exported at quality 80 and reopened the local `against_the_wind.webp`: opaque RGB WebP, 1024 × 1024, 250,376 bytes (244.51 KiB), RIFF/WEBP signature and file existence verified. SHA-256 `96a4fc50f9fb119583ec8d1adae44d1eb62bd47e52956f4d01de28fad9b1b2d7`; expected Git blob SHA-1 `5716381e54a05fb238ba5ae4ef363df5f5d7e7ab`. Intended destination: `client/public/game/encounterimages/against_the_wind.webp`. Binary upload remains pending; the remote path was absent at approval and the connector cannot directly transfer the local file. No narrative, gameplay, map, activation or deployment change; runtime tests not run.
+
 ## 2026-12-03 — Meadowspun Thread icon approval (10571)
 
 The Meadowspun Thread received my creative approval. ChatGPT (GPT-6.2) reviewed both repositories and related paintings; ChatGPT image generation (image model version not recorded) produced the icon. Pillow reverified the local 512 × 512 RGBA WebP, 76,320 bytes, zero nontransparent pixels outside circle. SHA-256 `53f4641f26a439034442801b67d2c73ae3c8a4a595ea506e9161bb6d775ba19c`; expected Git blob SHA-1 `5e7e30c5698c9ddd308e3f54f16fc66ef6eeda3c`. See [20262](encounter-drafts/20262.md). Binary upload pending; no gameplay, runtime test or deployment change.
