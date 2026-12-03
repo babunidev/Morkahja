@@ -2,6 +2,11 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Social encounter 20249 specification (documentation only)
+
+- Added approved The Meadow Orchestra specification, reserved item and skill, and artwork handoff in the production ledger. All six new Round 1 Social specifications are recorded. Performance engine support remains pending; no encounter activation, game data or artwork changes. ChatGPT (GPT-6.2).
+
+
 ## 2026-12-03 — Tempestwailer Wildheart painting approval (documentation only)
 
 - Recorded creative approval of the replacement painting for encounter 20023 and verified local 1024 × 1024 RGB WebP (246,060 bytes; hashes recorded in the ledger). ChatGPT (GPT-6.2) and ChatGPT image generation (exact image model version not recorded). Binary replacement pending; no narrative, gameplay, game data or release changes.
