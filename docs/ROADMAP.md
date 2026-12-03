@@ -69,6 +69,8 @@
 
 ## Base game content completion — planned 2026-11-25
 
+- [x] Record creative approval and artwork handoff for Round 2 Batch A Social encounter [20243 — The Empty Place](encounter-drafts/20243.md) (documentation only, 2026-12-03); encounter painting, map integration and activation pending; existing solution artwork reused.
+
 - [x] Record creative approval and artwork handoff for Round 2 Batch A Social encounter [20234 — A Bend in the Road](encounter-drafts/20234.md) (documentation only, 2026-12-03); artwork, activation and remaining metadata pending.
 
 - [x] Record creative approval and artwork handoff for Round 1 Aid encounter [20225 — Bread Beneath the Open Sky](encounter-drafts/20225.md) (documentation only, 2026-12-03); all four new Round 1 Aid writing assignments complete. Legacy review decisions, artwork, map integration, taxonomy migration and activation remain pending.
