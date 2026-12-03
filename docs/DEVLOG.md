@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Lovely Meadows replacement painting (20001)
+
+The replacement painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) reviewed both repositories, the approved specification, existing encounter data and three game paintings, then generated the replacement using ChatGPT image generation (image model version not recorded). Pillow reopened the local `lovely_meadows.webp` as opaque RGB WebP, 1024 × 1024, 250,286 bytes (244.42 KiB); RIFF/WEBP signature verified. SHA-256 `3a89f6988e1b6702b085f2da1ca178116346c061ddb3b3a32e57aabc54c007ad`; Git blob SHA-1 `529312c1e1821cd0f50e20c889051a385425f56f`. The landscape retains distant rocky formations; the exact bronze door profile, hinges and mouse position are artistic interpretations. The replacement remains local until Management confirms the classification path and authorizes integration. No game record, live artwork, map or deployment changes; runtime tests not run.
+
+
 ## 2026-12-03 — The Fading Current: Round 2 Aid handoff
 
 The first Heal encounter in my Round 2 Batch A allocation is The Fading Current (20212), a Verdani healer with a disrupted water-pattern injury. ChatGPT (GPT-6.2) reviewed both repositories, checked the unused encounter ID and existing solution types against main 8c79b1bb, and recorded the [approved specification](encounter-drafts/20212.md). Healing Elixir and existing Heal skills are reused under the skill policy. Documentation only; artwork, map integration, activation, static-data/runtime verification and deployment remain pending.
