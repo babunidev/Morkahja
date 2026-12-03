@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Round 1 Trade creative approval
+
+For my Round 1 Trade production, Hidden Market (20012) keeps its existing narrative, solutions and approved western Vale location. The approved [The Ember Caravan specification](encounter-drafts/20260.md) records its narrative, Skyforged Ingot and Appraisal, solution assignments and artwork direction. My approval is for the specification and artwork handoff, not activation. ChatGPT (GPT-6.2) prepared and recorded the draft; the newer dynamic rarity design supersedes its earlier fixed ordinary proposal. No game data or mechanics changed.
+
 ## 2026-12-03 — Social encounter 20249 creative approval
 
 For Round 1 of my Social content production, the approved [The Meadow Orchestra specification](encounter-drafts/20249.md) records the narrative, characters, environment, new Performance item and skill, creative slot assignments and artwork direction. My approval is for the specification and image handoff, not activation. ChatGPT (GPT-6.2) prepared and recorded the draft after reviewing both repositories. The numeric Performance types, remaining data fields and proposed skill reward category remain integration matters. No gameplay or taxonomy changes.
