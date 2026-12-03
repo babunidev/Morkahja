@@ -13,7 +13,9 @@
 
 - [x] Integrate 20232, 20233, 20240, 20241 and 20242 with items 10440–10444, and 20218 with item 10377 (skill 10378 later retired), and 20249 with 10445 and 10446 (now Performance) on the new Performance types 41/42 (decision 2026-12-03), all with artwork and map places; `release:check` passed locally.
 - [ ] Release (needs Babuni's approval).
-- [ ] Migrate the six Social encounters from their temporary Trick/Help classes to Social, and 20218 from Help/Protect to Aid, once the engine supports it.
+- [x] Social is encounter family 6; the six new Social encounters use it (2026-12-03).
+- [ ] Decide whether the older Speech (5, now Trick) and Inspiration (12, now Help or Learn) encounters move to Social, and whether Social gets its own achievement chain (needs a glyph and four rank titles).
+- [ ] Move 20218 from Help/Protect to Aid once the Aid taxonomy is settled.
 - [ ] Integrate the rest of Round 1 when ready: 20210 (icon 10376 missing from the downloads), 20194, 20195, 20211, 20260 (paintings).
 
 ## Rokur visual continuity — approved 2026-12-01

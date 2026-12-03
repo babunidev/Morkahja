@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Social is encounter family 6
+
+Social is a real encounter family, number 6, next to Combat (1), Trick (2), Aid (3), Learn (4) and Trade (5). Its subtypes are Speechcraft, Inspiration and Performance. The six new Round 1 Social encounters use it. Whether the older Speech and Inspiration encounters move too, and what the Social achievement looks like, are not decided yet. Implemented by Claude Code (Claude Opus 5.5).
+
 ## 2026-12-03 — Performance has its own solution types
 
 Performance, the music side of Social, gets its own solution types: **41 Performance Skill** and **42 Performance Item**. The Meadow Orchestra (20249) uses them first, and later Performance encounters will too. Only music and performance items and skills fit these slots, not Inspiration ones. The encounter family itself stays Help (3) until the game has a Social family. Implemented by Claude Code (Claude Opus 5.5).

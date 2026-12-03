@@ -4505,7 +4505,7 @@
     "mEncounterSolutiuonTypeD": 0,
     "mEncounterText": "Two worn roads meet beneath the spreading branches of an old tree. Its broad roots rise from the grass, forming natural seats around the trunk.\n\nA Grimnir craftsman sits among several neatly arranged bundles, while a Rokur traveler stands nearby, pointing toward the empty space beside him.\n\n“I'm expecting company,” the craftsman explains.\n\n“So am I,” replies the Rokur.\n\nA brief silence follows.\n\nThe craftsman draws another bundle closer. A faint glow travels beneath the Rokur's ember-veined skin as she folds her arms.\n\nBeyond them, the meadows stretch beneath a passing cloud. Somewhere among the branches, a bird begins to sing.\n\n“Perhaps,” the Rokur murmurs, glancing along the road, “someone else can make sense of this.”\n\nBetween the two travelers lies an unoccupied stretch of grass.",
     "mEncounterTitle": "Where Two Roads Meet",
-    "mEncounterType": 2,
+    "mEncounterType": 6,
     "mEncounterElement": "Core",
     "mEncounterSubtype": "Speech"
   },
@@ -4527,7 +4527,7 @@
     "mEncounterSolutiuonTypeD": 0,
     "mEncounterText": "Beside a clear stream in the Enchanted Glades, two travelers sit upon a broad, moss-covered stone.\n\nThe Aevis speaks a name in a succession of delicate, overlapping tones. His silver hair drifts gently around his shoulders.\n\nHis Verdani companion attempts to repeat it, only to stumble over the final sound.\n\n“That was almost beautiful,” the Aevis remarks.\n\n“Almost?”\n\nA quiet laugh passes between them.\n\nThe Verdani tries once more. A faint ripple moves beneath her translucent skin as the unfamiliar sounds escape her lips.\n\n“Perhaps a shorter name would be kinder to those of us who cannot speak like the wind.”\n\nThe Aevis tilts his head, considering her words.\n\n“Perhaps. But which part of myself should I leave out?”\n\nFor a moment, neither speaks. Between them, the stream murmurs over its bed of little stones.",
     "mEncounterTitle": "A Name Upon the Wind",
-    "mEncounterType": 2,
+    "mEncounterType": 6,
     "mEncounterElement": "Air",
     "mEncounterSubtype": "Speech"
   },
@@ -4549,7 +4549,7 @@
     "mEncounterSolutiuonTypeD": 0,
     "mEncounterText": "A small fragment of stone falls into the grass.\n\nOn a sunlit slope overlooking the Bucolic Dale, a young Grimnir sits beside a collection of little stone birds. Some lack wings, others have crooked beaks, and one lies broken in two.\n\nShe turns a half-finished carving between her fingers, brushing the dust from its surface.\n\nA living bird settles upon a nearby branch. Its feathers stir in the warm breeze.\n\n“Such a simple little thing,” she murmurs, watching it.\n\nHer gemstone eyes return to the carving.\n\n“And yet the stone never looks quite alive.”\n\nShe places it beside the others and begins gathering her tools into a worn leather pouch.\n\nAbove her, the bird spreads its wings and disappears across the meadow.\n\nOne small chisel remains beside the unfinished bird, catching the last warmth of the afternoon sun.",
     "mEncounterTitle": "The Unfinished Carving",
-    "mEncounterType": 3,
+    "mEncounterType": 6,
     "mEncounterElement": "Earth",
     "mEncounterSubtype": "Inspiration"
   },
@@ -4571,7 +4571,7 @@
     "mEncounterSolutiuonTypeD": 0,
     "mEncounterText": "The scent of burning wood drifts across the Arcadian Hills.\n\nAround a modest campfire sits a small gathering of travelers. An elderly Rokur storyteller leans forward, his amber eyes glowing beneath heavy brows.\n\n“And so, having wandered beyond the mountains, she finally found her way home.”\n\nA young listener raises a hand.\n\n“But what if she doesn't want to go home yet?”\n\nThe storyteller opens his mouth, then closes it again. A warm chuckle escapes him.\n\n“Well, there's a thought.”\n\nHe strokes his ember-colored beard, gazing into the fire.\n\n“After all these years, perhaps I've been ending her journey a little too soon.”\n\nThe younger travelers exchange delighted glances. One moves aside, making room in the circle.\n\nThe old storyteller looks up from the flames.\n\n“Now, where else might her road lead?”",
     "mEncounterTitle": "A Tale Without an Ending",
-    "mEncounterType": 3,
+    "mEncounterType": 6,
     "mEncounterElement": "Fire",
     "mEncounterSubtype": "Inspiration"
   },
@@ -4593,7 +4593,7 @@
     "mEncounterSolutiuonTypeD": 0,
     "mEncounterText": "Morning dew glistens across the Mesmerizing Hillsides, where a narrow road winds between flower-covered slopes.\n\nA young Verdani stands beside the road, adjusting the straps of a traveling satchel. A small bundle of letters rests within its open flap.\n\nShe takes a few steps, stops, and looks back toward the hills.\n\n“Everyone said the first journey would be wonderful.”\n\nA gentle smile crosses her face as she looks down at her belongings.\n\n“They even packed more letters than clothes.”\n\nShe carefully closes the satchel. Beneath her turquoise skin, delicate currents shimmer in the morning light.\n\n“It's strange. I've walked much farther than this before. Just never on my own.”\n\nThe breeze carries the fragrance of wildflowers across the hillside.\n\nAhead, the little road disappears over a sunlit ridge. Her hand rests upon the strap of her satchel.",
     "mEncounterTitle": "The First Journey",
-    "mEncounterType": 3,
+    "mEncounterType": 6,
     "mEncounterElement": "Water",
     "mEncounterSubtype": "Inspiration"
   },
@@ -4615,7 +4615,7 @@
     "mEncounterSolutiuonTypeD": 0,
     "mEncounterText": "A lively succession of notes rises above the gentle humming of insects across the Radiant Heath.\n\nAmong the wildflowers, a Verdani musician plucks the strings of a wooden lyre, accompanied by the delicate flute of an Aevis traveler.\n\nA Grimnir sits nearby, tapping two polished stones together. His broad face brightens whenever the rhythm takes an unexpected turn.\n\nThe melody grows faster.\n\nA few resting travelers begin clapping along, though not quite in time with one another. The Grimnir laughs and raises his stones a little higher.\n\n“Something is missing!”\n\nThe Verdani answers with a playful succession of notes, leaving a deliberate pause between them.\n\nThe Aevis lowers her flute and gestures toward the gathering with a smile.\n\nFor a brief moment, only the wind moves through the flowers.\n\nThen the lyre begins the melody anew, leaving space for another sound.",
     "mEncounterTitle": "The Meadow Orchestra",
-    "mEncounterType": 3,
+    "mEncounterType": 6,
     "mEncounterElement": "Core",
     "mEncounterSubtype": "Performance"
   }

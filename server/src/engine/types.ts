@@ -46,7 +46,7 @@ export function encounterDifficultyLossMultiplier(
  * Encounter category; used for encounter-type achievements when continuing
  * after a successful solve.
  */
-export type EncounterType = 1 | 2 | 3 | 4 | 5;
+export type EncounterType = 1 | 2 | 3 | 4 | 5 | 6;
 
 export const EncounterType = {
   Combat: 1,
@@ -54,6 +54,8 @@ export const EncounterType = {
   Help: 3,
   Learn: 4,
   Trade: 5,
+  // Social (Babuni, 2026-12-03): Speechcraft, Inspiration and Performance encounters
+  Social: 6,
 } as const satisfies Record<string, EncounterType>;
 
 /** Elemental theme for encounters (lore / filtering). */

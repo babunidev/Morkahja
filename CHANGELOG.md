@@ -2,6 +2,17 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Social is encounter family 6
+
+- **Babuni's decision:** Social becomes a real encounter family, next to Combat, Trick, Aid, Learn and Trade.
+- **Engine (`server/src/engine/types.ts`):** `EncounterType.Social = 6`. The system events keep 66 and 77.
+- **Game data (`server/game/encountersdata.json`):** the six new Social encounters move from their stand-in families to 6: 20232 and 20233 (were Trick 2), and 20240, 20241, 20242 and 20249 (were Help 3). Subtypes and slots are unchanged. The older Speech and Inspiration encounters are not moved; that is left for Babuni to decide.
+- **Achievements:** Social has no achievement chain yet, like Learn and Trade. Solving one of the six no longer counts towards Trickster or Helper. A chain needs a glyph and four rank titles from Babuni.
+- **Subtype script (`scripts/assign-encounter-element-subtype.mjs`):** family 6 falls back to `Speech`.
+- **Admin tool (babuni.admin):** see its own changelog. It offers "6 — Social" and a Social group of solution types (17/18, 39/40, 41/42).
+- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Not tried in the browser. Claude Code (Claude Opus 5.5). **Not released.**
+
+
 ## 2026-12-03 — Round 1 skill clean-up in game data: Burdenlight retired, 10446 renamed Performance
 
 - **Babuni's direction:** one general skill per solution category, at most one per race and per role; reuse broad existing skills such as Helping Hand and Haggling instead of creating new ones (Round 1 skill review, f58e105, and its developer brief).

@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Social is its own family
+
+Combat, Trick, Aid, Learn, Trade, and now Social: number 6. Until today the new Social encounters had to borrow Trick or Aid, because the game knew only five families. I said Social should be a real family, so Claude Code (Claude Opus 5.5) added it and moved the six new Social encounters over. The older Speech and Inspiration encounters are still in their old families, and Social has no achievement yet; both are open decisions. Not released yet.
+
+
 ## 2026-12-03 — Fewer, broader skills
 
 I noticed three of the thirteen Round 1 encounters were bringing in brand-new skills. Skills should be broad and leave room for imagination: Helping Hand can lift a cart, Haggling covers any trade. So each category gets one general skill and at most one per race and per role. ChatGPT (GPT-6.2) revised the specifications. Claude Code (Claude Opus 5.5) then took Burdenlight back out of the game, after checking that no encounter, no saved data and no player on the live server could have it. It also renamed Ensemble Playing to Performance, the one general skill of the new Performance kind, keeping its picture. Appraisal never made it into the game. The release check passed. Not released yet.

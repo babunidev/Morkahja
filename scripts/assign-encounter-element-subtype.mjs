@@ -68,6 +68,7 @@ const CATEGORY_FALLBACK_SUBTYPE = {
   3: 'Heal',
   4: 'Learn',
   5: 'Trade',
+  6: 'Speech',
 };
 
 /** Manual overrides where keyword scoring is unreliable. */
