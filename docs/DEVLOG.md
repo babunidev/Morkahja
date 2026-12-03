@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Music gets its own kind
+
+The Meadow Orchestra was stuck: its drum and its Ensemble Playing skill are music, and the game had no kind of item for music. I said to just make one, so Performance now has its own numbers: 41 for skills and 42 for items, next to Inspiration. Claude Code (Claude Opus 5.5) taught the game the new kind and added the orchestra on the Radiant Heath, with the Meadow Drum and the new skill. That makes seven new encounters today. Not released yet.
+
+
 ## 2026-12-03 — Round 1 skill consolidation
 
 My skills need to remain broad enough to leave room for imagination rather than become a new ability for each individual encounter. ChatGPT (GPT-6.2) checked the thirteen approved specifications, the existing skill/reward groups and source at e980a7e6. All thirteen already use category-only skill slots. Appraisal is withdrawn in favor of Haggling, Burdenlight is withdrawn in favor of Helping Hand (10378 remains in the source catalog until the developer can safely retire it), and 10446 becomes the single general Performance skill. The original narratives, items, map placements, solution slot assignments and artwork history are preserved. Legacy duplicate skills are reported for separate review. Documentation and approved draft revisions only; no runtime tests, source catalog mutation or deployment.

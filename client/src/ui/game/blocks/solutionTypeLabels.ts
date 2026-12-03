@@ -34,6 +34,8 @@ export const SOLUTION_TYPE_LABELS: Record<number, string> = {
   38: 'Warmth Item',
   39: 'Inspiration Skill',
   40: 'Inspiration Item',
+  41: 'Performance Skill',
+  42: 'Performance Item',
   76: 'Resurrection Skill',
   77: 'Resurrection Item',
 };

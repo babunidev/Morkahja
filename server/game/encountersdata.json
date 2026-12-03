@@ -4596,5 +4596,27 @@
     "mEncounterType": 3,
     "mEncounterElement": "Water",
     "mEncounterSubtype": "Inspiration"
+  },
+  "20249": {
+    "mEncounterDifficulty": 1,
+    "mEncounterExpansion": 0,
+    "mEncounterFollow": 0,
+    "mEncounterID": 20249,
+    "mEncounterImageName": "the_meadow_orchestra",
+    "mEncounterRewardAmount": 1,
+    "mEncounterRewardType": 2,
+    "mEncounterSolutiuonA": 0,
+    "mEncounterSolutiuonB": 10445,
+    "mEncounterSolutiuonC": 0,
+    "mEncounterSolutiuonD": 0,
+    "mEncounterSolutiuonTypeA": 0,
+    "mEncounterSolutiuonTypeB": 42,
+    "mEncounterSolutiuonTypeC": 41,
+    "mEncounterSolutiuonTypeD": 0,
+    "mEncounterText": "A lively succession of notes rises above the gentle humming of insects across the Radiant Heath.\n\nAmong the wildflowers, a Verdani musician plucks the strings of a wooden lyre, accompanied by the delicate flute of an Aevis traveler.\n\nA Grimnir sits nearby, tapping two polished stones together. His broad face brightens whenever the rhythm takes an unexpected turn.\n\nThe melody grows faster.\n\nA few resting travelers begin clapping along, though not quite in time with one another. The Grimnir laughs and raises his stones a little higher.\n\n“Something is missing!”\n\nThe Verdani answers with a playful succession of notes, leaving a deliberate pause between them.\n\nThe Aevis lowers her flute and gestures toward the gathering with a smile.\n\nFor a brief moment, only the wind moves through the flowers.\n\nThen the lyre begins the melody anew, leaving space for another sound.",
+    "mEncounterTitle": "The Meadow Orchestra",
+    "mEncounterType": 3,
+    "mEncounterElement": "Core",
+    "mEncounterSubtype": "Performance"
   }
 }

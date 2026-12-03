@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Performance has its own solution types
+
+Performance, the music side of Social, gets its own solution types: **41 Performance Skill** and **42 Performance Item**. The Meadow Orchestra (20249) uses them first, and later Performance encounters will too. Only music and performance items and skills fit these slots, not Inspiration ones. The encounter family itself stays Help (3) until the game has a Social family. Implemented by Claude Code (Claude Opus 5.5).
+
 ## 2026-12-03 — One broad skill per category and origin
 
 One unrestricted general skill per solution category, at most one skill for each race and each role in that category. These are limits, not requirements to fill all race/role slots. Learn and Trade follow the same principle; Haggling (10002) remains the sole general Trade skill. Reuse broad existing skills before proposing additions; ordinary actions do not need separate abilities. Items can be situation-specific. Skills are normally secondary category solutions with primary ID 0; a named primary skill is an exceptional, individually approved narrative decision (for example a genuinely specific linguistic ability), not a standard assignment. Do not add a role/race restriction to a general skill or create new skills to fill artwork or encounter quotas.

@@ -2792,5 +2792,27 @@
     "mSolutionType": 40,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10445": {
+    "mSolutionID": 10445,
+    "mSolutionIconName": "10445_meadow_drum",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Meadow Drum",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A small wooden frame drum with a tightly stretched hide and a rim decorated with painted wildflowers. Its warm, earthy tones lend themselves to the cheerful rhythms of informal gatherings.",
+    "mSolutionType": 42,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10446": {
+    "mSolutionID": 10446,
+    "mSolutionIconName": "10446_ensemble_playing",
+    "mSolutionInventoryType": 1,
+    "mSolutionName": "Ensemble Playing",
+    "mSolutionRewardType": 1,
+    "mSolutionText": "The art of weaving melodies and rhythms together, listening closely to fellow musicians and finding a place for one's own voice within their harmony.",
+    "mSolutionType": 41,
+    "mSolutionUses": 3,
+    "mSolutionIconFrameless": true
   }
 }

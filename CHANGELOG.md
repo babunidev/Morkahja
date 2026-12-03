@@ -2,6 +2,15 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Performance solution types; The Meadow Orchestra in the base game
+
+- **Babuni's decision:** Performance gets its own solution type numbers ("just make a number").
+- **Engine (`server/src/engine/types.ts`):** new solution types **41 Performance Skill** and **42 Performance Item**, the next free pair after Inspiration (39/40). New encounter subtype `Performance`. The "Type: …" labels (`client/src/ui/game/blocks/solutionTypeLabels.ts`) and the subtype script (`scripts/assign-encounter-element-subtype.mjs`) know them. Slot matching works the same way for every number, so no game logic changed. They are a different field from the race reward categories 40–43 (`mSolutionRewardType`).
+- **Encounter 20249 The Meadow Orchestra:** added word for word from its specification, with difficulty 1, expansion 0, reward Items × 1, slot B 10445 / type 42 and slot C type 41. The family is Help (3) until the engine has Social. New item 10445 Meadow Drum (type 42, 1 use) and new skill 10446 Ensemble Playing (type 41, reward category 1, 3 uses). The approved painting and both icons were copied unchanged and match their recorded hashes. Map point [630, 530] on the Radiant Heath, an interpretive placement. The existing instruments keep their types. No Performance specialization was added.
+- **Tests:** the base-game count goes to 56 and the base-game draw to 52; 20249 is in the draw check.
+- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Not tried in the browser. Claude Code (Claude Opus 5.5). **Not released.**
+
+
 ## 2026-12-03 — Consolidate Round 1 skill specifications (documentation only)
 
 - Recorded one general skill per category and at most one per race/role; reuse skills by default. Revised 20218 and 20260 to reuse existing skills, broadened 10446 to Performance and documented safe retirement of integrated 10378. No game JSON, engine, player data or deployment changes. ChatGPT (GPT-6.2).

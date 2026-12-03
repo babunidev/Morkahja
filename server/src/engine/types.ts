@@ -100,6 +100,7 @@ export type EncounterSubtype =
   | 'Nurture'
   | 'Warmth'
   | 'Inspiration'
+  | 'Performance'
   | 'Speech'
   | 'Learn'
   | 'Trade'
@@ -199,6 +200,8 @@ export type SolutionType =
   | 38
   | 39
   | 40
+  | 41
+  | 42
   | 76
   | 77;
 
@@ -255,6 +258,9 @@ export const SolutionType = {
   // Inspire (aid)
   InspirationSkill: 39,
   InspirationItem: 40,
+  // Performance (social), Babuni 2026-12-03: music and other performance
+  PerformanceSkill: 41,
+  PerformanceItem: 42,
   // Resurrection
   ResurrectionSkill: 76,
   ResurrectionItem: 77,

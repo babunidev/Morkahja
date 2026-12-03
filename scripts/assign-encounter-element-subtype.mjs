@@ -56,6 +56,8 @@ const SOLUTION_TYPE_SUBTYPE = {
   38: 'Warmth',
   39: 'Inspiration',
   40: 'Inspiration',
+  41: 'Performance',
+  42: 'Performance',
   76: 'Resurrection',
   77: 'Resurrection',
 };
