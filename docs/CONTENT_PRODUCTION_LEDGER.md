@@ -130,7 +130,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20207 | Trick | Climb | — | — | — | — | — | — |
 | 20208 | Trick | Climb | — | — | — | — | — | — |
 | 20209 | Trick | Climb | — | — | — | — | — | — |
-| 20210 | Aid | Heal | — | — | — | — | — | — |
+| 20210 | Aid | Heal | [The Fractured Hand](encounter-drafts/20210.md); 10376 new item, 10033 / 10059 / 10179 existing skills; western trade road near Lovely Meadows, Earth | 2026-11-26 | 2026-12-03 | [Specification only](encounter-drafts/20210.md) | Specification and ID checks; not runtime | Pending |
 | 20211 | Aid | Heal | — | — | — | — | — | — |
 | 20212 | Aid | Heal | — | — | — | — | — | — |
 | 20213 | Aid | Heal | — | — | — | — | — | — |

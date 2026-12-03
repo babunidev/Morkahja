@@ -25,6 +25,8 @@
 
 ## Base game content completion — planned 2026-11-25
 
+- [x] Record creative approval and artwork handoff for Round 1 Aid encounter [20210 — The Fractured Hand](encounter-drafts/20210.md) (documentation only, 2026-12-03); artwork, map integration and activation pending.
+
 - [x] Record creative approval and artwork handoff for Round 1 Social encounter [20249 — The Meadow Orchestra](encounter-drafts/20249.md) (documentation only, 2026-12-03). All six new Social specifications are recorded; legacy candidate reviews and approvals, artwork, activation and remaining metadata pending. Performance types and Social taxonomy support remain unimplemented.
 
 - [x] Record creative approval and artwork handoff for Round 1 Social encounter [20242 — The First Journey](encounter-drafts/20242.md) (documentation only, 2026-12-03); artwork, activation and remaining metadata pending.

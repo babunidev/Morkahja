@@ -5,6 +5,8 @@
 
 ## Scope and design direction
 
+**Round 1 Aid progress (2026-12-03):** [20210 — The Fractured Hand](encounter-drafts/20210.md) is creatively approved and recorded for artwork handoff; one of four new Aid specifications is recorded. No catalog activation or quota change. The [production ledger](CONTENT_PRODUCTION_LEDGER.md) tracks remaining tasks.
+
 ## 2026-11-27 — Dynamic encounter rarity (approved)
 
 Every eligible geographic encounter appearance, in the Vale or any expansion, has an independent 1-in-20 chance to become rare when the server prepares it. A rare appearance increases effective difficulty by one, receives an increased reward and is distinguishable by its encounter frame. The catalog ID, story, location, family and solution identities remain the same. Roll once and persist the result for that appearance; never reroll on refresh, retry or reconnect. Atranor and Level Up remain universal system events outside this rule. Geographic scripted encounters are eligible, including the sanctuaries.

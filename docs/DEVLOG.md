@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-03 — The Fractured Hand: approved artwork handoff
+
+The first new Heal encounter in my Round 1 Aid allocation is The Fractured Hand (20210). Its approved narrative, Mender's Mineral Paste (reserved 10376), existing Heal skills and artwork direction are recorded in the [specification](encounter-drafts/20210.md). ChatGPT (GPT-6.2) reviewed both repositories, checked the updated Grimnir anatomy and distinct purpose from The Unfinished Carving, and confirmed the reserved IDs and skill types against main 7a4cbb98. Documentation only; artwork, map integration, activation, runtime/static-data verification and deployment remain pending.
+
 ## 2026-12-03 — A Tale Without an Ending: revised painting approved
 
 The first campfire painting for encounter 20241 needed another pass because of a hand with extra apparent digits and a human-looking listener. My direction was to correct the anatomy and depict only the established elemental peoples. ChatGPT (GPT-6.2) reviewed the draft, both repositories, racial appearance canon and three existing game paintings. ChatGPT image generation (exact image model version not recorded) made the revised gathering of a Rokur, an Aevis, a Grimnir and a Verdani, which received my creative approval. The [encounter draft](encounter-drafts/20241.md) and [production ledger](CONTENT_PRODUCTION_LEDGER.md) record the local WebP and intended destination. Pillow reopened the 1024 × 1024 opaque RGB WebP (250,218 bytes); its genuine RIFF/WEBP header and hashes were verified. The local binary could not be transferred directly through the GitHub connection, and the intended asset was absent on the checked remote revision. Documentation only; upload, solution 10443 artwork, activation, runtime verification and deployment remain pending.

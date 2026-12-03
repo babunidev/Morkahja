@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Aid encounter 20210 specification (documentation only)
+
+- Added approved The Fractured Hand specification, reserved Mender's Mineral Paste item and artwork handoff in the production ledger. No encounter activation, game data, artwork or deployment changes. ChatGPT (GPT-6.2).
+
 ## 2026-12-03 — Approve revised encounter 20241 painting
 
 - Recorded creative approval of the revised A Tale Without an Ending painting in the encounter draft and production ledger, following corrections to the hand gesture and human-looking listener. Verified the local 1024 × 1024 opaque RGB WebP (250,218 bytes; hashes recorded in the draft). ChatGPT (GPT-6.2) and ChatGPT image generation (exact image model version not recorded). Documentation only; binary upload, solution 10443 artwork, activation and runtime verification remain pending. No game data or release changes.
