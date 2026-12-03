@@ -180,7 +180,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20257 | Learn | Learn | — | — | — | — | — | — |
 | 20258 | Learn | Learn | — | — | — | — | — | — |
 | 20259 | Learn | Learn | — | — | — | — | — | — |
-| 20260 | Trade | Trade | [The Ember Caravan](encounter-drafts/20260.md); 10568 new item, 10569 new skill, 10002 existing skill; northern trade road, Fire | 2026-11-26 | 2026-12-03 | [Specification only](encounter-drafts/20260.md) | Specification and ID checks; not runtime | Encounter painting creatively approved 2026-12-03; local WebP verified; repository upload pending (see specification). Solution 10568 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. Solution 10569 artwork pending. |
+| 20260 | Trade | Trade | [The Ember Caravan](encounter-drafts/20260.md); 10568 new item, 10569 new skill, 10002 existing skill; northern trade road, Fire | 2026-11-26 | 2026-12-03 | [Specification only](encounter-drafts/20260.md) | Specification and ID checks; not runtime | Encounter painting creatively approved 2026-12-03; local WebP verified; repository upload pending (see specification). Solution 10568 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. Solution 10569 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. |
 | 20261 | Trade | Trade | — | — | — | — | — | — |
 | 20262 | Trade | Trade | — | — | — | — | — | — |
 | 20263 | Trade | Trade | — | — | — | — | — | — |

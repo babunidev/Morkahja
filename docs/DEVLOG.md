@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-03 — Appraisal icon approved
+
+The new Trade skill received my creative approval. ChatGPT (GPT-6.2) researched the approved specification, Common Arts, elemental lore, Rokur and Grimnir craftsmanship and existing game paintings; ChatGPT image generation (exact image model version not recorded) depicted Rokur hands examining a bronze buckle in afternoon light. The buckle and cultural identity are artistic interpretations, not a restriction on the skill. Pillow decoded the 512 × 512 RGBA WebP (75,530 bytes); zero nontransparent pixels outside the circle, and 96 and 64 px previews reviewed during creation. Both hashes are recorded in the [specification](encounter-drafts/20260.md). Documentation only; binary upload, activation, runtime testing and deployment pending.
+
 ## 2026-12-03 — Skyforged Ingot icon approved
 
 The new Trade item received my creative approval. ChatGPT (GPT-6.2) researched the approved specification, Skyland metalcraft and existing game paintings; ChatGPT image generation (exact image model version not recorded) created the crystalline-grained metal bar with precise bevels on caravan cloth. Colour and cloth are artistic interpretations. Pillow decoded the 512 × 512 RGBA WebP (77,490 bytes); zero nontransparent pixels outside the circle, and 96 and 64 px previews reviewed during creation. Both hashes are recorded in the [specification](encounter-drafts/20260.md). Documentation only; binary upload, activation, runtime testing and deployment pending.
