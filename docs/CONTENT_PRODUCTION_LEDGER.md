@@ -1,5 +1,15 @@
 # Ethera's Vale — content production ledger
 
+## Active Round 2 queue — 2026-12-03
+
+Follow the [active Round 2 batch table](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production--2026-12-03), which supersedes historical allocations below. Batch A is open for Social (20234, 20243, 20250), Aid (20212, 20219, 20226), Combat (20196), Trade (20261). Learn (20256) follows recorded reviews of 20011/20074. Trick researches 20001 and 20002 as proposed Open Lock conversions; no revision approval yet. Conditional new Open Lock reservation 20266 belongs only to Trick; hold until Management confirms classifications. 20265 remains held. Later batches require Management's confirmation. Record progress in the existing rows, not duplicate records.
+
+Round 1: 12/13 integrated; 20210 held for missing approved icon 10376. Current geographic source count 59, planned Round 1 count 60. Conditional Round 2 target 86 (26 new, two conversions); final 120 unchanged. All existing solution reservations and approved skill limits remain in force.
+
+| ID | Family | Subtype task | Concept / reserved solution IDs | Drafted | Approved | Committed | Verified | Artwork |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20266 | Trick | Open Lock | Conditional Batch C reservation; no concept or solution allocated | — | — | — | — | — |
+
 **Creative:** Babuni · **Coordinator:** 00 Management · **Baseline:** 2026-11-25, [e8f09155](https://github.com/babunidev/Morkahja/commit/e8f091557463a505b63490003f359563c8922b92). See [completion plan](CONTENT_COMPLETION_PLAN.md).
 
 Reservations are not game records or creative approval. Existing records are committed legacy content; studio revisions are unapproved. New tasks are queued, not drafted. The approved 120 target includes 118 random and two scripted records, excludes system events 1 and 2. Re-read main and check IDs worldwide before each commit. Use original IDs for revisions, reuse suitable solutions first, record allocated solution IDs beside tasks before committing. Do not overwrite concurrent work, allocate another family's IDs, or create placeholder JSON. Management alone reassigns unused reservations.
