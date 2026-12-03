@@ -29,6 +29,21 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-90',
+    version: '0.9.0-beta.90',
+    period: '3 Dec 2026',
+    groups: [
+      {
+        title: 'Social encounters',
+        notes: [
+          'Eight known encounters are now Social: Cursed Liani, Liani Guardian, Everwinter Guardian, Nereval Elite, Disheartened Rokur, Harmonic Concert, Earthsinger\'s Challenge and Melody\'s Bloomwalker.',
+          'Music encounters ask for music: the Harmonic Concert, Earthsinger\'s Challenge and Melody\'s Bloomwalker take Performance items and the Performance skill. The Zephyrstring Lyre, Melody of Stonara and Nereval\'s Cascades are Performance items now.',
+          'New achievement: Envoy, for solving Social encounters, with the ranks Kind Voice, Storyteller, Heartspeaker and Kindred Soul.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'beta-89',
     version: '0.9.0-beta.89',
     period: '3 Dec 2026',
