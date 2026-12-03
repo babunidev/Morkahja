@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — A Memory in Water painting (20257)
+
+The encounter painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) consulted both repositories, the approved specification, Verdani lore and three game paintings (Verdani’s Vigil, Bread Beneath the Open Sky, The Upward Stream); ChatGPT image generation (image model version not recorded) produced the painting. Pillow reopened the actual local `a_memory_in_water.webp` as opaque RGB WebP, 1024 × 1024, 246,446 bytes (240.67 KiB); RIFF/WEBP signature verified. SHA-256 `a136494a2140312119042eb4225404dce9bfe49f2ffcd525ed078c81bed20c53`; expected Git blob SHA-1 `009cfa0d162aa2a7ddc28c31f5cc1bcc86c8e7d6`. Intended destination: `client/public/game/encounterimages/a_memory_in_water.webp`. The finger touches the water rather than tracing the rim; crystal craftsmanship, clothing and journal markings are artistic interpretations. Binary upload pending; no changes to game data, map, activation or deployment. Solution 10505 icon status unchanged. Runtime tests not run.
+
+
 ## 2026-12-03 — A Bend in the Road (20234)
 
 The revised painting received my creative approval. At my direction the Grimnir sketches on his inward-facing board. ChatGPT image generation used Venerable Grimnir as a reference for his stone features. ChatGPT verified the opaque 1024 × 1024 RGB WebP with Pillow, including its RIFF/WEBP signature and size of 252,582 bytes.
