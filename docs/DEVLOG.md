@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-03 — A Fox Among the Reeds: approved artwork handoff
+
+The second new Heal encounter in my Round 1 Aid allocation is A Fox Among the Reeds (20211). Its approved narrative, existing Soothing Wrap and Heal skills, proposed map position and artwork direction are recorded in the [specification](encounter-drafts/20211.md). ChatGPT (GPT-6.2) reviewed both repositories and checked the unused encounter ID and existing solution types against main 1d31c3b4. Both new Round 1 Heal specifications are recorded. Documentation only; encounter artwork, map integration, activation, static-data/runtime verification and deployment remain pending.
+
 ## 2026-12-03 — The Echoing Pillar: approved artwork handoff
 
 The second new Purge encounter in my Round 1 Combat allocation is The Echoing Pillar (20195), an unstable resonance among the ancient stones of the Seraphic Plains. Its approved narrative, existing Stormqueller Amulet and Winds Cleansing solutions, map proposal and artwork direction are recorded in the [specification](encounter-drafts/20195.md). ChatGPT (GPT-6.2) reviewed both repositories, checked the unused encounter ID and existing solution types against main 6b51a6fd, and preserved the original mystery of the pillars. Both new Round 1 Purge specifications are recorded; artwork, existing candidate approvals, map integration, activation, static-data/runtime verification and deployment remain pending. Later Combat allocations await management reconciliation.

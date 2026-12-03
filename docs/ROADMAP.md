@@ -25,6 +25,8 @@
 
 ## Base game content completion — planned 2026-11-25
 
+- [x] Record creative approval and artwork handoff for Round 1 Aid encounter [20211 — A Fox Among the Reeds](encounter-drafts/20211.md) (documentation only, 2026-12-03); both new Heal specifications recorded. Encounter artwork, map integration and activation pending.
+
 - [x] Record creative approval and artwork handoff for Round 1 Combat encounter [20195 — The Echoing Pillar](encounter-drafts/20195.md) (documentation only, 2026-12-03). Both new Round 1 Purge specifications are recorded; legacy reviews/approvals, artwork, map integration and activation remain pending. Existing solution icons reused; later Combat allocations await management reconciliation.
 
 - [x] Record creative approval and artwork handoff for Round 1 Combat encounter [20194 — The Upward Stream](encounter-drafts/20194.md) (documentation only, 2026-12-03); encounter artwork, map integration and activation pending. Existing solution icons reused.

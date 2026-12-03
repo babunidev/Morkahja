@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Aid encounter 20211 specification (documentation only)
+
+- Added approved A Fox Among the Reeds specification and artwork handoff in the production ledger. Reuses existing Soothing Wrap and Heal skills. Both new Round 1 Heal specifications are recorded. No game data, artwork, activation or deployment changes. ChatGPT (GPT-6.2).
+
 ## 2026-12-03 — Combat encounter 20195 specification (documentation only)
 
 - Added approved The Echoing Pillar specification and artwork handoff in the production ledger. Reuses Stormqueller Amulet and Winds Cleansing; no new solution IDs. Both new Round 1 Combat specifications are recorded. No encounter activation, game data, artwork or deployment changes. ChatGPT (GPT-6.2).

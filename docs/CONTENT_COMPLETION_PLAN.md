@@ -9,7 +9,7 @@
 
 **Round 1 Combat progress (2026-12-03):** Both new Purge specifications, [20194 — The Upward Stream](encounter-drafts/20194.md) and [20195 — The Echoing Pillar](encounter-drafts/20195.md), are creatively approved and recorded for artwork handoff. Two of two new Round 1 Combat writing assignments are complete; existing candidate approvals, artwork, map integration and activation remain pending. No catalog activation or quota change. Later Combat allocations await management reconciliation.
 
-**Round 1 Aid progress (2026-12-03):** [20210 — The Fractured Hand](encounter-drafts/20210.md) is creatively approved and recorded for artwork handoff; one of four new Aid specifications is recorded. No catalog activation or quota change. The [production ledger](CONTENT_PRODUCTION_LEDGER.md) tracks remaining tasks.
+**Round 1 Aid progress (2026-12-03):** [20210 — The Fractured Hand](encounter-drafts/20210.md) and [20211 — A Fox Among the Reeds](encounter-drafts/20211.md) are creatively approved and recorded for artwork handoff; two of four new Aid specifications are recorded. Both new Heal tasks have approved specifications. Aid 20218 and Nurture 20225 remain queued. No catalog activation or quota change. The [production ledger](CONTENT_PRODUCTION_LEDGER.md) tracks remaining tasks.
 
 ## 2026-11-27 — Dynamic encounter rarity (approved)
 
