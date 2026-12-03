@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Skyforged Ingot icon approval (documentation only)
+
+- Recorded creative approval and verified local WebP for solution 10568 (512 × 512 RGBA, 77,490 bytes) in the production ledger, encounter specification and solution image standard. ChatGPT (GPT-6.2); ChatGPT image generation (exact image model version not recorded). Binary upload pending; no game data, runtime or deployment changes.
+
 ## 2026-12-03 — Five Round 1 Social encounters in the base game
 
 - **Babuni's direction:** developer brief "Integrate Approved Encounters": bring the creatively approved Round 1 encounters, their items and the approved artwork from Babuni's downloads into the game, and check the ledger for more that are ready.
