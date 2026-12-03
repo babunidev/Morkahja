@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Springwater Flask icon approval (10380)
+
+The Springwater Flask received my creative approval. ChatGPT (GPT-6.2) reviewed both repositories and related paintings; ChatGPT image generation (image model version not recorded) produced the icon. Pillow reverified the local 512 × 512 RGBA WebP, 74,118 bytes, zero nontransparent pixels outside circle. SHA-256 `1e57ab6d7247d40e539ded6f3c062fff531821547a59977761863f2e11c35b8c`; expected Git blob SHA-1 `b90d3bc0b2b56bae3803a8ddc1c52052132c7dce`. See [20226](encounter-drafts/20226.md). Binary upload pending; no gameplay, runtime test or deployment change.
+
 ## 2026-12-03 — The First Shoots anatomy correction (20226)
 
 After initially approving the painting, a closer look at the legs and hooves led me to withdraw that approval and request anatomically correct Verdani limbs. The earlier painting must not be integrated. ChatGPT (GPT-6.2) rechecked the racial canon and used ChatGPT image generation (image model version not recorded) to revise the kneeling pose. Replacement artwork awaits creative review; this entry records the rejection, not approval of the replacement. Encounter narrative, item 10380, skill review and map status are unchanged. No binary upload or gameplay change.
