@@ -176,6 +176,15 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
 
+## Production release — 2026-12-03, 11:16 UTC (0.9.0-beta.91: pickup and essence voice lines levelled)
+
+Released under Babuni's standing instruction ("Always push it live"). `main` at `605f48b9`.
+
+- **Before:** backend `a1c27f31`, frontend `20261203-101801`. No uncommitted live files.
+- **Checks before the release:** `npm run release:check` exited 0 (client 55, server 80); client `tsc -b` clean after the patch notes. Uploads verified by `sha256sum -c` on the server; bundle only `refs/heads/main` from `a1c27f31`.
+- **Release:** no database dump. Backend checked out `605f48b9`, health gate and content endpoint passed, frontend release `20261203-111653`, live script `index-B4-Tvn-m.js` contains `0.9.0-beta.91` and the loudness table. API and bots online. Disk 8.9 GB used, 27 GB free.
+- **Not yet checked live:** listening to a pickup.
+
 ## Production release — 2026-12-03, 10:18 UTC (0.9.0-beta.90: eight existing encounters in Social, Performance solutions for the music encounters, Envoy achievement)
 
 Babuni: "Always push it live, please." From now on, finished changes are released without a separate approval. `main` at `a1c27f31`.

@@ -2,7 +2,7 @@
 
 ## 2026-12-03 — Quieter pickups
 
-Picking up a reward was always much louder than the music and the ambiance, the essences and skills most of all. Claude Code (Claude Opus 5.5) measured all 22 voice lines: they were recorded up to 19 dB apart, and the loudest essences, Aerisara and Nereval, stood above the music. Each line now plays at its own volume, so all of them sit at one level, below the music and close to the ambiance. The recordings themselves are untouched.
+Picking up a reward was always much louder than the music and the ambiance, the essences and skills most of all. Claude Code (Claude Opus 5.5) measured all 22 voice lines: they were recorded up to 19 dB apart, and the loudest essences, Aerisara and Nereval, stood above the music. Each line now plays at its own volume, so all of them sit at one level, below the music and close to the ambiance. The recordings themselves are untouched. Out as 0.9.0-beta.91 at 11:16 UTC.
 
 
 ## 2026-12-03 — Out as 0.9.0-beta.90, and from now on always live
