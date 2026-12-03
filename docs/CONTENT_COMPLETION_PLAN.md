@@ -4,6 +4,9 @@
 
 ## 2026-12-03 — Round 2 management handoff
 
+**Social Batch B progress (2026-12-03):** [20235 — A Promise in Passing](encounter-drafts/20235.md), [20244 — Beyond the Familiar](encounter-drafts/20244.md) and [20251 — The Fox and the Moon](encounter-drafts/20251.md) are creatively approved and recorded for artwork handoff. One new item (10448); existing skills and two existing primary items reused. Social Batch B creative work is complete; Batch C requires Management authorization. Planned Social coverage is 15/27 (five per subtype, including the nine integrated Round 1 records). No catalog activation or quota change by this handoff.
+
+
 **Social Batch A progress (2026-12-03):** [20234 — A Bend in the Road](encounter-drafts/20234.md), [20243 — The Empty Place](encounter-drafts/20243.md) and [20250 — Rhythm in Stone](encounter-drafts/20250.md) are creatively approved and recorded for artwork handoff. One new item (10447); existing skills and two existing primary items reused. Social Batch A creative work is complete; Batch B awaits Management confirmation. No catalog activation or quota change.
 
 
