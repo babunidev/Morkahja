@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Round 2 content production plan
+
+With twelve of thirteen new Round 1 encounters integrated, my next content phase can begin while the missing icon for The Fractured Hand is located. ChatGPT (GPT-6.2) reviewed the GitHub catalog and ledger, calculated a conditional 26-new/two-conversion allocation and recorded three batches in the production documents. The proposed Open Lock conversions and remaining legacy classifications still need my approval. The worldwide catalog has no record for conditional Trick reservation 20266; unpublished work was not checked. This is documentation and coordination only; no runtime tests or deployment performed.
+
 ## 2026-12-03 — The fade after a level up
 
 After a level up, the next encounter popped in instead of fading in. Claude Code (Claude Opus 5.5) found why: the game normally loads the next picture ahead of time, but after a level up or Atranor nobody knows the next encounter until I press Continue, so the fade ran before the picture had arrived. Now the picture waits until it has loaded, for at most two and a half seconds, and then fades in as usual. Released as beta.93.
