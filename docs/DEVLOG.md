@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — The Unquenched Iron: approved artwork handoff
+
+The second new Purge encounter in my Round 2 Combat allocation is The Unquenched Iron (20197), an enchantment spreading through a Rokur craftsman's ironwork beside the northern trade road. ChatGPT (GPT-6.2) reviewed both repositories, checked unused encounter ID 20197 and existing solution types, and recorded the [approved specification](encounter-drafts/20197.md). The Chillshard Gauntlet and Purge Magic are reused. Combat Batch B writing is complete. Artwork, map integration, activation, static-data/runtime verification and deployment remain pending.
+
 ## 2026-12-03 — Threads of the Wind: approved artwork handoff
 
 The second Trade encounter in my Round 2 allocation explores Aevis textile craftsmanship and the exchange of surface-spun fibers. ChatGPT (GPT-6.2) reviewed both repositories, checked the full 215-encounter and 256-solution catalogs, confirmed IDs 20262 and 10571 were unused and Haggling 10002 remains the general Trade skill, and recorded the approved [specification](encounter-drafts/20262.md). The narrative and Meadowspun Thread are ready for artwork. Both Round 2 Trade writing tasks are complete; Round 3 requires Management confirmation. Documentation only; artwork, map integration, activation, static-data/runtime tests and deployment remain pending.
