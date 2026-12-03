@@ -2,6 +2,8 @@
 
 ## Active Round 2 production — 2026-12-03
 
+**Management gate — 2026-12-03, 13:22 CET:** Batch A creative production is complete (10/10 approved specifications recorded). Batch B is OPEN for all families. Begin 20197, 20213/20220/20227, 20235/20244/20251 and 20262 in the listed order within each family. 20002 and 20257 are already approved; do not repeat them. Batch C remains closed. Trick classification reconciliation still applies to integration and 20266; 20226 Nurture skill suitability and exact map point remain integration checks. Artwork and technical integration are separate and do not block Batch B drafting.
+
 This section supersedes the historical Round 2/3 allocation below. Management has been authorized to publish the next production plan; individual encounter concepts, conversions and legacy reclassifications still require creative approval.
 
 Source audit: 59 geographic Vale records (57 random, two scripted), plus two universal events. Twelve of thirteen new Round 1 encounters are integrated; 20210 remains held for missing approved icon 10376. All thirteen specifications are approved. Round 2 writing may proceed in parallel with that technical handoff. Working coverage including 20210 is 60.
