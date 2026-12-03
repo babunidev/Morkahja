@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Reedbound Flask icon approval (10570)
+
+The Reedbound Flask received my creative approval. ChatGPT (GPT-6.2) reviewed both repositories and related paintings; ChatGPT image generation (image model version not recorded) produced the icon. Pillow reverified the local 512 × 512 RGBA WebP, 77,220 bytes, zero nontransparent pixels outside circle. SHA-256 `66c3a133a9d81654a46f531f78b11730abb3d2e3a20fa68cb87d10208cc1e067`; expected Git blob SHA-1 `9dd8dc492c05ffeda7f68cd43657dfa60cdb5b94`. See [20261](encounter-drafts/20261.md). Binary upload pending; no gameplay, runtime test or deployment change.
+
 ## 2026-12-03 — The Unquenched Iron tool correction (20197)
 
 After approving the distinctive Rokur appearance, a closer look led me to request non-glowing nails and a correction to the hammer head. The corrected painting received my approval on 2026-12-03. ChatGPT (GPT-6.2) used ChatGPT image generation (image model version not recorded) for the localized revision. Pillow exported and reopened the replacement `the_unquenched_iron.webp`: opaque RGB WebP, 1024 × 1024, 250,562 bytes (244.69 KiB), quality 86, RIFF/WEBP signature verified. SHA-256 `88ead7422405fac91930123a92d04cab595da6191cef75f385e17ee1d4aba383`; Git blob SHA-1 `6e8b46c8c2f379485d189e22fcb0c8e36108e151`. These checks supersede the previous approved export. The nails no longer glow, an explicitly requested visual departure from the narrative; the approved narrative and gameplay are unchanged. Binary upload remains pending; no runtime tests or deployment.
