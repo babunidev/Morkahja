@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-03 — Waters of Distant Lands creative approval
+
+For my Round 2 Batch A Trade assignment, the approved [Waters of Distant Lands specification](encounter-drafts/20261.md) records the narrative, Verdani waterwright, Reedbound Flask (10570), existing Haggling skill and artwork direction. My approval covers the specification and artwork handoff, not activation. ChatGPT (GPT-6.2) prepared and recorded the draft; the seven-night collection is specific to these bottles, not a universal lore rule. No new skill or gameplay mechanic.
+
 ## 2026-12-03 — Social encounter 20234 creative approval
 
 For Round 2 Batch A of my Social content production, the approved [A Bend in the Road specification](encounter-drafts/20234.md) records the narrative, character, environment, Speechcraft item and existing skill assignment, and artwork direction. My approval is for the specification and image handoff, not activation or a permanent road alteration. ChatGPT (GPT-6.2) prepared and recorded the draft after reviewing both repositories. No gameplay or taxonomy changes.
