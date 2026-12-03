@@ -91,7 +91,7 @@ For encounter 20233, my direction was to remake the earlier comic-like depiction
 
 ## 2026-12-03 — The portraits stay
 
-ChatGPT's canon review left 24 portraits flagged for revision, mostly Aevis ears that look too round. Claude Code (Claude Opus 5.5) showed them to me one by one, with a zoomed look at the spot in question. After five I had seen enough: the ears could go on into the hair, the points are short but there, and these are small things. All portraits stay as they are. The flagged ones are on a "someday" list in the roadmap, with 253, whose round ear is in plain view, at the top.
+ChatGPT's canon review left 24 portraits flagged for revision, mostly Aevis ears that look too round. Claude Code (Claude Opus 5.5) showed them to me one by one, with a zoomed look at the spot in question. After five I had seen enough: the ears could go on into the hair, the points are short but there, and these are small things. All portraits stay as they are. The flagged ones are on a "someday" list in the roadmap, with 253, whose round ear is in plain view, at the top. I also remade all five encounter paintings the review flagged (Aevis Lady, Tempestwailer Wildheart, Raided Verdani Village, Mysterious Cube, Nerevals Sanctuary); by 09:10 the new Aevis Lady and Tempestwailer Wildheart were in the game data, the rest still on their way through the Admin tool.
 
 ## 2026-12-03 — Racial appearance review closure
 
