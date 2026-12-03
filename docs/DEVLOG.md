@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — The Empty Place painting (20243)
+
+The encounter painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) reviewed both repositories, the approved specification, Verdani lore and three game paintings (Fey Greens, Verdani’s Vigil, Bread Beneath the Open Sky); ChatGPT image generation (image model version not recorded) produced the painting. Pillow reopened the actual local `the_empty_place.webp` as opaque RGB WebP, 1024 × 1024, 246,796 bytes (241.01 KiB); RIFF/WEBP signature verified. SHA-256 `11d242a993995c24de168284f4f69002241204e02032a6871e1e24c9d46521f2`; expected Git blob SHA-1 `d5753d9ecdd998c20c02eb5d01e0919cfee0eea8`. Intended destination: `client/public/game/encounterimages/the_empty_place.webp`. Antler shape, ceramic floral patterns and woven covering on the empty seat are artistic interpretations. Binary upload pending; no changes to game data, map, activation or deployment. Runtime tests not run.
+
+
 ## 2026-12-03 — Rhythm in Stone painting approval (20250)
 
 The Rhythm in Stone painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) reviewed both repositories, the approved specification, Grimnir and Verdani anatomy, musical traditions, Lovely Meadows and three game paintings (The Meadow Orchestra, Venerable Grimnir, Lovely Meadows). ChatGPT image generation (image model version not recorded) depicted the musician with raised mallets and three young listeners. Instrument construction, garments and individual appearances are artistic interpretations. Pillow reopened `rhythm_in_stone.webp` as opaque RGB WebP, 1024 × 1024, 254,466 bytes (248.50 KiB); RIFF/WEBP signature verified. SHA-256 `a54477b8845366f3813f34cf923136eeb9c137efeb798c97b70e1f81ca902aad`; expected Git blob SHA-1 `47b4e92033df9e20905f234e8c817340a3ad1a52`. Intended destination: `client/public/game/encounterimages/rhythm_in_stone.webp`. Binary upload remains pending because the available connection cannot transfer the local file. No narrative, game data, map, mechanics, activation or deployment change; runtime tests not run.
