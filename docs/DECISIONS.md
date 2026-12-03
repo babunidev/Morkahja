@@ -1,5 +1,10 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-03 — Social encounter 20235 creative approval
+
+For Round 2 Batch B of my Social content production, the approved [A Promise in Passing specification](encounter-drafts/20235.md) records the narrative, characters, environment, existing Speechcraft solution assignments and artwork direction. My approval is for the specification and image handoff, not activation or a universal cultural rule. ChatGPT (GPT-6.2) prepared and recorded the draft after reviewing both repositories. No new solution, gameplay or taxonomy changes.
+
+
 ## 2026-12-03 — Breath of Glass creative approval
 
 For my Round 2 Aid production, the approved [Breath of Glass](encounter-drafts/20213.md) specification records a localized Aevis atmospheric injury, Harmonic Mending Crystal (10381), existing Heal skills, Air classification and proposed Arcane Meadows location. ChatGPT (GPT-6.2) drafted and recorded the specification. Approval covers the specification and artwork handoff, not activation. No new skill or gameplay rule.
