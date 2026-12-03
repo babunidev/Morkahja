@@ -2715,5 +2715,60 @@
     "mSolutionType": 34,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10440": {
+    "mSolutionID": 10440,
+    "mSolutionIconName": "10440_wordkeepers_stone",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Wordkeeper's Stone",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A smooth, palm-sized stone encircled by two finely engraved lines. Passed between speakers during difficult conversations, it gives each a moment to express their thoughts without interruption.",
+    "mSolutionType": 18,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10441": {
+    "mSolutionID": 10441,
+    "mSolutionIconName": "10441_resonance_pendant",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Resonance Pendant",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A slender Aevis crystal suspended within three delicate silver rings. Its gentle resonance emphasizes the subtle harmonics of spoken words, helping unfamiliar voices find a common cadence.",
+    "mSolutionType": 18,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10442": {
+    "mSolutionID": 10442,
+    "mSolutionIconName": "10442_firstwork_token",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Firstwork Token",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A small bird carved from pale sandstone, its uneven wings bearing the marks of an inexperienced artisan. Preserved rather than perfected, it serves as a humble reminder of where every master begins.",
+    "mSolutionType": 40,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10443": {
+    "mSolutionID": 10443,
+    "mSolutionIconName": "10443_storyspark_tiles",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Storyspark Tiles",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "Three small terracotta tiles bearing the images of a winding road, a bird and a crescent moon. Their simple illustrations invite wandering thoughts and unexpected beginnings.",
+    "mSolutionType": 40,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10444": {
+    "mSolutionID": 10444,
+    "mSolutionIconName": "10444_farshore_ribbon",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Farshore Ribbon",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A ribbon of woven turquoise silk adorned with a small pearl and embroidered spirals. Given as a farewell gift, it carries the affection of those who remain behind into the unfamiliar places that lie ahead.",
+    "mSolutionType": 40,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }

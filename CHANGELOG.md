@@ -2,6 +2,19 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Five Round 1 Social encounters in the base game
+
+- **Babuni's direction:** developer brief "Integrate Approved Encounters": bring the creatively approved Round 1 encounters, their items and the approved artwork from Babuni's downloads into the game, and check the ledger for more that are ready.
+- **Encounters (`server/game/encountersdata.json`):** 20232 Where Two Roads Meet, 20233 A Name Upon the Wind (Speechcraft); 20240 The Unfinished Carving, 20241 A Tale Without an Ending, 20242 The First Journey (Inspiration). The narrative and titles are copied word for word from the approved specifications. Each one has difficulty 1, expansion 0, reward Items × 1 and no follow-up. Slot B holds the new item, slot C the skill type, and the existing skills are reused unchanged. 20242 was not in the brief; the ledger showed its painting and icon approved, so it is included.
+- **Items (`server/game/solutiondata.json`):** 10440 Wordkeeper's Stone and 10441 Resonance Pendant (Speechcraft item, type 18); 10442 Firstwork Token, 10443 Storyspark Tiles and 10444 Farshore Ribbon (Inspiration item, type 40). The approval left uses open; they get **1**, like every existing item of those types. Frameless icons.
+- **Temporary classification:** the engine has no Social family yet. Speechcraft records use Trick (2) / `Speech`, and Inspiration records use Help (3) / `Inspiration`, as the brief says. The specifications and ledger keep Social as the creative classification for the later migration.
+- **Artwork:** five paintings (`client/public/game/encounterimages/`, 1024 × 1024 opaque RGB, 240–249 KiB) and five icons (`client/public/game/solutionimages/`, 512 × 512, transparent outside the circle), copied unchanged. Their Git blob hashes match the hashes recorded in the specifications. `a_name_upon_the_wind` and `a_tale_without_an_ending` came from the `_canon` and `_revised` downloads, the ones whose hashes the specifications record.
+- **Map (`docs/data/encounter_locations.csv`, `client/src/ui/game/worldMap/encounterLocations.ts`):** all five are in Ethera's Vale, each near the place its specification names and about as far from its neighbours as the other Vale markers usually are (the median distance). The engraved-letter encounters 20081 and 20085 and the climbing encounter 20088 keep their own spots. These are interpretive placements by Claude Code, not canon.
+- **Tests (`server/src/services/regionalExpansions.test.ts`):** the base-game count rises from 49 to 54, and the base-game draw from 45 to 50. A new check makes sure the five new encounters are in that draw.
+- **Not included:** 20249 The Meadow Orchestra (Performance types not implemented, and its item and skill have no artwork). 20210 The Fractured Hand: its painting is in Babuni's downloads, but the ledger still lists it as pending and its 10376 icon file is not there. 20194, 20195, 20211, 20218 and 20260 still wait for their paintings.
+- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Three earlier runs each failed one timing- or chance-dependent server test that passes on its own: `roomService` twice (a random system event instead of an encounter) and `playerChanges` once (a database wake-up took over 1 s). The local backend serves 208 encounters and 252 solutions, and all ten images load from Vite. Not tried in the browser. Claude Code (Claude Opus 5.5). **Not released.**
+
+
 ## 2026-12-03 — Approve encounter 20218 painting (documentation only)
 
 - Recorded creative approval of The Wayward Wheel remake and verified local 1024 × 1024 RGB WebP (255,046 bytes (249.07 KiB)) in the draft and ledger. ChatGPT (GPT-6.2); ChatGPT image generation (exact image model version not recorded). Binary upload and activation remain pending. No game data or release changes.
