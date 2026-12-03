@@ -154,7 +154,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20216 | Aid | Heal | — | — | — | — | — | — |
 | 20217 | Aid | Heal | — | — | — | — | — | — |
 | 20218 | Aid | Aid | [The Wayward Wheel](encounter-drafts/20218.md); 10377 new item, 10072 / 10182 / 10177 existing skills; 10378 withdrawn and retired from the catalog 2026-12-03; eastern trade road, Force | 2026-12-03 | 2026-12-03 | Game data integrated 2026-12-03 (Help (3) / Protect, as specified) | `npm run release:check` passed locally 2026-12-03; not tried in the browser; **not deployed** | Painting and 10377 icon uploaded; hashes match. 10378 record and icon removed 2026-12-03 after reference checks (local DB, production catalog); icon kept in Git history |
-| 20219 | Aid | Aid | [Across the Shallows](encounter-drafts/20219.md); 10379 new item, 10072 / 10182 / 10177 existing skills; western stream crossing, Water | 2026-12-03 | 2026-12-03 | [Specification only](encounter-drafts/20219.md) | Specification and ID checks; not runtime; Aid taxonomy migration pending | Pending: encounter and 10379 |
+| 20219 | Aid | Aid | [Across the Shallows](encounter-drafts/20219.md); 10379 new item, 10072 / 10182 / 10177 existing skills; western stream crossing, Water | 2026-12-03 | 2026-12-03 | [Specification only](encounter-drafts/20219.md) | Specification and ID checks; not runtime; Aid taxonomy migration pending | Encounter painting pending; solution 10379 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. |
 | 20220 | Aid | Aid | — | — | — | — | — | — |
 | 20221 | Aid | Aid | — | — | — | — | — | — |
 | 20222 | Aid | Aid | — | — | — | — | — | — |

@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Wayfarer's Lifeline icon approved
+
+The new Aid item received my creative approval. ChatGPT (GPT-6.2) reviewed the specification, regional craftsmanship lore and existing paintings; ChatGPT image generation (DALL-E, exact version not recorded) created the coiled metal-reinforced hemp rope beside a stream. Pillow decoded the 512 × 512 RGBA WebP (75,664 bytes), with zero nontransparent pixels outside the circle. Small previews were reviewed during creation. Hashes and artistic interpretations are recorded in the [specification](encounter-drafts/20219.md). Documentation only; binary upload, activation, runtime testing and deployment pending.
+
 ## 2026-12-03 — Round 2 Batch B opens
 
 With all ten Batch A creative assignments approved and recorded, the next batch can begin. ChatGPT (GPT-6.2) checked the catalog and shared ledger, confirmed two Batch B specifications were already approved and updated the production gate. The source remains at 59 geographic encounters; artwork and technical integration are tracked separately. Documentation-only change; no runtime tests or deployment.
