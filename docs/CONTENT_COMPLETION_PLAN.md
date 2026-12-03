@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Round 2 management gate update (2026-12-03):** Batches A/B creative work complete (20/20); Batch C open for Combat, Aid and Social, Trick 20266 conditional pending classification reconciliation. Learn/Trade Round 2 complete. Round 1 integrated, 60 geographic source records; 18 new Round 2 specifications approved, planned coverage 78. Encounter art 19/20 approved; 20227 pending. Nine new solution icons approved; 10382 bowl/pouch discrepancy requires reconciliation. See [production ledger](CONTENT_PRODUCTION_LEDGER.md). No game-data change.
+
 **Round 2 gate (2026-12-03, 13:22 CET):** Batch A creative production complete (10/10); Batch B open, with two of ten already approved. See the [production schedule](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production--2026-12-03) and [ledger](CONTENT_PRODUCTION_LEDGER.md#active-round-2-queue--2026-12-03). Source remains 59 geographic encounters; 10 approved new Round 2 specifications plus held Round 1 encounter 20210 give 70 planned geographic records. Two approved conversions do not increase the count. Batch C remains closed; classification, artwork and integration gates remain separate.
 
 ## 2026-12-03 — Round 2 management handoff
