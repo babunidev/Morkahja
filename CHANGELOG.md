@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Approve encounter 20242 painting
+
+- Recorded creative approval of The First Journey painting in the encounter draft and production ledger. Verified the local 1024 × 1024 opaque RGB WebP (245,906 bytes; hashes recorded in the draft). ChatGPT (GPT-6.2) and ChatGPT image generation (exact image model version not recorded). Documentation only; binary upload, activation and runtime verification remain pending. No game data or release changes.
+
 ## 2026-12-03 — Round 1 Trade specification (documentation only)
 
 - Recorded preservation approval for Hidden Market (20012), added approved The Ember Caravan (20260) specification with Skyforged Ingot (10568) and Appraisal (10569), and updated production tracking. No game data, artwork, mechanics or deployment changes. ChatGPT (GPT-6.2).
