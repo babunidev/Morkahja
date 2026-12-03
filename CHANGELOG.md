@@ -2,6 +2,11 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Social encounter 20241 specification (documentation only)
+
+- Added approved A Tale Without an Ending specification and recorded its reserved solution and artwork handoff in the production ledger. No encounter activation, game data or artwork changes. ChatGPT (GPT-6.2).
+
+
 ## 2026-12-03 — Social encounter 20240 specification (documentation only)
 
 - Added approved The Unfinished Carving specification and recorded its reserved solution and artwork handoff in the production ledger. No encounter activation, game data or artwork changes. ChatGPT (GPT-6.2).
