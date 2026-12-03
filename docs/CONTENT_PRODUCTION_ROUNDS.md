@@ -1,5 +1,43 @@
 # Ethera's Vale — staged content production
 
+## Active Round 2 production — 2026-12-03
+
+This section supersedes the historical Round 2/3 allocation below. Management has been authorized to publish the next production plan; individual encounter concepts, conversions and legacy reclassifications still require creative approval.
+
+Source audit: 59 geographic Vale records (57 random, two scripted), plus two universal events. Twelve of thirteen new Round 1 encounters are integrated; 20210 remains held for missing approved icon 10376. All thirteen specifications are approved. Round 2 writing may proceed in parallel with that technical handoff. Working coverage including 20210 is 60.
+
+### Round 2 assignments
+
+| Chat | Batch A | Batch B | Batch C |
+| --- | --- | --- | --- |
+| 04 Social | 20234 Speechcraft; 20243 Inspiration; 20250 Performance | 20235; 20244; 20251 | 20236; 20245; 20252 |
+| 03 Aid | 20212 Heal; 20219 Aid; 20226 Nurture | 20213; 20220; 20227 | 20214; 20221; 20228 |
+| 01 Combat | 20196 Purge | 20197 Purge | 20198 Purge |
+| 02 Trick | Review 20001 Lovely Meadows for Open Lock conversion | Review 20002 Enchanted Glades for Open Lock conversion | 20266 new Open Lock (conditional on reconciliation) |
+| 06 Trade | 20261 Trade | 20262 Trade | — |
+| 05 Learn | 20256 Learn | 20257 Learn | — |
+
+Batch A is open for Social, Aid, Combat and Trade; Learn first records the two existing preservation reviews (20011, 20074). Trick may research and present the two conversion candidates, but must not commit revisions or draft 20266 until Management confirms the classification path. Candidate selection is a proposal, not creative approval. Preserve all eight MORKAHJA letter clues, including 20084 K. Review 20070 Find/Purge and 20084 Travel/Find individually; do not silently reclassify either. No additional Climb conversions; six already implemented. 20202 Ambush is deferred to later reconciliation.
+
+Work one encounter at a time in the assigned family, in the listed order within each batch. Advance to the next batch after Management confirms the preceding batch's creative tasks are recorded, not necessarily deployed. When told "next", re-read the ledger and take the earliest unfinished authorized task. Stop at the batch boundary. Read both repositories and full relevant records; follow the current skill policy. Present drafts and metadata for approval, then save approved specifications in docs/encounter-drafts/ and update the ledger. Do not activate data or create artwork in creative chats.
+
+### Coverage and ID controls
+
+The preferred conditional path is 26 new encounters (25 already assigned in existing ranges plus 20266) and two existing conversions, giving 86 geographic records after Round 2 and leaving 34 new for Round 3. If both conversions fail, three new Open Lock encounters may instead be necessary (88 after Round 2); Management must reconcile subtype quotas first. Working Round 2 coverage on the preferred path: Combat 21 (9/6/6), Trick 21 (9/6/6), Aid 18 (6/6/6), Social 18 (6/6/6), Learn 4, Trade 4. These rely on the intended legacy classifications, not raw engine counts.
+
+20266 is held exclusively for Trick as a conditional reservation; it is absent from the worldwide catalog and previous ledger. 20265 stays held by Management. Existing family solution ranges remain unchanged; 10378 and 10569 remain retired/withdrawn. Do not allocate further IDs until final Combat/Trick reconciliation. Recheck main, draft files and local/unpublished work before any write.
+
+### Family direction and gates
+
+- Combat: distinct Purge situations, not repetitions of the upward stream or echoing pillar; review legacy Nagar overlap separately.
+- Trick: concrete lock mechanisms and actionable obstacles; no duplicate chest scenes; preserve clue and regional canon.
+- Aid: vary injuries, practical support and nourishment; preserve both sanctuaries and their links.
+- Social: distinct persuasion, encouragement and expressive arts; reuse general Performance 10446.
+- Learn: preserve cube and elemental mysteries; record existing reviews first.
+- Trade: distinguish local craftsmanship and exchanges from Hidden Market and Ember Caravan; reuse Haggling 10002.
+
+Track draft, approval, specification commit, artwork approval/upload, data integration, verification and deployment separately. All new records authored D1, Expansion 0; dynamic rarity is separate. Round 2 creative completion requires all assigned specifications and reviews approved and recorded; technical completion requires assets, map/data integration, reference and classification checks, applicable release checks and accurate deployment status. Do not run the stale subtype generator without a separate developer correction.
+
 **Creative:** Babuni · 00 Management · 2026-11-26
 
 Rather than finishing entire families in isolation, my preference is to develop them together in small rounds. The following sequencing is a management recommendation based on the approved quotas and the pinned 49-record working baseline; individual encounter revisions still require approval. Dynamic rarity is approved; all new Vale encounters use authored D1.
