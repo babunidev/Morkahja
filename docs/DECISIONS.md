@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-03 — Across the Shallows creative approval
+
+For my Round 2 Aid production, the approved [Across the Shallows](encounter-drafts/20219.md) specification records a cooperative stream crossing, Wayfarer's Lifeline (10379), existing Aid skills, Water classification and proposed map position. ChatGPT (GPT-6.2) drafted and recorded the specification. Approval covers the specification and artwork handoff, not activation. No new skill or gameplay rule.
+
 ## 2026-12-03 — Enchanted Glades conversion specification
 
 For my Round 2 Trick review, the [Enchanted Glades specification](encounter-drafts/20002.md) retains the landmark and proposes a raised footbridge with a runic bronze lock, using Arboreal Cipher Ring and the existing Open Lock skill category. My direction to continue covered this creative review only. Both conversion specifications now have my creative approval; Management's classification-path confirmation is still required. The current Find record, Secret Map, map and image remain intact. ChatGPT (GPT-6.2) researched and prepared the specification; no gameplay or taxonomy changes.

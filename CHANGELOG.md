@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Aid encounter 20219 specification (documentation only)
+
+- Recorded approved Across the Shallows and Wayfarer's Lifeline (10379) with existing Aid skills; updated production and decision documents. ChatGPT (GPT-6.2). No game data, assets, mechanics or deployment changes.
+
 ## 2026-12-03 — The Borrowed Shadow artwork approval (documentation only)
 
 - Recorded creative approval and verified local WebP metadata in specification, ledger and development log. Binary upload pending; no game data, assets or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).

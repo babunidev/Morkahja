@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Across the Shallows: Round 2 Aid handoff
+
+The second encounter in my Round 2 Aid Batch A allocation is Across the Shallows (20219). ChatGPT (GPT-6.2) reviewed both repositories, checked unused IDs 20219 and 10379 and existing Aid skill types against main 787da3ed, and recorded the [approved specification](encounter-drafts/20219.md). The Wayfarer's Lifeline is a new practical item; existing skills are reused. Documentation only; artwork, map integration, taxonomy migration, activation, static-data/runtime verification and deployment remain pending.
+
 ## 2026-12-03 — The Borrowed Shadow painting approval (20196)
 
 The Borrowed Shadow painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) reviewed the approved specification and world lore and generated the painting through ChatGPT image generation (image model version not recorded). Three existing game paintings could not be opened during generation; they were successfully inspected in the following session. Pillow reopened the local `the_borrowed_shadow.webp` as opaque RGB WebP, 1024 × 1024, 247,854 bytes (242.04 KiB), with RIFF/WEBP signature verified. SHA-256 `c9c352fdd1cf5df0b7157e4b0c5f0ea102a00fca80774a6d71b444748a24af15`; Git blob SHA-1 `39d30468cbea959c6a169384f2bd3046c020a000`. The exact lantern shape and landscape composition are artistic interpretations. Binary upload pending; no game data, repository image, map or deployment changes. Runtime tests not run.

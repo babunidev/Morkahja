@@ -2,6 +2,8 @@
 
 ## Round 2 content production — 2026-12-03
 
+- [x] Record approved Aid Batch A encounter [20219 — Across the Shallows](encounter-drafts/20219.md) and item 10379; artwork and integration pending. Nurture 20226 remains queued.
+
 - [x] Record approved Aid Batch A encounter [20212 — The Fading Current](encounter-drafts/20212.md); artwork and integration pending. Aid 20219 and Nurture 20226 remain queued.
 
 - [x] Publish [active batch assignments](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production--2026-12-03) and synchronize the [ledger](CONTENT_PRODUCTION_LEDGER.md#active-round-2-queue--2026-12-03).
