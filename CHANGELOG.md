@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Approve encounter 20240 painting
+
+- Recorded creative approval of The Unfinished Carving's oil painting in the encounter draft and production ledger. Verified the local 1024 × 1024 opaque RGB WebP (246,604 bytes; hashes recorded in the draft). ChatGPT (GPT-6.2) and ChatGPT image generation (exact image model version not recorded). Documentation only; binary upload, solution 10442 artwork, activation and runtime verification remain pending. No game data or release changes.
+
 ## 2026-12-03 — Social encounter 20241 specification (documentation only)
 
 - Added approved A Tale Without an Ending specification and recorded its reserved solution and artwork handoff in the production ledger. No encounter activation, game data or artwork changes. ChatGPT (GPT-6.2).
