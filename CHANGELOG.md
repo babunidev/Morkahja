@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Solution 10376 and 10444 artwork approvals (documentation only)
+
+- Recorded creative approval and verified local 512 × 512 RGBA WebPs for Mender's Mineral Paste (75,216 bytes) and Farshore Ribbon (78,274 bytes) in the production ledger, encounter specifications and solution image standard. ChatGPT (GPT-6.2); ChatGPT image generation (exact image model version not recorded). Binary uploads pending; no game data, runtime or deployment changes.
+
 ## 2026-12-03 — Approve encounter 20249 painting (documentation only)
 
 - Recorded creative approval of The Meadow Orchestra painting in the encounter draft and production ledger. Verified the local 1024 × 1024 opaque RGB WebP (253,994 bytes; hashes recorded in the draft). ChatGPT (GPT-6.2) and ChatGPT image generation (exact image model version not recorded). Binary upload, solution artwork, Performance support and activation remain pending. No game data or release changes.

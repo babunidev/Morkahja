@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-03 — Mender's Mineral Paste and Farshore Ribbon icons approved
+
+Both new solution icons received my creative approval. ChatGPT (GPT-6.2) researched the approved specifications, relevant Grimnir and Verdani lore and existing game paintings. ChatGPT image generation (exact image model version not recorded) created the mineral paste vessel and the embroidered turquoise ribbon. The specific paste colour, vessel form, cloth, pearl fastening and thread colour are artistic interpretations. Pillow reopened both 512 × 512 RGBA WebPs (75,216 and 78,274 bytes respectively), with zero nontransparent pixels outside the circle; the 96 and 64 px previews were reviewed during creation. Both hashes are recorded in the [10376 specification](encounter-drafts/20210.md) and [10444 specification](encounter-drafts/20242.md). Binary transfer remains unavailable through the GitHub connection. Documentation only; asset uploads, game activation, runtime testing and deployment pending.
+
 ## 2026-12-03 — The Meadow Orchestra: painting approved
 
 The painting for encounter 20249 received my creative approval. ChatGPT (GPT-6.2) reviewed both repositories, the approved draft, elemental appearance and musical traditions, and three existing Vale paintings. ChatGPT image generation (exact image model version not recorded) made the informal gathering of three musicians and two Rokur listeners among wildflowers. The [encounter draft](encounter-drafts/20249.md) and [production ledger](CONTENT_PRODUCTION_LEDGER.md) record the local WebP and intended destination. Pillow decoded the opaque RGB WebP at 1024 × 1024, 253,994 bytes; the RIFF/WEBP signature and hashes were checked. Documentation only; binary upload, solution artwork, Performance support, activation and runtime verification remain pending.
