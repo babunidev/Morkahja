@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-03 — A Bowl of Earth creative approval
+
+For my Round 2 Aid production, the approved [A Bowl of Earth](encounter-drafts/20227.md) specification records a Grimnir elder and child preparing food, Stonegrain Blend (10382), existing Nurture skills, Earth classification and proposed Bucolic Dale location. ChatGPT (GPT-6.2) drafted and recorded the specification. Approval covers the specification and artwork direction, not finished artwork or activation. No new skill or gameplay rule. All three Aid Batch B encounter specifications are recorded.
+
 ## 2026-12-03 — Social encounter 20251 creative approval
 
 For Round 2 Batch B of my Social content production, the approved [The Fox and the Moon specification](encounter-drafts/20251.md) records the narrative, characters, environment, new Performance item Wayfarer's Fox, existing skill assignment and artwork direction. My approval is for the specification and artwork handoff, not activation or a new universal cultural tradition. ChatGPT (GPT-6.2) prepared and recorded the draft after reviewing both repositories. No gameplay or taxonomy changes.

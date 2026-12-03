@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Aid encounter 20227 specification (documentation only)
+
+- Recorded approved A Bowl of Earth and Stonegrain Blend (10382), existing Nurture skills and artwork direction. Completed Aid Batch B encounter specifications and updated production and decision documents. ChatGPT (GPT-6.2). No game data, assets, skill text, mechanics or deployment changes.
+
 ## 2026-12-03 — Threads of the Wind corrected artwork approval (documentation only)
 
 - Recorded creative approval and verified local WebP metadata for 20262 after correcting the duplicated fingertip, in the encounter specification, production ledger and development log. Binary upload pending; no game data, asset or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
