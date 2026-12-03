@@ -19,6 +19,11 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Social encounter 20234 specification (documentation only)
+
+- Added approved A Bend in the Road specification and recorded its reserved item and artwork handoff in the production ledger. Reuses Convincing Speech without modification. No encounter activation, game data or artwork changes. ChatGPT (GPT-6.2).
+
+
 ## 2026-12-03 — Smooth encounter fade-in after a level up or Atranor (0.9.0-beta.93)
 
 - **Babuni's report:** after a level up, the next encounter didn't fade in as usual.
