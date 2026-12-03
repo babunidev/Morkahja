@@ -29,6 +29,34 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-89',
+    version: '0.9.0-beta.89',
+    period: '3 Dec 2026',
+    groups: [
+      {
+        title: 'New in Ethera\'s Vale',
+        notes: [
+          'Seven new encounters: Where Two Roads Meet, A Name Upon the Wind, The Unfinished Carving, A Tale Without an Ending, The First Journey, The Wayward Wheel and The Meadow Orchestra.',
+          'New items to find: Wordkeeper\'s Stone, Resonance Pendant, Firstwork Token, Storyspark Tiles, Farshore Ribbon, Roadkeeper\'s Lever and Meadow Drum, and a new skill, Performance.',
+          'Social is a new kind of encounter, next to Combat, Trick, Aid, Learn and Trade: talking, inspiring and making music together.',
+        ],
+      },
+      {
+        title: 'Avatars',
+        notes: [
+          'Five new Rokur Warrior portraits to choose from.',
+        ],
+      },
+      {
+        title: 'Paintings and lore',
+        notes: [
+          'New paintings for Aevis Lady, Tempestwailer Wildheart, Raided Verdani Village, Mysterious Cube and Nerevals Sanctuary.',
+          'Encounter, skill and avatar creation texts now match the world\'s lore of the four peoples.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'beta-88',
     version: '0.9.0-beta.88',
     period: '27 Nov 2026',
