@@ -5,13 +5,13 @@
 ## Round 1 skill consolidation — 2026-12-03
 
 - [x] Audit thirteen encounter specifications; withdraw 10569 and the 10378 creative proposal; broaden 10446 to general Performance. Preserve all narratives and category-only skill slots.
-- [ ] Execute safe local retirement of integrated skill 10378 before release and verify the reward pool, persistent references and encounter 20218. Do not integrate 10569. See [developer handoff](DEVELOPER_BRIEF_ROUND_1_SKILL_REVIEW.md).
+- [x] Retire integrated skill 10378 (2026-12-03): no encounter, local-database or production reference; catalog record and icon removed, 20218 solved by the Aid skill slot. 10569 not integrated. 10446 renamed to Performance in game data. `release:check` passed. See [developer handoff](DEVELOPER_BRIEF_ROUND_1_SKILL_REVIEW.md).
 - [ ] Review pre-existing duplicate skill groups separately; do not delete or reclassify legacy player-owned skills as part of this pass.
 
 
 ## Round 1 encounters in the game — 2026-12-03
 
-- [x] Integrate 20232, 20233, 20240, 20241 and 20242 with items 10440–10444, and 20218 with item 10377 and skill 10378, and 20249 with 10445 and 10446 on the new Performance types 41/42 (decision 2026-12-03), all with artwork and map places; `release:check` passed locally.
+- [x] Integrate 20232, 20233, 20240, 20241 and 20242 with items 10440–10444, and 20218 with item 10377 (skill 10378 later retired), and 20249 with 10445 and 10446 (now Performance) on the new Performance types 41/42 (decision 2026-12-03), all with artwork and map places; `release:check` passed locally.
 - [ ] Release (needs Babuni's approval).
 - [ ] Migrate the six Social encounters from their temporary Trick/Help classes to Social, and 20218 from Help/Protect to Aid, once the engine supports it.
 - [ ] Integrate the rest of Round 1 when ready: 20210 (icon 10376 missing from the downloads), 20194, 20195, 20211, 20260 (paintings).

@@ -1,7 +1,7 @@
 # Developer brief — Round 1 skill consolidation
 
 **Creative:** Babuni · **Date:** 2026-12-03  
-**Status:** Creative revision approved; local catalog cleanup pending.
+**Status:** Creative revision approved; local catalog cleanup done 2026-12-03 (10378 retired, 10446 renamed; see CHANGELOG). Not released.
 
 ## Rule
 

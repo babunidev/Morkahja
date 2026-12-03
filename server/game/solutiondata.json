@@ -2727,17 +2727,6 @@
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
   },
-  "10378": {
-    "mSolutionID": 10378,
-    "mSolutionIconName": "10378_burdenlight",
-    "mSolutionInventoryType": 1,
-    "mSolutionName": "Burdenlight",
-    "mSolutionRewardType": 1,
-    "mSolutionText": "Channels magical energy into a gentle upward pressure beneath a heavy burden, lending support while it is lifted or moved.",
-    "mSolutionType": 25,
-    "mSolutionUses": 3,
-    "mSolutionIconFrameless": true
-  },
   "10440": {
     "mSolutionID": 10440,
     "mSolutionIconName": "10440_wordkeepers_stone",
@@ -2808,9 +2797,9 @@
     "mSolutionID": 10446,
     "mSolutionIconName": "10446_ensemble_playing",
     "mSolutionInventoryType": 1,
-    "mSolutionName": "Ensemble Playing",
+    "mSolutionName": "Performance",
     "mSolutionRewardType": 1,
-    "mSolutionText": "The art of weaving melodies and rhythms together, listening closely to fellow musicians and finding a place for one's own voice within their harmony.",
+    "mSolutionText": "The art of expressing ideas and stories through music, dance, spoken tales and other performances, finding harmony with fellow performers and those who listen.",
     "mSolutionType": 41,
     "mSolutionUses": 3,
     "mSolutionIconFrameless": true
