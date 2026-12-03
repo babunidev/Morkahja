@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-03 — The portraits stay
+
+ChatGPT's canon review left 24 portraits flagged for revision, mostly Aevis ears that look too round. Claude Code (Claude Opus 5.5) showed them to me one by one, with a zoomed look at the spot in question. After five I had seen enough: the ears could go on into the hair, the points are short but there, and these are small things. All portraits stay as they are. The flagged ones are on a "someday" list in the roadmap, with 253, whose round ear is in plain view, at the top.
+
 ## 2026-12-03 — Racial appearance review closure
 
 With my appearance review and artwork revisions complete, the approved world lore is the reference for the four peoples and their individual variation. ChatGPT (GPT-6.2) rechecked the canonical sources and reconciled the documentation with the current game repository. The creative confirms completion of the remaining portrait and encounter illustration revisions locally. The original 24 portrait and five illustration findings are retained as historical review evidence. Commit [05798c4](https://github.com/babunidev/Morkahja/commit/05798c4b3dccaefef456c5cff5c426f7a1040af6) removed 35 unused encounter images and registered portraits 682–686 as Rokur, rather than deleting them. That commit did not include revised image binaries; the remaining duplicate cleanup and completed revised artwork are author-reported, not independently verified on the remote or released. See the [completed world review](https://github.com/babunidev/MorkahjaWorld/blob/e150ef9ef81511d7d92c8aa045a9ff60cbc55f68/docs/CREATIVE_REVIEW_2026-12-03.md).

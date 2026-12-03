@@ -19,6 +19,8 @@
 - [x] Complete all 15 optional lore decisions and integrate them in the [world archive](https://github.com/babunidev/MorkahjaWorld/blob/main/docs/CREATIVE_REVIEW_2026-12-03.md).
 - [x] Complete remaining portrait and encounter illustration revisions and duplicate review (creative confirms local completion; revised image binaries not independently verified on GitHub).
 - [x] Remove 35 unused encounter images and register five previously unregistered portraits as Rokur (game commit `05798c4`).
+- [x] Decide the 24 portrait revision entries: all portraits are kept as they are (Babuni, 2026-12-03). The deviations are minor; nothing has to be remade.
+- [ ] *Someday, low priority* — optional portrait touch-ups, only when nothing else is left: **253** (ear clearly visible and round — the one most worth redoing), **255** (horn-like points on the head), Aevis ears **259, 265, 269, 274, 276, 278, 279, 288, 332**, Grimnir iris-like eyes **118, 192**, Verdani scale-like skin **9, 365, 366, 423, 516**, horned/skull-faced Rokur **685, 686**. Looked at and accepted without any work: 19, 193, 208, 226.
 - [ ] Verify runtime rendering and release separately; source changes are committed, not verified as deployed.
 
 ## Base game content completion — planned 2026-11-25

@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — All portraits stay
+
+Going through the 24 portrait revision entries with Claude Code (Claude Opus 5.5), I kept 19, 193, 208 and 226 after looking at each: an ear that might continue into the hair, or is short but pointed, is fine. Then I decided to keep every portrait on the list. The deviations (ear shapes, horn-like points, iris-like eyes, scale-like skin) are minor, and I don't want to be too rigid with the rules. They are noted in the [roadmap](ROADMAP.md) as optional touch-ups for when nothing else is left, with 253 the most worth redoing.
+
 ## 2026-12-03 — Racial appearance review closure
 
 With my appearance review and artwork revisions complete, the approved world lore is the reference for the four peoples and their individual variation. ChatGPT (GPT-6.2) rechecked the canonical sources and reconciled the documentation with the current game repository. The creative confirms completion of the remaining portrait and encounter illustration revisions locally. The original 24 portrait and five illustration findings are retained as historical review evidence. Commit [05798c4](https://github.com/babunidev/Morkahja/commit/05798c4b3dccaefef456c5cff5c426f7a1040af6) removed 35 unused encounter images and registered portraits 682–686 as Rokur, rather than deleting them. That commit did not include revised image binaries; the remaining duplicate cleanup and completed revised artwork are author-reported, not independently verified on the remote or released. See the [completed world review](https://github.com/babunidev/MorkahjaWorld/blob/e150ef9ef81511d7d92c8aa045a9ff60cbc55f68/docs/CREATIVE_REVIEW_2026-12-03.md).
