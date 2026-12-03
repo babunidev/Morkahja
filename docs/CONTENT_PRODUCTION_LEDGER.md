@@ -145,7 +145,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20222 | Aid | Aid | — | — | — | — | — | — |
 | 20223 | Aid | Aid | — | — | — | — | — | — |
 | 20224 | Aid | Aid | — | — | — | — | — | — |
-| 20225 | Aid | Nurture | — | — | — | — | — | — |
+| 20225 | Aid | Nurture | [Bread Beneath the Open Sky](encounter-drafts/20225.md); 10075 existing item, 10076 / 10196 / 10169 / 10180 / 10189 existing skills; southern trade road, Core | 2026-12-03 | 2026-12-03 | [Specification only](encounter-drafts/20225.md) | Specification and ID checks; not runtime | Encounter painting pending; existing solution art reused |
 | 20226 | Aid | Nurture | — | — | — | — | — | — |
 | 20227 | Aid | Nurture | — | — | — | — | — | — |
 | 20228 | Aid | Nurture | — | — | — | — | — | — |

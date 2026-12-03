@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Round 1 Aid encounter specifications
+
+For my Round 1 Aid production, the approved specifications for [The Fractured Hand](encounter-drafts/20210.md), [A Fox Among the Reeds](encounter-drafts/20211.md), [The Wayward Wheel](encounter-drafts/20218.md) and [Bread Beneath the Open Sky](encounter-drafts/20225.md) record their narratives, solution assignments, map proposals and artwork direction. The three reserved new solutions are Mender's Mineral Paste (10376), Roadkeeper's Lever (10377) and Burdenlight (10378). Approval covers the specifications and artwork handoff, not activation. ChatGPT (GPT-6.2) reviewed both repositories, drafted and recorded the specifications. Individual legacy revisions and classifications remain subject to approval. No game data, gameplay or taxonomy changes.
+
 ## 2026-12-03 — Round 1 Combat encounter specifications
 
 For my Round 1 Combat production, the approved [The Upward Stream](encounter-drafts/20194.md) and [The Echoing Pillar](encounter-drafts/20195.md) specifications record their narratives, existing Purge solutions, elemental assignments, map proposals and artwork direction. My approval is for the specifications and artwork handoff, not activation. ChatGPT (GPT-6.2) prepared and recorded both drafts after reviewing both repositories. No new solution IDs, gameplay or taxonomy changes. Later Combat allocations remain subject to management reconciliation.

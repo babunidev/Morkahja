@@ -25,6 +25,8 @@
 
 ## Base game content completion — planned 2026-11-25
 
+- [x] Record creative approval and artwork handoff for Round 1 Aid encounter [20225 — Bread Beneath the Open Sky](encounter-drafts/20225.md) (documentation only, 2026-12-03); all four new Round 1 Aid writing assignments complete. Legacy review decisions, artwork, map integration, taxonomy migration and activation remain pending.
+
 - [x] Record creative approval and artwork handoff for Round 1 Aid encounter [20218 — The Wayward Wheel](encounter-drafts/20218.md) (documentation only, 2026-12-03); encounter and both solution artworks, map integration and activation pending.
 
 - [x] Record creative approval and artwork handoff for Round 1 Aid encounter [20211 — A Fox Among the Reeds](encounter-drafts/20211.md) (documentation only, 2026-12-03); both new Heal specifications recorded. Encounter artwork, map integration and activation pending.
