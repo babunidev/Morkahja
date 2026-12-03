@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — The Borrowed Shadow painting approval (20196)
+
+The Borrowed Shadow painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) reviewed the approved specification and world lore and generated the painting through ChatGPT image generation (image model version not recorded). Three existing game paintings could not be opened during generation; they were successfully inspected in the following session. Pillow reopened the local `the_borrowed_shadow.webp` as opaque RGB WebP, 1024 × 1024, 247,854 bytes (242.04 KiB), with RIFF/WEBP signature verified. SHA-256 `c9c352fdd1cf5df0b7157e4b0c5f0ea102a00fca80774a6d71b444748a24af15`; Git blob SHA-1 `39d30468cbea959c6a169384f2bd3046c020a000`. The exact lantern shape and landscape composition are artistic interpretations. Binary upload pending; no game data, repository image, map or deployment changes. Runtime tests not run.
+
 ## 2026-12-03 — Enchanted Glades creative review
 
 The second proposed Open Lock conversion in my Round 2 Trick review makes a raised footbridge the encounter rather than another hidden treasure. ChatGPT (GPT-6.2) reviewed both repositories, checked the 20002 and 20178 records, solutions 10228, 10004 and 10005, and map placement at bcb653e0, and recorded the [approved specification](encounter-drafts/20002.md). Both Trick conversion reviews are complete. Management confirmation remains pending before any game-record revision or 20266 draft; no artwork generation, static-data/runtime tests or deployment.
