@@ -191,7 +191,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20253 | Social | Performance | — | — | — | — | — | — |
 | 20254 | Social | Performance | — | — | — | — | — | — |
 | 20255 | Social | Performance | — | — | — | — | — | — |
-| 20256 | Learn | Learn | [The Grain of Stone](encounter-drafts/20256.md); 10504 Stone Listener new item; 10001 existing skill; near Lovely Meadows, Earth | 2026-12-03 | 2026-12-03 | [Specification only](encounter-drafts/20256.md) | Source catalog and reservation checks; not runtime | Pending encounter and item art |
+| 20256 | Learn | Learn | [The Grain of Stone](encounter-drafts/20256.md); 10504 Stone Listener new item; 10001 existing skill; near Lovely Meadows, Earth | 2026-12-03 | 2026-12-03 | [Specification only](encounter-drafts/20256.md) | Source catalog and reservation checks; not runtime | Revised encounter painting creatively approved 2026-12-03; local WebP verified (246,956 bytes; SHA-256 a4f6c89f…); binary upload pending (see specification); item 10504 artwork pending |
 | 20257 | Learn | Learn | [A Memory in Water](encounter-drafts/20257.md); 10505 Memoryglass new item; 10001 existing skill; northern Vale stream, Water | 2026-12-03 | 2026-12-03 | [Specification only](encounter-drafts/20257.md) | Source catalog and reservation checks; not runtime | Encounter painting creatively approved 2026-12-03; local WebP verified (see specification), binary upload pending; item art pending; Learn-specific Batch B authorization |
 | 20258 | Learn | Learn | — | — | — | — | — | — |
 | 20259 | Learn | Learn | — | — | — | — | — | — |

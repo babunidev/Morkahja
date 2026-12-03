@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — The Grain of Stone artwork approval (documentation only)
+
+- Recorded creative approval of the revised Grimnir painting and verified local WebP metadata in the encounter specification, production ledger and development log. Binary upload and item 10504 artwork pending. No game data, assets or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
+
 ## 2026-12-03 — A Bend in the Road (20234)
 
 Added the approved encounter painting at `client/public/game/encounterimages/a_bend_in_the_road.webp`. Artwork produced with ChatGPT image generation.
