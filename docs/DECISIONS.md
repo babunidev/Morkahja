@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-03 — Lovely Meadows conversion specification
+
+For my Round 2 Trick review, the [Lovely Meadows specification](encounter-drafts/20001.md) retains the landmark and proposes a small locked bronze compartment in a moss-covered boulder, using Sage Key and the existing Open Lock skill category. My creative approval covers this specification; the Management classification-path confirmation remains pending. The current Find record, Explorer's Chart, map and image remain intact. ChatGPT (GPT-6.2) researched and prepared the specification; no gameplay or taxonomy changes.
+
 ## 2026-12-03 — Learn preservation review and first Round 2 specification
 
 For my Learn encounters, the Round 1 review retains Mysterious Cube (20074) without a narrative or gameplay change. The earlier Learn-focused Magic Source (20011) revision received approval in principle, but the newer canonical immense vortex takes precedence over the earlier small fount. Its current source remains intact pending a reconciled ending. For Round 2, my approved [The Grain of Stone](encounter-drafts/20256.md) specification uses Stone Listener (10504), a new Learn item, and the existing Arcane Intellect category skill. ChatGPT (GPT-6.2) drafted the text and recorded the review. Approval covers the specification, not activation or new mechanics.

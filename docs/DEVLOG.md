@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Lovely Meadows creative review
+
+For my first Round 2 Trick review, the existing meadow receives a concrete lock rather than another vague treasure rumor. ChatGPT (GPT-6.2) reviewed both repositories, checked the current 20001 record and existing solutions 10136, 10004 and 10007 at 0a34205f, and documented the approved [specification](encounter-drafts/20001.md). Management confirmation remains pending before any game-record revision; no artwork, static-data/runtime tests or deployment.
+
 ## 2026-12-03 — Learn preservation review and The Grain of Stone
 
 My first Round 2 Learn encounter explores ordinary Grimnir craftsmanship rather than another mysterious relic. ChatGPT (GPT-6.2) reviewed both repositories, checked the unused IDs 20256 and 10504 and existing type-1 skill 10001 at 58690c3f, recorded the two earlier preservation reviews and prepared the approved [specification](encounter-drafts/20256.md). The newer Magic Source vortex remains unchanged; its earlier approved narrative proposal needs reconciliation. Documentation only on main; artwork, integration, static-data/runtime tests and deployment remain outstanding.

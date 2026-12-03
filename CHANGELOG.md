@@ -1,5 +1,10 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Lovely Meadows specification (documentation only)
+
+- Recorded creative approval of the 20001 Open Lock conversion specification and updated the ledger, decisions, roadmap and development log.
+- Preserved the current Find record, map, solutions and artwork; Management confirmation pending. Source references checked; no runtime tests or deployment.
+
 ## 2026-12-03 — Learn content specification (documentation only)
 
 - Recorded Round 1 Learn reviews and the approved 20256 The Grain of Stone specification with reserved Learn item 10504 Stone Listener and existing skill 10001.

@@ -6,6 +6,7 @@
 - [ ] Complete remaining Round 1 integration (20210, missing icon 10376).
 - [x] Record Learn preservation reviews (20011/20074); retain newer Magic Source vortex pending narrative reconciliation.
 - [x] Approve [20256 The Grain of Stone](encounter-drafts/20256.md) specification; artwork and integration pending.
+- [x] Record creative approval of [20001 Lovely Meadows](encounter-drafts/20001.md) conversion specification; game revision held.
 - [ ] Resolve Trick conversion and legacy classification decisions.
 - [ ] Complete Batch A, then B and C after Management confirmation; track artwork and integration independently.
 - [ ] Reconcile final Combat/Trick allocations and verify Round 2 coverage (conditional target 86).
