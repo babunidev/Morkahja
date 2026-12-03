@@ -96,7 +96,7 @@ All rows have legacy prose and artwork references in source; artwork quality/fil
 | 20011 | Magic Source | Learn / Learn | B:—/2; C:—/1 | 1 / — / 1×2 | Magical fount; learning not guaranteed awakening; location interpretive. |
 | 20074 | Mysterious Cube | Learn / Learn | B:—/2; C:—/1 | 1 / — / 1×2 | Cube origin/purpose and exact location unresolved in lore. |
 
-| 20012 | Hidden Market | Trade / Trade | B:—/4; C:—/3 | 1 / — / 2×1 | Approved base-game eligibility; no primary item, existing Trade lanes fit. Preserve underground market narrative; western Vale map pin approved and committed. |
+| 20012 | Hidden Market | Trade / Trade | B:—/4; C:—/3 | 1 / — / 2×1 | Approved base-game eligibility; no primary item, existing Trade lanes fit. Preserve underground market narrative; western Vale map pin approved and committed. Reviewed and preservation creatively approved 2026-12-03; retain current canon-aligned text and map. |
 
 ### Cross-record findings
 
@@ -180,7 +180,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20257 | Learn | Learn | — | — | — | — | — | — |
 | 20258 | Learn | Learn | — | — | — | — | — | — |
 | 20259 | Learn | Learn | — | — | — | — | — | — |
-| 20260 | Trade | Trade | — | — | — | — | — | — |
+| 20260 | Trade | Trade | [The Ember Caravan](encounter-drafts/20260.md); 10568 new item, 10569 new skill, 10002 existing skill; northern trade road, Fire | 2026-11-26 | 2026-12-03 | [Specification only](encounter-drafts/20260.md) | Specification and ID checks; not runtime | Pending: encounter, 10568 and 10569 |
 | 20261 | Trade | Trade | — | — | — | — | — | — |
 | 20262 | Trade | Trade | — | — | — | — | — | — |
 | 20263 | Trade | Trade | — | — | — | — | — | — |
