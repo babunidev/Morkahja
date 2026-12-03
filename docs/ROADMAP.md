@@ -25,6 +25,8 @@
 
 ## Base game content completion — planned 2026-11-25
 
+- [x] Record creative approval and artwork handoff for Round 1 Social encounter [20242 — The First Journey](encounter-drafts/20242.md) (documentation only, 2026-12-03); artwork, activation and remaining metadata pending.
+
 - [x] Record creative approval and artwork handoff for Round 1 Social encounter [20241 — A Tale Without an Ending](encounter-drafts/20241.md) (documentation only, 2026-12-03); artwork, activation and remaining metadata pending.
 
 - [x] Record creative approval and artwork handoff for Round 1 Social encounter [20240 — The Unfinished Carving](encounter-drafts/20240.md) (documentation only, 2026-12-03); artwork, activation and remaining metadata pending.
