@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Against the Wind: Round 2 Aid handoff
+
+The second encounter in my Round 2 Aid Batch B allocation is Against the Wind (20220), a Grimnir clothworker holding a windblown drying frame. ChatGPT (GPT-6.2) reviewed both repositories, checked unused ID 20220 and existing item and skill types against main 27407c5d, and recorded the [approved specification](encounter-drafts/20220.md). Windward Bulwark and existing Aid skills are reused. Documentation only; artwork, exact map placement, integration, static-data/runtime verification and deployment remain pending.
+
 ## 2026-12-03 — The Unquenched Iron: approved artwork handoff
 
 The second new Purge encounter in my Round 2 Combat allocation is The Unquenched Iron (20197), an enchantment spreading through a Rokur craftsman's ironwork beside the northern trade road. ChatGPT (GPT-6.2) reviewed both repositories, checked unused encounter ID 20197 and existing solution types, and recorded the [approved specification](encounter-drafts/20197.md). The Chillshard Gauntlet and Purge Magic are reused. Combat Batch B writing is complete. Artwork, map integration, activation, static-data/runtime verification and deployment remain pending.

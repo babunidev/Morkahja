@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Aid encounter 20220 specification (documentation only)
+
+- Recorded approved Against the Wind, existing Windward Bulwark (10240) and Aid skills, and artwork direction. Updated production and decision documents. ChatGPT (GPT-6.2). No game data, assets, mechanics or deployment changes.
+
 ## 2026-12-03 — Combat encounter 20197 specification (documentation only)
 
 - Added approved The Unquenched Iron specification and artwork handoff in the production ledger. Reuses Chillshard Gauntlet and Purge Magic; no new solution IDs. Combat Batch B writing complete. No encounter activation, game data, artwork or deployment changes. ChatGPT (GPT-6.2).

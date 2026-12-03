@@ -16,7 +16,7 @@ The [active Round 2 plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production
 
 **Round 2 Trade Batch B progress (2026-12-03):** [20262 — Threads of the Wind](encounter-drafts/20262.md) creatively approved and recorded for artwork handoff with Meadowspun Thread (10571) and existing Haggling (10002). Both Round 2 Trade writing assignments complete; creative coverage 4/6, integrated coverage 2/6. No Trade assignment in Batch C. Round 3 remains held pending Management authorization; no catalog activation or quota change.
 
-**Round 2 Aid Batch B progress (2026-12-03):** [20213 — Breath of Glass](encounter-drafts/20213.md) creatively approved and recorded for artwork handoff with new item 10381 Harmonic Mending Crystal and existing Heal skills. One of three Batch B Aid specifications recorded; 20220 and 20227 remain queued. Batch C held. No catalog activation or quota change.
+**Round 2 Aid Batch B progress (2026-12-03):** [20213 — Breath of Glass](encounter-drafts/20213.md) and [20220 — Against the Wind](encounter-drafts/20220.md) creatively approved and recorded for artwork handoff. New item 10381 Harmonic Mending Crystal; 20220 reuses Windward Bulwark and existing Aid skills. Two of three Batch B Aid specifications recorded; 20227 remains queued. Batch C held. No catalog activation or quota change.
 
 **Round 2 Trick progress (2026-12-03):** [20001 — Lovely Meadows](encounter-drafts/20001.md) and [20002 — Enchanted Glades](encounter-drafts/20002.md) conversion specifications creatively approved. Both reviews recorded; source classifications and quota counts remain unchanged. Management must reconcile 20070/20084 and confirm the classification path before game revisions or conditional 20266 drafting. No new solutions or catalog activation.
 

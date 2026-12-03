@@ -4,6 +4,8 @@
 
 ## Round 2 content production — 2026-12-03
 
+- [x] Record approved Aid Batch B encounter [20220 — Against the Wind](encounter-drafts/20220.md); existing solutions reused; artwork, exact map point and integration pending. 20227 remains queued.
+
 - [x] Record creative approval and artwork handoff for Combat Batch B [20197 — The Unquenched Iron](encounter-drafts/20197.md); documentation only, 2026-12-03. Existing solutions reused. Artwork, map integration and activation pending.
 
 - [x] Record approved Aid Batch B encounter [20213 — Breath of Glass](encounter-drafts/20213.md) and item 10381; artwork, exact map point and integration pending. 20220 and 20227 remain queued.
