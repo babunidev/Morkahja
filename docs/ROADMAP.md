@@ -10,6 +10,7 @@
 - [ ] Resolve Trick conversion and legacy classification decisions.
 - [x] Approve [20261 Waters of Distant Lands](encounter-drafts/20261.md) specification; Trade Batch A creative work complete; artwork and integration pending.
 - [ ] Complete Batch A, then B and C after Management confirmation; track artwork and integration independently.
+- [x] Record creative approval and artwork handoff for Combat Batch A [20196 — The Borrowed Shadow](encounter-drafts/20196.md); documentation only, 2026-12-03. Existing solutions reused. Artwork, map integration and activation pending.
 - [ ] Reconcile final Combat/Trick allocations and verify Round 2 coverage (conditional target 86).
 
 **Author:** Babuni.dev

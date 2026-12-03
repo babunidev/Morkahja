@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-03 — Round 2 Combat Batch A specification
+
+For my Round 2 Combat production, the approved [The Borrowed Shadow](encounter-drafts/20196.md) specification records a localized Void curse, its narrative, existing Purge solutions, map proposal and artwork direction. My approval is for the specification and artwork handoff, not activation. ChatGPT (GPT-6.2) prepared and recorded the draft after reviewing both repositories. No new solution IDs, gameplay or taxonomy changes.
+
 ## 2026-12-03 — Waters of Distant Lands creative approval
 
 For my Round 2 Batch A Trade assignment, the approved [Waters of Distant Lands specification](encounter-drafts/20261.md) records the narrative, Verdani waterwright, Reedbound Flask (10570), existing Haggling skill and artwork direction. My approval covers the specification and artwork handoff, not activation. ChatGPT (GPT-6.2) prepared and recorded the draft; the seven-night collection is specific to these bottles, not a universal lore rule. No new skill or gameplay mechanic.

@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — The Borrowed Shadow: approved artwork handoff
+
+The first new Purge encounter in my Round 2 Combat allocation is The Borrowed Shadow (20196), a cursed roadside lantern near Dreamy Valley. Its approved narrative, existing Heartstone Torch and Purifying Cleanse solutions, map proposal and artwork direction are recorded in the [specification](encounter-drafts/20196.md). ChatGPT (GPT-6.2) reviewed both repositories, checked the unused encounter ID and existing solution types against main 8d8f8e99, and followed my approved skill reuse rule. Combat Batch A writing is complete. Artwork, map integration, activation, static-data/runtime verification and deployment remain pending.
+
 ## 2026-12-03 — Waters of Distant Lands: approved artwork handoff
 
 The next Trade encounter in my Round 2 allocation explores Verdani stewardship and preserved waters rather than another caravan or marketplace. ChatGPT (GPT-6.2) reviewed both repositories, checked the full 215-encounter and 256-solution catalogs, confirmed IDs 20261 and 10570 were unused and Haggling 10002 remains the general Trade skill, and recorded the approved [specification](encounter-drafts/20261.md). The narrative and Reedbound Flask are ready for artwork. Trade Batch A creative work is complete; Batch B requires Management confirmation. Documentation only; artwork, map integration, activation, static-data/runtime tests and deployment remain pending.
