@@ -176,6 +176,15 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
 
+## Production release — 2026-12-03, 16:53 UTC (0.9.0-beta.95: Round 2 Batches A and B, 18 encounters, ten items, 20001/20002 Open Lock revisions)
+
+Released under Babuni's standing instruction. `main` at `763a7c78`.
+
+- **Before:** backend `cc85ba5e` (beta.94), frontend `20261203-122948`. No uncommitted live files.
+- **Build:** from a clean `git archive` of `763a7c78` with `VITE_SITE_URL=https://www.babuni.dev/Morkahja`. `release:check` exited 0 on its first run (client 55, server 80); client `tsc -b` clean after the patch note. Uploads verified by `sha256sum -c` (client `4d42e756…`, bundle `eb93584a…`); bundle only `refs/heads/main` from `cc85ba5e`.
+- **Release:** no database dump. Backend `763a7c78`, health gate and content endpoint passed, frontend `20261203-165357`, script `index-nm5KYZpo.js` contains `0.9.0-beta.95`. Live content: 234 encounters and 267 solutions; all 20 changed or new encounters present, 20001 and 20002 report OpenLock; all 20 paintings and ten new icons answer 200, and the live `lovely_meadows.webp` matches the approved hash. API and bots online. Disk 9.0 GB used, 27 GB free.
+- **Not yet checked live:** meeting or solving any of the new encounters.
+
 ## Production release — 2026-12-03, 12:29 UTC (0.9.0-beta.94: 20210 The Fractured Hand and item 10376)
 
 Released under Babuni's standing instruction. `main` at `cc85ba5e`.
