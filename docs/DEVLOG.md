@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Bread Beneath the Open Sky (20225), artwork approval
+
+The encounter painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) consulted both repositories and three existing paintings, generated the artwork and verified the local `bread_beneath_the_open_sky.webp` with Pillow: genuine RIFF/WEBP, 1024 × 1024, opaque RGB, 253,982 bytes (248.03 KiB). SHA-256 `26e3f54cc2533a7bcdfe1d115a5460f3c83612401e38ee9da197d783902378b7`; Git blob SHA-1 `483bc2996fa46a3bbae04401160cf3e3b4b6600a`. Horn shapes, clothing, coloration and distant ruins are artistic interpretations. The binary remains local; repository upload, game activation and deployment are not part of this approval.
+
+
 **Creative:** Babuni
 
 ## 2026-12-03 — Appraisal icon approved
