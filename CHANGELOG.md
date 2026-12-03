@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Harmonic Mending Crystal icon approval (documentation only)
+
+- Recorded creative approval and verified local WebP metadata for 10381 in the artwork standard, encounter specification, production ledger and development log. Binary upload pending; no game data, asset or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
+
 ## 2026-12-03 — Rhythm in Stone artwork approval (documentation only)
 
 - Recorded creative approval and verified local WebP metadata in the encounter specification, production ledger and development log. Binary upload pending; no game data, assets or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
