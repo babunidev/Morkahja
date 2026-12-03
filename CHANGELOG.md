@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Stone Listener icon approval (documentation only)
+
+- Recorded creative approval and verified local WebP metadata for 10504 in the artwork standard, encounter specification, production ledger and development log. Binary upload pending; no game data, asset or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
+
 ## 2026-12-03 — Wayfarer's Fox icon approval (documentation only)
 
 - Recorded creative approval and verified local WebP metadata for 10448 in the artwork standard, encounter specification, production ledger and development log. Binary upload pending; no game data, asset or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
