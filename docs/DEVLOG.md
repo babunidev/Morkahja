@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — The Unquenched Iron tool correction (20197)
+
+After approving the distinctive Rokur appearance, a closer look led me to request non-glowing nails and a correction to the hammer head. The corrected painting received my approval on 2026-12-03. ChatGPT (GPT-6.2) used ChatGPT image generation (image model version not recorded) for the localized revision. Pillow exported and reopened the replacement `the_unquenched_iron.webp`: opaque RGB WebP, 1024 × 1024, 250,562 bytes (244.69 KiB), quality 86, RIFF/WEBP signature verified. SHA-256 `88ead7422405fac91930123a92d04cab595da6191cef75f385e17ee1d4aba383`; Git blob SHA-1 `6e8b46c8c2f379485d189e22fcb0c8e36108e151`. These checks supersede the previous approved export. The nails no longer glow, an explicitly requested visual departure from the narrative; the approved narrative and gameplay are unchanged. Binary upload remains pending; no runtime tests or deployment.
+
+
 ## 2026-12-03 — Beyond the Familiar corrected painting (20244)
 
 The corrected journal painting received my creative approval on 2026-12-03 and supersedes the initial version. ChatGPT (GPT-6.2) consulted both repositories, the approved specification, Aevis and Grimnir lore, and three game paintings (Seraphic Plains, A Tale Without an Ending, Ailing Verdani). ChatGPT image generation (image model version not recorded) produced the painting and corrected the book's binding, page alignment and perspective. Pillow reopened the approved local file `beyond_the_familiar.webp`: opaque RGB WebP, 1024 × 1024, 247,072 bytes (241.28 KiB), RIFF/WEBP signature verified. SHA-256 `334f1e4b5e36c73bbec8e38693531f311bb328f0fce242b278c5d1b0f0562124`; expected Git blob SHA-1 `c5ece610fbe62f5a4bf6d2ccfc7b2440d3f7449d`. Intended destination: `client/public/game/encounterimages/beyond_the_familiar.webp`. Journal decoration and clothing ornamentation are artistic interpretations. Binary upload pending: the remote path was absent at approval and the connector cannot directly transfer the local file. No game data, map, activation or deployment change; runtime tests not run.
