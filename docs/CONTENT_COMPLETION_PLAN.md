@@ -39,7 +39,7 @@ The Round 1 review retires the redundant Appraisal (10569) proposal and removes 
 
 **Round 1 Trade progress (2026-12-03):** Hidden Market (20012) preservation review approved; [20260 — The Ember Caravan](encounter-drafts/20260.md) creatively approved for artwork handoff. Both Round 1 Trade writing tasks complete; catalog coverage remains 1/2 for the round until integration. See the [production ledger](CONTENT_PRODUCTION_LEDGER.md).
 
-**Round 2 Combat progress (2026-12-03):** [20196 — The Borrowed Shadow](encounter-drafts/20196.md) is creatively approved and recorded for artwork handoff. Combat Batch A writing is complete. Further tasks follow the active batch gates. No catalog activation or quota change.
+**Round 2 Combat progress (2026-12-03):** [20196 — The Borrowed Shadow](encounter-drafts/20196.md) and [20197 — The Unquenched Iron](encounter-drafts/20197.md) are creatively approved and recorded for artwork handoff. Combat Batches A and B writing are complete; 20198 follows the active Batch C gate. Existing solutions reused; no catalog activation or quota change.
 
 **Round 1 Combat progress (2026-12-03):** Both new Purge specifications, [20194 — The Upward Stream](encounter-drafts/20194.md) and [20195 — The Echoing Pillar](encounter-drafts/20195.md), are creatively approved and recorded for artwork handoff. Two of two new Round 1 Combat writing assignments are complete; existing candidate approvals, artwork, map integration and activation remain pending. No catalog activation or quota change. Later Combat allocations await management reconciliation.
 
