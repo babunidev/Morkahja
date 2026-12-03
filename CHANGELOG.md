@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — A Bowl of Earth artwork approval (documentation only)
+
+- Recorded creative approval and verified local WebP metadata for 20227 in the encounter specification, production ledger and development log. All twenty Batch A/B encounter paintings are creatively approved. Binary upload pending; no game data, asset or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).
+
 ## 2026-12-03 — Trick classification handoff (documentation only)
 
 - Confirmed management classification of approved 20001 and 20002 Open Lock revisions and opened 20266 for creative drafting; preserved legacy classification holds for 20070/20084.
