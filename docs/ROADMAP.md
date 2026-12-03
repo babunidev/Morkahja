@@ -8,6 +8,7 @@
 - [x] Approve [20256 The Grain of Stone](encounter-drafts/20256.md) specification; artwork and integration pending.
 - [x] Record creative approval of [20001 Lovely Meadows](encounter-drafts/20001.md) conversion specification; game revision held.
 - [ ] Resolve Trick conversion and legacy classification decisions.
+- [x] Approve [20261 Waters of Distant Lands](encounter-drafts/20261.md) specification; Trade Batch A creative work complete; artwork and integration pending.
 - [ ] Complete Batch A, then B and C after Management confirmation; track artwork and integration independently.
 - [ ] Reconcile final Combat/Trick allocations and verify Round 2 coverage (conditional target 86).
 
