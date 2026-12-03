@@ -1,5 +1,9 @@
 # Base game content completion plan — Ethera's Vale
 
+## 2026-12-03 — Round 2 management handoff
+
+The [active Round 2 plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production--2026-12-03) and [ledger](CONTENT_PRODUCTION_LEDGER.md#active-round-2-queue--2026-12-03) now govern production. The source catalog has 59 geographic Vale encounters; 20210 remains held for missing icon 10376. With that approved encounter, Round 1 reaches 60. The conditional Round 2 allocation is 26 new encounters and two existing Find-to-Open-Lock conversions, reaching 86; 34 remain for Round 3. Conversion candidates 20001/20002 and dispositions of 20070/20084 remain unapproved. 20266 is a conditional Trick reservation; no other reservations reassigned. The approved 120 target and nine-per-subtype quotas remain unchanged. Social, Aid, Combat and Trade Batch A may begin; Learn after preservation reviews, Trick review only until reconciliation. No game data, assets or deployment changes.
+
 **Creative:** Babuni  
 **Status:** Creative direction recorded 2026-11-25; implementation pending. Ambush, Performance, the 120-encounter target, family quotas and nine-per-subtype targets are approved; individual reclassifications remain proposals. See the [shared production ledger](CONTENT_PRODUCTION_LEDGER.md).
 
