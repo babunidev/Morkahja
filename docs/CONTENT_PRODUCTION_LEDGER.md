@@ -161,7 +161,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20238 | Social | Speechcraft | — | — | — | — | — | — |
 | 20239 | Social | Speechcraft | — | — | — | — | — | — |
 | 20240 | Social | Inspiration | [The Unfinished Carving](encounter-drafts/20240.md); 10442 new item, 10146 and 10046 existing skills; Bucolic Dale, Earth | 2026-12-03 | 2026-12-03 | [Specification only](encounter-drafts/20240.md) | Specification and ID checks; not runtime | Pending |
-| 20241 | Social | Inspiration | — | — | — | — | — | — |
+| 20241 | Social | Inspiration | [A Tale Without an Ending](encounter-drafts/20241.md); 10443 new item, 10146 and 10044 existing skills; Arcadian Hills, Fire | 2026-12-03 | 2026-12-03 | [Specification only](encounter-drafts/20241.md) | Specification and ID checks; not runtime | Pending |
 | 20242 | Social | Inspiration | — | — | — | — | — | — |
 | 20243 | Social | Inspiration | — | — | — | — | — | — |
 | 20244 | Social | Inspiration | — | — | — | — | — | — |
