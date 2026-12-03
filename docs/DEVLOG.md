@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Round 2 Batch C opens
+
+All twenty creative assignments from Batches A and B are recorded, and the final batch can begin for Combat, Aid and Social. ChatGPT (GPT-6.2) checked the catalog and ledger: 60 geographic encounters integrated, 18 additional approved new specifications, nineteen of twenty encounter paintings approved. The Trick reservation remains held until classification reconciliation; the approved 10382 icon differs from the written item form. Documentation only; no runtime tests or deployment.
+
 ## 2026-12-03 — Stonegrain Blend icon approval (10382)
 
 The bowl version of Stonegrain Blend received my creative approval. ChatGPT (GPT-6.2) reviewed both repositories, Grimnir nourishment lore and related encounter and solution paintings, but the complete 20227 specification was not yet available at generation. ChatGPT image generation (image model version not recorded) produced the provisional painting. The now-committed specification calls for a pouch of finely ground minerals, aromatic herbs and crushed grain, whereas the approved painting depicts a stone bowl with visibly coarse grains and mineral flecks. This discrepancy is recorded rather than silently changing the specification or treating the approval as authorization to change the item identity. Pillow reopened the local `10382_stonegrain_blend.webp`: 512 × 512 RGBA WebP, 76,526 bytes, zero nontransparent pixels outside the circle. SHA-256 `d8cb57695f2c98dc14350c30b4432b7e5273458fe5ed2a6fcb196f011afe20d8`; Git blob SHA-1 `f9c3fc485220a673347c143cea636dbcccd54a4f`. Intended destination: `client/public/game/solutionimages/10382_stonegrain_blend.webp` (remote path absent at check). Visual reconciliation and binary upload pending. No encounter painting approval, gameplay, map, runtime tests or deployment changes. See [20227](encounter-drafts/20227.md).
