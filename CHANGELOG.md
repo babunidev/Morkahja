@@ -2,6 +2,11 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Nerevals Sanctuary painting approval (documentation only)
+
+- Recorded creative approval of the replacement painting for encounter 19001 and verified local 1024 × 1024 RGB WebP (244,766 bytes; hashes recorded in the ledger). ChatGPT (GPT-6.2) and ChatGPT image generation (exact image model version not recorded). Binary replacement pending; no narrative, gameplay, game data or release changes.
+
+
 ## 2026-12-03 — Solution 10376 and 10444 artwork approvals (documentation only)
 
 - Recorded creative approval and verified local 512 × 512 RGBA WebPs for Mender's Mineral Paste (75,216 bytes) and Farshore Ribbon (78,274 bytes) in the production ledger, encounter specifications and solution image standard. ChatGPT (GPT-6.2); ChatGPT image generation (exact image model version not recorded). Binary uploads pending; no game data, runtime or deployment changes.
