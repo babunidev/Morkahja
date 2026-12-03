@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — The Fox and the Moon painting (20251)
+
+The encounter painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) reviewed both repositories, the approved specification, Rokur, Grimnir and Verdani lore, Magical Glens and three game paintings (Rokur Blacksmith, The Meadow Orchestra, A Tale Without an Ending). ChatGPT image generation (image model version not recorded) produced the painting. Decorative stage banners and individual audience appearances are artistic interpretations. Pillow reopened and verified the local `the_fox_and_the_moon.webp`: opaque RGB WebP, 1024 × 1024, 252,722 bytes (246.80 KiB), RIFF/WEBP signature and file existence verified. SHA-256 `9bb905d15fc1e8671c61dbeee14c9dc2d5c530a420db9861fb71e9aefd5c01e7`; expected Git blob SHA-1 `bd537c4f5c99d3d62210e490f8023a4fd12b3701`. Intended destination: `client/public/game/encounterimages/the_fox_and_the_moon.webp`. Binary upload remains pending; the remote path was absent at approval and the connector cannot directly transfer the local file. No narrative, gameplay, map, activation or deployment change; runtime tests not run.
+
 ## 2026-12-03 — Reedbound Flask icon approval (10570)
 
 The Reedbound Flask received my creative approval. ChatGPT (GPT-6.2) reviewed both repositories and related paintings; ChatGPT image generation (image model version not recorded) produced the icon. Pillow reverified the local 512 × 512 RGBA WebP, 77,220 bytes, zero nontransparent pixels outside circle. SHA-256 `66c3a133a9d81654a46f531f78b11730abb3d2e3a20fa68cb87d10208cc1e067`; expected Git blob SHA-1 `9dd8dc492c05ffeda7f68cd43657dfa60cdb5b94`. See [20261](encounter-drafts/20261.md). Binary upload pending; no gameplay, runtime test or deployment change.
