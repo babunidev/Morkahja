@@ -2,6 +2,11 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Social encounter 20240 creative approval
+
+For Round 1 of my Social content production, the approved [The Unfinished Carving specification](encounter-drafts/20240.md) records the narrative, character, environment, Inspiration solution assignments and artwork direction. My approval is for the specification and image handoff, not activation. ChatGPT (GPT-6.2) prepared and recorded the draft after reviewing both repositories. No gameplay or taxonomy changes.
+
+
 ## 2026-12-03 — All portraits stay
 
 Going through the 24 portrait revision entries with Claude Code (Claude Opus 5.5), I kept 19, 193, 208 and 226 after looking at each: an ear that might continue into the hair, or is short but pointed, is fine. Then I decided to keep every portrait on the list. The deviations (ear shapes, horn-like points, iris-like eyes, scale-like skin) are minor, and I don't want to be too rigid with the rules. They are noted in the [roadmap](ROADMAP.md) as optional touch-ups for when nothing else is left, with 253 the most worth redoing.
