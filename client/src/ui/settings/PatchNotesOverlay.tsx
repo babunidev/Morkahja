@@ -29,6 +29,34 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-95',
+    version: '0.9.0-beta.95',
+    period: '3 Dec 2026',
+    groups: [
+      {
+        title: "Eighteen new encounters in Ethera's Vale",
+        notes: [
+          'Combat: The Borrowed Shadow, a black-flamed lantern that holds a hare\'s shadow, and The Unquenched Iron, a hinge that will not cool.',
+          'Aid: The Fading Current, Breath of Glass, Across the Shallows, Against the Wind, The First Shoots and A Bowl of Earth.',
+          'Social: A Bend in the Road, A Promise in Passing, The Empty Place, Beyond the Familiar, Rhythm in Stone and The Fox and the Moon.',
+          'Learn: The Grain of Stone and A Memory in Water. Trade: Waters of Distant Lands and Threads of the Wind.',
+        ],
+      },
+      {
+        title: 'New items',
+        notes: [
+          "Harmonic Mending Crystal, Wayfarer's Lifeline, Springwater Flask, Stonegrain Blend, Deliberation Slate, Wayfarer's Fox, Stone Listener, Memoryglass, Reedbound Flask and Meadowspun Thread.",
+        ],
+      },
+      {
+        title: 'Changed encounters',
+        notes: [
+          'Lovely Meadows and Enchanted Glades now hold a lock to open instead of something to find, with new paintings and text.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'beta-94',
     version: '0.9.0-beta.94',
     period: '3 Dec 2026',

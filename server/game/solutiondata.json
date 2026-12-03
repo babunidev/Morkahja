@@ -2727,6 +2727,50 @@
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
   },
+  "10379": {
+    "mSolutionID": 10379,
+    "mSolutionIconName": "10379_wayfarers_lifeline",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Wayfarer's Lifeline",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A length of tightly braided hemp rope reinforced with fine metallic threads. Its sturdy weave provides a dependable lifeline when helping others across uncertain terrain.",
+    "mSolutionType": 26,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10380": {
+    "mSolutionID": 10380,
+    "mSolutionIconName": "10380_springwater_flask",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Springwater Flask",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A rounded earthen flask wrapped in woven reeds, containing fresh springwater enriched with dissolved minerals. Its contents provide gentle nourishment to tender roots and newly emerging growth.",
+    "mSolutionType": 34,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10381": {
+    "mSolutionID": 10381,
+    "mSolutionIconName": "10381_harmonic_mending_crystal",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Harmonic Mending Crystal",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A slender crystal enclosed within three finely crafted silver rings. Its gentle resonance helps stabilize disrupted atmospheric patterns during the treatment of an injured Aevis.",
+    "mSolutionType": 22,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10382": {
+    "mSolutionID": 10382,
+    "mSolutionIconName": "10382_stonegrain_blend",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Stonegrain Blend",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A small stone bowl of finely ground minerals blended with aromatic herbs and crushed grain. Prepared according to Grimnir culinary traditions, the mixture enriches meals with nourishment suited to living mineral bodies.",
+    "mSolutionType": 34,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
   "10440": {
     "mSolutionID": 10440,
     "mSolutionIconName": "10440_wordkeepers_stone",
@@ -2804,6 +2848,50 @@
     "mSolutionUses": 3,
     "mSolutionIconFrameless": true
   },
+  "10447": {
+    "mSolutionID": 10447,
+    "mSolutionIconName": "10447_deliberation_slate",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Deliberation Slate",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A polished slate fitted into a finely crafted wooden frame, accompanied by a small charcoal pencil. Its erasable surface allows complicated ideas and opposing perspectives to be expressed through simple illustrations.",
+    "mSolutionType": 18,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10448": {
+    "mSolutionID": 10448,
+    "mSolutionIconName": "10448_wayfarers_fox",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Wayfarer's Fox",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A small fox puppet carved from reddish wood, with jointed limbs and delicate leather hinges. Its expressive movements lend themselves to playful tales and performances along the road.",
+    "mSolutionType": 42,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10504": {
+    "mSolutionID": 10504,
+    "mSolutionIconName": "10504_stone_listener",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Stone Listener",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A small, brass-headed sounding hammer with a polished wooden handle, fashioned by Grimnir craftsmen. Its delicate strikes reveal subtle differences in the resonance and internal structure of stone.",
+    "mSolutionType": 2,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10505": {
+    "mSolutionID": 10505,
+    "mSolutionIconName": "10505_memoryglass",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Memoryglass",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A polished disc of translucent crystal engraved with delicate concentric circles. Verdani Memorykeepers use it to study subtle resonance patterns within enchanted waters.",
+    "mSolutionType": 2,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
   "10568": {
     "mSolutionID": 10568,
     "mSolutionIconName": "10568_skyforged_ingot",
@@ -2811,6 +2899,28 @@
     "mSolutionName": "Skyforged Ingot",
     "mSolutionRewardType": 2,
     "mSolutionText": "A bar of refined metal from a Grimnir Skyland, distinguished by its fine crystalline grain and precisely shaped edges. Its exceptional workmanship makes it a desirable material among traveling artisans.",
+    "mSolutionType": 4,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10570": {
+    "mSolutionID": 10570,
+    "mSolutionIconName": "10570_reedbound_flask",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Reedbound Flask",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A slender vessel of glazed ceramic protected by finely woven reeds. Its carefully fitted stopper and durable craftsmanship make it a valued possession among traveling waterwrights.",
+    "mSolutionType": 4,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10571": {
+    "mSolutionID": 10571,
+    "mSolutionIconName": "10571_meadowspun_thread",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Meadowspun Thread",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A bundle of fine thread spun from carefully prepared plant fibers gathered in Ethera's Vale. Its even texture and natural strength make it particularly desirable among Aevis textile artisans.",
     "mSolutionType": 4,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true

@@ -75,17 +75,18 @@ for (const record of encounters) {
 }
 assert.deepEqual(
   Object.fromEntries([...counts].sort((left, right) => left[0] - right[0])),
-  { 0: 62, 1001: 48, 1003: 20, 1004: 5, 1005: 27, 1006: 9, 1007: 3, 1008: 7, 1009: 8, 1010: 7, 1011: 5, 1012: 4, 1013: 6, 1014: 1, 1999: 4 },
-  '216 records: the Vale and universal 62 (Round 1: six Social encounters, 20218, and 20194, 20195, 20210, 20211, 20225, 20260 added 2026-12-03), 73 existing, 77 regional, 4 Find encounters set aside (1999)',
+  { 0: 80, 1001: 48, 1003: 20, 1004: 5, 1005: 27, 1006: 9, 1007: 3, 1008: 7, 1009: 8, 1010: 7, 1011: 5, 1012: 4, 1013: 6, 1014: 1, 1999: 4 },
+  '234 records: the Vale and universal 80 (Round 1: six Social encounters, 20218, and 20194, 20195, 20210, 20211, 20225, 20260 added 2026-12-03; Round 2 Batches A and B: 18 more added 2026-12-03), 73 existing, 77 regional, 4 Find encounters set aside (1999)',
 );
 
 // A base-game player draws only the Vale: 56 encounters, none of the 77 regional ones.
 const base = randomPool([0]);
 const assignedIds = new Set(assigned.map((entry) => entry.id).filter((id) => REVIEWED[id] !== 0));
-assert.equal(base.length, 58, '62 Vale encounters less the four set aside');
-assert.ok([20218, 20232, 20233, 20240, 20241, 20242, 20249, 20194, 20195, 20210, 20211, 20225, 20260].every((id) => base.some((record) => record.mEncounterID === id)),
-  'the Round 1 encounters added 2026-12-03 are drawn in the base game');
-assert.equal(base.filter((record) => record.mEncounterSubtype === 'Find').length, 9, 'nine Find encounters (Babuni, 2026-11-26)');
+assert.equal(base.length, 76, '80 Vale encounters less the four set aside');
+assert.ok([20218, 20232, 20233, 20240, 20241, 20242, 20249, 20194, 20195, 20210, 20211, 20225, 20260,
+  20196, 20197, 20212, 20213, 20219, 20220, 20226, 20227, 20234, 20235, 20243, 20244, 20250, 20251, 20256, 20257, 20261, 20262].every((id) => base.some((record) => record.mEncounterID === id)),
+  'the Round 1 and Round 2 encounters added 2026-12-03 are drawn in the base game');
+assert.equal(base.filter((record) => record.mEncounterSubtype === 'Find').length, 7, 'seven Find encounters: nine (Babuni, 2026-11-26) less 20001 and 20002, converted to Open Lock (Management, 2026-12-03)');
 assert.ok(base.every((record) => record.mEncounterExpansion === 0 && !assignedIds.has(record.mEncounterID)),
   'no out-of-Vale encounter in a base-game draw');
 assert.ok(base.some((record) => record.mEncounterID === 20191) && base.some((record) => record.mEncounterID === 20033),

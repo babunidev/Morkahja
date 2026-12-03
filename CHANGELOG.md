@@ -1,5 +1,17 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Round 2 Batches A and B in the game (0.9.0-beta.95)
+
+- **Babuni's direction:** check the downloads and drafts once more, keep the approved stone-bowl icon for 10382 and change the item text to match, then integrate and release.
+- **18 new encounters (`server/game/encountersdata.json`), all Expansion 0, difficulty 1, random, as in their approved specifications:** Combat / Purge 20196 The Borrowed Shadow, 20197 The Unquenched Iron; Aid 20212 The Fading Current and 20213 Breath of Glass (Heal), 20219 Across the Shallows and 20220 Against the Wind (legacy Protect), 20226 The First Shoots and 20227 A Bowl of Earth (Nurture); Social 20234 A Bend in the Road and 20235 A Promise in Passing (Speech), 20243 The Empty Place and 20244 Beyond the Familiar (Inspiration), 20250 Rhythm in Stone and 20251 The Fox and the Moon (Performance); Learn 20256 The Grain of Stone and 20257 A Memory in Water (reward skills ×2); Trade 20261 Waters of Distant Lands and 20262 Threads of the Wind.
+- **Ten new items (`server/game/solutiondata.json`), one use each:** 10379 Wayfarer's Lifeline, 10380 Springwater Flask, 10381 Harmonic Mending Crystal, 10382 Stonegrain Blend (text now "a small stone bowl…" to match the approved icon), 10447 Deliberation Slate, 10448 Wayfarer's Fox, 10504 Stone Listener, 10505 Memoryglass, 10570 Reedbound Flask, 10571 Meadowspun Thread. Uses were unspecified for 10447, 10448, 10504 and 10505; set to one like the others.
+- **Open Lock revisions:** 20001 Lovely Meadows (B 10136/8) and 20002 Enchanted Glades (B 10228/8), C 0/7, with the approved narratives and replacement paintings, as cleared by Management. IDs, map points, element, difficulty and reward unchanged; 10007 and 10005 stay in the catalog.
+- **Artwork:** 17 new paintings, two replaced paintings and ten icons copied from the downloads; every SHA-256 matches its approval record (the 20234 painting was already committed).
+- **Map:** 18 new pins. Ten specifications had no point, so I placed them beside the place each one names; 20257 moved from the proposed [548, 510] to [540, 497] because it sat on 20212. All interpretive; rows added to `docs/data/encounter_locations.csv`.
+- **Counts:** the Vale has 78 geographic records (76 random, two scripted), 65 % of 120; base-game Find encounters drop from nine to seven. Tests and classification-script overrides updated.
+- **Verification:** `npm run release:check` passed first time (static data, typecheck, client 55/55, server 80/80); `npx tsc -b` in client passed after the patch note. Not tried in the browser. Claude Code (Claude Opus 5.5).
+
+
 ## 2026-12-03 — A Bowl of Earth artwork approval (documentation only)
 
 - Recorded creative approval and verified local WebP metadata for 20227 in the encounter specification, production ledger and development log. All twenty Batch A/B encounter paintings are creatively approved. Binary upload pending; no game data, asset or deployment changes. ChatGPT (GPT-6.2); ChatGPT image generation (image model version not recorded).

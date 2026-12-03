@@ -8,6 +8,7 @@
 
 ## Round 2 content production — 2026-12-03
 
+- [x] Integrate and release Round 2 Batches A and B: 18 new encounters, ten new items, the 20001/20002 Open Lock revisions, approved artwork and map points (0.9.0-beta.95, 2026-12-03).
 - [x] Record approved Aid Batch B encounter [20227 — A Bowl of Earth](encounter-drafts/20227.md) and item 10382; all three Aid Batch B encounter specifications recorded. Artwork, exact map points and integration pending. Batch C subject to Management authorization.
 
 - [x] Record approved Aid Batch B encounter [20220 — Against the Wind](encounter-drafts/20220.md); existing solutions reused; artwork, exact map point and integration pending. 20227 remains queued.
@@ -17,7 +18,7 @@
 - [x] Record approved Aid Batch B encounter [20213 — Breath of Glass](encounter-drafts/20213.md) and item 10381; artwork, exact map point and integration pending. 20220 and 20227 remain queued.
 
 - [x] Record approved Aid Batch A encounter [20226 — The First Shoots](encounter-drafts/20226.md) and item 10380; all three Aid Batch A encounter specifications recorded.
-- [ ] Review general Nurture 10076 wording and race-specific culinary skill suitability for plant/animal care before activation of 20226; preserve IDs and mechanics. Exact map point and artwork pending; Batch B awaits Management confirmation.
+- [ ] Review general Nurture 10076 wording and race-specific culinary skill suitability for plant/animal care; preserve IDs and mechanics. 20226 went live in 0.9.0-beta.95 at Babuni's direction with the existing Nurture skills.
 
 - [x] Record approved Aid Batch A encounter [20219 — Across the Shallows](encounter-drafts/20219.md) and item 10379; artwork and integration pending. Nurture 20226 remains queued.
 
