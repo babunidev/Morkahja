@@ -1,5 +1,10 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-03 — Social encounter 20244 creative approval
+
+For Round 2 Batch B of my Social content production, the approved [Beyond the Familiar specification](encounter-drafts/20244.md) records the narrative, characters, environment, existing Inspiration solution assignments and artwork direction. My approval is for the specification and image handoff, not activation. ChatGPT (GPT-6.2) prepared and recorded the draft after reviewing both repositories. No new solution, gameplay or taxonomy changes.
+
+
 ## 2026-12-03 — Round 2 Combat Batch B specification
 
 For my Round 2 Combat production, the approved [The Unquenched Iron](encounter-drafts/20197.md) specification records a localized Fire enchantment, its narrative, existing Purge solutions, map proposal and artwork direction. My approval is for the specification and artwork handoff, not activation. ChatGPT (GPT-6.2) prepared and recorded the draft after reviewing both repositories. No new solution IDs, gameplay or taxonomy changes.
