@@ -14,7 +14,10 @@
 - [x] Integrate 20232, 20233, 20240, 20241 and 20242 with items 10440–10444, and 20218 with item 10377 (skill 10378 later retired), and 20249 with 10445 and 10446 (now Performance) on the new Performance types 41/42 (decision 2026-12-03), all with artwork and map places; `release:check` passed locally.
 - [x] Released in 0.9.0-beta.89 (2026-12-03, 09:54 UTC).
 - [x] Social is encounter family 6; the six new Social encounters use it (2026-12-03).
-- [ ] Decide whether the older Speech (5, now Trick) and Inspiration (12, now Help or Learn) encounters move to Social, and whether Social gets its own achievement chain (needs a glyph and four rank titles).
+- [x] Move eight older encounters to Social (decision 2026-12-03): 20113, 20114, 20130, 20192, 20126, 20183, 20185, 20186.
+- [ ] Decide whether the three music encounters (20183, 20185, 20186) and their instruments (10233, 10235, 10236) switch to Performance types 41/42.
+- [ ] Review the other nine (19671, 20181, 20136, 20167, 20175, 20182, 20184, 20187, 20140) with their expansions.
+- [ ] Decide whether Social gets its own achievement chain (needs a glyph and four rank titles).
 - [ ] Move 20218 from Help/Protect to Aid once the Aid taxonomy is settled.
 - [ ] Integrate the rest of Round 1 when ready: 20210 (icon 10376 missing from the downloads), 20194, 20195, 20211, 20260 (paintings).
 

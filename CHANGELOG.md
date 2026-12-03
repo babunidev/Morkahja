@@ -2,6 +2,15 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Eight existing encounters move to Social
+
+- **Babuni's direction:** approved ChatGPT's (GPT-6.2) Social review: eight of the seventeen older Speech and Inspiration encounters are about talking, encouraging or making music, so they move to Social. The other nine stay where they are; the review defers their changes to the expansions' own reviews, and Misthowl (20140) to the Everwinter review.
+- **Game data (`server/game/encountersdata.json`):** family 6 (Social) for 20113 Cursed Liani, 20114 Liani Guardian, 20130 Everwinter Guardian and 20192 Nereval Elite (Speech, were Trick), 20126 Disheartened Rokur (Inspiration, was Help), and 20183 Harmonic Concert, 20185 Earthsinger's Challenge and 20186 Melody's Bloomwalker (subtype now Performance, were Help / Inspiration). IDs, texts, pictures, expansions, difficulty, follow-ups and slots are unchanged.
+- **Slots not changed:** the three music encounters still accept Inspiration (39/40) and Speechcraft (17/18) kinds, and their instruments 10233, 10235 and 10236 are still Inspiration items (40). Moving them to Performance 41/42 is left for Babuni to decide.
+- **Result:** Ethera's Vale now has 3 Speechcraft, 3 Inspiration and 3 Performance Social encounters. Solving one of the eight no longer counts towards Trickster or Helper.
+- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Claude Code (Claude Opus 5.5). **Not released.**
+
+
 ## 2026-12-03 — Social is encounter family 6
 
 - **Babuni's decision:** Social becomes a real encounter family, next to Combat, Trick, Aid, Learn and Trade.

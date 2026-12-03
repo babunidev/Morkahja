@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Eight existing encounters are Social
+
+I approved ChatGPT's (GPT-6.2) Social review. 20113, 20114, 20130 and 20192 move to Social / Speechcraft, 20126 to Social / Inspiration, and 20183, 20185 and 20186 to Social / Performance. Their IDs, texts, artwork, expansions and follow-ups stay the same. The nine others keep their families until the review of their expansion: 19671 and 20181 (Learn), 20136, 20167, 20175, 20182, 20184 and 20187 (Aid), and 20140 Misthowl (deferred to Everwinter). Implemented by Claude Code (Claude Opus 5.5).
+
 ## 2026-12-03 — Social is encounter family 6
 
 Social is a real encounter family, number 6, next to Combat (1), Trick (2), Aid (3), Learn (4) and Trade (5). Its subtypes are Speechcraft, Inspiration and Performance. The six new Round 1 Social encounters use it. Whether the older Speech and Inspiration encounters move too, and what the Social achievement looks like, are not decided yet. Implemented by Claude Code (Claude Opus 5.5).

@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Old encounters join Social
+
+ChatGPT (GPT-6.2) went through the seventeen older encounters that use speech or inspiration and found eight that are truly about talking, encouraging or music, among them Nereval Elite, Disheartened Rokur and the Harmonic Concert. I approved it, and Claude Code (Claude Opus 5.5) moved those eight into Social. Three of them, the Harmonic Concert, Earthsinger's Challenge and Melody's Bloomwalker, are now Performance. With them the Vale has exactly the Social mix I planned for Round 1: three encounters each of Speechcraft, Inspiration and Performance. The other nine stay where they are for now. Not released yet.
+
+
 ## 2026-12-03 — Out as 0.9.0-beta.89
 
 I wanted to test today's work on the live server. Claude Code (Claude Opus 5.5) wrote the patch notes, bumped the version and checked the server's unsaved Admin edits: only my five picture swaps, all already on GitHub, so I reset the file. Then it released 0.9.0-beta.89 at 09:54 UTC: seven new encounters in the Vale with their items and the Performance skill, Social as the sixth family, five new Rokur portraits, my remade paintings and the lore texts. The live game reports beta.89, and the bots were back on their shifts within a minute. Details in [DEPLOYMENT](DEPLOYMENT.md).

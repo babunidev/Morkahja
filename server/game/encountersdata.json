@@ -2679,7 +2679,7 @@
     "mEncounterSolutiuonTypeD": 0,
     "mEncounterText": "Two pale cyan eyes appear between the trees, suspended in the gathering darkness of Keldor's forest.\n\nA wolf emerges beneath them, though its shape is difficult to distinguish from the shadows. Its dark fur seems to absorb the last traces of twilight, leaving only the faint suggestion of a slender body moving soundlessly through the undergrowth.\n\nA sudden chill passes between the trunks.\n\nFar away, a wolf howls.\n\nThe sound fades into an unfamiliar murmur, almost resembling a voice struggling to form words.\n\nThe creature stops.\n\nIts luminous eyes remain fixed upon the clearing, while its outline seems to dissolve into the surrounding gloom.\n\nOld tales speak of the Shadowwolf and the wisdom it offers at a terrible price. Yet this apparition shows none of the quiet patience attributed to those ancient encounters.\n\nA faint whisper escapes the darkness, too broken to understand.\n\nThe cyan eyes narrow.\n\nFor a moment, the distant howl returns, strangely close now, though the wolf before the clearing has not opened its jaws.",
     "mEncounterTitle": "Cursed Liani",
-    "mEncounterType": 2,
+    "mEncounterType": 6,
     "mEncounterElement": "Void",
     "mEncounterSubtype": "Speech"
   },
@@ -2701,7 +2701,7 @@
     "mEncounterSolutiuonTypeD": 0,
     "mEncounterText": "The last birdsong fades along the borders of Liani Forest, leaving the woodland in the gentle hush of approaching night.\n\nBetween two ancient trees, a soft emerald radiance begins to illuminate the undergrowth.\n\nA magnificent wolf steps into the open, its luminous fur shimmering beneath the first traces of moonlight. Its movements are measured and graceful, each paw settling upon the earth with quiet certainty.\n\nThe creature stops where the forest path meets the darker woodland beyond.\n\nIts jade-colored eyes turn slowly toward the distant trees, watching the boundary with an unwavering calm. Around its tall figure, slender branches sway in the evening breeze, yet none disturb its glowing coat.\n\nA single leaf drifts downward.\n\nThe wolf follows its descent, watching until it comes to rest among the grass.\n\nThen its gaze rises toward the open path.\n\nThe emerald light spreads gently across the ground, revealing the narrow passage beneath the ancient trees.\n\nFor a moment, the great creature stands perfectly still, as though quietly acknowledging a presence at the edge of its woodland home.",
     "mEncounterTitle": "Liani Guardian",
-    "mEncounterType": 2,
+    "mEncounterType": 6,
     "mEncounterElement": "Arcana",
     "mEncounterSubtype": "Speech"
   },
@@ -2965,7 +2965,7 @@
     "mEncounterSolutiuonTypeD": 0,
     "mEncounterText": "A low voice carries a few measured words through the ruins, then falls silent before the verse is finished.\n\nAmong the broken walls stands a solitary Rokur warrior, his imposing form shaped from living fire, its dark surface resembling cooled lava. Ancient battle scars mark the places where the emberlight lies faint beneath the surface.\n\nYet the fire within his eyes burns faintly.\n\nHe murmurs another fragment of an old warrior saga. Its words follow a familiar rhythm, one that once accompanied the powerful movements of a Battledance.\n\nHis voice falters.\n\nThe warrior lowers his gaze toward the shattered stones beneath his feet. Wind passes through the ruined walls, stirring fine dust where the earth lies bare.\n\nAfter a long silence, one great hand begins to rise.\n\nHis fingers slowly form the opening gesture of the ancient dance, and a faint emberlight travels across his wrist.\n\nBut the movement stops halfway.\n\nHis hand remains suspended in the cold air, while the unfinished verse lingers in the silence around him.",
     "mEncounterTitle": "Disheartened Rokur",
-    "mEncounterType": 3,
+    "mEncounterType": 6,
     "mEncounterElement": "Metal",
     "mEncounterSubtype": "Inspiration"
   },
@@ -3053,7 +3053,7 @@
     "mEncounterSolutiuonTypeD": 0,
     "mEncounterText": "A sudden puff of frost bursts from the entrance of an icy cavern, scattering tiny crystals across the snow.\n\nSomething small stirs within the blue shadows.\n\nA peculiar creature emerges from the frozen passage, its shaggy body covered in thick fur and its enormous ears extending well beyond the width of its head. Beneath a heavy brow, two watchful eyes peer from a gnarled little face.\n\nOne ear turns toward the howling mountain wind.\n\nThe other remains pointed into the cavern, listening to something far beyond the entrance.\n\nThe creature wrinkles its nose and exhales again.\n\nA miniature snowstorm billows from its mouth, swirling around its feet before settling upon the frozen ground.\n\nFor a moment, the guardian seems almost surprised by its own breath.\n\nThen its attention returns to the open passage.\n\nWith a short, deliberate step, it places itself squarely before the entrance.\n\nBehind its shaggy silhouette, the cavern descends into pale blue ice and deepening shadow.\n\nThe little guardian raises its chin, its oversized ears standing alert, and regards the space before it with quiet expectation.",
     "mEncounterTitle": "Everwinter Guardian",
-    "mEncounterType": 2,
+    "mEncounterType": 6,
     "mEncounterElement": "Nature",
     "mEncounterSubtype": "Speech"
   },
@@ -4197,9 +4197,9 @@
     "mEncounterSolutiuonTypeD": 0,
     "mEncounterText": "A single note rises into Aetherion's twilight sky, carrying across a natural amphitheater filled with quiet listeners.\n\nUpon the stage, musicians weave their melodies through instruments shimmering with elemental magic.\n\nA gentle breeze moves among the audience.\n\nAs another voice joins the harmony, tiny lights gather overhead, dancing in time with the music. High above, a wandering cloud begins to turn, following the slow rhythm of the song.\n\nAncient prophecies speak of melodies powerful enough to withstand approaching calamity, though tonight their purpose seems almost forgotten beneath the beauty of the performance.\n\nOne musician raises a hand.\n\nThe others fall silent, leaving a single, delicate note suspended in the evening air.\n\nEven the breeze grows still, as though listening.",
     "mEncounterTitle": "Harmonic Concert",
-    "mEncounterType": 3,
+    "mEncounterType": 6,
     "mEncounterElement": "Arcana",
-    "mEncounterSubtype": "Inspiration"
+    "mEncounterSubtype": "Performance"
   },
   "20184": {
     "mEncounterDifficulty": 2,
@@ -4241,9 +4241,9 @@
     "mEncounterSolutiuonTypeD": 39,
     "mEncounterText": "A low, resonant hum rises from the grass as a wooden staff strikes the earth.\n\nUpon the rolling hills of Ethera's Vale stands a wandering pilgrim, his weathered green cloak fluttering in the open breeze.\n\nHe listens to the lingering vibration, then turns with a gentle smile.\n\nThe old traveler offers a curious challenge: a demonstration of artistry and spirit, worthy of a gift drawn from the earth's hidden depths.\n\nHe steps aside, leaving a clear patch of ground beside his staff.\n\nThe humming continues, though his hands remain still.\n\nAround the weathered wood, blades of grass slowly bend toward the sound.\n\nThe pilgrim watches quietly, awaiting the answer to his unusual invitation.",
     "mEncounterTitle": "Earthsinger's Challenge",
-    "mEncounterType": 3,
+    "mEncounterType": 6,
     "mEncounterElement": "Earth",
-    "mEncounterSubtype": "Inspiration"
+    "mEncounterSubtype": "Performance"
   },
   "20186": {
     "mEncounterDifficulty": 1,
@@ -4263,9 +4263,9 @@
     "mEncounterSolutiuonTypeD": 17,
     "mEncounterText": "A gentle melody drifts across Ethera's Vale, accompanied by the soft rustling of grass.\n\nAlong a winding path, a young Verdani woman dances beneath the afternoon sun. Wildflowers adorn her delicate horns, while her deep-blue robe follows each graceful turn.\n\nA shimmering current of magic moves around her, rippling through the air like sunlight upon water.\n\nShe hums another verse, allowing the breeze to carry its final notes across the meadow.\n\nThen she pauses, her eyes bright with a playful smile.\n\n“Care for a dance?”\n\nWith a little flourish, she steps aside, leaving room upon the grassy path.\n\nThe flowers woven through her hair sway gently as she resumes her melody, keeping time with a quiet movement of her feet.",
     "mEncounterTitle": "Melody's Bloomwalker",
-    "mEncounterType": 3,
+    "mEncounterType": 6,
     "mEncounterElement": "Spirit",
-    "mEncounterSubtype": "Inspiration"
+    "mEncounterSubtype": "Performance"
   },
   "20187": {
     "mEncounterDifficulty": 1,
@@ -4395,7 +4395,7 @@
     "mEncounterSolutiuonTypeD": 0,
     "mEncounterText": "Within the green reaches of Ethera's Vale, a narrow path ends before a great stone doorway. Water trickles along its weathered frame, gathering in shallow grooves carved into the rock.\n\nA Verdani guardian stands before the entrance, clad in armor that seems grown from the forest itself. Delicate roots weave between its plates, and faint green light glimmers beneath the polished surfaces.\n\nBehind the guardian lies the sanctuary of Nereval, an ancient temple devoted to water, adaptation, and healing. Its entrance bears the winding symbol of a river, worn smooth by countless seasons.\n\nThe guardian raises one hand, revealing a matching rune engraved upon the stone.\n\n“Only those who bear the river's mark may enter. Even then, the seal answers only to healing.”\n\nThe words settle into the quiet murmur of flowing water.\n\nSlowly, the guardian lowers its hand. Beyond the sealed doorway, something stirs beneath the stone, and a soft ripple passes through the water gathered at its threshold.",
     "mEncounterTitle": "Nereval Elite",
-    "mEncounterType": 2,
+    "mEncounterType": 6,
     "mEncounterElement": "Nature",
     "mEncounterSubtype": "Speech"
   },
