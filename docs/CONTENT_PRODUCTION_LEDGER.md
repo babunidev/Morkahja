@@ -138,7 +138,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20215 | Aid | Heal | — | — | — | — | — | — |
 | 20216 | Aid | Heal | — | — | — | — | — | — |
 | 20217 | Aid | Heal | — | — | — | — | — | — |
-| 20218 | Aid | Aid | [The Wayward Wheel](encounter-drafts/20218.md); 10377 new item, 10378 new skill, 10072 / 10182 / 10177 existing skills; eastern trade road, Force | 2026-12-03 | 2026-12-03 | [Specification only](encounter-drafts/20218.md) | Specification and ID checks; not runtime; Aid taxonomy migration pending | Encounter painting pending; solution 10377 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. Solution 10378 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. |
+| 20218 | Aid | Aid | [The Wayward Wheel](encounter-drafts/20218.md); 10377 new item, 10378 new skill, 10072 / 10182 / 10177 existing skills; eastern trade road, Force | 2026-12-03 | 2026-12-03 | [Specification only](encounter-drafts/20218.md) | Specification and ID checks; not runtime; Aid taxonomy migration pending | Encounter painting creatively approved 2026-12-03; local WebP verified; repository upload pending (see specification); solution 10377 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. Solution 10378 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. |
 | 20219 | Aid | Aid | — | — | — | — | — | — |
 | 20220 | Aid | Aid | — | — | — | — | — | — |
 | 20221 | Aid | Aid | — | — | — | — | — | — |
