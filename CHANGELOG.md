@@ -63,6 +63,11 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Social encounter 20250 specification (documentation only)
+
+- Added approved Rhythm in Stone specification and production ledger entry, reusing existing Performance item 10445 and skill 10446. All three Social Batch A specifications recorded. No new solution, game data, artwork changes or activation. ChatGPT (GPT-6.2).
+
+
 ## 2026-12-03 — Social encounter 20243 specification (documentation only)
 
 - Added approved The Empty Place specification and production ledger entry, reusing existing Inspiration item 10217 and skill 10146. No new solution or game data, artwork changes or activation. ChatGPT (GPT-6.2).
