@@ -1,5 +1,11 @@
 # Morkahja — changelog
 
+## 2026-12-03 — The Patient Flame specification (documentation only)
+
+- Recorded approved 20258 The Patient Flame, reserved item 10506 Ember Gauge and existing skill 10001.
+- Updated ledger, completion plan, roadmap, decisions and development log. No game data, assets, mechanics or deployment changes.
+- Verification: GitHub catalog/reservation checks; no runtime tests.
+
 ## 2026-12-03 — The Fractured Hand completes Round 1
 
 - **Babuni's direction:** supplied the approved icon for 10376, the item that had held 20210 back.

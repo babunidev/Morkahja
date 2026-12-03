@@ -14,6 +14,8 @@ The [active Round 2 plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production
 
 ## Scope and design direction
 
+**Learn-specific Round 3 progress (2026-12-03):** [20258 — The Patient Flame](encounter-drafts/20258.md) creatively approved and recorded for artwork handoff, with Ember Gauge (10506) and existing Arcane Intellect (10001). Planned creative coverage 5/6 (Magic Source ending reconciliation remains pending); integrated coverage 2/6. General Round 3 is not opened. No catalog activation or quota change.
+
 **Round 2 Aid Batch B progress (2026-12-03):** [20213 — Breath of Glass](encounter-drafts/20213.md) creatively approved and recorded for artwork handoff with new item 10381 Harmonic Mending Crystal and existing Heal skills. One of three Batch B Aid specifications recorded; 20220 and 20227 remain queued. Batch C held. No catalog activation or quota change.
 
 **Round 2 Trick progress (2026-12-03):** [20001 — Lovely Meadows](encounter-drafts/20001.md) and [20002 — Enchanted Glades](encounter-drafts/20002.md) conversion specifications creatively approved. Both reviews recorded; source classifications and quota counts remain unchanged. Management must reconcile 20070/20084 and confirm the classification path before game revisions or conditional 20266 drafting. No new solutions or catalog activation.

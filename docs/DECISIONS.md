@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-03 — Learn Round 3 specification: The Patient Flame
+
+For my Learn production, the approved [The Patient Flame](encounter-drafts/20258.md) specification explores Rokur thermal craftsmanship, with Ember Gauge (10506) and existing Arcane Intellect. My direction to continue applies to this Learn task ahead of the general Round 3 opening. ChatGPT (GPT-6.2) reviewed both repositories, drafted and recorded the specification. Approval covers artwork handoff, not activation or new mechanics.
+
 ## 2026-12-03 — Breath of Glass creative approval
 
 For my Round 2 Aid production, the approved [Breath of Glass](encounter-drafts/20213.md) specification records a localized Aevis atmospheric injury, Harmonic Mending Crystal (10381), existing Heal skills, Air classification and proposed Arcane Meadows location. ChatGPT (GPT-6.2) drafted and recorded the specification. Approval covers the specification and artwork handoff, not activation. No new skill or gameplay rule.
