@@ -1,5 +1,10 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Trick classification handoff (documentation only)
+
+- Confirmed management classification of approved 20001 and 20002 Open Lock revisions and opened 20266 for creative drafting; preserved legacy classification holds for 20070/20084.
+- Checked catalog references, solution types and map placements. No game data, assets, runtime tests or deployment changes.
+
 ## 2026-12-03 — Round 2 Batch C gate (documentation only)
 
 - Closed Batches A/B creative production and opened Batch C for Combat, Aid and Social; Trick reservation remains conditional.
