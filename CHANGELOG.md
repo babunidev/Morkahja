@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Resonance Pendant icon approval (documentation only)
+
+- Recorded creative approval and verified local WebP for solution 10441 (512 × 512 RGBA, 79,658 bytes) in the production ledger, encounter specification and solution image standard. ChatGPT (GPT-6.2); ChatGPT image generation (exact image model version not recorded). Binary upload pending; no game data, runtime or deployment changes.
+
 ## 2026-12-03 — Approve encounter 20240 painting
 
 - Recorded creative approval of The Unfinished Carving's oil painting in the encounter draft and production ledger. Verified the local 1024 × 1024 opaque RGB WebP (246,604 bytes; hashes recorded in the draft). ChatGPT (GPT-6.2) and ChatGPT image generation (exact image model version not recorded). Documentation only; binary upload, solution 10442 artwork, activation and runtime verification remain pending. No game data or release changes.
