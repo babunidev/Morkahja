@@ -3,7 +3,7 @@
 ## 2026-12-03 — Three more artworks approved
 
 - **Babuni's direction:** check the downloads against the ledger and approve the images found there that had no approval yet.
-- **Checked:** 29 images from 13:00 on. 26 already had their approval recorded with a matching SHA-256 (or are the committed 20234 painting), counting duplicate "(1)" copies.
+- **Checked:** 29 files from 13:00 on, duplicate "(1)" copies included. 25 already had their approval recorded with a matching SHA-256 (or are the committed 20234 painting), three are approved below, and one is the superseded Springwater Flask.
 - **Approved and recorded now (documentation only):**
   - 20226 The First Shoots: replacement painting `the_first_shoots_revised.webp` with corrected Verdani legs and hooves (SHA-256 `d62a66fe…`). The withdrawn first painting stays out.
   - 20257 A Memory in Water: item icon `10505_memoryglass.webp` (`9c3e6940…`, 512 × 512, transparent outside the circle).
