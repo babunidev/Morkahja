@@ -117,8 +117,8 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 
 | Reserved ID | Family | Subtype task | Concept / reserved solution IDs | Drafted | Approved | Committed | Verified | Artwork |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20194 | Combat | Purge | [The Upward Stream](encounter-drafts/20194.md); 10087 existing item, 10193 existing skill; Enchanted Glades, Water | 2026-11-26 | 2026-12-03 | Game data integrated 2026-12-03 (as specified; Expansion 0, difficulty 1, random) | `npm run release:check` passed locally 2026-12-03; not tried in the browser | Painting `the_upward_stream.webp` uploaded, SHA-256 matches the specification; existing solution icons reused |
-| 20195 | Combat | Purge | [The Echoing Pillar](encounter-drafts/20195.md); 10200 existing item, 10171 existing skill; Seraphic Plains, Air | 2026-12-03 | 2026-12-03 | Game data integrated 2026-12-03 (as specified; Expansion 0, difficulty 1, random) | `npm run release:check` passed locally 2026-12-03; not tried in the browser | Painting `the_echoing_pillar.webp` uploaded, SHA-256 matches the specification; existing solution icons reused |
+| 20194 | Combat | Purge | [The Upward Stream](encounter-drafts/20194.md); 10087 existing item, 10193 existing skill; Enchanted Glades, Water | 2026-11-26 | 2026-12-03 | Game data integrated 2026-12-03 (as specified; Expansion 0, difficulty 1, random) | `npm run release:check` passed locally 2026-12-03; not tried in the browser; released in 0.9.0-beta.92 | Painting `the_upward_stream.webp` uploaded, SHA-256 matches the specification; existing solution icons reused |
+| 20195 | Combat | Purge | [The Echoing Pillar](encounter-drafts/20195.md); 10200 existing item, 10171 existing skill; Seraphic Plains, Air | 2026-12-03 | 2026-12-03 | Game data integrated 2026-12-03 (as specified; Expansion 0, difficulty 1, random) | `npm run release:check` passed locally 2026-12-03; not tried in the browser; released in 0.9.0-beta.92 | Painting `the_echoing_pillar.webp` uploaded, SHA-256 matches the specification; existing solution icons reused |
 | 20196 | Combat | Purge | — | — | — | — | — | — |
 | 20197 | Combat | Purge | — | — | — | — | — | — |
 | 20198 | Combat | Purge | — | — | — | — | — | — |
@@ -134,7 +134,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20208 | Trick | Climb | — | — | — | — | — | — |
 | 20209 | Trick | Climb | — | — | — | — | — | — |
 | 20210 | Aid | Heal | [The Fractured Hand](encounter-drafts/20210.md); 10376 new item, 10033 / 10059 / 10179 existing skills; western trade road near Lovely Meadows, Earth | 2026-11-26 | 2026-12-03 | [Specification only](encounter-drafts/20210.md) | Specification and ID checks; not runtime | Encounter painting creatively approved 2026-12-03; local WebP verified; repository upload pending (see specification). Solution 10376 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. **Integration held 2026-12-03:** approved icon `10376_menders_mineral_paste.webp` (SHA-256 549af585…) not found locally; encounter not activated. |
-| 20211 | Aid | Heal | [A Fox Among the Reeds](encounter-drafts/20211.md); 10014 existing item, 10033 / 10055 / 10059 existing skills; southern Vale riverbank, Nature | 2026-12-03 | 2026-12-03 | Game data integrated 2026-12-03 (as specified; Expansion 0, difficulty 1, random) | `npm run release:check` passed locally 2026-12-03; not tried in the browser | Painting `a_fox_among_the_reeds.webp` uploaded, SHA-256 matches the specification; existing solution icons reused |
+| 20211 | Aid | Heal | [A Fox Among the Reeds](encounter-drafts/20211.md); 10014 existing item, 10033 / 10055 / 10059 existing skills; southern Vale riverbank, Nature | 2026-12-03 | 2026-12-03 | Game data integrated 2026-12-03 (as specified; Expansion 0, difficulty 1, random) | `npm run release:check` passed locally 2026-12-03; not tried in the browser; released in 0.9.0-beta.92 | Painting `a_fox_among_the_reeds.webp` uploaded, SHA-256 matches the specification; existing solution icons reused |
 | 20212 | Aid | Heal | — | — | — | — | — | — |
 | 20213 | Aid | Heal | — | — | — | — | — | — |
 | 20214 | Aid | Heal | — | — | — | — | — | — |
@@ -148,7 +148,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20222 | Aid | Aid | — | — | — | — | — | — |
 | 20223 | Aid | Aid | — | — | — | — | — | — |
 | 20224 | Aid | Aid | — | — | — | — | — | — |
-| 20225 | Aid | Nurture | [Bread Beneath the Open Sky](encounter-drafts/20225.md); 10075 existing item, 10076 / 10196 / 10169 / 10180 / 10189 existing skills; southern trade road, Core | 2026-12-03 | 2026-12-03 | Game data integrated 2026-12-03 (as specified; Expansion 0, difficulty 1, random) | `npm run release:check` passed locally 2026-12-03; not tried in the browser | Painting `bread_beneath_the_open_sky.webp` uploaded, SHA-256 matches the specification; existing solution icons reused |
+| 20225 | Aid | Nurture | [Bread Beneath the Open Sky](encounter-drafts/20225.md); 10075 existing item, 10076 / 10196 / 10169 / 10180 / 10189 existing skills; southern trade road, Core | 2026-12-03 | 2026-12-03 | Game data integrated 2026-12-03 (as specified; Expansion 0, difficulty 1, random) | `npm run release:check` passed locally 2026-12-03; not tried in the browser; released in 0.9.0-beta.92 | Painting `bread_beneath_the_open_sky.webp` uploaded, SHA-256 matches the specification; existing solution icons reused |
 | 20226 | Aid | Nurture | — | — | — | — | — | — |
 | 20227 | Aid | Nurture | — | — | — | — | — | — |
 | 20228 | Aid | Nurture | — | — | — | — | — | — |
@@ -183,7 +183,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20257 | Learn | Learn | — | — | — | — | — | — |
 | 20258 | Learn | Learn | — | — | — | — | — | — |
 | 20259 | Learn | Learn | — | — | — | — | — | — |
-| 20260 | Trade | Trade | [The Ember Caravan](encounter-drafts/20260.md); 10568 new item, 10002 Haggling existing skill; 10569 withdrawn; northern trade road, Fire | 2026-11-26 | 2026-12-03 | Game data integrated 2026-12-03 (as specified; Expansion 0, difficulty 1, random) | `npm run release:check` passed locally 2026-12-03; not tried in the browser | Painting `the_ember_caravan.webp` uploaded, SHA-256 matches the specification and 10568 icon (`10568_skyforged_ingot.webp`) |
+| 20260 | Trade | Trade | [The Ember Caravan](encounter-drafts/20260.md); 10568 new item, 10002 Haggling existing skill; 10569 withdrawn; northern trade road, Fire | 2026-11-26 | 2026-12-03 | Game data integrated 2026-12-03 (as specified; Expansion 0, difficulty 1, random) | `npm run release:check` passed locally 2026-12-03; not tried in the browser; released in 0.9.0-beta.92 | Painting `the_ember_caravan.webp` uploaded, SHA-256 matches the specification and 10568 icon (`10568_skyforged_ingot.webp`) |
 | 20261 | Trade | Trade | — | — | — | — | — | — |
 | 20262 | Trade | Trade | — | — | — | — | — | — |
 | 20263 | Trade | Trade | — | — | — | — | — | — |

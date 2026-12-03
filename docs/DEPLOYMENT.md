@@ -176,6 +176,15 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
 
+## Production release — 2026-12-03, 11:32 UTC (0.9.0-beta.92: Round 1 encounters 20194, 20195, 20211, 20225, 20260 and item 10568)
+
+Released under Babuni's standing instruction ("Always push it live"); the brief's "no deploy without separate authorization" is covered by it. `main` at `50259c50`.
+
+- **Before:** backend `605f48b9`, frontend `20261203-111653`. No uncommitted live files.
+- **Build:** from a clean `git archive` of `50259c50` in a scratch folder, because another session had an uncommitted change to `EncounterImageBlock.tsx` in the checkout; that change is not in this release. `release:check` exited 0 (client 55, server 80). Uploads verified by `sha256sum -c`; bundle only `refs/heads/main` from `605f48b9`.
+- **Release:** no database dump. Backend `50259c50`, health gate and content endpoint passed, frontend `20261203-113225`, script `index-DQqJTigM.js` contains `0.9.0-beta.92`. Live content: 215 encounters, the five new ones present, 20210 absent, 10568 Skyforged Ingot present. All five paintings and the 10568 icon answer 200. API and bots online. Disk 8.9 GB used, 27 GB free.
+- **Not yet checked live:** meeting or solving one of the new encounters.
+
 ## Production release — 2026-12-03, 11:16 UTC (0.9.0-beta.91: pickup and essence voice lines levelled)
 
 Released under Babuni's standing instruction ("Always push it live"). `main` at `605f48b9`.

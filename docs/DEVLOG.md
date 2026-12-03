@@ -2,7 +2,7 @@
 
 ## 2026-12-03 — Five more Round 1 encounters
 
-I handed Claude Code (Claude Opus 5.5) the brief for the last six approved Round 1 encounters. Five went in with their paintings: The Upward Stream, The Echoing Pillar, A Fox Among the Reeds, Bread Beneath the Open Sky and The Ember Caravan, which brings the new Skyforged Ingot. Every picture matched its approval hash. The Fractured Hand waits, because the icon for its Mender's Mineral Paste is not in my downloads. The Vale now has 59 places to visit.
+I handed Claude Code (Claude Opus 5.5) the brief for the last six approved Round 1 encounters. Five went in with their paintings: The Upward Stream, The Echoing Pillar, A Fox Among the Reeds, Bread Beneath the Open Sky and The Ember Caravan, which brings the new Skyforged Ingot. Every picture matched its approval hash. The Fractured Hand waits, because the icon for its Mender's Mineral Paste is not in my downloads. The Vale now has 59 places to visit. Out as 0.9.0-beta.92 at 11:32 UTC.
 
 
 ## 2026-12-03 — Quieter pickups

@@ -16,7 +16,7 @@
 - **Map:** five points in `encounterLocations.ts` and `docs/data/encounter_locations.csv`, as proposed in the specifications, inside Ethera's Vale.
 - **Counts:** the Vale has 59 geographic records (57 random, 2 scripted) plus the two system events. `regionalExpansions.test.ts` updated (61 and 57) and checks that all twelve integrated Round 1 encounters are in the base pool.
 - **Classification script:** `scripts/assign-encounter-element-subtype.mjs` has overrides for all twelve Round 1 encounters. A trial run showed it would change 118 values set later in the Admin, so its output was discarded and it should not be run as it is.
-- **Verification:** `npm run verify:static-data` and `npm run release:check` passed (client 55/55, server 80/80). There is no `test:encounter` script. Not tried in the browser. Claude Code (Claude Opus 5.5).
+- **Verification:** `npm run verify:static-data` and `npm run release:check` passed (client 55/55, server 80/80). There is no `test:encounter` script. Not tried in the browser. Claude Code (Claude Opus 5.5). **Released** in 0.9.0-beta.92 (2026-12-03, 11:32 UTC).
 
 
 ## 2026-12-03 — Pickup and essence lines levelled
