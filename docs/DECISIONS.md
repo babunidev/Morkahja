@@ -893,3 +893,13 @@ Encounter 20126 (Disheartened Rokur) has been corrected in the source catalog. I
 **Decided by:** Babuni. **Source review and implementation:** ChatGPT (GPT-6.2).
 
 The approved 64 racial decisions and nourishment supplement govern game descriptions and future artwork; the canonical source is [MorkahjaWorld](https://github.com/babunidev/MorkahjaWorld/blob/main/docs/RACIAL_APPEARANCE_DECISIONS.md). Stonefist Ironwill is female, consistent with the existing encounter 20018. The conflicting world character entry was corrected, not the game encounter. The [downstream review](RACIAL_CANON_REVIEW.md) documents text corrections and the initial visual findings. No gameplay values or image files were changed. Ambiguous images and unresolved lore are not additional creative rulings.
+
+## D-074 — Encounters offer possibilities, not one required action (2026-12-03)
+
+**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5).
+
+An encounter describes a situation and leaves open what the adventurer does about it. Its text should suggest what *could* be done, never prescribe what *must* be done. Someone who seems hungry might be fed or cooked for, but might just as well be inspired or helped in another way; a gardener watering seedlings could be brought a meal instead. Existing encounters already work like this: some can be solved with Nurture or other skills, or with Ambush as well as Combat. Skill and item descriptions therefore do not need to match each scene they can solve, and a solution category is a lens, not a box.
+
+- **Consequence for 20226 The First Shoots:** the open review of the general Nurture skill (10076) and the race-specific culinary skills is closed without change. Their cooking-focused wording stays; any Nurture skill may answer the gardener.
+- **For future writing and review:** keep encounter texts open and imaginative; do not narrow a scene to the one action its slot types suggest, and do not propose skill rewording only to fit a single encounter.
+

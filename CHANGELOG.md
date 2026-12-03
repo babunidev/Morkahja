@@ -1,5 +1,11 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Encounters stay open (D-074, documentation only)
+
+- **Babuni's decision:** encounter texts describe what *can* be done, not what *must* be done; any fitting skill category, item or idea may answer a scene. Recorded as D-074 in `docs/DECISIONS.md`.
+- Closed the 20226 Nurture wording review without change: 10076 and the race-specific culinary skills keep their text. Updated the 20226 specification and the roadmap. No game data or release. Claude Code (Claude Opus 5.5).
+
+
 ## 2026-12-03 — Round 2 Batches A and B in the game (0.9.0-beta.95)
 
 - **Babuni's direction:** check the downloads and drafts once more, keep the approved stone-bowl icon for 10382 and change the item text to match, then integrate and release.

@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Not one right answer
+
+The question whether the Nurture skill should mention plants as well as cooking made me write down something I care about: an encounter shows a situation, not the one thing to do. If someone seems hungry you might cook for them, or you might inspire them; you might bring the gardener a meal instead of watering her seedlings. Claude Code (Claude Opus 5.5) recorded this as D-074 and closed the wording review without changing any skill.
+
+
 ## 2026-12-03 — Eighteen new places in the Vale
 
 With every painting approved, I had Claude Code (Claude Opus 5.5) put Round 2 Batches A and B into the game: eighteen new encounters, ten new items, and Lovely Meadows and Enchanted Glades turned into lock puzzles with their new paintings. For the Stonegrain Blend I kept the stone-bowl icon and changed the item text to match. Ten encounters had no map point yet, so Claude placed them by the places their stories name. The Vale now has 78 places, nearly two thirds of the planned 120. Released in 0.9.0-beta.95.

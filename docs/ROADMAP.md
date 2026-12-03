@@ -18,7 +18,7 @@
 - [x] Record approved Aid Batch B encounter [20213 — Breath of Glass](encounter-drafts/20213.md) and item 10381; artwork, exact map point and integration pending. 20220 and 20227 remain queued.
 
 - [x] Record approved Aid Batch A encounter [20226 — The First Shoots](encounter-drafts/20226.md) and item 10380; all three Aid Batch A encounter specifications recorded.
-- [ ] Review general Nurture 10076 wording and race-specific culinary skill suitability for plant/animal care; preserve IDs and mechanics. 20226 went live in 0.9.0-beta.95 at Babuni's direction with the existing Nurture skills.
+- [x] Nurture 10076 wording and culinary skill suitability for 20226: closed without change, encounters offer possibilities rather than one required action (D-074, 2026-12-03).
 
 - [x] Record approved Aid Batch A encounter [20219 — Across the Shallows](encounter-drafts/20219.md) and item 10379; artwork and integration pending. Nurture 20226 remains queued.
 
