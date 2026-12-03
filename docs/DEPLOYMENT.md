@@ -176,6 +176,15 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
 
+## Production release — 2026-12-03, 12:29 UTC (0.9.0-beta.94: 20210 The Fractured Hand and item 10376)
+
+Released under Babuni's standing instruction. `main` at `cc85ba5e`.
+
+- **Before:** backend `b84f6823` (beta.93), frontend `20261203-113505`. No uncommitted live files.
+- **Build:** from a clean `git archive` of `cc85ba5e`. `release:check` exited 0 on its second run (client 55, server 80); the first run hit the known intermittent `roomService.test.ts:621` failure. Uploads verified by `sha256sum -c`; bundle only `refs/heads/main` from `b84f6823`.
+- **Release:** no database dump. Backend `cc85ba5e`, health gate and content endpoint passed, frontend `20261203-122948`, script `index-gIVIqYfC.js` contains `0.9.0-beta.94`. Live content: 216 encounters with 20210, item 10376 present; both images answer 200. API and bots online. Disk 8.9 GB used, 27 GB free.
+- **Not yet checked live:** meeting or solving The Fractured Hand.
+
 ## Production release — 2026-12-03, 11:35 UTC (0.9.0-beta.93: next encounter fades in smoothly after a level up or Atranor)
 
 Released under Babuni's standing instruction ("Always push it live"), after Babuni reported the missing fade. `main` at `b84f6823`.
