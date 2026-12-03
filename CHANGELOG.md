@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Aid encounter 20218 specification (documentation only)
+
+- Added approved The Wayward Wheel specification, reserved Roadkeeper's Lever and Burdenlight, and artwork handoff in the production ledger. Three of four new Round 1 Aid specifications are recorded. No game data, artwork, activation or deployment changes. ChatGPT (GPT-6.2).
+
 ## 2026-12-03 — Nerevals Sanctuary painting approval (documentation only)
 
 - Recorded creative approval of the replacement painting for encounter 19001 and verified local 1024 × 1024 RGB WebP (244,766 bytes; hashes recorded in the ledger). ChatGPT (GPT-6.2) and ChatGPT image generation (exact image model version not recorded). Binary replacement pending; no narrative, gameplay, game data or release changes.

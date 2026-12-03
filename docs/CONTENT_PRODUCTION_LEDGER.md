@@ -138,7 +138,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20215 | Aid | Heal | — | — | — | — | — | — |
 | 20216 | Aid | Heal | — | — | — | — | — | — |
 | 20217 | Aid | Heal | — | — | — | — | — | — |
-| 20218 | Aid | Aid | — | — | — | — | — | — |
+| 20218 | Aid | Aid | [The Wayward Wheel](encounter-drafts/20218.md); 10377 new item, 10378 new skill, 10072 / 10182 / 10177 existing skills; eastern trade road, Force | 2026-12-03 | 2026-12-03 | [Specification only](encounter-drafts/20218.md) | Specification and ID checks; not runtime; Aid taxonomy migration pending | Pending: encounter, 10377 and 10378 |
 | 20219 | Aid | Aid | — | — | — | — | — | — |
 | 20220 | Aid | Aid | — | — | — | — | — | — |
 | 20221 | Aid | Aid | — | — | — | — | — | — |
