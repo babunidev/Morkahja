@@ -2,6 +2,9 @@
 
 ## 2026-12-03 — Round 2 management handoff
 
+**Social Batch A progress (2026-12-03):** [20234 — A Bend in the Road](encounter-drafts/20234.md), [20243 — The Empty Place](encounter-drafts/20243.md) and [20250 — Rhythm in Stone](encounter-drafts/20250.md) are creatively approved and recorded for artwork handoff. One new item (10447); existing skills and two existing primary items reused. Social Batch A creative work is complete; Batch B awaits Management confirmation. No catalog activation or quota change.
+
+
 The [active Round 2 plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production--2026-12-03) and [ledger](CONTENT_PRODUCTION_LEDGER.md#active-round-2-queue--2026-12-03) now govern production. The source catalog has 59 geographic Vale encounters; 20210 remains held for missing icon 10376. With that approved encounter, Round 1 reaches 60. The conditional Round 2 allocation is 26 new encounters and two existing Find-to-Open-Lock conversions, reaching 86; 34 remain for Round 3. Conversion candidates 20001/20002 and dispositions of 20070/20084 remain unapproved. 20266 is a conditional Trick reservation; no other reservations reassigned. The approved 120 target and nine-per-subtype quotas remain unchanged. Social, Aid, Combat and Trade Batch A may begin; Learn after preservation reviews, Trick review only until reconciliation. No game data, assets or deployment changes.
 
 **Creative:** Babuni  
