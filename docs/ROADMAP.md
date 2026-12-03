@@ -85,6 +85,8 @@
 
 ## Base game content completion — planned 2026-11-25
 
+- [x] Record creative approval and artwork handoff for Round 2 Batch B Social encounter [20251 — The Fox and the Moon](encounter-drafts/20251.md) (documentation only, 2026-12-03); all three Batch B Social specifications recorded. Encounter paintings, asset uploads, map/data integration and verification pending; Batch C subject to Management authorization.
+
 - [x] Record creative approval and artwork handoff for Round 2 Batch B Social encounter [20244 — Beyond the Familiar](encounter-drafts/20244.md) (documentation only, 2026-12-03); encounter painting, map integration and activation pending.
 
 - [x] Record creative approval and artwork handoff for Round 2 Batch B Social encounter [20235 — A Promise in Passing](encounter-drafts/20235.md) (documentation only, 2026-12-03); encounter painting, map integration and activation pending.
