@@ -106,8 +106,8 @@ All rows have legacy prose and artwork references in source; artwork quality/fil
 | 20185 | Earthsinger's Challenge | Social / Performance (candidate) | A:—/40; B:10235/18; C:—/17; D:—/39 | 1 / — / 2×1 | Artistic challenge/flute; type 40 vs fallback 18; Performance category approved; individual reclassification pending. |
 | 20186 | Melody's Bloomwalker | Social / Performance (candidate) | A:—/18; B:10236/40; C:—/39; D:—/17 | 1 / — / 2×1 | Dance invitation and flute type 40; Performance category approved; individual reclassification pending. |
 | 20192 | Nereval Elite | Social / Speechcraft | B:10243/18; C:—/17 | 1 / 19001 / 2×1 | Aquatic Emblem, guardian's mark; keep distinct from healing seal and preserve follow 19001. |
-| 20011 | Magic Source | Learn / Learn | B:—/2; C:—/1 | 1 / — / 1×2 | Magical fount; learning not guaranteed awakening; location interpretive. |
-| 20074 | Mysterious Cube | Learn / Learn | B:—/2; C:—/1 | 1 / — / 1×2 | Cube origin/purpose and exact location unresolved in lore. Replacement painting creatively approved 2026-12-03; local WebP verified; binary upload pending. |
+| 20011 | Magic Source | Learn / Learn | B:—/2; C:—/1 | 1 / — / 1×2 | Magical fount; learning not guaranteed awakening; location interpretive. Round 1 review accepted 2026-12-03; earlier small-fount revision approved in principle but superseded by newer vortex canon; preserve current source and reconcile Learn-focused ending separately. |
+| 20074 | Mysterious Cube | Learn / Learn | B:—/2; C:—/1 | 1 / — / 1×2 | Cube origin/purpose and exact location unresolved in lore. Round 1 preservation review approved 2026-12-03; retain narrative and existing gameplay metadata. Replacement painting creatively approved 2026-12-03; local WebP verified; binary upload pending. |
 
 | 20012 | Hidden Market | Trade / Trade | B:—/4; C:—/3 | 1 / — / 2×1 | Approved base-game eligibility; no primary item, existing Trade lanes fit. Preserve underground market narrative; western Vale map pin approved and committed. Reviewed and preservation creatively approved 2026-12-03; retain current canon-aligned text and map. |
 
@@ -189,7 +189,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20253 | Social | Performance | — | — | — | — | — | — |
 | 20254 | Social | Performance | — | — | — | — | — | — |
 | 20255 | Social | Performance | — | — | — | — | — | — |
-| 20256 | Learn | Learn | — | — | — | — | — | — |
+| 20256 | Learn | Learn | [The Grain of Stone](encounter-drafts/20256.md); 10504 Stone Listener new item; 10001 existing skill; near Lovely Meadows, Earth | 2026-12-03 | 2026-12-03 | [Specification only](encounter-drafts/20256.md) | Source catalog and reservation checks; not runtime | Pending encounter and item art |
 | 20257 | Learn | Learn | — | — | — | — | — | — |
 | 20258 | Learn | Learn | — | — | — | — | — | — |
 | 20259 | Learn | Learn | — | — | — | — | — | — |

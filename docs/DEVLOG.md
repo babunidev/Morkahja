@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Learn preservation review and The Grain of Stone
+
+My first Round 2 Learn encounter explores ordinary Grimnir craftsmanship rather than another mysterious relic. ChatGPT (GPT-6.2) reviewed both repositories, checked the unused IDs 20256 and 10504 and existing type-1 skill 10001 at 58690c3f, recorded the two earlier preservation reviews and prepared the approved [specification](encounter-drafts/20256.md). The newer Magic Source vortex remains unchanged; its earlier approved narrative proposal needs reconciliation. Documentation only on main; artwork, integration, static-data/runtime tests and deployment remain outstanding.
+
 ## 2026-12-03 — Round 2 content production plan
 
 With twelve of thirteen new Round 1 encounters integrated, my next content phase can begin while the missing icon for The Fractured Hand is located. ChatGPT (GPT-6.2) reviewed the GitHub catalog and ledger, calculated a conditional 26-new/two-conversion allocation and recorded three batches in the production documents. The proposed Open Lock conversions and remaining legacy classifications still need my approval. The worldwide catalog has no record for conditional Trick reservation 20266; unpublished work was not checked. This is documentation and coordination only; no runtime tests or deployment performed.

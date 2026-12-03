@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-03 — Learn preservation review and first Round 2 specification
+
+For my Learn encounters, the Round 1 review retains Mysterious Cube (20074) without a narrative or gameplay change. The earlier Learn-focused Magic Source (20011) revision received approval in principle, but the newer canonical immense vortex takes precedence over the earlier small fount. Its current source remains intact pending a reconciled ending. For Round 2, my approved [The Grain of Stone](encounter-drafts/20256.md) specification uses Stone Listener (10504), a new Learn item, and the existing Arcane Intellect category skill. ChatGPT (GPT-6.2) drafted the text and recorded the review. Approval covers the specification, not activation or new mechanics.
+
 **Author:** Babuni.dev
 
 ## 2026-12-03 — Music encounters use Performance solutions

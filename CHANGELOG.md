@@ -1,5 +1,11 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Learn content specification (documentation only)
+
+- Recorded Round 1 Learn reviews and the approved 20256 The Grain of Stone specification with reserved Learn item 10504 Stone Listener and existing skill 10001.
+- Updated ledger, decision record, roadmap and development log; no game data, assets, mechanics or deployment changes.
+- Verification: GitHub catalog/reservation review; no runtime tests.
+
 ## 2026-12-03 — Round 2 content coordination (documentation only)
 
 - Published active Round 2 batch assignments, synchronized the completion plan and ledger, and recorded conditional Trick reservation 20266.

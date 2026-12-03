@@ -4,7 +4,9 @@
 
 - [x] Publish [active batch assignments](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production--2026-12-03) and synchronize the [ledger](CONTENT_PRODUCTION_LEDGER.md#active-round-2-queue--2026-12-03).
 - [ ] Complete remaining Round 1 integration (20210, missing icon 10376).
-- [ ] Record Learn preservation reviews; resolve Trick conversion and legacy classification decisions.
+- [x] Record Learn preservation reviews (20011/20074); retain newer Magic Source vortex pending narrative reconciliation.
+- [x] Approve [20256 The Grain of Stone](encounter-drafts/20256.md) specification; artwork and integration pending.
+- [ ] Resolve Trick conversion and legacy classification decisions.
 - [ ] Complete Batch A, then B and C after Management confirmation; track artwork and integration independently.
 - [ ] Reconcile final Combat/Trick allocations and verify Round 2 coverage (conditional target 86).
 
