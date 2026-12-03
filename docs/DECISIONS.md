@@ -1,5 +1,10 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-03 — Social encounter 20234 creative approval
+
+For Round 2 Batch A of my Social content production, the approved [A Bend in the Road specification](encounter-drafts/20234.md) records the narrative, character, environment, Speechcraft item and existing skill assignment, and artwork direction. My approval is for the specification and image handoff, not activation or a permanent road alteration. ChatGPT (GPT-6.2) prepared and recorded the draft after reviewing both repositories. No gameplay or taxonomy changes.
+
+
 ## 2026-12-03 — Lovely Meadows conversion specification
 
 For my Round 2 Trick review, the [Lovely Meadows specification](encounter-drafts/20001.md) retains the landmark and proposes a small locked bronze compartment in a moss-covered boulder, using Sage Key and the existing Open Lock skill category. My creative approval covers this specification; the Management classification-path confirmation remains pending. The current Find record, Explorer's Chart, map and image remain intact. ChatGPT (GPT-6.2) researched and prepared the specification; no gameplay or taxonomy changes.
