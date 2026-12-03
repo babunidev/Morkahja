@@ -419,6 +419,7 @@ function buildAchievementsViews(input: {
   combatantProgress: number;
   tricksterProgress: number;
   helperProgress: number;
+  envoyProgress: number;
   contributorProgress: number;
   spiritguideProgress: number;
   homecoming: HomecomingState;
@@ -437,6 +438,7 @@ function buildAchievementsViews(input: {
     buildEncounterSolveView(ENCOUNTER_SOLVE_ACHIEVEMENTS[0], input.combatantProgress),
     buildEncounterSolveView(ENCOUNTER_SOLVE_ACHIEVEMENTS[1], input.tricksterProgress),
     buildEncounterSolveView(ENCOUNTER_SOLVE_ACHIEVEMENTS[2], input.helperProgress),
+    buildEncounterSolveView(ENCOUNTER_SOLVE_ACHIEVEMENTS[3], input.envoyProgress),
     buildContributorView(input.contributorProgress),
     buildSpiritguideView(input.spiritguideProgress),
     buildHomecomingView(input.homecoming),
@@ -457,6 +459,7 @@ export async function getAchievementsSnapshotReadOnly(
     combatantProgress,
     tricksterProgress,
     helperProgress,
+    envoyProgress,
     contributorProgress,
     spiritguideProgress,
     homecoming,
@@ -469,6 +472,7 @@ export async function getAchievementsSnapshotReadOnly(
     readAchievementProgressValue(playerId, ENCOUNTER_SOLVE_ACHIEVEMENTS[0].achievementId),
     readAchievementProgressValue(playerId, ENCOUNTER_SOLVE_ACHIEVEMENTS[1].achievementId),
     readAchievementProgressValue(playerId, ENCOUNTER_SOLVE_ACHIEVEMENTS[2].achievementId),
+    readAchievementProgressValue(playerId, ENCOUNTER_SOLVE_ACHIEVEMENTS[3].achievementId),
     readAchievementProgressValue(playerId, CONTRIBUTOR_ACHIEVEMENT_ID),
     readAchievementProgressValue(playerId, SPIRITGUIDE_ACHIEVEMENT_ID),
     loadHomecomingState(playerId),
@@ -484,6 +488,7 @@ export async function getAchievementsSnapshotReadOnly(
     combatantProgress,
     tricksterProgress,
     helperProgress,
+    envoyProgress,
     contributorProgress,
     spiritguideProgress,
     homecoming,
@@ -503,6 +508,7 @@ export async function getAchievementsSnapshot(
     combatantProgress,
     tricksterProgress,
     helperProgress,
+    envoyProgress,
     contributorProgress,
     spiritguideProgress,
     homecoming,
@@ -515,6 +521,7 @@ export async function getAchievementsSnapshot(
     loadSyncedAchievementProgress(playerId, ENCOUNTER_SOLVE_ACHIEVEMENTS[0].achievementId),
     loadSyncedAchievementProgress(playerId, ENCOUNTER_SOLVE_ACHIEVEMENTS[1].achievementId),
     loadSyncedAchievementProgress(playerId, ENCOUNTER_SOLVE_ACHIEVEMENTS[2].achievementId),
+    loadSyncedAchievementProgress(playerId, ENCOUNTER_SOLVE_ACHIEVEMENTS[3].achievementId),
     loadSyncedAchievementProgress(playerId, CONTRIBUTOR_ACHIEVEMENT_ID),
     loadSyncedAchievementProgress(playerId, SPIRITGUIDE_ACHIEVEMENT_ID),
     loadHomecomingState(playerId),
@@ -531,6 +538,7 @@ export async function getAchievementsSnapshot(
       combatantProgress,
       tricksterProgress,
       helperProgress,
+      envoyProgress,
       contributorProgress,
       spiritguideProgress,
       homecoming,

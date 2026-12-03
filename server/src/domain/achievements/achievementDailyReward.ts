@@ -14,6 +14,7 @@ export interface DailyRewardAchievementRanks {
   combatant: number;
   trickster: number;
   helper: number;
+  envoy: number;
   contributor: number;
   spiritguide: number;
   alphaPlayer: number;
@@ -27,6 +28,7 @@ export function sumAchievementRanks(ranks: DailyRewardAchievementRanks): number 
     + ranks.combatant
     + ranks.trickster
     + ranks.helper
+    + ranks.envoy
     + ranks.contributor
     + ranks.spiritguide
     + ranks.alphaPlayer
@@ -40,6 +42,7 @@ export function computeDailyRewardGems(ranks: DailyRewardAchievementRanks): numb
     + adventurerDailyRewardGems(ranks.combatant)
     + adventurerDailyRewardGems(ranks.trickster)
     + adventurerDailyRewardGems(ranks.helper)
+    + adventurerDailyRewardGems(ranks.envoy)
     + adventurerDailyRewardGems(ranks.contributor)
     + spiritguideDailyRewardGems(ranks.spiritguide)
     + alphaPlayerDailyRewardGems(ranks.alphaPlayer)

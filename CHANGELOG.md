@@ -18,7 +18,7 @@
 - **Icon:** placeholder `client/public/UI/04_ACHIEVEMENTS/im_glyph_social.webp` (512 × 512 RGBA), made by Claude Code from the Helper glyph's outer ring with a drawn speech and music bubble. To be replaced by a painted glyph.
 - **Effect on progress:** solving a Social encounter now counts towards Envoy, no longer towards Trickster or Helper. Progress already earned in those chains is kept. Nothing was released, so no live player has Social solves yet.
 - **Tests:** `encounterSolveAchievements.test.ts` checks that type 6 maps to Envoy, its titles and the two-word limit; `dailyRewardService.test.ts` includes Envoy.
-- **Verification:** see the entry's commit; `npm run release:check` result recorded in the DEVLOG. Not tried in the browser. Claude Code (Claude Opus 5.5). **Not released.**
+- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Not tried in the browser. Claude Code (Claude Opus 5.5). **Not released.**
 
 
 ## 2026-12-03 — Eight existing encounters move to Social

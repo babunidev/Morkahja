@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Envoy
+
+Once Social became its own family, its encounters stopped counting for Trickster or Helper and earned nothing. Now they have their own achievement, Envoy, with four ranks: Kind Voice, Storyteller, Heartspeaker and Kindred Soul. Claude Code (Claude Opus 5.5) first suggested longer titles; I asked for one or two words, because players wear them on their avatars. It works like the other encounter achievements, including the daily gems. The icon is a placeholder Claude Code drew from the Helper glyph's ring, with a speech and music bubble, until a painted one is made. The release check passed. Not released yet.
+
+
 ## 2026-12-03 — Music encounters want music
 
 The three music encounters that just became Performance still asked for Inspiration and Speechcraft. I told Claude Code (Claude Opus 5.5) to do what makes sense, so now they work like The Meadow Orchestra: their own instrument solves them, and any Performance item or the Performance skill helps. The Zephyrstring Lyre, Melody of Stonara and Nereval's Cascades are Performance items now, including the ones players already carry. Not released yet.

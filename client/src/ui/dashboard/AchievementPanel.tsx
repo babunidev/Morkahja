@@ -166,12 +166,15 @@ function progressLabel(achievement: AchievementProgressDto): string {
     achievement.achievementId === 'combatant'
     || achievement.achievementId === 'trickster'
     || achievement.achievementId === 'helper'
+    || achievement.achievementId === 'envoy'
   ) {
     const label = achievement.achievementId === 'combatant'
       ? 'combat encounters'
       : achievement.achievementId === 'trickster'
         ? 'trick encounters'
-        : 'help encounters';
+        : achievement.achievementId === 'envoy'
+          ? 'social encounters'
+          : 'help encounters';
 
     if (achievement.bandEnd === null) {
       return `${achievement.progress} ${label} — max rank reached`;

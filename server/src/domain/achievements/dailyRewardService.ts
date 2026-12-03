@@ -12,6 +12,7 @@ import { BLESSED_ACHIEVEMENT_ID } from './blessedAchievement.js';
 import { CONTRIBUTOR_ACHIEVEMENT_ID } from './contributorAchievement.js';
 import {
   COMBATANT_ACHIEVEMENT_ID,
+  ENVOY_ACHIEVEMENT_ID,
   HELPER_ACHIEVEMENT_ID,
   TRICKSTER_ACHIEVEMENT_ID,
 } from './encounterSolveAchievements.js';
@@ -130,6 +131,7 @@ export async function resolveDailyRewardRanks(
       readProgress(TRICKSTER_ACHIEVEMENT_ID),
     ),
     helper: achievementRankFromProgress(HELPER_ACHIEVEMENT_ID, readProgress(HELPER_ACHIEVEMENT_ID)),
+    envoy: achievementRankFromProgress(ENVOY_ACHIEVEMENT_ID, readProgress(ENVOY_ACHIEVEMENT_ID)),
     contributor: achievementRankFromProgress(
       CONTRIBUTOR_ACHIEVEMENT_ID,
       readProgress(CONTRIBUTOR_ACHIEVEMENT_ID),

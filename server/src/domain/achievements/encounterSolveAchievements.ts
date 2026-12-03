@@ -17,6 +17,7 @@ export interface EncounterSolveAchievementConfig {
 export const COMBATANT_ACHIEVEMENT_ID = 'combatant';
 export const TRICKSTER_ACHIEVEMENT_ID = 'trickster';
 export const HELPER_ACHIEVEMENT_ID = 'helper';
+export const ENVOY_ACHIEVEMENT_ID = 'envoy';
 
 export const ENCOUNTER_SOLVE_ACHIEVEMENTS: EncounterSolveAchievementConfig[] = [
   {
@@ -114,6 +115,40 @@ export const ENCOUNTER_SOLVE_ACHIEVEMENTS: EncounterSolveAchievementConfig[] = [
         rank: 4,
         title: 'Beacon of Aid',
         text: 'Where you arrive, suffering finds less room to remain.',
+        rankOverlayPath: 'UI/04_ACHIEVEMENTS/im_rank_gold_achievement.webp',
+      },
+    ],
+  },
+  // Social (family 6): titles approved by Babuni 2026-12-03; placeholder glyph.
+  {
+    achievementId: ENVOY_ACHIEVEMENT_ID,
+    encounterType: EncounterType.Social,
+    chainTitle: 'Envoy',
+    chainText: 'You successfully solved a social encounter.',
+    baseIcon: 'UI/04_ACHIEVEMENTS/im_glyph_social.webp',
+    progressLabel: 'social encounters',
+    ranks: [
+      {
+        rank: 1,
+        title: 'Kind Voice',
+        text: 'Your words begin to open doors that force cannot.',
+      },
+      {
+        rank: 2,
+        title: 'Storyteller',
+        text: 'Strangers make room for you at their fires.',
+        rankOverlayPath: 'UI/04_ACHIEVEMENTS/im_rank_bronze_achievement.webp',
+      },
+      {
+        rank: 3,
+        title: 'Heartspeaker',
+        text: 'Where you speak, listen and play, people find one another.',
+        rankOverlayPath: 'UI/04_ACHIEVEMENTS/im_rank_silver_achievement.webp',
+      },
+      {
+        rank: 4,
+        title: 'Kindred Soul',
+        text: 'Every people of the world knows you as a friend.',
         rankOverlayPath: 'UI/04_ACHIEVEMENTS/im_rank_gold_achievement.webp',
       },
     ],

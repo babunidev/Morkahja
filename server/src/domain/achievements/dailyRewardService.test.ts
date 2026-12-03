@@ -23,6 +23,7 @@ const allZero: Parameters<typeof computeDailyRewardGems>[0] = {
   combatant: 0,
   trickster: 0,
   helper: 0,
+  envoy: 0,
   contributor: 0,
   spiritguide: 0,
   alphaPlayer: 0,
@@ -39,15 +40,16 @@ const allMax = {
   combatant: 4,
   trickster: 4,
   helper: 4,
+  envoy: 4,
   contributor: 4,
   spiritguide: 4,
   alphaPlayer: 4,
   homecoming: 3,
 };
 
-assert.equal(computeDailyRewardGems(allMax), 116, 'Homecoming adds up to 3 gems (D-065)');
-assert.equal(sumAchievementRanks(allMax), 39);
-assert.ok(MAX_DAILY_REWARD_GEMS >= 116);
+assert.equal(computeDailyRewardGems(allMax), 120, 'Homecoming adds up to 3 gems (D-065); Envoy up to 4 (2026-12-03)');
+assert.equal(sumAchievementRanks(allMax), 43);
+assert.ok(MAX_DAILY_REWARD_GEMS >= 120);
 
 assert.equal(
   computeDailyRewardGems({ ...allZero, adventurer: -5, blessed: 99 }),
