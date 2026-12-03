@@ -10,7 +10,7 @@
 - **Achievements:** Social has no achievement chain yet, like Learn and Trade. Solving one of the six no longer counts towards Trickster or Helper. A chain needs a glyph and four rank titles from Babuni.
 - **Subtype script (`scripts/assign-encounter-element-subtype.mjs`):** family 6 falls back to `Speech`.
 - **Admin tool (babuni.admin):** see its own changelog. It offers "6 — Social" and a Social group of solution types (17/18, 39/40, 41/42).
-- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Not tried in the browser. Claude Code (Claude Opus 5.5). **Not released.**
+- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Not tried in the browser. Claude Code (Claude Opus 5.5). **Released** in 0.9.0-beta.89 (2026-12-03, 09:54 UTC).
 
 
 ## 2026-12-03 — Round 1 skill clean-up in game data: Burdenlight retired, 10446 renamed Performance
@@ -20,7 +20,7 @@
 - **10446 renamed:** "Ensemble Playing" → **Performance**, with the general description from the revised 20249 specification. ID, type 41, 3 uses, reward category 1 and icon `10446_ensemble_playing.webp` unchanged.
 - **Appraisal (10569):** confirmed absent from the catalog; not integrated.
 - **Docs:** 20218 and 20249 specifications, production ledger, solution image standard, completion plan and roadmap updated; earlier 2026-12-03 entries annotated.
-- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Not tried in the browser. Claude Code (Claude Opus 5.5). **Not released.**
+- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Not tried in the browser. Claude Code (Claude Opus 5.5). **Released** in 0.9.0-beta.89 (2026-12-03, 09:54 UTC).
 
 
 ## 2026-12-03 — Performance solution types; The Meadow Orchestra in the base game
@@ -29,7 +29,7 @@
 - **Engine (`server/src/engine/types.ts`):** new solution types **41 Performance Skill** and **42 Performance Item**, the next free pair after Inspiration (39/40). New encounter subtype `Performance`. The "Type: …" labels (`client/src/ui/game/blocks/solutionTypeLabels.ts`) and the subtype script (`scripts/assign-encounter-element-subtype.mjs`) know them. Slot matching works the same way for every number, so no game logic changed. They are a different field from the race reward categories 40–43 (`mSolutionRewardType`).
 - **Encounter 20249 The Meadow Orchestra:** added word for word from its specification, with difficulty 1, expansion 0, reward Items × 1, slot B 10445 / type 42 and slot C type 41. The family is Help (3) until the engine has Social. New item 10445 Meadow Drum (type 42, 1 use) and new skill 10446 Ensemble Playing (type 41, reward category 1, 3 uses; renamed to Performance later the same day, see above). The approved painting and both icons were copied unchanged and match their recorded hashes. Map point [630, 530] on the Radiant Heath, an interpretive placement. The existing instruments keep their types. No Performance specialization was added.
 - **Tests:** the base-game count goes to 56 and the base-game draw to 52; 20249 is in the draw check.
-- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Not tried in the browser. Claude Code (Claude Opus 5.5). **Not released.**
+- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Not tried in the browser. Claude Code (Claude Opus 5.5). **Released** in 0.9.0-beta.89 (2026-12-03, 09:54 UTC).
 
 
 ## 2026-12-03 — Consolidate Round 1 skill specifications (documentation only)
@@ -55,7 +55,7 @@
 - **Map (`docs/data/encounter_locations.csv`, `client/src/ui/game/worldMap/encounterLocations.ts`):** all five are in Ethera's Vale, each near the place its specification names and about as far from its neighbours as the other Vale markers usually are (the median distance). The engraved-letter encounters 20081 and 20085 and the climbing encounter 20088 keep their own spots. These are interpretive placements by Claude Code, not canon.
 - **Tests (`server/src/services/regionalExpansions.test.ts`):** the base-game count rises from 49 to 55, and the base-game draw from 45 to 51. A new check makes sure all six new encounters are in that draw.
 - **Not included:** 20249 The Meadow Orchestra (Performance types not implemented, and its item and skill have no artwork). 20210 The Fractured Hand: its painting is in Babuni's downloads, but the 10376 icon file is not. 20194, 20195, 20211 and 20260 still wait for their paintings.
-- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Three earlier runs each failed one timing- or chance-dependent server test that passes on its own: `roomService` twice (a random system event instead of an encounter) and `playerChanges` once (a database wake-up took over 1 s). After 20218 was added, `release:check` passed again (client 55, server 80). Not tried in the browser. Claude Code (Claude Opus 5.5). **Not released.**
+- **Verification:** `npm run release:check` passed (static data, typecheck, client 55/55, server 80/80). Three earlier runs each failed one timing- or chance-dependent server test that passes on its own: `roomService` twice (a random system event instead of an encounter) and `playerChanges` once (a database wake-up took over 1 s). After 20218 was added, `release:check` passed again (client 55, server 80). Not tried in the browser. Claude Code (Claude Opus 5.5). **Released** in 0.9.0-beta.89 (2026-12-03, 09:54 UTC).
 
 
 ## 2026-12-03 — Approve encounter 20218 painting (documentation only)
@@ -212,7 +212,7 @@
 - **Portraits (`server/game/portraits.json`):** entries 682–686 added as male Rokur Warriors (`avatarRace` 4, `avatarRole` 3, `avatarGenderID` 1, `avatarType` 1): Krogoran (48 gems), Throgion (45), Drakoriks (50), Vrakoriks (53), Krogoriso (52). Race, role and gender were read from the artwork (fire-bodied, unarmed brawlers, matching 679–681); the names follow the existing Rokur stems and the gem prices sit in the range of the other bought portraits — both are Claude's picks, for Babuni to change. 685 and 686 are still on the separate portrait revision list.
 - **Encounter pictures (`client/public/game/encounterimages/`):** 35 files deleted (the `im_encounter_…`, `trick_climb_forest_…` and other unreferenced pictures, including the duplicates `2_flytrap_grotto` and `raw_encounter_forest_sylvansanctuary`). No encounter, expansion or code referenced them.
 - **Visual review register (`docs/data/racial_visual_review.csv`):** the 35 deleted pictures' rows removed; 682–686 now carry race Rokur and their catalog ID. 685 and 686 keep their "reviewed ambiguity" status (horn-like projections, skull-like face).
-- **Verification:** `node scripts/verify-static-game-data.mjs` passes; `npm test` passes (client 55, server 80); the local `/game-data/status` reports 687 portrait entries and the content the client loads ends with 686. Not tried in the browser. Claude Code (Claude Opus 5.5). **Not released.**
+- **Verification:** `node scripts/verify-static-game-data.mjs` passes; `npm test` passes (client 55, server 80); the local `/game-data/status` reports 687 portrait entries and the content the client loads ends with 686. Not tried in the browser. Claude Code (Claude Opus 5.5). **Released** in 0.9.0-beta.89 (2026-12-03, 09:54 UTC).
 
 
 ## 2026-12-03 — Integrate approved creative review into encounter text

@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Out as 0.9.0-beta.89
+
+I wanted to test today's work on the live server. Claude Code (Claude Opus 5.5) wrote the patch notes, bumped the version and checked the server's unsaved Admin edits: only my five picture swaps, all already on GitHub, so I reset the file. Then it released 0.9.0-beta.89 at 09:54 UTC: seven new encounters in the Vale with their items and the Performance skill, Social as the sixth family, five new Rokur portraits, my remade paintings and the lore texts. The live game reports beta.89, and the bots were back on their shifts within a minute. Details in [DEPLOYMENT](DEPLOYMENT.md).
+
+
 ## 2026-12-03 — Social is its own family
 
 Combat, Trick, Aid, Learn, Trade, and now Social: number 6. Until today the new Social encounters had to borrow Trick or Aid, because the game knew only five families. I said Social should be a real family, so Claude Code (Claude Opus 5.5) added it and moved the six new Social encounters over. The older Speech and Inspiration encounters are still in their old families, and Social has no achievement yet; both are open decisions. Not released yet.

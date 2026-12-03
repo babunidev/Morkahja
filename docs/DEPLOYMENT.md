@@ -176,6 +176,16 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
 
+## Production release — 2026-12-03, 09:54 UTC (0.9.0-beta.89: seven Round 1 encounters, Social family 6, Performance types 41/42, Rokur portraits 682–686, remade paintings, lore texts)
+
+Approved by Babuni ("release that to the live server so I can test it there"). `main` at `e74bb326`.
+
+- **Before:** backend `3ac28169`, frontend `20261127-133505`. `server/game/encountersdata.json` was uncommitted on the server. Compared per encounter with `origin/main`: the only live edits were five Admin picture changes (19001, 20023, 20058, 20074, 20125), all already on `main`; the 14 other differences were older texts that `main` replaces with the canon texts. Babuni reset the file with `sudo -u morkahja git … checkout -- server/game/encountersdata.json`, and `git fetch` showed no new Admin commits afterwards.
+- **Checks before the release:** `npm run release:check` on Nobara exited 0 (client 55, server 80). Production build with `VITE_SITE_URL=https://www.babuni.dev/Morkahja`. Uploads verified by `sha256sum -c` on the server (client `47699fb3…`, bundle `819adc76…`, only `refs/heads/main` from `3ac28169`).
+- **Release:** no database dump. Backend checked out `e74bb326`, `npm ci`, health gate and content endpoint passed, frontend release `20261203-095439`. Public checks passed. The live script `index-CUdYCieO.js` contains `0.9.0-beta.89`. The live content has 210 encounters, 255 solutions and 687 portraits; 20232 and 20249 are family 6, and 10446 is named Performance. The new painting, icon and portrait files answer 200. API and bots online; the bots made new avatars and started their shifts at 09:54. Prune removed one frontend release, one `node_modules` copy, one bundle and the uploads; disk 8.9 GB used, 27 GB free.
+- **Not on the server:** `2_mysterious_cube.webp`, an unused Admin upload, was only in the old frontend release folder and is gone with it.
+- **Not yet checked live:** playing one of the new encounters, the new portraits in avatar creation.
+
 ## Production release — 2026-11-27, 13:35 UTC (0.9.0-beta.88: bots answer Call for help while adventuring, no browser context menu)
 
 Approved by Babuni ("Das kannst du releasen"). `main` at `3ac28169`: the bot fix `741c5a40`, the context-menu block `78c74afb` and the beta.88 patch notes and version.
