@@ -6,6 +6,9 @@ Rather than finishing entire families in isolation, my preference is to develop 
 
 ## Round targets and work
 
+**Skill production rule (2026-12-03):** One unrestricted general skill per solution category, at most one skill for each race and each role in that category. These are limits, not requirements to fill all race/role slots. Learn and Trade follow the same principle; Haggling (10002) remains the sole general Trade skill. Reuse broad existing skills before proposing additions; ordinary actions do not need separate abilities. Items can be situation-specific. Skills are normally secondary category solutions with primary ID 0; a named primary skill is an exceptional, individually approved narrative decision (for example a genuinely specific linguistic ability), not a standard assignment. Do not add a role/race restriction to a general skill or create new skills to fill artwork or encounter quotas. Read the [Round 1 skill review](DEVELOPER_BRIEF_ROUND_1_SKILL_REVIEW.md) before further drafting/integration.
+
+
 **Reassessment (2026-11-27):** the 47-existing / 73-new planning baseline supersedes the earlier totals below. Six Climb conversions are implemented and released. Keep current Round 1 new assignments (13 total); no additional Climb conversions are needed. The resulting geographic count is 60, conditional on completing those assignments. Round 2/3 figures and affected Combat/Trick tasks below are historical pending reconciliation of individual classifications and Open Lock decisions. See [current management reassessment](CONTENT_COMPLETION_PLAN.md#2026-11-27--management-reassessment).
 
 

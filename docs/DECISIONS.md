@@ -2,6 +2,13 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — One broad skill per category and origin
+
+One unrestricted general skill per solution category, at most one skill for each race and each role in that category. These are limits, not requirements to fill all race/role slots. Learn and Trade follow the same principle; Haggling (10002) remains the sole general Trade skill. Reuse broad existing skills before proposing additions; ordinary actions do not need separate abilities. Items can be situation-specific. Skills are normally secondary category solutions with primary ID 0; a named primary skill is an exceptional, individually approved narrative decision (for example a genuinely specific linguistic ability), not a standard assignment. Do not add a role/race restriction to a general skill or create new skills to fill artwork or encounter quotas.
+
+My Round 1 encounters should use Helping Hand in place of Burdenlight and Haggling in place of Appraisal. The new Performance category needs one foundational skill; 10446 is retained with a broader Performance name and text, and its approved artwork illustrates one application. ChatGPT (GPT-6.2) reviewed all thirteen specifications and the source catalog and revised the three affected drafts. Burdenlight is already integrated in source, so safe catalog retirement is a separate local developer task; no inventory or engine changes made. Historical skill IDs and artwork approvals remain preserved.
+
+
 ## 2026-12-03 — Round 1 Aid encounter specifications
 
 For my Round 1 Aid production, the approved specifications for [The Fractured Hand](encounter-drafts/20210.md), [A Fox Among the Reeds](encounter-drafts/20211.md), [The Wayward Wheel](encounter-drafts/20218.md) and [Bread Beneath the Open Sky](encounter-drafts/20225.md) record their narratives, solution assignments, map proposals and artwork direction. The three reserved new solutions are Mender's Mineral Paste (10376), Roadkeeper's Lever (10377) and Burdenlight (10378). Approval covers the specifications and artwork handoff, not activation. ChatGPT (GPT-6.2) reviewed both repositories, drafted and recorded the specifications. Individual legacy revisions and classifications remain subject to approval. No game data, gameplay or taxonomy changes.

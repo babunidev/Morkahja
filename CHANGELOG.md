@@ -2,6 +2,11 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Consolidate Round 1 skill specifications (documentation only)
+
+- Recorded one general skill per category and at most one per race/role; reuse skills by default. Revised 20218 and 20260 to reuse existing skills, broadened 10446 to Performance and documented safe retirement of integrated 10378. No game JSON, engine, player data or deployment changes. ChatGPT (GPT-6.2).
+
+
 ## 2026-12-03 — Appraisal icon approval (documentation only)
 
 - Recorded creative approval and verified local WebP for solution 10569 (512 × 512 RGBA, 75,530 bytes) in the production ledger, encounter specification and solution image standard. ChatGPT (GPT-6.2); ChatGPT image generation (exact model version not recorded). Binary upload pending; no game data, runtime or deployment changes.

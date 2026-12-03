@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Round 1 skill consolidation
+
+My skills need to remain broad enough to leave room for imagination rather than become a new ability for each individual encounter. ChatGPT (GPT-6.2) checked the thirteen approved specifications, the existing skill/reward groups and source at e980a7e6. All thirteen already use category-only skill slots. Appraisal is withdrawn in favor of Haggling, Burdenlight is withdrawn in favor of Helping Hand (10378 remains in the source catalog until the developer can safely retire it), and 10446 becomes the single general Performance skill. The original narratives, items, map placements, solution slot assignments and artwork history are preserved. Legacy duplicate skills are reported for separate review. Documentation and approved draft revisions only; no runtime tests, source catalog mutation or deployment.
+
+
 ## 2026-12-03 — Bread Beneath the Open Sky (20225), artwork approval
 
 The encounter painting received my creative approval on 2026-12-03. ChatGPT (GPT-6.2) consulted both repositories and three existing paintings, generated the artwork and verified the local `bread_beneath_the_open_sky.webp` with Pillow: genuine RIFF/WEBP, 1024 × 1024, opaque RGB, 253,982 bytes (248.03 KiB). SHA-256 `26e3f54cc2533a7bcdfe1d115a5460f3c83612401e38ee9da197d783902378b7`; Git blob SHA-1 `483bc2996fa46a3bbae04401160cf3e3b4b6600a`. Horn shapes, clothing, coloration and distant ruins are artistic interpretations. The binary remains local; repository upload, game activation and deployment are not part of this approval.

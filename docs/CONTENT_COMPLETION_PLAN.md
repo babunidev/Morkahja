@@ -5,6 +5,13 @@
 
 ## Scope and design direction
 
+### 2026-12-03 — Skill production rule (approved)
+
+One unrestricted general skill per solution category, at most one skill for each race and each role in that category. These are limits, not requirements to fill all race/role slots. Learn and Trade follow the same principle; Haggling (10002) remains the sole general Trade skill. Reuse broad existing skills before proposing additions; ordinary actions do not need separate abilities. Items can be situation-specific. Skills are normally secondary category solutions with primary ID 0; a named primary skill is an exceptional, individually approved narrative decision (for example a genuinely specific linguistic ability), not a standard assignment. Do not add a role/race restriction to a general skill or create new skills to fill artwork or encounter quotas.
+
+The Round 1 review retires the redundant Appraisal (10569) proposal and removes Burdenlight (10378) from the current creative solution set in favor of Helping Hand (10072). Burdenlight is already in source; its safe catalog retirement requires the local developer's ownership and persistence checks. The sole new general skill needed is Performance (10446, formerly Ensemble Playing), broadened to music, dance, storytelling and other expressive arts. Existing approved artwork can illustrate one form of performance; no new icon needed. Performance numeric types remain pending. See [review and cleanup handoff](DEVELOPER_BRIEF_ROUND_1_SKILL_REVIEW.md).
+
+
 **Round 1 Trade progress (2026-12-03):** Hidden Market (20012) preservation review approved; [20260 — The Ember Caravan](encounter-drafts/20260.md) creatively approved for artwork handoff. Both Round 1 Trade writing tasks complete; catalog coverage remains 1/2 for the round until integration. See the [production ledger](CONTENT_PRODUCTION_LEDGER.md).
 
 **Round 1 Combat progress (2026-12-03):** Both new Purge specifications, [20194 — The Upward Stream](encounter-drafts/20194.md) and [20195 — The Echoing Pillar](encounter-drafts/20195.md), are creatively approved and recorded for artwork handoff. Two of two new Round 1 Combat writing assignments are complete; existing candidate approvals, artwork, map integration and activation remain pending. No catalog activation or quota change. Later Combat allocations await management reconciliation.

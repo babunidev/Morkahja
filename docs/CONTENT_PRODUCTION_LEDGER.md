@@ -6,6 +6,9 @@ Reservations are not game records or creative approval. Existing records are com
 
 ## ID reservations
 
+**Skill policy (2026-12-03):** One unrestricted general skill per solution category, at most one skill for each race and each role in that category. These are limits, not requirements to fill all race/role slots. Learn and Trade follow the same principle; Haggling (10002) remains the sole general Trade skill. Reuse broad existing skills before proposing additions; ordinary actions do not need separate abilities. Items can be situation-specific. Skills are normally secondary category solutions with primary ID 0; a named primary skill is an exceptional, individually approved narrative decision (for example a genuinely specific linguistic ability), not a standard assignment. Do not add a role/race restriction to a general skill or create new skills to fill artwork or encounter quotas. ID 10569 is withdrawn and held, not reusable; 10378 is pending safe source retirement and held; 10446 is reserved for the single general Performance skill. Historical artwork approvals remain evidence, not an instruction to integrate retired skills. See [review](DEVELOPER_BRIEF_ROUND_1_SKILL_REVIEW.md).
+
+
 **Current management allocation (2026-11-27):** 47 existing + 73 new = 120 geographic encounters. See the [reassessment in the completion plan](CONTENT_COMPLETION_PLAN.md#2026-11-27--management-reassessment). The 71 reservations below reflect the earlier baseline; current Round 1 tasks remain valid, but later Combat/Trick reservations and any new allocations are pending reconciliation of subtype and conversion decisions. Do not start affected later-round tasks on the old counts.
 
 
@@ -138,7 +141,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20215 | Aid | Heal | — | — | — | — | — | — |
 | 20216 | Aid | Heal | — | — | — | — | — | — |
 | 20217 | Aid | Heal | — | — | — | — | — | — |
-| 20218 | Aid | Aid | [The Wayward Wheel](encounter-drafts/20218.md); 10377 new item, 10378 new skill, 10072 / 10182 / 10177 existing skills; eastern trade road, Force | 2026-12-03 | 2026-12-03 | Game data integrated 2026-12-03 (Help (3) / Protect, as specified) | `npm run release:check` passed locally 2026-12-03; not tried in the browser; **not deployed** | Painting `the_wayward_wheel.webp` and icons `10377_roadkeepers_lever.webp`, `10378_burdenlight.webp` uploaded 2026-12-03; Git blob hashes match |
+| 20218 | Aid | Aid | [The Wayward Wheel](encounter-drafts/20218.md); 10377 new item, 10072 / 10182 / 10177 existing skills; 10378 withdrawn, safe retirement pending; eastern trade road, Force | 2026-12-03 | 2026-12-03 | Game data integrated 2026-12-03 (Help (3) / Protect, as specified) | `npm run release:check` passed locally 2026-12-03; not tried in the browser; **not deployed** | Painting and 10377 icon uploaded; hashes match. Historical 10378 icon uploaded, no longer required; safe catalog retirement pending |
 | 20219 | Aid | Aid | — | — | — | — | — | — |
 | 20220 | Aid | Aid | — | — | — | — | — | — |
 | 20221 | Aid | Aid | — | — | — | — | — | — |
@@ -169,7 +172,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20246 | Social | Inspiration | — | — | — | — | — | — |
 | 20247 | Social | Inspiration | — | — | — | — | — | — |
 | 20248 | Social | Inspiration | — | — | — | — | — | — |
-| 20249 | Social | Performance | [The Meadow Orchestra](encounter-drafts/20249.md); 10445 new item, 10446 new skill; Radiant Heath, Core | 2026-12-03 | 2026-12-03 | [Specification only](encounter-drafts/20249.md) | Specification and ID checks; not runtime; Performance types pending | Encounter painting creatively approved 2026-12-03; local WebP verified; repository upload pending (see specification). Solution 10445 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. Solution 10446 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. |
+| 20249 | Social | Performance | [The Meadow Orchestra](encounter-drafts/20249.md); 10445 new item, 10446 general Performance skill (formerly Ensemble Playing); Radiant Heath, Core | 2026-12-03 | 2026-12-03 | [Specification only](encounter-drafts/20249.md) | Specification and ID checks; not runtime; Performance types pending | Encounter painting creatively approved 2026-12-03; local WebP verified; repository upload pending (see specification). Solution 10445 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. Solution 10446 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. |
 | 20250 | Social | Performance | — | — | — | — | — | — |
 | 20251 | Social | Performance | — | — | — | — | — | — |
 | 20252 | Social | Performance | — | — | — | — | — | — |
@@ -180,7 +183,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20257 | Learn | Learn | — | — | — | — | — | — |
 | 20258 | Learn | Learn | — | — | — | — | — | — |
 | 20259 | Learn | Learn | — | — | — | — | — | — |
-| 20260 | Trade | Trade | [The Ember Caravan](encounter-drafts/20260.md); 10568 new item, 10569 new skill, 10002 existing skill; northern trade road, Fire | 2026-11-26 | 2026-12-03 | [Specification only](encounter-drafts/20260.md) | Specification and ID checks; not runtime | Encounter painting creatively approved 2026-12-03; local WebP verified; repository upload pending (see specification). Solution 10568 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. Solution 10569 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. |
+| 20260 | Trade | Trade | [The Ember Caravan](encounter-drafts/20260.md); 10568 new item, 10002 Haggling existing skill; 10569 withdrawn; northern trade road, Fire | 2026-11-26 | 2026-12-03 | [Specification only](encounter-drafts/20260.md) | Specification and ID checks; not runtime | Encounter painting creatively approved 2026-12-03; local WebP verified; repository upload pending (see specification). Solution 10568 icon creatively approved 2026-12-03; local WebP verified; repository upload pending. Historical 10569 icon approval retained; no upload or skill integration required. |
 | 20261 | Trade | Trade | — | — | — | — | — | — |
 | 20262 | Trade | Trade | — | — | — | — | — | — |
 | 20263 | Trade | Trade | — | — | — | — | — | — |
