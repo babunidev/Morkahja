@@ -4,6 +4,8 @@
 
 ## Round 2 content production — 2026-12-03
 
+- [x] Record approved Aid Batch B encounter [20213 — Breath of Glass](encounter-drafts/20213.md) and item 10381; artwork, exact map point and integration pending. 20220 and 20227 remain queued.
+
 - [x] Record approved Aid Batch A encounter [20226 — The First Shoots](encounter-drafts/20226.md) and item 10380; all three Aid Batch A encounter specifications recorded.
 - [ ] Review general Nurture 10076 wording and race-specific culinary skill suitability for plant/animal care before activation of 20226; preserve IDs and mechanics. Exact map point and artwork pending; Batch B awaits Management confirmation.
 

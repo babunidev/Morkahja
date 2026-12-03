@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## 2026-12-03 — Aid encounter 20213 specification (documentation only)
+
+- Recorded approved Breath of Glass and Harmonic Mending Crystal (10381), existing Heal skills and artwork direction; updated production and decision documents. ChatGPT (GPT-6.2). No game data, assets, mechanics or deployment changes.
+
 ## 2026-12-03 — Wayfarer's Lifeline icon approval (documentation only)
 
 - Recorded creative approval and verified local WebP metadata for 10379 in the production ledger, specification and solution image standard. Binary upload pending; no game data or release changes.

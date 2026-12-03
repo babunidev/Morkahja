@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Breath of Glass: Round 2 Aid handoff
+
+The first encounter in my Round 2 Aid Batch B allocation is Breath of Glass (20213), an Aevis with disrupted atmospheric cohesion. ChatGPT (GPT-6.2) reviewed both repositories, checked unused IDs 20213 and 10381 and existing Heal skill types against main 05067382, and recorded the [approved specification](encounter-drafts/20213.md). Harmonic Mending Crystal is a new item; existing skills are reused. Documentation only; artwork, exact map placement, integration, static-data/runtime verification and deployment remain pending.
+
 ## 2026-12-03 — Wayfarer's Lifeline icon approved
 
 The new Aid item received my creative approval. ChatGPT (GPT-6.2) reviewed the specification, regional craftsmanship lore and existing paintings; ChatGPT image generation (DALL-E, exact version not recorded) created the coiled metal-reinforced hemp rope beside a stream. Pillow decoded the 512 × 512 RGBA WebP (75,664 bytes), with zero nontransparent pixels outside the circle. Small previews were reviewed during creation. Hashes and artistic interpretations are recorded in the [specification](encounter-drafts/20219.md). Documentation only; binary upload, activation, runtime testing and deployment pending.
