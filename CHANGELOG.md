@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Integrate approved creative review into encounter text
+
+- Aligned eleven encounter descriptions (19001, 20011, 20012, 20040, 20041, 20050, 20093, 20134, 20151, 20153, 20192) with approved canon, including portal approach, Magic Source, crystalline seal, Necrobrute, Bonecrusher, sanctuary admission and peoples terminology. Preserved all non-text fields; JSON comparisons passed. Recorded creative resolution and deferred art review. ChatGPT (GPT-6.2). No mechanics, art, runtime tests or deployment changes.
+
 ## 2026-12-02 — Complete visual inventory inspection
 
 - Inspected final 35 encounter paintings and matched source blob SHAs ([f2f0bff](https://github.com/babunidev/Morkahja/commit/f2f0bff7c812aa1e392c98ca5c82cfaf0bc9c93a)): 32 compatible, three ambiguous. Reconciled register totals: 923/923 inspected, 861 compatible, 62 ambiguous, zero pending. Updated report and roadmap; creative review remains open. ChatGPT (GPT-6.2). Documentation only; no artwork, assignments, game data, runtime tests or deployment changes.

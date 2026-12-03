@@ -290,3 +290,13 @@ Only an explicit visible conflict warrants a replacement proposal. Record ambigu
 
 JSON was parsed before and after each catalog change; the expected text-only substitutions were compared against the parsed result, and committed files were read back. The AvatarCreation source was compared with the pre-edit version after masking the four description lines; all other source matched. Repository inventory was obtained from an untruncated recursive tree, and asset paths were compared against catalog entries. These are source checks, not a build, runtime test, deployment or device check. No mechanics, player data, avatar IDs, costs, rewards, encounter placements, item uses, maps, assets or deployment configuration changed. All 923 inventoried files have been inspected; 62 ambiguous findings remain open for creative review.
 
+
+## Creative resolution and downstream text integration — 2026-12-03
+
+The human creative answered all 36 core topics. The [approved decision record and artwork revision register](https://github.com/babunidev/MorkahjaWorld/blob/main/docs/CREATIVE_REVIEW_2026-12-03.md) distinguishes accepted artistic interpretations, required revisions and deferred local assignments. The inspection counts above are historical findings, not outstanding decision counts.
+
+The canonical archive now defines exhaustion as weakened elemental control, Fauns as a Verdani manifestation, Dworv as a Grimnir culture, Fae as a collective designation, Giants and Gobbls as distinct peoples, and dragons and Dragonkin as exceptionally rare descendants of gods and their creations. Illustrations are primarily atmospheric rather than literal snapshots. No new anatomical rules were inferred from questionable portraits.
+
+The catalog text was aligned for encounters 19001, 20011, 20012, 20040, 20041, 20050, 20093, 20134, 20151, 20153, 20192: Magic Source, Blackwood Portal, Seal of Nekalos, Lumbering Necrobrute, Bonecrusher, both Nereval sanctuary encounters, Hidden Market, Auraglow Mireling, Shadowed Hollow and Sunlit Dell. Text changes preserve all non-text fields. JSON parsed before and after; each modified string was uniquely substituted and parsed records compared with the intended text changes and all unchanged non-text fields. The river's mark and healing are independent in lore; this text-only revision does not implement a new mechanical admission check.
+
+24 portraits and five encounter illustrations are queued for separate revision. The 40 unregistered files and five duplicate pairs remain intact pending local review. No artwork, assignments, mechanics, player data, runtime tests or deployment changes. The visual CSV remains the historical inspection register; the linked creative record is authoritative for subsequent decisions.

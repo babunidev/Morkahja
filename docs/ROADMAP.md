@@ -14,7 +14,9 @@
 - [x] Complete individual audit of all 173 registered Aevis portraits (158 compatible, 15 ambiguous).
 - [x] Inspect five unregistered portraits and 53 remaining high-priority encounter paintings (no catalog assignments or artwork changes).
 - [x] Complete individual inspection of all 923 inventoried artwork files (861 compatible, 62 ambiguous). See [review register](data/racial_visual_review.csv).
-- [ ] Resolve 62 ambiguous findings and obtain creative approval for any required replacements; no replacement or release verified.
+- [x] Complete all 36 core creative review decisions ([approved record](https://github.com/babunidev/MorkahjaWorld/blob/main/docs/CREATIVE_REVIEW_2026-12-03.md)).
+- [x] Align encounter source text with the approved world lore; text-only JSON consistency check completed.
+- [ ] Revise 24 portraits and five encounter illustrations; review 40 unregistered files and five duplicate pairs locally.
 - [ ] Verify runtime rendering and release separately; source changes are committed, not verified as deployed.
 
 ## Base game content completion — planned 2026-11-25

@@ -2,6 +2,10 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Artwork and lore continuity
+
+After the complete visual inventory inspection, my 36 core decisions are recorded in the [world archive](https://github.com/babunidev/MorkahjaWorld/blob/main/docs/CREATIVE_REVIEW_2026-12-03.md). Encounter art may represent atmosphere and wider narrative circumstances. Written lore establishes precise facts; 24 portraits and five illustrations remain queued for revision, and local assignment and duplicate review remain separate. ChatGPT (GPT-6.2) aligned the encounter wording without changing gameplay fields.
+
 ## 2026-11-27 — Social encounter 20233 creative approval
 
 For Round 1 of my Social content production, the approved [A Name Upon the Wind specification](encounter-drafts/20233.md) records the narrative, characters, environment, Speechcraft solution assignments and artwork direction. My approval is for the specification and image handoff, not activation. ChatGPT (GPT-6.2) prepared and recorded the draft after reviewing both repositories. No gameplay or taxonomy changes.

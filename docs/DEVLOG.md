@@ -2,6 +2,10 @@
 
 **Creative:** Babuni
 
+## 2026-12-03 — Creative decisions in the encounter catalog
+
+With my core artwork and lore decisions settled, ChatGPT (GPT-6.2) brought eleven encounter texts into agreement with the [approved world canon](https://github.com/babunidev/MorkahjaWorld/blob/main/docs/CREATIVE_REVIEW_2026-12-03.md). The JSON was parsed before and after editing; all non-text fields were compared and preserved. The 24 portraits, five illustrations and local assignment and duplicate review remain separate from this source-text pass. No mechanics, assets, runtime tests or deployment changed.
+
 ## 2026-12-02 — Visual inventory inspection completed
 
 The final 35 encounter paintings were individually inspected by ChatGPT (GPT-6.2), with original WebP blob SHAs matched against the register ([f2f0bff](https://github.com/babunidev/Morkahja/commit/f2f0bff7c812aa1e392c98ca5c82cfaf0bc9c93a)). Thirty-two are compatible on visible evidence and three ambiguous. All 923 inventoried files are now inspected: 861 compatible and 62 ambiguous. The [review record](RACIAL_CANON_REVIEW.md) preserves all findings for creative review. Ten unregistered paintings in the final batch remain unassigned; the duplicate Sylvan Sanctuary files are retained. Inspection is complete, but creative resolution remains open. No artwork, lore, game data, runtime tests or deployment changed.
