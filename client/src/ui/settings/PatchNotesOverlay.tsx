@@ -29,6 +29,20 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-92',
+    version: '0.9.0-beta.92',
+    period: '3 Dec 2026',
+    groups: [
+      {
+        title: "New in Ethera's Vale",
+        notes: [
+          'Five new encounters: The Upward Stream, The Echoing Pillar, A Fox Among the Reeds, Bread Beneath the Open Sky and The Ember Caravan.',
+          'New item: the Skyforged Ingot, a fine Grimnir bar of metal that travelling artisans gladly trade for.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'beta-91',
     version: '0.9.0-beta.91',
     period: '3 Dec 2026',

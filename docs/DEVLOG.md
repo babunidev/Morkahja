@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-03 — Five more Round 1 encounters
+
+I handed Claude Code (Claude Opus 5.5) the brief for the last six approved Round 1 encounters. Five went in with their paintings: The Upward Stream, The Echoing Pillar, A Fox Among the Reeds, Bread Beneath the Open Sky and The Ember Caravan, which brings the new Skyforged Ingot. Every picture matched its approval hash. The Fractured Hand waits, because the icon for its Mender's Mineral Paste is not in my downloads. The Vale now has 59 places to visit.
+
+
 ## 2026-12-03 — Quieter pickups
 
 Picking up a reward was always much louder than the music and the ambiance, the essences and skills most of all. Claude Code (Claude Opus 5.5) measured all 22 voice lines: they were recorded up to 19 dB apart, and the loudest essences, Aerisara and Nereval, stood above the music. Each line now plays at its own volume, so all of them sit at one level, below the music and close to the ambiance. The recordings themselves are untouched. Out as 0.9.0-beta.91 at 11:16 UTC.

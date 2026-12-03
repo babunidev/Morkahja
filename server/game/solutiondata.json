@@ -2803,5 +2803,16 @@
     "mSolutionType": 41,
     "mSolutionUses": 3,
     "mSolutionIconFrameless": true
+  },
+  "10568": {
+    "mSolutionID": 10568,
+    "mSolutionIconName": "10568_skyforged_ingot",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Skyforged Ingot",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A bar of refined metal from a Grimnir Skyland, distinguished by its fine crystalline grain and precisely shaped edges. Its exceptional workmanship makes it a desirable material among traveling artisans.",
+    "mSolutionType": 4,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }

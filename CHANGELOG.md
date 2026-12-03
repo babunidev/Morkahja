@@ -2,6 +2,23 @@
 
 **Author:** Babuni.dev
 
+## 2026-12-03 — Five more Round 1 encounters
+
+- **Babuni's direction:** a developer brief (prepared with ChatGPT) to integrate the remaining six approved Round 1 encounters.
+- **Encounters (`server/game/encountersdata.json`), all Expansion 0, difficulty 1, random, reward items ×1, slot B the named item and slot C its skill category:**
+  - 20194 The Upward Stream: Combat / Purge, Water, Verdani Whip 10087 (28) / Purge skill (27), map [594, 626].
+  - 20195 The Echoing Pillar: Combat / Purge, Air, Stormqueller Amulet 10200 (28) / 27, map [405, 649].
+  - 20211 A Fox Among the Reeds: Help / Heal, Nature, Soothing Wrap 10014 (22) / Heal skill (21), map [550, 665].
+  - 20225 Bread Beneath the Open Sky: Help / Nurture, Core, Verdani Sourdough 10075 (34) / Nurture skill (33), map [494, 617].
+  - 20260 The Ember Caravan: Trade, Fire, **new item 10568 Skyforged Ingot** (Trade item 4, one use) / Trade skill (3), so Haggling 10002 solves it, map [503, 511]. Appraisal 10569 not added.
+- **Held:** 20210 The Fractured Hand. Its painting is here, but the approved icon for its new item 10376 Mender's Mineral Paste is not on this computer, so neither is in the game yet.
+- **Artwork:** five paintings in `client/public/game/encounterimages/` and `10568_skyforged_ingot.webp` in `solutionimages/`. Every SHA-256 matches its approval record; all decode as real WebP (paintings 1024 × 1024 RGB, 241–249 KiB; icon 512 × 512 RGBA, nothing opaque outside the circle).
+- **Map:** five points in `encounterLocations.ts` and `docs/data/encounter_locations.csv`, as proposed in the specifications, inside Ethera's Vale.
+- **Counts:** the Vale has 59 geographic records (57 random, 2 scripted) plus the two system events. `regionalExpansions.test.ts` updated (61 and 57) and checks that all twelve integrated Round 1 encounters are in the base pool.
+- **Classification script:** `scripts/assign-encounter-element-subtype.mjs` has overrides for all twelve Round 1 encounters. A trial run showed it would change 118 values set later in the Admin, so its output was discarded and it should not be run as it is.
+- **Verification:** `npm run verify:static-data` and `npm run release:check` passed (client 55/55, server 80/80). There is no `test:encounter` script. Not tried in the browser. Claude Code (Claude Opus 5.5).
+
+
 ## 2026-12-03 — Pickup and essence lines levelled
 
 - **Babuni's report:** the sound effects, above all when picking up rewards (essences and skills most of all), are far louder than the ambiance and music.

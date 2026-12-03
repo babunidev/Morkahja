@@ -82,6 +82,19 @@ const SUBTYPE_OVERRIDES = {
   20071: 'Climb',
   20080: 'Climb',
   20088: 'Climb',
+  // Round 1 new encounters, as in their approved specifications (2026-12-03).
+  20194: 'Purge',
+  20195: 'Purge',
+  20211: 'Heal',
+  20218: 'Protect',
+  20225: 'Nurture',
+  20232: 'Speech',
+  20233: 'Speech',
+  20240: 'Inspiration',
+  20241: 'Inspiration',
+  20242: 'Inspiration',
+  20249: 'Performance',
+  20260: 'Trade',
 };
 
 const ELEMENT_OVERRIDES = {
@@ -106,6 +119,19 @@ const ELEMENT_OVERRIDES = {
   20071: 'Nature',
   20080: 'Arcana',
   20088: 'Air',
+  // Round 1 new encounters, as in their approved specifications (2026-12-03).
+  20194: 'Water',
+  20195: 'Air',
+  20211: 'Nature',
+  20218: 'Force',
+  20225: 'Core',
+  20232: 'Core',
+  20233: 'Air',
+  20240: 'Earth',
+  20241: 'Fire',
+  20242: 'Water',
+  20249: 'Core',
+  20260: 'Fire',
 };
 
 const ELEMENT_KEYWORDS = {

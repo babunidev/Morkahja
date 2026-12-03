@@ -31,6 +31,8 @@ Within each round, rotate 04 Social → 03 Aid → 01 Combat → 02 Trick → 06
 | 06 Trade | 20260 Trade | 20261–20262 Trade | 20263–20264 Trade |
 | 05 Learn | Review two existing, no new task | 20256–20257 Learn | 20258–20259 Learn |
 
+**Round 1 integration status (2026-12-03):** in game data: 20194, 20195, 20211, 20218, 20225, 20232, 20233, 20240, 20241, 20242, 20249, 20260. Held: 20210 (approved icon 10376 not located). Released items: through 0.9.0-beta.91 for the first seven; the later five see [CHANGELOG](../CHANGELOG.md).
+
 ## Find-to-Climb audit
 
 All 21 working Find records and their associated primary solutions were reviewed at pinned main c16640cd against [Vale landmarks](https://github.com/babunidev/MorkahjaWorld/blob/main/Places/Vale_Landmarks.md). Six are plausible conversion candidates; none currently presents a sufficiently explicit vertical challenge to justify a metadata-only reclassification. Preserve the landscape, focal identity and any clues; introduce an actual vertical obstacle with a reason to ascend or descend. No individual revision approved yet.
