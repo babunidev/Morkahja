@@ -1027,3 +1027,13 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 - Equipment can be swapped at any time and as often as wanted, in the avatar overview and in the game. A change takes effect from the **next** encounter, never in the current one, so the visible encounter can't be answered by re-equipping. The next encounter is random.
 - An equipped permanent item (Improvised Weapon, D-081) stays equipped at 0 charges and works again after its restoration.
 - **Open, proposed by Claude Code for Babuni to confirm:** the extra charge from equipping (D-056) belongs to the slot and is lost if unspent when the item leaves, so swapping back and forth can't farm charges.
+
+## D-086 — Babuni's input is captured at every step in a local inbox (2026-12-04)
+
+**Decided by:** Babuni. **Proposed and documented by:** Claude Code (Claude Opus 5.5), in the babuni.dev session. Revises D-083's DEVLOG and catch-up rule; everything else in D-083 stays.
+
+- A DEVLOG written later from commits and changelog bullets knows what changed but loses what Babuni asked for, corrected and rejected, because the conversation is gone by then. A full documentation pass at every step is too slow.
+- So each step now gets its changelog bullet plus one or two raw, tagged notes in `docs/INBOX.md`. The DEVLOG, decisions and roadmap are written from those notes once per day or feature, then the inbox is emptied.
+- The inbox stays on the local computer (`.gitignore`): the repository is public and raw notes are not for publication. Cloud sessions can't see it, accepted because it is processed daily.
+- A global start-up hook (`~/.claude/hooks/doc-inbox-check.sh`) replaces the manual catch-up check: it reports inbox notes from earlier days and a recent commit day without a DEVLOG entry, in every project.
+- Same system in babuni.dev (its `AGENTS.md`, "Capture now, write up later"). Rule here in `AGENTS.md`, "Commits and log entries".
