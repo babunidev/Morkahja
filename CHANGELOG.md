@@ -34,12 +34,12 @@ Running locally for Babuni's play-test; becomes the release entry when it ships.
 - **Tests:** `server/src/services/botAccount.test.ts`: the key check, refused registrations, the level set, and a success, a Misery and a dice Misery that leave level, experience and inventory unchanged.
 - **Verification:** `npm run release:check` passed (client 59/59, server 115/115 test files); `npx tsc -b` in client passed; one bot run locally: marked at level 5, waiting for a call. Claude Code (Claude Opus 5.5).
 
-## 2026-12-04 — Verdani skill reclassifications (unreleased)
+## 2026-12-04 — Verdani skill reclassifications (released with the D-080 bot release, 2026-12-04 18:49 UTC)
 
 - Melodic Persuasion (10056): Hunting/Ambush (29) → Inspiration (39); revised description. Shadowsong Step (10198): Stealth/Ambush (35) → Performance (41), renamed Ripplesong Dance with a dance description. Nature's Whisper (10192) remains Ambush. IDs, icon references and charges unchanged.
 - Source-data verification: JSON parses; exactly five intended fields changed, all twelve Verdani core categories represented once, no direct encounter references to the revised IDs. Replacement dance artwork, lore synchronization, runtime checks and deployment pending. ChatGPT (GPT-6.2).
 
-## 2026-12-04 — Rokur Thunderous Roar reclassification (unreleased)
+## 2026-12-04 — Rokur Thunderous Roar reclassification (released with the D-080 bot release, 2026-12-04 18:49 UTC)
 
 - Thunderous Roar (10051) changes from Speechcraft (17) to Performance (41), with a revised description emphasizing rhythmic vocal performance. Inferno Eloquence (10187) remains Speechcraft. ID, icon, inventory and reward types and base uses are unchanged.
 - Source-data verification: JSON parses; only the two intended fields differ; Rokur retains twelve skills with one Speechcraft and one Performance; no direct encounter references to 10051. Runtime tests and deployment pending. ChatGPT (GPT-6.2).
