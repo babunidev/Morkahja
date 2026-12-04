@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-04 — Verdani Inspiration and Performance skills
+
+For the twelve-category racial skill review, Melodic Persuasion (10056) changes from Hunting/Ambush (29) to Inspiration (39), using melody to awaken courage and hope. Shadowsong Step (10198) changes from Stealth/Ambush (35) to Performance (41), becoming a flowing dance; the creative delegated its new name, Ripplesong Dance, to ChatGPT (GPT-6.2). Nature's Whisper (10192) remains Ambush. Both revised skills retain their IDs, icon references, inventory and racial reward types and base uses. The creative will remake the dance artwork separately. The existing MorkahjaWorld Verdani Arts descriptions predate these game catalog revisions; no lore archive edit is included.
+
 ## 2026-12-04 — Rokur racial Performance skill
 
 For the twelve-category racial skill review, Thunderous Roar (10051) becomes a Performance skill (type 41): a rhythmic, resonant vocal performance rather than intimidation. Inferno Eloquence (10187) remains Speechcraft (17). The approved description preserves the fiery identity; the ID, icon, racial reward type and uses remain unchanged. ChatGPT (GPT-6.2) implemented the approved catalog change. This does not implement the proposed permanent-skill progression or authorize changes to other racial skills.

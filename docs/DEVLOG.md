@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-04 — Verdani skill distribution completed
+
+For my racial skill review, Melodic Persuasion now inspires rather than serving as an Ambush skill, and the former Shadowsong Step becomes a flowing dance. ChatGPT (GPT-6.2) chose Ripplesong Dance as its new name at my request and implemented the two catalog revisions. Nature's Whisper remains unchanged. A JavaScript source-data check in ChatGPT parsed the modified JSON, confirmed only the five intended fields changed, verified exactly one Verdani skill per core category, and found no direct encounter references to the two revised IDs. The dance artwork remains for me to remake; the existing icon reference stays in place. MorkahjaWorld's Verdani Arts entries still describe the earlier abilities. Runtime tests, existing inventory metadata verification and deployment remain pending.
+
 ## 2026-12-04 — Thunderous Roar becomes Performance
 
 For my racial skill review, Thunderous Roar fits Performance better as a rhythmic expression of Rokur fire than as intimidation. Inferno Eloquence remains Speechcraft. ChatGPT (GPT-6.2) changed the description and type of 10051 in `server/game/solutiondata.json`, retaining its ID, icon and three uses. A JavaScript source-data check in ChatGPT parsed the modified JSON, verified that only the two approved fields changed, confirmed the twelve Rokur skills include exactly one Speechcraft and one Performance skill, and checked the encounter catalog for direct references to 10051 (none). Existing inventory records may retain their stored type until refreshed or migrated; the catalog is authoritative for solution matching. No full release gate, runtime test or production deployment was performed in this session.
