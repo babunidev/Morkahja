@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-04 — Rare encounters, new roll outcomes and the party pause go live (0.9.0-beta.97)
+
+I play-tested the three changes locally, saw the triangles on Hearthguard Sanctuary and the Mother Wolf, and approved the release. Claude Code (Claude Opus 5.5) wrote the patch note, built from a clean copy of `94c555dc` after the full test gate passed, and released backend and frontend together at 18:33 UTC; health, content and the public pages answered. I still test the party pause online with real players.
+
 ## 2026-12-04 — Three essences on the highest total I can actually roll (D-079)
 
 27 cannot be reached with today's bonuses, so I moved the third essence to the highest total that can: 26. Claude Code (Claude Opus 5.5) tied it to `TOP_ROLL_TOTAL`, so it moves up if a bonus ever reaches higher; 20–25 now give two essences. Verified with `npm run release:check` and `npx tsc -b` in client. Committed to main and running locally; not released.

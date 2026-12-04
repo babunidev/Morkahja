@@ -26,11 +26,11 @@
 
 **Roll outcomes (D-079):**
 - [x] Successful 16–19 give one essence, 20–25 two (same or different), the highest reachable total 26 (`TOP_ROLL_TOTAL`) and above three; the own-element essence at 24+ stays on top. 7–8 lose an item instead of essences; 6 and lower lose essences; Misery unchanged. Built 2026-12-04, on main and running locally.
-- [ ] Release D-079 after Babuni's local play-test, with a patch note.
+- [x] Release D-079 (0.9.0-beta.97, 2026-12-04).
 
 **Party pause (D-075):**
 - [x] Only an open Lore pauses a party. An open Inventory or Skillbook no longer pauses it once that player has made their choice. Built 2026-12-04, on main and running locally.
-- [ ] Release D-075 after Babuni's local play-test.
+- [x] Release D-075 (0.9.0-beta.97, 2026-12-04); Babuni tests it online.
 
 ## Round 2 content production — 2026-12-03
 
@@ -177,7 +177,7 @@
 - [x] Homecoming (D-065, 2026-11-26): 100 encounters with one avatar open its people's homeland. Released in 0.9.0-beta.84.
 - [ ] The complete package: decide when to offer it and its price; it is the only way to buy a homeland (D-065). Planned in detail for week 50 (D-077, see the top of this file).
 - [x] Implement [dynamic encounter rarity](DEVELOPER_BRIEF_DYNAMIC_ENCOUNTER_RARITY.md) as revised 2026-12-04 (D-078): 1-in-20 rare appearance at +1 difficulty and one more reward item, no authored difficulty changed (the sanctuaries stay D2), the four-action cap removed, difficulty triangles with a tooltip. Built 2026-12-04, on main and running locally.
-- [ ] Release D-078 after Babuni's local play-test, and review the D5+ marker (number by the first triangle).
+- [x] Release D-078 (0.9.0-beta.97, 2026-12-04).
 
 ## Existing source
 
