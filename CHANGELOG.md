@@ -2,7 +2,7 @@
 
 ## 2026-12-04 — Rarity brief revised; D-078 and D-079 (documentation only)
 
-- **Babuni's decisions:** rare appearances at +1 difficulty with existing reward scaling, no authored difficulty changed, the four-action cap removed, difficulty triangles with a tooltip (D-078); essences on successful 16–19 (one) and 20 (two), item loss on 7–8, essence loss on 6 and lower (D-079, not implemented).
+- **Babuni's decisions:** rare appearances at +1 difficulty with existing reward scaling, no authored difficulty changed, the four-action cap removed, difficulty triangles with a tooltip (D-078); essences on successful 16–19 (one), 20–26 (two) and 27 (three), item loss on 7–8, essence loss on 6 and lower (D-079, not implemented).
 - **`docs/DEVELOPER_BRIEF_DYNAMIC_ENCOUNTER_RARITY.md`** rewritten to match; the sanctuary D1 normalization withdrawn. Roadmap updated.
 - No game, data or release change. Claude Code (Claude Opus 5.5).
 

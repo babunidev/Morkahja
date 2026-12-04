@@ -25,7 +25,7 @@
 - [ ] Update `docs/WORLD_MAP.md`, the map drawing and the regional expansion markers to match.
 
 **Roll outcomes (D-079):**
-- [ ] Successful 16–19 give one essence, 20 gives two (same or different); 7–8 lose an item instead of essences; 6 and lower lose essences; Misery unchanged. Confirm with Babuni that totals above 20 also give two.
+- [ ] Successful 16–19 give one essence, 20–26 two (same or different), the top total 27 three; the own-element essence at 24+ stays on top. 7–8 lose an item instead of essences; 6 and lower lose essences; Misery unchanged.
 
 **Party pause (D-075):**
 - [ ] Only an open Lore pauses a party. An open Inventory or Skillbook no longer pauses it once that player has made their choice (today all three do: `PAUSE_FOCUS_STATES` in `client/src/ui/game/roomContinue.ts`, the server side in `roomService.ts`).

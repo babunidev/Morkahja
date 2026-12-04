@@ -947,6 +947,8 @@ Not implemented yet; tracked in `docs/ROADMAP.md`.
 **Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5). Not implemented yet.
 
 - A successful roll of **16, 17, 18 or 19** gives one essence (today only 19 and up).
-- A **20** gives two essences: two of the same or two different ones. Assumed for totals above 20 as well; to confirm with Babuni.
+- A **20 to 26** gives two essences: two of the same or two different ones (confirmed by Babuni, 2026-12-04).
+- The highest total, **27**, gives one essence more: three.
+- The own-element essence on a total of 24 or higher stays as it is, on top.
 - **7 and 8** lose an item instead of essences, by the existing formula (scaled by difficulty; equipped items stay protected).
 - **6 and lower** lose essences as today; 9–12 still take nothing; Misery (1–2) stays as it is, losing items and essences.
