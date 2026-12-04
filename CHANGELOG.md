@@ -1,5 +1,10 @@
 # Morkahja — changelog
 
+## 2026-12-04 — Rokur Thunderous Roar reclassification (unreleased)
+
+- Thunderous Roar (10051) changes from Speechcraft (17) to Performance (41), with a revised description emphasizing rhythmic vocal performance. Inferno Eloquence (10187) remains Speechcraft. ID, icon, inventory and reward types and base uses are unchanged.
+- Source-data verification: JSON parses; only the two intended fields differ; Rokur retains twelve skills with one Speechcraft and one Performance; no direct encounter references to 10051. Runtime tests and deployment pending. ChatGPT (GPT-6.2).
+
 ## 2026-12-04 — 0.9.0-beta.97: rare encounters, roll outcomes, party pause
 
 - **Released together, approved by Babuni after the local play-test:** D-078 (rare appearances, no action cap, difficulty triangles), D-079 (essences from 16, two from 20, three at 26; items on 7–8) and D-075 (only the Lore pauses a party). Entries below.

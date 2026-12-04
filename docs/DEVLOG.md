@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-04 — Thunderous Roar becomes Performance
+
+For my racial skill review, Thunderous Roar fits Performance better as a rhythmic expression of Rokur fire than as intimidation. Inferno Eloquence remains Speechcraft. ChatGPT (GPT-6.2) changed the description and type of 10051 in `server/game/solutiondata.json`, retaining its ID, icon and three uses. A JavaScript source-data check in ChatGPT parsed the modified JSON, verified that only the two approved fields changed, confirmed the twelve Rokur skills include exactly one Speechcraft and one Performance skill, and checked the encounter catalog for direct references to 10051 (none). Existing inventory records may retain their stored type until refreshed or migrated; the catalog is authoritative for solution matching. No full release gate, runtime test or production deployment was performed in this session.
+
 ## 2026-12-04 — Rare encounters, new roll outcomes and the party pause go live (0.9.0-beta.97)
 
 I play-tested the three changes locally, saw the triangles on Hearthguard Sanctuary and the Mother Wolf, and approved the release. Claude Code (Claude Opus 5.5) wrote the patch note, built from a clean copy of `94c555dc` after the full test gate passed, and released backend and frontend together at 18:33 UTC; health, content and the public pages answered. I still test the party pause online with real players.

@@ -1,5 +1,10 @@
 # Morkahja — evidence-based roadmap
 
+## Racial skill category review — 2026-12-04
+
+- [x] Rokur: reclassify Thunderous Roar (10051) as Performance; retain Inferno Eloquence (10187) as Speechcraft. Catalog change only; source-data checks performed.
+- [ ] Review remaining racial distributions and verify runtime behavior, including existing inventory metadata, before release. Permanent skill progression is a separate implementation.
+
 **Trick integration gate (2026-12-03):** Management confirms the approved 20001/20002 Open Lock conversions; developer integration and approved painting upload remain pending. Batch C 20266 creative drafting is open. Legacy 20070/20084 remain separate unresolved reviews. See [production ledger](CONTENT_PRODUCTION_LEDGER.md).
 
 **Round 2 gate update (2026-12-03):** Batch A/B creative work complete; Batch C open for Combat, Aid and Social; conditional Trick assignment held. Round 1 integrated. Remaining artwork and integration tracked separately in the [ledger](CONTENT_PRODUCTION_LEDGER.md).

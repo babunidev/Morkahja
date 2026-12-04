@@ -555,8 +555,8 @@
     "mSolutionInventoryType": 1,
     "mSolutionName": "Thunderous Roar",
     "mSolutionRewardType": 40,
-    "mSolutionText": "The Rokur shouts with the power of flames, intimidating everyone around.",
-    "mSolutionType": 17,
+    "mSolutionText": "Drawing upon the fire within, the Rokur releases a deep, resonant roar, shaping its thunderous power into a rhythmic performance that fills the air with warmth and primal beauty.",
+    "mSolutionType": 41,
     "mSolutionUses": 3,
     "mSolutionIconFrameless": true
   },
