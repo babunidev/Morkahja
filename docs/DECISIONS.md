@@ -908,7 +908,7 @@ An encounter describes a situation and leaves open what the adventurer does abou
 
 **Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5).
 
-Follows D-050's open question. An open Lore keeps pausing the party: the player is reading, everyone waits, and the gem for reading the Lore goes to the whole party, so the pause pays everyone. An open Inventory or Skillbook no longer pauses the party once that player has made their choice. Not implemented yet; today all three pause (`PAUSE_FOCUS_STATES` in `client/src/ui/game/roomContinue.ts`).
+Follows D-050's open question. An open Lore keeps pausing the party: the player is reading, everyone waits, and the gem for reading the Lore goes to the whole party, so the pause pays everyone. An open Inventory or Skillbook no longer pauses the party once that player has made their choice. Implemented 2026-12-04 (local, not released): `participantBlocksAdvance` in `server/src/services/roomService.ts`, mirrored in `client/src/ui/game/roomContinue.ts`.
 
 ## D-076 — Map placements approved, four refinements (2026-12-04)
 

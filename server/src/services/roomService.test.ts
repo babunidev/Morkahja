@@ -802,8 +802,10 @@ const pauseInventoryRoom: EncounterRoom = {
     },
     preparedCommit: undefined,
     resolutionSummary: undefined,
+    // After the choice only an open Lore pauses the party (D-075); an open
+    // Inventory no longer would (partyPause.test.ts).
     focusState: participant.playerId === concurrentHostSession.playerId
-      ? 'inventory' as const
+      ? 'lore' as const
       : 'none' as const,
   })),
   updatedAt: Date.now(),

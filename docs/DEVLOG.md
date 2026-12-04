@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-04 — Only the Lore pauses a party (D-075)
+
+Claude Code (Claude Opus 5.5) built D-075 in the dev session. An open Lore still holds the whole party, because its gem goes to everyone. An open Inventory or Skillbook now holds the party only while that player is still choosing (or still putting a set together); once they have chosen, the others can move on. The server decides this and the client's hint matches it. Verified with `npm run release:check` and `npx tsc -b` in client; four new tests, and one older room test now pauses with the Lore instead of the Inventory. Committed to main and running locally for my play-test; not released.
+
 ## 2026-12-04 — Essences from 16, items on 7–8 (D-079)
 
 Claude Code (Claude Opus 5.5) built my new roll outcomes in the dev session. A success with a total of 16 to 19 now gives one essence, 20 to 26 two (the same or different, at random), and 27 three; the own-element essence from 24 still comes on top. A total of 7 or 8 takes items instead of essences, as many as the difficulty and never an equipped one, so it can no longer drain the last essence and send me to Atranor; 3 to 6 still take essences, 9 to 12 nothing, and Misery is unchanged. The outcome tiers themselves (Fortune, Prosperity, follow-ups, experience) stay as they were. Verified with `npm run release:check` and `npx tsc -b` in client; seven new tests, and one older room test updated from the old count. Committed to main and running locally for my play-test; not released.

@@ -315,18 +315,25 @@ function canEnterWaitingContinue(room: EncounterRoom): boolean {
   return engaged.some((participant) => participant.preparedResult !== undefined);
 }
 
-const PAUSE_FOCUS_STATES = new Set<ParticipantFocusState>([
-  'lore',
+/**
+ * D-075 (Babuni, 2026-12-04): an open Lore always pauses the party, because
+ * its gem goes to everyone. An open Inventory or Skillbook pauses it only
+ * while that player is still choosing.
+ */
+const PAUSE_UNTIL_CHOSEN_FOCUS_STATES = new Set<ParticipantFocusState>([
   'inventory',
   'skillbook',
 ]);
 
-function isPauseFocusState(focusState: ParticipantFocusState): boolean {
-  return PAUSE_FOCUS_STATES.has(focusState);
-}
-
-function participantBlocksAdvance(participant: RoomParticipant): boolean {
-  return isPauseFocusState(participant.focusState);
+export function participantBlocksAdvance(
+  participant: Pick<RoomParticipant, 'focusState' | 'choiceState'>,
+): boolean {
+  if (participant.focusState === 'lore') {
+    return true;
+  }
+  return PAUSE_UNTIL_CHOSEN_FOCUS_STATES.has(participant.focusState)
+    // A set still being put together ('ready') is not a finished choice yet.
+    && (participant.choiceState === 'choosing' || participant.choiceState === 'ready');
 }
 
 function canAdvanceRoom(room: EncounterRoom): boolean {

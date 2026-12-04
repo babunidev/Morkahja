@@ -29,7 +29,8 @@
 - [ ] Release D-079 after Babuni's local play-test, with a patch note.
 
 **Party pause (D-075):**
-- [ ] Only an open Lore pauses a party. An open Inventory or Skillbook no longer pauses it once that player has made their choice (today all three do: `PAUSE_FOCUS_STATES` in `client/src/ui/game/roomContinue.ts`, the server side in `roomService.ts`).
+- [x] Only an open Lore pauses a party. An open Inventory or Skillbook no longer pauses it once that player has made their choice. Built 2026-12-04, on main and running locally.
+- [ ] Release D-075 after Babuni's local play-test.
 
 ## Round 2 content production — 2026-12-03
 

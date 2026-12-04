@@ -1,5 +1,11 @@
 # Morkahja — changelog
 
+## 2026-12-04 — Only the Lore pauses a party (D-075; local, not released)
+
+- **Rule:** `participantBlocksAdvance` (`server/src/services/roomService.ts`, authoritative; mirrored in `client/src/ui/game/roomContinue.ts`): an open Lore always blocks the room's advance; an open Inventory or Skillbook blocks it only while that player's choice state is `choosing` or `ready` (a set still being put together). Before, all three blocked always.
+- **Tests:** `server/src/services/partyPause.test.ts` (3) and `client/src/ui/game/partyPause.test.ts` (1); the pause-and-resume case in `roomService.test.ts` now uses an open Lore, since an Inventory after the choice no longer pauses.
+- **Verification:** `npm run release:check` passed (client 59/59, server 114/114 test files); `npx tsc -b` in client passed. **Not released**. Claude Code (Claude Opus 5.5).
+
 ## 2026-12-04 — Roll outcomes: essences from 16, items on 7–8 (D-079; local, not released)
 
 - **Rewards:** a successful total of 16–19 gives one essence, 20–26 two (each further one drawn at random, so the same or different), 27 or higher three (`essenceRewardCount` in `shared/src/diceInterpreter.ts`, applied in `withProsperityEssenceReward`). The first is still the essence drawn with the snapshot. The own-element essence on 24+ (`ownElementEssenceBonus.ts`) is unchanged, on top. The outcome tiers (Fortune, Prosperity, follows, experience) are unchanged.

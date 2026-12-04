@@ -43,16 +43,21 @@ export function continueTargets(room: EncounterRoomSnapshotDto): RoomParticipant
   return awaitingContinue.length > 0 ? awaitingContinue : engagedParticipants(room);
 }
 
-const PAUSE_FOCUS_STATES = new Set(['lore', 'inventory', 'skillbook']);
+/**
+ * Mirrors the server (D-075): an open Lore always pauses the party; an open
+ * Inventory or Skillbook only while that player is still choosing.
+ */
+const PAUSE_UNTIL_CHOSEN_FOCUS_STATES = new Set(['inventory', 'skillbook']);
 
-function isPauseFocusState(
-  focusState: RoomParticipantDto['focusState'],
+export function participantBlocksAdvance(
+  participant: Pick<RoomParticipantDto, 'focusState' | 'choiceState'>,
 ): boolean {
-  return PAUSE_FOCUS_STATES.has(focusState);
-}
-
-function participantBlocksAdvance(participant: RoomParticipantDto): boolean {
-  return isPauseFocusState(participant.focusState);
+  if (participant.focusState === 'lore') {
+    return true;
+  }
+  return PAUSE_UNTIL_CHOSEN_FOCUS_STATES.has(participant.focusState)
+    // A set still being put together ('ready') is not a finished choice yet.
+    && (participant.choiceState === 'choosing' || participant.choiceState === 'ready');
 }
 
 function localHasRevealedOutcome(room: EncounterRoomSnapshotDto): boolean {
