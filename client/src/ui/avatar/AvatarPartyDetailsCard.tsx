@@ -12,7 +12,6 @@ import { DEFAULT_BUTTON_SOUND, playSfx } from '../sfx.js';
 import { readAvatarDisplayTitle } from './avatarDisplayName.js';
 import { simpleFrameClipPath, simpleFrameStyle } from '../common/simpleFrame.js';
 import {
-  GAME_TOOLTIP_FONT_SIZE,
   GAME_SCREEN_SELECTOR,
   TooltipDivider,
   useGameTooltip,
@@ -206,16 +205,11 @@ const pendingMarkStyle: CSSProperties = {
   pointerEvents: 'none',
 };
 
-const pendingCaptionStyle: CSSProperties = {
-  margin: '6px 0 0',
-  textAlign: 'center',
-  color: '#ffcc66',
-  fontSize: GAME_TOOLTIP_FONT_SIZE,
-  whiteSpace: 'nowrap',
-};
-
-/** Short, as Babuni likes it (D-085). */
-export const PENDING_EQUIPMENT_CAPTION = 'From the next encounter';
+/**
+ * For screen readers only: on screen the half overlay says it (Babuni,
+ * 2026-12-04; the "?" tip explains when a change applies).
+ */
+const PENDING_EQUIPMENT_CAPTION = 'From the next encounter';
 
 function PendingMark({ solutionId }: { solutionId: number }) {
   const entry = solutionGridEntryFor(solutionId, 0);
@@ -354,7 +348,7 @@ export function EquipmentSection({
           </button>
         )))}
       </div>
-      {pending.some((id) => id !== null) ? <p data-pending-equipment-caption="" style={pendingCaptionStyle}>{PENDING_EQUIPMENT_CAPTION}</p> : null}
+
     </div>
   );
 }
