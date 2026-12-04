@@ -1019,3 +1019,11 @@ Development steps keep being committed and pushed one by one: several sessions s
 **Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5).
 
 Every small change used to run the full `release:check` (data, typecheck with a client build, all 200 test files, server tests one at a time) plus screenshots, which made each step slow. Now: while working, only the tests for what changed plus the quick type check; the full `release:check` once before each release; screenshots only for layout changes or on request. Rule in `AGENTS.md`, "Tests and screenshots".
+
+## D-085 — Equipment can be changed freely; changes apply from the next encounter (2026-12-04)
+
+**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5). Replaces D-057's "only into an empty slot".
+
+- Equipment can be swapped at any time and as often as wanted, in the avatar overview and in the game. A change takes effect from the **next** encounter, never in the current one, so the visible encounter can't be answered by re-equipping. The next encounter is random.
+- An equipped permanent item (Improvised Weapon, D-081) stays equipped at 0 charges and works again after its restoration.
+- **Open, proposed by Claude Code for Babuni to confirm:** the extra charge from equipping (D-056) belongs to the slot and is lost if unspent when the item leaves, so swapping back and forth can't farm charges.
