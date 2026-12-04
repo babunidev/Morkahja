@@ -127,11 +127,12 @@ function testWarriorNoLongerGetsImprovisedWeaponItem(): void {
   const seedIds = buildInitialAvatarSeedIds(profile, { randomInt: alwaysFirstPick });
   const inventory = createInitialAvatarInventory(profile, { randomInt: alwaysFirstPick });
 
-  // D-081: Improvised Weapon is a Warrior Combat skill the player can choose.
+  // D-081: the Warrior chooses Improvised Weapon like a skill instead of
+  // getting it at random; the data keeps it a Combat item (Babuni, 2026-12-04).
   assert(!seedIds.includes(WARRIOR_IMPROVISED_WEAPON_ID), 'warrior seed no longer includes improvised weapon');
   const weapon = getSolutionMap()[String(WARRIOR_IMPROVISED_WEAPON_ID)];
-  assertEqual(weapon?.mSolutionInventoryType, 1, 'improvised weapon is a skill');
-  assertEqual(weapon?.mSolutionType, 9, 'improvised weapon is a Combat skill');
+  assertEqual(weapon?.mSolutionInventoryType, 2, 'improvised weapon is an item');
+  assertEqual(weapon?.mSolutionType, 10, 'improvised weapon is a Combat item');
   assertInventoryShape(profile, inventory);
   assertEqual(inventoryEntryCount(inventory), 8, 'warrior total seeded entries');
 }

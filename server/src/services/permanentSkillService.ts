@@ -1,7 +1,10 @@
 import { randomInt as cryptoRandomInt } from 'node:crypto';
 
 import {
+  PERMANENT_ITEM_IDS,
   RACE_SKILL_REWARD_TYPE,
+  isPermanentItemId,
+  learnedContainerOf,
   ROLE_SKILL_REWARD_TYPE,
   isPermanentSkillRecord,
   learnedSkillCountForLevel,
@@ -27,8 +30,15 @@ import { avatarHeldSpecializationTypes } from './avatarPresentation.js';
  * (`shared/src/permanentSkills.ts`).
  */
 
-/** Once the Warrior's starting item, a Warrior Combat role skill since D-081. */
+/**
+ * The Warrior's Improvised Weapon: a Combat item in the data, chosen as one of
+ * the Warrior's four role skills and kept in the items as a permanent item
+ * (D-081, Babuni 2026-12-04; `PERMANENT_ITEM_IDS`).
+ */
 export const WARRIOR_IMPROVISED_WEAPON_ID = 10062;
+/** The containers learned solutions live in: skills in the skillbook, permanent items in the items. */
+const LEARNED_CONTAINERS = ['spellbook', 'items'] as const;
+type LearnedContainer = typeof LEARNED_CONTAINERS[number];
 /** Avatars converted to permanent skills carry this version (D-081). */
 export const PERMANENT_SKILLS_VERSION = 1;
 
@@ -52,8 +62,23 @@ export function skillPoolForAvatar(avatar: Pick<AvatarDocument, 'profile' | 'rac
   );
 }
 
+/** Every learned solution, permanent items included. */
 export function learnedSkillIds(inventory: AvatarInventory | undefined): number[] {
-  return (inventory?.spellbook ?? []).filter((entry) => entry.permanent === true).map((entry) => entry.solutionId);
+  return LEARNED_CONTAINERS.flatMap((container) => (inventory?.[container] ?? [])
+    .filter((entry) => entry.permanent === true)
+    .map((entry) => entry.solutionId));
+}
+
+/** The learned entries of both containers. */
+function learnedEntries(inventory: AvatarInventory): InventoryItem[] {
+  return LEARNED_CONTAINERS.flatMap((container) => inventory[container].filter((entry) => entry.permanent === true));
+}
+
+/** Applies `update` to every learned entry, in the skillbook and the items. */
+function mapLearned(inventory: AvatarInventory, update: (entry: InventoryItem) => InventoryItem): void {
+  for (const container of LEARNED_CONTAINERS) {
+    inventory[container] = inventory[container].map((entry) => (entry.permanent ? update(entry) : entry));
+  }
 }
 
 function avatarLevel(avatar: Pick<AvatarDocument, 'level'>): number {
@@ -105,7 +130,7 @@ export function restoreSkillChargesState(
   const next = cloneInventory(inventory);
   const max = skillMaxCharges(level);
   // Up to the level, never down: a level-up can leave more than the level (D-081).
-  next.spellbook = next.spellbook.map((entry) => (entry.permanent ? { ...entry, uses: Math.max(entry.uses, max) } : entry));
+  mapLearned(next, (entry) => ({ ...entry, uses: Math.max(entry.uses, max) }));
   next.skillsRestoredOn = day;
   return next;
 }
@@ -127,19 +152,17 @@ export function applyLevelUpSkillGrowth(
   newLevel: number,
   chosenSkillId: number | undefined,
 ): AvatarInventory {
-  if (chosenSkillId !== undefined
-    && inventory.spellbook.some((entry) => entry.permanent && entry.solutionId === chosenSkillId)) {
+  if (chosenSkillId !== undefined && learnedSkillIds(inventory).includes(chosenSkillId)) {
     return inventory;
   }
   const next = cloneInventory(inventory);
   const max = skillMaxCharges(newLevel);
-  next.spellbook = next.spellbook.map((entry) => (
-    entry.permanent ? { ...entry, uses: Math.max(0, entry.uses) + max } : entry
-  ));
+  mapLearned(next, (entry) => ({ ...entry, uses: Math.max(0, entry.uses) + max }));
   if (chosenSkillId !== undefined && isPermanentSkillId(chosenSkillId)) {
-    // A neutral copy of the same skill is folded into the learned one.
-    next.spellbook = next.spellbook.filter((entry) => entry.solutionId !== chosenSkillId);
-    next.spellbook.push(permanentEntry(chosenSkillId, max));
+    // A neutral copy of the same solution is folded into the learned one.
+    const container: LearnedContainer = learnedContainerOf(chosenSkillId);
+    next[container] = next[container].filter((entry) => entry.solutionId !== chosenSkillId);
+    next[container].push(permanentEntry(chosenSkillId, max));
   }
   return next;
 }
@@ -160,9 +183,11 @@ export function learnSelectedSkillsState(
 ): AvatarInventory {
   const next = cloneInventory(inventory);
   const picked = new Set(picks);
-  next.spellbook = next.spellbook.filter((entry) => !entry.permanent && !picked.has(entry.solutionId));
+  for (const container of LEARNED_CONTAINERS) {
+    next[container] = next[container].filter((entry) => !entry.permanent && !picked.has(entry.solutionId));
+  }
   for (const id of picks) {
-    next.spellbook.push(permanentEntry(id, skillMaxCharges(level)));
+    next[learnedContainerOf(id)].push(permanentEntry(id, skillMaxCharges(level)));
   }
   next.skillsRestoredOn = day;
   return next;
@@ -273,7 +298,8 @@ export async function restoreDueSkillCharges(playerId: string, avatarId: string)
 export function stripRacialAndRoleSkills(inventory: AvatarInventory): AvatarInventory {
   const next = cloneInventory(inventory);
   next.spellbook = next.spellbook.filter((entry) => !isPermanentSkillId(entry.solutionId));
-  next.items = next.items.filter((entry) => entry.solutionId !== WARRIOR_IMPROVISED_WEAPON_ID);
+  // The old random Improvised Weapon goes; one chosen in the reset comes back as a permanent item.
+  next.items = next.items.filter((entry) => entry.permanent === true || entry.solutionId !== WARRIOR_IMPROVISED_WEAPON_ID);
   if (next.equipped) {
     next.equipped = next.equipped.map((id) => (id === WARRIOR_IMPROVISED_WEAPON_ID ? null : id));
   }
@@ -412,7 +438,7 @@ export async function restoreSkillChargesNow(playerId: string, avatarId: string)
       avatarId,
       restored: true,
       level,
-      skills: restored.spellbook.filter((entry) => entry.permanent).map((entry) => ({
+      skills: learnedEntries(restored).map((entry) => ({
         solutionId: entry.solutionId,
         name: names[String(entry.solutionId)]?.mSolutionName ?? `#${entry.solutionId}`,
         charges: entry.uses,
@@ -440,4 +466,68 @@ export async function restoreAllSkillChargesNow(): Promise<{ restored: number; p
     }
   }
   return totals;
+}
+
+/**
+ * A permanent item learned into the skillbook (before Babuni's correction,
+ * 2026-12-04, Improvised Weapon was a skill) moves to the items, with its
+ * charges and its stored type taken from the data. Idempotent: nothing to
+ * move, nothing changes.
+ */
+export function movePermanentItemsToItemsState(inventory: AvatarInventory): AvatarInventory {
+  const misplaced = inventory.spellbook.filter((entry) => isPermanentItemId(entry.solutionId));
+  if (misplaced.length === 0) {
+    return inventory;
+  }
+  const next = cloneInventory(inventory);
+  next.spellbook = next.spellbook.filter((entry) => !isPermanentItemId(entry.solutionId));
+  for (const entry of misplaced) {
+    if (!entry.permanent) {
+      continue;
+    }
+    const existing = next.items.find((item) => item.solutionId === entry.solutionId && item.permanent);
+    if (existing) {
+      existing.uses = Math.max(existing.uses, entry.uses);
+    } else {
+      // A random (non-permanent) copy in the items is folded into the learned one.
+      next.items = next.items.filter((item) => item.solutionId !== entry.solutionId);
+      next.items.push(permanentEntry(entry.solutionId, entry.uses));
+    }
+  }
+  return next;
+}
+
+/** At start-up: every avatar with a permanent item in its skillbook gets it moved to its items. */
+export async function movePermanentItemsForAllAvatars(): Promise<number> {
+  await getPlayer('permanent-skills-schema-check');
+  const ids = JSON.stringify(PERMANENT_ITEM_IDS.map((solutionId) => ({ solutionId })));
+  const result = await pool.query<{ player_id: string; id: string }>(
+    `SELECT DISTINCT a.player_id, a.id FROM avatars a
+       LEFT JOIN inventories i ON i.player_id = a.player_id AND i.avatar_id = a.id
+      WHERE EXISTS (SELECT 1 FROM jsonb_array_elements($1::jsonb) want
+                     WHERE COALESCE(i.data->'spellbook', '[]'::jsonb) @> jsonb_build_array(want)
+                        OR COALESCE(a.data->'inventory'->'spellbook', '[]'::jsonb) @> jsonb_build_array(want))`,
+    [ids],
+  );
+  let moved = 0;
+  for (const row of result.rows) {
+    const done = await withDocumentTransaction(async (transaction) => {
+      const avatar = await transaction.getAvatar<AvatarDocument>(row.player_id, row.id);
+      const stored = (await transaction.getInventory<AvatarInventory>(row.player_id, row.id)) ?? avatar?.inventory;
+      if (!avatar || !stored) {
+        return false;
+      }
+      const inventory = movePermanentItemsToItemsState(stored);
+      if (inventory === stored) {
+        return false;
+      }
+      await transaction.setInventory(row.player_id, row.id, inventory as never);
+      await transaction.setAvatar(row.player_id, row.id, { inventory } as never, { merge: true });
+      return true;
+    });
+    if (done) {
+      moved += 1;
+    }
+  }
+  return moved;
 }

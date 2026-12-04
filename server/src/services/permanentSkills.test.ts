@@ -254,7 +254,9 @@ test('level 14 and up: all sixteen are granted', async () => {
   const warrior = skillPoolForAvatar({ race: 'Rokur', role: 'Warrior', profile: {} } as AvatarDocument);
   await chooseAvatarSkills(session.playerId, avatarId, [...warrior.racial, ...warrior.role]);
   const stored = await getInventory<AvatarInventory>(session.playerId, avatarId);
-  assert.equal(stored!.spellbook.filter((entry) => entry.permanent).length, 16);
+  assert.equal(stored!.spellbook.filter((entry) => entry.permanent).length, 15);
+  // Improvised Weapon is learned into the items (Babuni, 2026-12-04).
+  assert.deepEqual(stored!.items.filter((entry) => entry.permanent).map((entry) => entry.solutionId), [10062]);
 });
 
 test('concurrent restorations give the level once', async () => {

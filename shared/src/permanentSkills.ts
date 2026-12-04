@@ -23,9 +23,28 @@ export const SKILL_RESTORE_TIME_ZONE = 'Europe/Stockholm';
 
 export type SkillFamily = 'Combat' | 'Trick' | 'Aid' | 'Social';
 
+/**
+ * Learned solutions that live in the items container (Babuni, 2026-12-04):
+ * chosen like a skill (creation, reset, level-up) and kept by the permanent
+ * rules (charges = level, the 03:00 restoration, level-up growth, kept at 0,
+ * never lost to item losses), but used as an item: they fill item slots. The
+ * data keeps them items. Improvised Weapon (10062) is the Warrior's.
+ */
+export const PERMANENT_ITEM_IDS: readonly number[] = [10062];
+
+export function isPermanentItemId(solutionId: number): boolean {
+  return PERMANENT_ITEM_IDS.includes(solutionId);
+}
+
+/** Where a learned solution lives: the skillbook, or the items for a permanent item. */
+export function learnedContainerOf(solutionId: number): 'spellbook' | 'items' {
+  return isPermanentItemId(solutionId) ? 'items' : 'spellbook';
+}
+
 /** Families and their categories, by skill solution type (`mSolutionType`). */
 export const SKILL_FAMILIES: ReadonlyArray<{ family: SkillFamily; types: readonly number[] }> = [
-  { family: 'Combat', types: [9, 27, 29, 35] },
+  // 10: the Combat item Improvised Weapon, a permanent item (PERMANENT_ITEM_IDS).
+  { family: 'Combat', types: [9, 10, 27, 29, 35] },
   { family: 'Trick', types: [5, 7, 13] },
   { family: 'Aid', types: [21, 25, 33] },
   { family: 'Social', types: [17, 39, 41] },
@@ -33,6 +52,7 @@ export const SKILL_FAMILIES: ReadonlyArray<{ family: SkillFamily; types: readonl
 
 const CATEGORY_NAMES: Readonly<Record<number, string>> = {
   9: 'Combat',
+  10: 'Combat item',
   27: 'Purge',
   29: 'Ambush',
   35: 'Ambush',
@@ -71,10 +91,10 @@ export function isRoleSkillRewardType(rewardType: number): boolean {
   return (ROLE_SKILL_REWARD_TYPES as readonly number[]).includes(rewardType);
 }
 
-/** A racial or role skill: learned for good, never spent away. */
+/** A racial or role skill, or a permanent item: learned for good, never spent away. */
 export function isPermanentSkillRecord(record: SkillSolutionRecord | undefined): boolean {
   return record !== undefined
-    && record.mSolutionInventoryType === SKILL_INVENTORY_TYPE
+    && (record.mSolutionInventoryType === SKILL_INVENTORY_TYPE || isPermanentItemId(record.mSolutionID))
     && (isRacialSkillRewardType(record.mSolutionRewardType) || isRoleSkillRewardType(record.mSolutionRewardType));
 }
 

@@ -1023,7 +1023,7 @@ export function EncounterImageBlock({
         <LevelUpChoiceBar
           avatarLevel={avatarLevel}
           choiceIds={levelUpChoiceIds}
-          learnedSkillIds={(inventory?.spellbook ?? []).filter((entry) => entry.permanent).map((entry) => entry.solutionId)}
+          learnedSkillIds={[...(inventory?.spellbook ?? []), ...(inventory?.items ?? [])].filter((entry) => entry.permanent).map((entry) => entry.solutionId)}
           encounterKey={encounter.snapshotId}
           hidden={loreOpen || inventoryOpen || skillbookOpen || overviewOpen || mapOpen}
           onChoose={async (rewardId) => {

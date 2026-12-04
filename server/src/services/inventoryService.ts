@@ -446,7 +446,8 @@ export function applyFailurePenaltyToInventoryState(
       'items',
       amount,
       randomInt,
-      (item) => !equipped.includes(item.solutionId),
+      // A permanent item (D-081, Improvised Weapon) is never lost either.
+      (item) => !equipped.includes(item.solutionId) && item.permanent !== true,
     );
     return { inventory: itemLoss.inventory, lostSolutionIds: itemLoss.lostSolutionIds };
   }
@@ -464,7 +465,8 @@ export function applyFailurePenaltyToInventoryState(
       'items',
       amount,
       randomInt,
-      (item) => !equipped.includes(item.solutionId),
+      // A permanent item (D-081, Improvised Weapon) is never lost either.
+      (item) => !equipped.includes(item.solutionId) && item.permanent !== true,
     );
 
     return {

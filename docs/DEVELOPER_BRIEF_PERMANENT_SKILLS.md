@@ -62,7 +62,7 @@ Each race eventually has exactly twelve racial skills, one per core solution cat
 | Aid | Heal, Aid, Nurture |
 | Social | Speechcraft, Inspiration, Performance |
 
-Every character therefore has sixteen available permanent skills: twelve racial and four role skills. The Warrior's **Improvised Weapon** becomes a permanent role skill instead of an item. Learn and Trade stay outside the racial and role distribution.
+Every character therefore has sixteen available permanent skills: twelve racial and four role skills. The Warrior's **Improvised Weapon** is chosen like a role skill but stays an item: it lives in the items, fills Combat item slots, and follows the permanent rules (Babuni, 2026-12-04; the earlier wording here, "a permanent role skill instead of an item", was never intended and its data change is undone). Learn and Trade stay outside the racial and role distribution.
 
 **Separate content assignment:** the racial skill audit (one skill per category, including Performance) is creative work, separate from the mechanical implementation.
 
@@ -158,7 +158,7 @@ Permanent skills recover only through daily restoration and level-ups for now. R
 
 - **Kept:** level, XP, items, essences, achievements, portrait, frame and everything else on the avatar.
 - **Removed:** the racial and role skills it holds today (from the old random start and level-ups). Neutral skills (Learn, Trade, encounter rewards) stay as they are.
-- **The Improvised Weapon** item of existing Warriors is removed with them; it becomes a role skill they can choose.
+- **The Improvised Weapon** item of existing Warriors is removed with them; they can choose it again in the free reset, and it comes back into their items as a permanent item.
 - **XP:** for avatars at level 10 or higher the new requirement is a little lower; if their stored XP already reaches it, let them level up normally (with the skill choice), don't clamp.
 
 **The skill selection on an avatar without learned skills.** Whenever an avatar has no learned permanent skills (a converted avatar, or after a skill reset), the game shows the same "Choose your skills" screen as avatar creation, before play:

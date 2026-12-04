@@ -1,4 +1,4 @@
-import { chooseAvatarSkills, convertAvatarsToPermanentSkills, SkillSelectionRequestError } from './services/permanentSkillService.js';
+import { chooseAvatarSkills, convertAvatarsToPermanentSkills, movePermanentItemsForAllAvatars, SkillSelectionRequestError } from './services/permanentSkillService.js';
 import { BOT_KEY_HEADER, BotAccountError, registerBotAccount } from './services/botAccountService.js';
 import express from 'express';
 import { equipAvatarItem, EquipmentRequestError } from './services/equipmentService.js';
@@ -704,6 +704,13 @@ try {
   const converted = await convertAvatarsToPermanentSkills();
   if (converted > 0) {
     console.log(`Permanent skills: ${converted} existing avatar(s) converted, each with a free skill reset`);
+  }
+
+  // Improvised Weapon is chosen as a skill and used as an item (Babuni,
+  // 2026-12-04): one learned into the skillbook moves to the items. Idempotent.
+  const movedItems = await movePermanentItemsForAllAvatars();
+  if (movedItems > 0) {
+    console.log(`Permanent items: ${movedItems} avatar(s) had a learned item moved from the skillbook to the items`);
   }
 
   // Hunt and Stealth are one category, Ambush (Babuni, 2026-12-04): a Stealth

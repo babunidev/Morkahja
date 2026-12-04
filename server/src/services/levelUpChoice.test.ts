@@ -23,9 +23,10 @@ assert.equal(new Set(all).size, 16);
 for (const id of all) {
   const type = solutions[String(id)]?.mSolutionRewardType;
   assert.ok(type === 38 || type === 40, `choice ${id} is a Rokur or Warrior skill (type ${type})`);
-  assert.equal(solutions[String(id)]?.mSolutionInventoryType, 1, 'a skill');
+  // A skill, or the Warrior's Improvised Weapon: chosen as a skill, kept as an item (Babuni, 2026-12-04).
+  assert.equal(solutions[String(id)]?.mSolutionInventoryType, id === 10062 ? 2 : 1, 'a skill, or the permanent item');
 }
-assert.ok(all.includes(10062), 'Improvised Weapon is a Warrior skill now');
+assert.ok(all.includes(10062), 'Improvised Weapon is one of the Warrior\'s four to choose');
 
 const learned = all.slice(0, 5);
 const partly = {

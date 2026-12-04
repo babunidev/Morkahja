@@ -83,7 +83,8 @@ export function inventoryWithCollected(
     if (existing) {
       existing.uses = Math.max(0, existing.uses - change.quantity);
     }
-    next[container] = items.filter((item) => item.uses > 0);
+    // A learned skill or permanent item stays at zero charges (D-081).
+    next[container] = items.filter((item) => item.uses > 0 || item.permanent === true);
   }
 
   return next;
