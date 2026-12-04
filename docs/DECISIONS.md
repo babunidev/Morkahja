@@ -1011,4 +1011,4 @@ Not implemented yet; tracked in `docs/ROADMAP.md`.
 
 **Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5).
 
-Development steps keep being committed and pushed one by one: several sessions share the one checkout, and a commit makes a step safe and visible to the others. The log entries become less frequent instead: `docs/DEVLOG.md` gets one entry per day or feature, `CHANGELOG.md` one entry per release (fixes in between go under "Unreleased"), and a small fix is recorded by its commit message. Rule in `AGENTS.md`, "Commits and log entries".
+Development steps keep being committed and pushed one by one: several sessions share the one checkout, and a commit makes a step safe and visible to the others. `CHANGELOG.md` is still written at every step: each change gets a bullet under "Unreleased", which becomes the release entry. Only `docs/DEVLOG.md` becomes less frequent: one entry per day or feature, with a catch-up check at the start of each session so a day is never left out. Clarified the same evening after Babuni's question "who is going to write, and when?". Rule in `AGENTS.md`, "Commits and log entries".

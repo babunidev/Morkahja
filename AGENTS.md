@@ -22,9 +22,10 @@ Every meaningful implementation, bug fix, security change, or **explicitly appro
 ## Commits and log entries (Babuni, 4 December 2026, D-083)
 
 - **Commit small and often.** Several sessions (dev, intern, the admin tool) share the one checkout on `main`. Commit and push each finished step, with only your own files (`git add <paths>`, never `-A`), so others see it and GitHub keeps it safe. A commit is not a release.
-- **`docs/DEVLOG.md`: one entry per day or per feature**, in Babuni's voice: what was decided and what was built, naming the AI tools and models. Extend the day's entry instead of adding one per fix.
-- **`CHANGELOG.md`: one entry per release**, listing what went live. Fixes between releases are bullets under an "Unreleased" entry at the top, which becomes the release entry when it ships. Documentation-only work needs no changelog entry.
-- **The commit message is the record of an individual small fix.** `docs/DECISIONS.md` (for each decision Babuni makes) and `docs/ROADMAP.md` stay as before. This narrows step 3 of the workflow above; the evidence rules (what was verified, where) still apply to the entries that are written.
+- **`CHANGELOG.md` is written at every step, by whoever makes the change, in the same commit.** Each change gets a bullet under the "Unreleased" entry at the top (create it if missing). At a release that entry becomes the release entry. So no change is ever undocumented, even if work stops mid-day.
+- **`docs/DEVLOG.md` is written once per day or feature**, in Babuni's voice, not per fix: by the session that ends the work block (normally the manager), from the day's commits and changelog bullets.
+- **Catch-up rule:** at the start of a session, check that the last working day has a DEVLOG entry. If it's missing (the computer went to sleep, the session ended), write it first from the commits and the changelog.
+- `docs/DECISIONS.md` (each decision Babuni makes) and `docs/ROADMAP.md` stay as before. The evidence rules (what was verified, where) apply to every entry.
 
 ## Human–AI collaboration record
 
