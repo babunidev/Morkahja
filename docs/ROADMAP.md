@@ -5,7 +5,8 @@
 - [x] Rokur: reclassify Thunderous Roar (10051) as Performance; retain Inferno Eloquence (10187) as Speechcraft. Catalog change only; source-data checks performed.
 - [x] Verdani: reclassify Melodic Persuasion (10056) as Inspiration and rename/reclassify Shadowsong Step (10198) as Ripplesong Dance / Performance. Nature's Whisper remains Ambush; twelve categories represented once. Source-data checks performed.
 - [x] Replace Ripplesong Dance artwork (`10198_step.webp`): Babuni's new painting, live 2026-12-04 as a frontend-only update. Lore archive entries still to review separately.
-- [ ] Review remaining Aevis and Grimnir racial distributions and verify runtime behavior, including existing inventory metadata, before release. Permanent skill progression is a separate implementation.
+- [x] Aevis: Gale Seeker (10170) combines tracking and stealth in its description; Echoes of the Azure (10044) becomes Performance and Whispered Veil (10176) becomes Inspiration. Twelve core categories represented once; source-data checks performed.
+- [ ] Review Grimnir racial distribution, synchronize revised lore entries separately, and verify runtime behavior including Ambush matching and existing inventory metadata before release. Permanent skill progression is tracked separately under D-081.
 
 **Trick integration gate (2026-12-03):** Management confirms the approved 20001/20002 Open Lock conversions; developer integration and approved painting upload remain pending. Batch C 20266 creative drafting is open. Legacy 20070/20084 remain separate unresolved reviews. See [production ledger](CONTENT_PRODUCTION_LEDGER.md).
 

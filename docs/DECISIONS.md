@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-04 — Aevis Ambush, Performance and Inspiration skills
+
+For my twelve-category racial skill review, Gale Seeker (10170) retains type 29 and combines tracking with concealed approach in its description. Echoes of the Azure (10044) becomes Performance (41), expressing the established Airdance; Whispered Veil (10176) becomes Inspiration (39), using whispers on the breeze to awaken courage and imagination. ChatGPT (GPT-6.2) implemented the approved descriptions and two type changes. Names, IDs, artwork references and base uses stay unchanged. This is a catalog revision, not a change to the global Hunting/Stealth matching rules or to D-081 progression.
+
 ## 2026-12-04 — Verdani Inspiration and Performance skills
 
 For the twelve-category racial skill review, Melodic Persuasion (10056) changes from Hunting/Ambush (29) to Inspiration (39), using melody to awaken courage and hope. Shadowsong Step (10198) changes from Stealth/Ambush (35) to Performance (41), becoming a flowing dance; the creative delegated its new name, Ripplesong Dance, to ChatGPT (GPT-6.2). Nature's Whisper (10192) remains Ambush. Both revised skills retain their IDs, icon references, inventory and racial reward types and base uses. The creative will remake the dance artwork separately. The existing MorkahjaWorld Verdani Arts descriptions predate these game catalog revisions; no lore archive edit is included.

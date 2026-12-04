@@ -1,5 +1,10 @@
 # Morkahja — changelog
 
+## 2026-12-04 — Aevis skill reclassifications (unreleased)
+
+- Gale Seeker (10170) retains type 29 with a description combining tracking and concealment. Echoes of the Azure (10044) changes from Inspiration (39) to Performance (41); Whispered Veil (10176) changes from Stealth (35) to Inspiration (39). All three descriptions revised; names, IDs, icon references and base uses unchanged.
+- Source-data verification: JSON parses; exactly five intended fields changed; all twelve Aevis core categories represented once; no direct encounter references to the three IDs. No global type-matching change, runtime tests or deployment. ChatGPT (GPT-6.2).
+
 ## 2026-12-04 — Permanent skills and character progression (D-081; local, not released)
 
 - **Babuni's direction:** the brief `docs/DEVELOPER_BRIEF_PERMANENT_SKILLS.md` and D-081, with the reset mix (any N from the racial and role pool together) and an admin restore button added the same evening.

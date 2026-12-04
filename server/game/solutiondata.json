@@ -478,8 +478,8 @@
     "mSolutionInventoryType": 1,
     "mSolutionName": "Echoes of the Azure",
     "mSolutionRewardType": 42,
-    "mSolutionText": "By recounting tales of the air or performing their Airdance, Aevis can inspire those around them, boosting morale, creativity, and determination.",
-    "mSolutionType": 39,
+    "mSolutionText": "Through graceful Airdances and melodies carried by the wind, Aevis express the beauty of their elemental heritage, weaving movement and sound into captivating performances.",
+    "mSolutionType": 41,
     "mSolutionUses": 3,
     "mSolutionIconFrameless": true
   },
@@ -1864,7 +1864,7 @@
     "mSolutionInventoryType": 1,
     "mSolutionName": "Gale Seeker",
     "mSolutionRewardType": 42,
-    "mSolutionText": "With keen senses honed by the air's embrace, Aevis can track prey across great distances, the winds carrying scents and sounds directly to them.",
+    "mSolutionText": "Aevis attune themselves to the surrounding winds, following distant scents and sounds while concealing their own presence, allowing them to track and approach their prey undetected.",
     "mSolutionType": 29,
     "mSolutionUses": 3,
     "mSolutionIconFrameless": true
@@ -1930,8 +1930,8 @@
     "mSolutionInventoryType": 1,
     "mSolutionName": "Whispered Veil",
     "mSolutionRewardType": 42,
-    "mSolutionText": "Aevis blend with the ambient breezes, their presence becoming as subtle and intangible as a fleeting gust, making them nearly undetectable to foes.",
-    "mSolutionType": 35,
+    "mSolutionText": "Aevis carry gentle whispers upon the breeze, quieting doubts and awakening courage, imagination and determination in those who hear them.",
+    "mSolutionType": 39,
     "mSolutionUses": 3,
     "mSolutionIconFrameless": true
   },

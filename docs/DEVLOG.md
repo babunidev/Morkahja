@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-04 — Aevis skill distribution completed
+
+For my racial skill review, Gale Seeker combines hunting and stealth in its description, Echoes of the Azure becomes a performance of the Airdance, and Whispered Veil inspires through whispers on the breeze. ChatGPT (GPT-6.2) drafted the approved descriptions after reviewing the Aevis Arts lore and implemented the three catalog revisions on main, retaining the names, IDs, artwork and charges. JavaScript source-data checks parsed the edited JSON, verified that exactly five intended fields changed, confirmed all twelve Aevis core categories represented once and found no direct encounter references to the three IDs. Runtime matching, inventory metadata and the full release gate were not tested in this session; deployment and lore archive synchronization remain pending.
+
 ## 2026-12-04 — Skills become permanent, and no one loses their avatar (D-081)
 
 Tonight's big change. Racial and role skills are now learned for good: each character has twelve of its race and four of its role, every learned skill gets as many charges as the avatar's level, and they come back every night at 03:00 instead of running out. A new avatar chooses two racial skills and one role skill. Every level-up adds one skill of my choice, one charge on every skill already learned, and a roll that brings up to four essences of my race's element. Above level 10 the experience needed grows in even steps of 3,577, and there's no level cap. I didn't want anyone to lose the avatar they made, so existing avatars stay: they keep their level, experience, items and essences, lose only their old racial and role skills, and get a free reset where they pick as many skills as their level allows. I added a button for the admin tool that restores skill charges at once, so I can test the 03:00 restoration without waiting and help a player who's stuck.
