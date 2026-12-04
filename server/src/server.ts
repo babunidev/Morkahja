@@ -1,3 +1,4 @@
+import { chooseAvatarSkills, convertAvatarsToPermanentSkills, SkillSelectionRequestError } from './services/permanentSkillService.js';
 import { BOT_KEY_HEADER, BotAccountError, registerBotAccount } from './services/botAccountService.js';
 import express from 'express';
 import { equipAvatarItem, EquipmentRequestError } from './services/equipmentService.js';
@@ -415,7 +416,7 @@ app.post('/avatar', async (req: Request, res: Response) => {
       frame: body.frame as string,
       createdAt: typeof body.createdAt === 'number' ? body.createdAt : undefined,
       lastPlayedAt: typeof body.lastPlayedAt === 'number' ? body.lastPlayedAt : undefined,
-    });
+    }, { chooseSkills: true });
 
     const avatarDto = toPersistedAvatarDto(avatar);
     res.status(201).json({ playerId, avatar: avatarDto ?? avatar });
@@ -442,6 +443,26 @@ app.delete('/avatar/:avatarId', async (req: Request, res: Response) => {
 
   await deletePlayerAvatar(playerId, avatarId);
   res.json({ ok: true });
+});
+
+// Choose skills (D-081): a new avatar's two racial and one role skill, or a reset's N.
+app.post('/avatar/:avatarId/skills', async (req: Request, res: Response) => {
+  const { playerId } = requireAuth(req);
+  const avatarId = Array.isArray(req.params.avatarId) ? req.params.avatarId[0] : req.params.avatarId;
+  if (!avatarId) {
+    res.status(400).json({ error: 'avatarId is required' });
+    return;
+  }
+  try {
+    const avatar = await chooseAvatarSkills(playerId, avatarId, (req.body as Record<string, unknown> | undefined)?.skills);
+    res.json({ avatar: toPersistedAvatarDto(avatar) });
+  } catch (error) {
+    if (error instanceof SkillSelectionRequestError) {
+      res.status(error.status).json({ error: error.code });
+      return;
+    }
+    throw error;
+  }
 });
 
 app.post('/avatar/select', async (req: Request, res: Response) => {
@@ -674,6 +695,15 @@ try {
     }
   } catch (error) {
     console.error('Specialization start-up record failed', error);
+  }
+
+  // Permanent skills (D-081): avatars from before lose their racial and role
+  // skills and get one free skill reset. Idempotent: converted avatars are marked.
+  // A failure stops the start (no half-converted game is served); the release's
+  // health gate then fails. Avatars converted before the failure stay converted.
+  const converted = await convertAvatarsToPermanentSkills();
+  if (converted > 0) {
+    console.log(`Permanent skills: ${converted} existing avatar(s) converted, each with a free skill reset`);
   }
 
   // All-expansions bundle owners also own expansions added since (Babuni, 2026-11-26).

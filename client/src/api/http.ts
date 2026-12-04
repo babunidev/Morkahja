@@ -276,6 +276,18 @@ export async function chooseAvatarSpecialization(
   );
 }
 
+/** Choose the avatar's skills (D-081): two racial and one role at creation, or a reset's N. */
+export async function chooseAvatarSkills(avatarId: string, skills: number[]): Promise<PersistedAvatar> {
+  const response = await request<{ avatar: PersistedAvatarDto }>(
+    `/avatar/${encodeURIComponent(avatarId)}/skills`,
+    {
+      method: 'POST',
+      body: JSON.stringify({ skills }),
+    },
+  );
+  return normalizePersistedAvatar(response.avatar);
+}
+
 export async function activateRoomLoreGem(
   avatarId: string,
   encounterKey: string,

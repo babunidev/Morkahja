@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
+import { chooseBotSkillsIfPending } from './permanentSkillService.js';
 import { listAvatars, withDocumentTransaction } from '../db/postgresDocumentStore.js';
 import type { AvatarDocument } from '../types/avatar.js';
 import type { PlayerDocument } from '../types/player.js';
@@ -86,6 +87,8 @@ export async function registerBotAccount(
       if (progression) {
         await transaction.setProgression(playerId, id, { ...progression, level: fixedLevel, experience: 0 });
       }
+      // D-081: a bot chooses its skills at random, without the screen, at its fixed level.
+      await chooseBotSkillsIfPending(transaction, playerId, id);
       avatarsSet += 1;
     }
     return { fixedLevel, avatarsSet };

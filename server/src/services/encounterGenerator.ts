@@ -5,6 +5,7 @@
  * Client must NOT call selection, roll generation, or validation.
  * Client sends actions only; server owns all fate via persisted snapshots.
  */
+import { applyLevelUpSkillGrowth, isPermanentSkillId, restoreSkillChargesState, unlearnedSkillIds } from './permanentSkillService.js';
 import { botFixedLevel } from './botAccountService.js';
 import { getPlayer as getPlayerDocument } from '../db/postgresDocumentStore.js';
 import type { PlayerDocument } from '../types/player.js';
@@ -693,18 +694,6 @@ function selectedActionForSnapshot(
   return action;
 }
 
-function roleRewardTypeForAvatar(avatar: AvatarDocument): 37 | 38 | 39 {
-  switch (avatar.role) {
-    case 'Warrior':
-      return 38;
-    case 'Rogue':
-      return 39;
-    case 'Mage':
-      return 37;
-    default:
-      return avatar.profile.roleRewardType ?? 37;
-  }
-}
 
 function raceRewardTypeForAvatar(avatar: AvatarDocument): 40 | 41 | 42 | 43 {
   switch (avatar.race) {
@@ -757,48 +746,27 @@ function randomEssenceReward(): number | null {
   );
 }
 
-function randomSolutionsByRewardType(rewardType: number, count: number): number[] {
-  const candidates = Object.values(getSolutionMap()).filter(
-    (solution) => solution.mSolutionRewardType === rewardType,
-  );
 
-  if (candidates.length === 0 || count <= 0) {
-    return [];
-  }
 
-  const rewards: number[] = [];
-
-  for (let index = 0; index < count; index += 1) {
-    rewards.push(candidates[randomInt(0, candidates.length - 1)].mSolutionID);
-  }
-
-  return rewards;
-}
-
-function randomSolutionType15Item(): number | null {
-  return randomSolutionByPredicate((solution) => solution.mSolutionType === 15);
-}
-
+/**
+ * Level-up rewards (D-081): every skill learned before gains a charge, the
+ * chosen skill is learned with full charges, and each rolled essence is one
+ * charge of one of the element's gods.
+ */
 function applyLevelUpInventoryChanges(
   inventory: AvatarInventory,
   rewardIds: number[],
   newLevel: number,
 ): AvatarInventory {
-  let next = inventory;
   const solutionMap = getSolutionMap();
+  const chosenSkillId = rewardIds.find((rewardId) => isPermanentSkillId(rewardId));
+  let next = applyLevelUpSkillGrowth(inventory, newLevel, chosenSkillId);
 
   for (const rewardId of rewardIds) {
-    const solution = solutionMap[String(rewardId)];
-
-    if (!solution) {
+    if (rewardId === chosenSkillId || !solutionMap[String(rewardId)]) {
       continue;
     }
-
-    next = addRewardToInventoryState(
-      next,
-      rewardId,
-      Math.max(1, (solution.mSolutionUses ?? 1) + (newLevel + 1)),
-    );
+    next = addRewardToInventoryState(next, rewardId, 1);
   }
 
   return next;
@@ -815,7 +783,7 @@ function levelUpRewardIdsForSnapshot(
   return levelUpRewards(avatar, rollE);
 }
 
-/** Level-up choice (D-049): how many rewards the roll adds to the chosen one. One per 5 on the d20, at most 4. */
+/** Level-up (D-049, D-081): how many own-element essences the roll gives. One per 5 on the d20, at most 4. */
 export function levelUpRolledRewardCount(roll: number): number {
   if (!Number.isFinite(roll)) {
     return 0;
@@ -824,55 +792,32 @@ export function levelUpRolledRewardCount(roll: number): number {
 }
 
 export const LEVEL_UP_MAX_ROLLED_REWARDS = 4;
-export const LEVEL_UP_CHOICE_COUNT = 3;
 
 /**
- * Rolled level-up rewards (D-049), alternating race and role:
- * 1 = race; 2 = race + role; 3 = two race + role; 4 (a 20) = those three
- * and one rare type-15 item (another role reward if none exists).
+ * Rolled level-up rewards (D-081): 0–4 essences by floor(roll / 5), each of
+ * one of the three gods of the avatar's own element, drawn at random.
  */
 function levelUpRewards(avatar: AvatarDocument, roll: number): number[] {
-  const raceType = raceRewardTypeForAvatar(avatar);
-  const roleType = roleRewardTypeForAvatar(avatar);
-  const count = levelUpRolledRewardCount(roll);
-  const rewards: number[] = [];
-  if (count >= 1) rewards.push(...randomSolutionsByRewardType(raceType, 1));
-  if (count >= 2) rewards.push(...randomSolutionsByRewardType(roleType, 1));
-  if (count >= 3) rewards.push(...randomSolutionsByRewardType(raceType, 1));
-  if (count >= 4) {
-    const rare = randomSolutionType15Item();
-    rewards.push(...(rare === null ? randomSolutionsByRewardType(roleType, 1) : [rare]));
+  const element = RACE_REWARD_TYPE_ELEMENTS[raceRewardTypeForAvatar(avatar)];
+  const gods = element
+    ? [...essenceIdsOfElement(element)].filter((id) => getSolutionMap()[String(id)] !== undefined).sort((left, right) => left - right)
+    : [];
+  if (gods.length === 0) {
+    return [];
   }
-  return rewards;
+  return Array.from({ length: levelUpRolledRewardCount(roll) }, () => gods[randomInt(0, gods.length - 1)]!);
 }
 
 /**
- * The three level-up rewards the player chooses one of (D-049): different
- * rewards from the avatar's race and role types, avoiding the rolled ones
- * while enough others exist.
+ * The skills a level-up offers (D-081): every skill of the avatar's racial and
+ * role pool it has not learned. Empty once all are learned: the level-up is
+ * then rolled with the dice and gives its essences and charges only.
  */
 export function levelUpChoiceIdsForAvatar(
   avatar: AvatarDocument | undefined,
-  rolledRewardIds: readonly number[] = [],
+  _rolledRewardIds: readonly number[] = [],
 ): number[] {
-  if (!avatar) {
-    return [];
-  }
-  const raceType = raceRewardTypeForAvatar(avatar);
-  const roleType = roleRewardTypeForAvatar(avatar);
-  const candidates = Object.values(getSolutionMap())
-    .filter((solution) => solution.mSolutionRewardType === raceType || solution.mSolutionRewardType === roleType)
-    .map((solution) => solution.mSolutionID);
-  const unique = [...new Set(candidates)];
-  const fresh = unique.filter((id) => !rolledRewardIds.includes(id));
-  const pool = fresh.length >= LEVEL_UP_CHOICE_COUNT ? fresh : unique;
-  const choices: number[] = [];
-  const remaining = [...pool];
-  while (choices.length < LEVEL_UP_CHOICE_COUNT && remaining.length > 0) {
-    const [picked] = remaining.splice(randomInt(0, remaining.length - 1), 1);
-    choices.push(picked!);
-  }
-  return choices;
+  return avatar ? unlearnedSkillIds(avatar) : [];
 }
 
 /** Atranor ends the life below a total of 7 (D-055). */
@@ -1770,9 +1715,11 @@ export async function prepareParticipantOutcome(
     throw new Error(`Avatar not found: ${avatarId}`);
   }
 
-  const inventory = inventoryDocument
-    ?? avatar.inventory
-    ?? createInitialAvatarInventory(avatar.profile);
+  // Today's skill charges (D-081): restored on the locked rows before the encounter uses them.
+  const inventory = restoreSkillChargesState(
+    inventoryDocument ?? avatar.inventory ?? createInitialAvatarInventory(avatar.profile),
+    typeof avatar.level === 'number' ? avatar.level : 1,
+  );
   const progression = progressionDocument
     ?? createInitialProgression(avatar.createdAt ?? Date.now());
   // Read without a row lock: the flag only changes when a bot starts.

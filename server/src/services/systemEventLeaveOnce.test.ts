@@ -119,9 +119,9 @@ async function playerInLevelUpEventWithChoiceMade(
   }
   const rolled = await submitChoice(session.playerId, avatarId, 'dice');
   if (chooseReward) {
-    // D-049: the roll offers three rewards; the player takes one.
+    // D-081: every unlearned skill is offered; the player takes one.
     const offered = rolled.participants.find((p) => p.playerId === session.playerId)?.preparedResult?.levelUpChoiceIds ?? [];
-    assert.equal(offered.length, 3);
+    assert.equal(offered.length, 16);
     await chooseLevelUpReward(session.playerId, avatarId, offered[0]!);
   }
   return { playerId: session.playerId, avatarId };
@@ -170,7 +170,7 @@ for (const [label, stepAway] of [
     ?? await createRoom(player.playerId, player.avatarId);
   assert.equal(back.roomState, 'system_event', `${label}: the choice waits on return`);
   const offered = back.participants.find((p) => p.playerId === player.playerId)?.preparedResult?.levelUpChoiceIds ?? [];
-  assert.equal(offered.length, 3, `${label}: the same three rewards are offered`);
+  assert.equal(offered.length, 16, `${label}: the same skills are offered`);
   await chooseLevelUpReward(player.playerId, player.avatarId, offered[2]!);
   await submitContinue(player.playerId, player.avatarId);
   await assertResolvedOnceAndMovedOn(player, label);
@@ -184,7 +184,7 @@ for (const [label, stepAway] of [
   const me = room!.participants.find((p) => p.playerId === player.playerId)!;
   assert.equal(me.choiceState, 'choosing');
   const offered = room!.slotEncounterSnapshots[me.slotIndex]!.levelUpChoiceIds ?? [];
-  assert.equal(offered.length, 3, 'the level-up offers three rewards before the roll');
+  assert.equal(offered.length, 16, 'the level-up offers its skills before the roll');
   await assert.rejects(chooseLevelUpReward(player.playerId, player.avatarId, -1), /offered/);
   const picked = await chooseLevelUpReward(player.playerId, player.avatarId, offered[1]!);
   const result = picked.participants.find((p) => p.playerId === player.playerId)!;

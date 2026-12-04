@@ -235,7 +235,8 @@ function inventoryEntries(
     const containerItems: InventoryItem[] = inventory?.[inventoryContainer] ?? [];
 
     for (const item of containerItems) {
-      if (item.uses <= 0) {
+      // A learned skill stays in the skillbook at zero charges (D-081).
+      if (item.uses <= 0 && item.permanent !== true) {
         continue;
       }
 
@@ -579,6 +580,8 @@ export function SolutionGridOverlay({
                       style={{
                         ...itemImageStyle,
                         animation: pressAnimation(isPressed(itemKey)),
+                        // Spent for today: back at 03:00 (D-081).
+                        ...(item.uses <= 0 ? { opacity: 0.4, filter: 'grayscale(0.7)' } : {}),
                       }}
                     />
                   </span>

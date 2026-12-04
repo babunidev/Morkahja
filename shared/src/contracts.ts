@@ -174,6 +174,8 @@ export interface InventoryItemDto {
   solutionId: number;
   solutionType: number;
   uses: number;
+  /** A learned racial or role skill (D-081): stays at zero charges. */
+  permanent?: boolean;
 }
 
 export interface AvatarInventoryDto {
@@ -182,6 +184,18 @@ export interface AvatarInventoryDto {
   essences: InventoryItemDto[];
   /** The two equipment slots (D-056): solution ids or null. */
   equipped?: (number | null)[];
+  /** Restoration day the permanent skills were last filled for (D-081). */
+  skillsRestoredOn?: string;
+}
+
+/** A skill choice the avatar must make before it plays (D-081). */
+export interface PendingSkillSelectionDto {
+  kind: 'creation' | 'reset';
+  /** Skills to mark. */
+  count: number;
+  /** At creation: racial and role picks required. */
+  racial?: number;
+  role?: number;
 }
 
 export interface PersistedAvatarDto {
@@ -206,6 +220,8 @@ export interface PersistedAvatarDto {
   specialization?: number | null;
   /** Free specialization changes the avatar has (one per new skill type, Babuni 2026-11-26). */
   specializationFreeChanges?: number;
+  /** Present while the avatar must choose its skills before it plays (D-081). */
+  skillSelection?: PendingSkillSelectionDto;
 }
 
 export interface AvatarResponse {

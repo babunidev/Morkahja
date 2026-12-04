@@ -22,10 +22,20 @@ import {
   postAdminUnbanHandler,
 } from '../controllers/adminController.js';
 import { requireAdminAuth } from '../middleware/adminAuthMiddleware.js';
+import { restoreAllSkillChargesNow, restoreSkillChargesNow } from '../services/permanentSkillService.js';
 
 export const adminRoutes = Router();
 
 adminRoutes.use(requireAdminAuth);
+
+// Restore permanent skill charges by hand (D-081): for testing and for a stuck player.
+adminRoutes.post('/avatars/restore-skills', async (_req, res) => {
+  res.json(await restoreAllSkillChargesNow());
+});
+adminRoutes.post('/avatars/:playerId/:avatarId/restore-skills', async (req, res) => {
+  const result = await restoreSkillChargesNow(String(req.params.playerId), String(req.params.avatarId));
+  res.status(result.reason === 'AVATAR_NOT_FOUND' ? 404 : 200).json(result);
+});
 
 adminRoutes.get('/server', getAdminServerStatus);
 adminRoutes.get('/dashboard', getAdminDashboardHandler);

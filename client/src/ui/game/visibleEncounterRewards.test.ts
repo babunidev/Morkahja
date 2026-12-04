@@ -83,8 +83,15 @@ function getSolutionUses(rewardId: number): number | undefined {
       avatarLevel: 4,
       outcome: 'Fortune',
       solutionUses: 2,
+      skill: true,
     }),
-    7,
+    4,
+    'D-081: a skill learned at a level-up starts full',
+  );
+  assert.equal(
+    rewardQuantityForVisibleEntry({ encounterId: 2, avatarLevel: 4, outcome: 'Fortune', solutionUses: 2 }),
+    1,
+    'D-081: each rolled essence is one charge',
   );
 }
 

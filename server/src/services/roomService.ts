@@ -1,3 +1,4 @@
+import { pendingSkillSelection } from './permanentSkillService.js';
 import {
   NORMAL_APPEARANCE,
   appearanceOfSnapshot,
@@ -172,6 +173,10 @@ export function assertAvatarCanEnterRoom(avatar: AvatarDocument): void {
   }
   if (status === 'failed') {
     throw new RoomError('Avatar cannot enter a room while failed', 403, 'AVATAR_FAILED');
+  }
+  // An avatar plays only once it has chosen its skills (D-081).
+  if (pendingSkillSelection(avatar)) {
+    throw new RoomError('Choose your skills first', 409, 'SKILLS_NOT_CHOSEN');
   }
 }
 

@@ -1,3 +1,5 @@
+import { gameSolutions } from '../../data/gameContent.js';
+import { isPermanentSkillRecord, type SkillSolutionRecord } from '@shared/permanentSkills';
 import { essenceRewardCount, interpretRoll } from '@shared/diceInterpreter';
 import {
   ATRANOR_ESSENCE_CHARGES,
@@ -6,6 +8,17 @@ import {
 } from '@shared/deathEncounter';
 
 export const LEVEL_UP_ENCOUNTER_ID = 2;
+
+/** A racial or role skill in the game content (D-081). */
+export function isPermanentSkillId(solutionId: number): boolean {
+  try {
+    const record = (gameSolutions() as Record<string, SkillSolutionRecord | undefined>)[String(solutionId)];
+    return isPermanentSkillRecord(record);
+  } catch {
+    // Content not loaded (tests): nothing is a skill.
+    return false;
+  }
+}
 export { DEATH_ENCOUNTER_ID } from '@shared/deathEncounter';
 
 export interface VisibleRewardEntry {
@@ -65,15 +78,19 @@ export function rewardQuantityForVisibleEntry({
   encounterId,
   avatarLevel,
   solutionUses,
+  skill = false,
 }: {
   encounterId: number;
   avatarLevel: number;
   /** Kept for callers; Atranor's charges no longer depend on the tier (D-055). */
   outcome?: ReturnType<typeof interpretRoll>;
   solutionUses: number;
+  /** A racial or role skill (D-081). */
+  skill?: boolean;
 }): number {
   if (encounterId === LEVEL_UP_ENCOUNTER_ID) {
-    return Math.max(1, solutionUses + (avatarLevel + 1));
+    // D-081: the learned skill starts full (charges = level); each rolled essence is one charge.
+    return skill ? Math.max(1, avatarLevel) : 1;
   }
 
   if (encounterId === DEATH_ENCOUNTER_ID) {
@@ -92,6 +109,7 @@ export function visibleEncounterRewards({
   avatarLevel,
   getSolutionUses,
   rewardChargeBonus,
+  isSkill = isPermanentSkillId,
 }: {
   encounterId: number;
   prosperityRewardId?: number | null;
@@ -103,6 +121,8 @@ export function visibleEncounterRewards({
   getSolutionUses: (rewardId: number) => number | undefined;
   /** Two extra charges on one reward when a 25 filled an already full row (D-038). */
   rewardChargeBonus?: { solutionId: number; charges: number } | null;
+  /** Whether a reward is a racial or role skill (D-081); by default from the game content. */
+  isSkill?: (rewardId: number) => boolean;
 }): VisibleRewardEntry[] {
   const merged = new Map<number, number>();
 
@@ -124,6 +144,7 @@ export function visibleEncounterRewards({
       avatarLevel,
       outcome,
       solutionUses,
+      skill: encounterId === LEVEL_UP_ENCOUNTER_ID && isSkill(rewardId),
     });
     merged.set(rewardId, (merged.get(rewardId) ?? 0) + quantity);
   }

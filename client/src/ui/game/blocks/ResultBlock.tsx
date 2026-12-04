@@ -513,6 +513,7 @@ export const ResultBlock = forwardRef(function ResultBlock(
             avatarLevel,
             outcome,
             solutionUses: solution.mSolutionUses ?? 1,
+            skill: true,
           }),
         }]
         : [];

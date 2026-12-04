@@ -4,6 +4,8 @@ export interface InventoryItem {
   solutionId: number;
   solutionType: number;
   uses: number;
+  /** A learned racial or role skill (D-081): stays at zero charges, never removed. */
+  permanent?: boolean;
 }
 
 export interface AvatarInventory {
@@ -12,6 +14,8 @@ export interface AvatarInventory {
   essences: InventoryItem[];
   /** The two equipment slots (D-056): solution ids or null. Absent on older inventories. */
   equipped?: (number | null)[];
+  /** The restoration day (`skillRestoreDay`) the permanent skills were last filled for (D-081). */
+  skillsRestoredOn?: string;
 }
 
 export interface AvatarProfile {
@@ -69,6 +73,12 @@ export interface AvatarDocument {
   specializationTypesSeen?: number[];
   /** Free specialization changes earned by new skill types, not used yet. */
   specializationFreeChanges?: number;
+  /**
+   * A skill choice the avatar still has to make (D-081): `creation` for a new
+   * avatar (two racial, one role), `reset` for a converted avatar or a skill
+   * reset (any min(16, level + 2)). Absent or null: none pending.
+   */
+  skillSelection?: { kind: 'creation' | 'reset' } | null;
   /** Enables character recreation after death-loop failure. */
   editMode?: boolean;
   /** Optional denormalized pointer; authoritative data is in subcollection. */

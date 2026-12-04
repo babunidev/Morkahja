@@ -167,7 +167,7 @@ Permanent skills recover only through daily restoration and level-ups for now. R
 - Tapping a skill marks it (an extra frame or similar highlight); tapping again unmarks it. A counter shows how many are left.
 - An **Accept** button, active when exactly N are marked. The server validates and grants them with full charges (= level).
 - Then, as after avatar creation, the avatar goes on to specialization and equipment (a specialization that no longer matches a held skill type is cleared, D-067).
-- Proposal for the mix (Babuni to confirm): at creation exactly 2 racial + 1 role, as in section 4. On a reset the player marks any N from the racial and role pool together (at most 12 racial and 4 role). At level 14 and up N = 16, so all skills are granted and the screen only confirms.
+- The mix (confirmed by Babuni, 2026-12-04): at creation exactly 2 racial + 1 role, as in section 4. On a reset the choice is free: any N from the racial and role pool together (at most 12 racial and 4 role). At level 14 and up N = 16, so all skills are granted and the screen only confirms.
 
 **Skill reset as a feature, later:** the same flow as a paid option for any avatar (wrong choice, remaking an avatar), for gems or money. Not part of tonight: only the free reset for existing avatars, built so a paid reset can reuse it.
 

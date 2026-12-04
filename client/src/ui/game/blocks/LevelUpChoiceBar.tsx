@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
 import { displayRollAsD20 } from '@shared/diceInterpreter.js';
@@ -16,6 +17,9 @@ import { TooltipDivider, useGameTooltip, type GameTooltipContent } from '../Game
 import { LEVEL_UP_ENCOUNTER_ID, rewardQuantityForVisibleEntry } from '../visibleEncounterRewards.js';
 import { BOTTOM_EDGE_ANCHOR_STYLE } from './decorativeFrameShared.js';
 import ChoiceBanner from './ChoiceBanner.js';
+import SkillSelectionGrid from '../../avatar/SkillSelectionGrid.js';
+import DecorativeEdgeFrame from './DecorativeEdgeFrame.js';
+import { GAME_PANEL_BACKGROUND } from './gamePanelBackground.js';
 import { SolutionImage } from '../../common/SolutionFrame.js';
 import { SOLUTION_SIZE } from '../../common/solutionSize.js';
 
@@ -91,6 +95,54 @@ const rollStyle: CSSProperties = {
   animation: 'morkahja-level-up-roll-pop 320ms ease-out both',
 };
 
+/** The skill choice (D-081): the creation screen's panel, over the game. */
+const skillGridShellStyle: CSSProperties = {
+  position: 'fixed',
+  inset: 0,
+  // Over the whole game, the HUD included (portalled to the body).
+  zIndex: 1000,
+  display: 'grid',
+  placeItems: 'center',
+  padding: 'max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom))',
+  boxSizing: 'border-box',
+  background: 'rgba(8, 4, 2, 0.72)',
+};
+
+const skillGridPanelStyle: CSSProperties = {
+  position: 'relative',
+  width: 'min(100%, 520px)',
+  maxHeight: '100%',
+  boxSizing: 'border-box',
+  display: 'grid',
+  gridTemplateRows: 'auto minmax(0, 1fr)',
+  gap: 8,
+  padding: 'clamp(26px, 6vw, 34px) 0 clamp(18px, 4vw, 26px)',
+  background: GAME_PANEL_BACKGROUND,
+  boxShadow: '0 18px 40px rgba(0, 0, 0, 0.55)',
+  color: '#f7efe0',
+  fontFamily: 'Georgia, serif',
+};
+
+const skillGridHeaderStyle: CSSProperties = {
+  position: 'relative',
+  zIndex: 1,
+  display: 'grid',
+  justifyItems: 'center',
+  gap: 4,
+  padding: '0 24px',
+  textAlign: 'center',
+};
+
+const skillGridTitleStyle: CSSProperties = {
+  margin: 0,
+  fontFamily: 'Breathe Fire, Georgia, serif',
+  fontSize: 'clamp(1.1rem, 4.6vw, 1.4rem)',
+  letterSpacing: '0.05em',
+  color: '#ffcc66',
+};
+
+const skillGridNoteStyle: CSSProperties = { margin: 0, fontSize: '0.82rem', lineHeight: 1.4, opacity: 0.85 };
+
 const tooltipTitleStyle: CSSProperties = { margin: 0, color: '#ffcc66', fontWeight: 700 };
 const tooltipMetaStyle: CSSProperties = { margin: 0, color: '#ffcc66' };
 const tooltipTextStyle: CSSProperties = { margin: 0, color: '#f7efe0' };
@@ -105,7 +157,10 @@ export function LevelUpChoiceBar({
   roll,
   onChoose,
   onRollShown,
+  learnedSkillIds = [],
 }: {
+  /** Learned skills (D-081): shown in the grid, never chosen again. */
+  learnedSkillIds?: number[];
   choiceIds: number[];
   /** The level-up encounter: a new one starts the bar over. */
   encounterKey: string;
@@ -143,6 +198,18 @@ export function LevelUpChoiceBar({
     const solution = solutions[String(id)];
     return solution ? [solution] : [];
   });
+  // D-081: more skills than the bar holds are chosen in the family grid over
+  // the picture; the pick then moves into the bar's middle and rolls there.
+  const gridMode = choices.length > CHOICE_COLUMNS.length;
+  const shownInBar = gridMode ? choices.filter((solution) => solution.mSolutionID === chosen) : choices;
+  const gridPool = (() => {
+    const ids = [...new Set([...choiceIds, ...learnedSkillIds])];
+    const rewardType = (id: number) => (solutions[String(id)] as SolutionRecord & { mSolutionRewardType?: number } | undefined)?.mSolutionRewardType ?? 0;
+    return {
+      racial: ids.filter((id) => rewardType(id) >= 40 && rewardType(id) <= 43).sort((a, b) => a - b),
+      role: ids.filter((id) => rewardType(id) >= 37 && rewardType(id) <= 39).sort((a, b) => a - b),
+    };
+  })();
 
   // Fade in like the solutions; usable once the encounter accepts actions.
   useEffect(() => {
@@ -244,6 +311,7 @@ export function LevelUpChoiceBar({
       avatarLevel,
       outcome: null,
       solutionUses: solution.mSolutionUses ?? 1,
+      skill: true,
     });
     const text = solution.mSolutionText?.trim();
     return {
@@ -272,8 +340,44 @@ export function LevelUpChoiceBar({
         opacity: shown && phase === 'choose' ? 1 : 0,
         transition: `opacity ${revealed && phase === 'choose' && !hidden ? ENCOUNTER_ACTIONS_FADE_DURATION_MS : 320}ms ease`,
       }}
-      text="Make your choice"
+      text={gridMode ? 'Choose a skill' : 'Make your choice'}
     />
+    {gridMode && phase === 'choose' ? createPortal(
+      <div
+        {...{ [PROTECTED_SURFACE_ATTR]: '' }}
+        data-level-up-skill-grid=""
+        style={{
+          ...skillGridShellStyle,
+          opacity: shown ? 1 : 0,
+          transition: `opacity ${revealed && !hidden ? ENCOUNTER_ACTIONS_FADE_DURATION_MS : 320}ms ease`,
+          pointerEvents: shown ? 'auto' : 'none',
+        }}
+      >
+        <section aria-label="Choose a skill" role="dialog" style={skillGridPanelStyle}>
+          <DecorativeEdgeFrame regionLabel="Level up" zIndex={2} />
+          <header style={skillGridHeaderStyle}>
+            <p style={skillGridTitleStyle}>Choose a skill</p>
+            <p style={skillGridNoteStyle}>
+              Level {avatarLevel}: the new skill starts with {avatarLevel} charges, and every skill learned before gains one.
+              Your roll then brings essences of your gods.
+            </p>
+          </header>
+          <div style={{ position: 'relative', zIndex: 1, minHeight: 0, overflowY: 'auto', scrollbarWidth: 'none', padding: '4px 20px' }}>
+            <SkillSelectionGrid
+              canMark={(id) => interactive && choiceIds.includes(id)}
+              disabled={!interactive}
+              learned={learnedSkillIds}
+              marked={[]}
+              onToggle={(id) => {
+                void choose(id);
+              }}
+              pool={gridPool}
+            />
+          </div>
+        </section>
+      </div>,
+      document.body,
+    ) : null}
     <div
       ref={barRef}
       {...{ [PROTECTED_SURFACE_ATTR]: '' }}
@@ -304,7 +408,7 @@ export function LevelUpChoiceBar({
       <span aria-live="polite" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
         {phase === 'choose' ? 'Make your choice' : ''}
       </span>
-      {choices.map((solution, index) => {
+      {shownInBar.map((solution, index) => {
         const id = solution.mSolutionID;
         const isChosen = chosen === id;
         const fadingOut = chosen !== null && !isChosen;
@@ -329,7 +433,7 @@ export function LevelUpChoiceBar({
             onContextMenu={preventImageContextMenu}
             style={{
               ...buttonStyle,
-              gridColumn: String(CHOICE_COLUMNS[index] ?? index + 2),
+              gridColumn: gridMode ? '3' : String(CHOICE_COLUMNS[index] ?? index + 2),
               opacity: fadingOut ? 0 : 1,
               transform: isChosen ? `translateX(${shift}px)` : 'translateX(0)',
               transition: `opacity 320ms ease, transform ${MOVE_TO_MIDDLE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`,

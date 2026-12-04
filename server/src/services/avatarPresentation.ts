@@ -1,3 +1,4 @@
+import { pendingSkillSelection } from './permanentSkillService.js';
 import type { AvatarDocument } from '../types/avatar.js';
 import { heldSpecializationTypes, readAvatarSpecialization, specializationFreeChanges } from '@shared/specialization.js';
 import { getSolutionMap } from './gameData.js';
@@ -31,6 +32,8 @@ export interface PersistedAvatarDtoShape {
   specialization: number | null;
   /** Free changes, counting skill types that are new since they were last recorded. */
   specializationFreeChanges: number;
+  /** A skill choice to make before playing (D-081). */
+  skillSelection?: import('@shared/permanentSkills.js').SkillSelectionRule;
 }
 
 /** The specialization types an avatar holds a skill of, from the game's solution data. */
@@ -69,6 +72,11 @@ export function toPersistedAvatarDto(avatar: AvatarDocument): PersistedAvatarDto
 
   if (avatar.inventory) {
     dto.inventory = avatar.inventory;
+  }
+
+  const skillSelection = pendingSkillSelection(avatar);
+  if (skillSelection) {
+    dto.skillSelection = skillSelection;
   }
 
   return dto;

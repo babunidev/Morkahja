@@ -46,7 +46,8 @@ export function experienceRequiredForNextLevel(level: number): number {
     throw new Error(`Invalid avatar level: ${level}`);
   }
 
-  return 7 * 2 ** (level - 1);
+  // Doubling up to level 10, then 3577 more for every level after (D-081): 3577, 7154, 10731, …
+  return level < 10 ? 7 * 2 ** (level - 1) : 3577 * (level - 9);
 }
 
 export function applyExperience(

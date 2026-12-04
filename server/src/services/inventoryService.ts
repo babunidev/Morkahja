@@ -23,8 +23,6 @@ import {
 import { STARTING_ESSENCE_CHARGES } from '@shared/deathEncounter.js';
 import { getInventory, setAvatar, setInventory } from '../db/postgresDocumentStore.js';
 
-export const WARRIOR_IMPROVISED_WEAPON_ID = 10062;
-const WARRIOR_ROLE_REWARD_TYPE = 38;
 
 export type RandomIntFn = (min: number, max: number) => number;
 
@@ -71,6 +69,8 @@ function normalizeInventory(value: Partial<AvatarInventory> | undefined): Avatar
     items: (value?.items ?? []).map((item) => ({ ...item })),
     essences: (value?.essences ?? []).map((item) => ({ ...item })),
     ...(value?.equipped !== undefined ? { equipped: normalizeEquipmentSlots(value.equipped) } : {}),
+    // The restoration day must travel with the charges, or they would be restored again (D-081).
+    ...(typeof value?.skillsRestoredOn === 'string' ? { skillsRestoredOn: value.skillsRestoredOn } : {}),
   };
 }
 
@@ -197,10 +197,6 @@ export async function inventoryExists(
   return (await getInventory(playerId, avatarId)) !== null;
 }
 
-function isWarriorProfile(profile: AvatarProfile): boolean {
-  return profile.roleRewardType === WARRIOR_ROLE_REWARD_TYPE;
-}
-
 /** Inclusive [min, max] integer sampler for starter-pack randomization. */
 export function randomSampleSolutionIds(
   predicate: (solution: SolutionData) => boolean,
@@ -243,26 +239,17 @@ export function elementForRaceRewardType(raceRewardType: number | undefined): Es
   return raceRewardType === undefined ? null : RACE_REWARD_TYPE_ELEMENTS[raceRewardType] ?? null;
 }
 
+/**
+ * A new avatar's starting inventory: five random items and its own gods'
+ * essences. Its skills are no longer random: the player chooses two racial
+ * and one role skill after creation (D-081), and the Warrior's Improvised
+ * Weapon is a role skill among them, no longer a starting item.
+ */
 export function buildInitialAvatarSeedIds(
   profile: AvatarProfile,
   options: { randomInt?: RandomIntFn } = {},
 ): number[] {
-  const roleRewardType = profile.roleRewardType ?? 37;
   const raceRewardType = profile.raceRewardType ?? 40;
-  const roleSpellbookIds = randomSampleSolutionIds(
-    (solution) =>
-      solution.mSolutionRewardType === roleRewardType &&
-      solution.mSolutionInventoryType === 1,
-    2,
-    options,
-  );
-  const raceSpellbookIds = randomSampleSolutionIds(
-    (solution) =>
-      solution.mSolutionRewardType === raceRewardType &&
-      solution.mSolutionInventoryType === 1,
-    3,
-    options,
-  );
   const itemIds = randomSampleSolutionIds(
     (solution) =>
       solution.mSolutionRewardType === 2 &&
@@ -280,18 +267,7 @@ export function buildInitialAvatarSeedIds(
     3,
     options,
   );
-  const seedIds = [
-    ...roleSpellbookIds,
-    ...raceSpellbookIds,
-    ...itemIds,
-    ...essenceIds,
-  ];
-
-  if (isWarriorProfile(profile) && !seedIds.includes(WARRIOR_IMPROVISED_WEAPON_ID)) {
-    seedIds.push(WARRIOR_IMPROVISED_WEAPON_ID);
-  }
-
-  return seedIds;
+  return [...itemIds, ...essenceIds];
 }
 
 export function addRewardToInventoryState(
@@ -334,7 +310,8 @@ export function consumeSolutionFromInventoryState(
 
     entries[index].uses -= 1;
 
-    if (entries[index].uses <= 0) {
+    // A learned skill stays in the skillbook at zero charges (D-081).
+    if (entries[index].uses <= 0 && entries[index].permanent !== true) {
       entries.splice(index, 1);
     }
   }

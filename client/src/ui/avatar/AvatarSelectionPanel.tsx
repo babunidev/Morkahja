@@ -10,10 +10,12 @@ import {
 } from 'react';
 import { useImagesReady } from '../transitions/menuReadiness.js';
 import SpecializationPicker from './SpecializationPicker.js';
+import SkillSelectionPanel from './SkillSelectionPanel.js';
 import StartEquipmentPanel from './StartEquipmentPanel.js';
 import { SOLUTION_PANEL_WIDTH } from '../common/solutionSize.js';
 import {
   chooseAvatarSpecialization,
+  chooseAvatarSkills,
   createAvatar,
   editAvatarLook,
   equipAvatarItem,
@@ -409,6 +411,10 @@ export function AvatarSelectionPanel({
   const [equipPending, setEquipPending] = useState(false);
   const [equipError, setEquipError] = useState<string | null>(null);
   const [specializationPickerOpen, setSpecializationPickerOpen] = useState(false);
+  // Choose your skills (D-081): before specialization and equipment.
+  const [skillChoiceOpen, setSkillChoiceOpen] = useState(false);
+  const [skillChoicePending, setSkillChoicePending] = useState(false);
+  const [skillChoiceError, setSkillChoiceError] = useState<string | null>(null);
   // Starting equipment (Babuni, 2026-11-26): the two slots in a small frame before the card.
   const [startEquipOpen, setStartEquipOpen] = useState(false);
   // Edit avatar (D-056): the creation screen in edit mode, in the overview's place.
@@ -428,6 +434,8 @@ export function AvatarSelectionPanel({
     setEquipError(null);
     setSpecializationPickerOpen(false);
     setSpecializationError(null);
+    setSkillChoiceOpen(false);
+    setSkillChoiceError(null);
     setStartEquipOpen(false);
     setEditOpen(false);
     setEditError(null);
@@ -662,9 +670,21 @@ export function AvatarSelectionPanel({
       makeActive(candidate);
       return;
     }
+    openOverview(candidate, sourceElement);
+  }
+
+  /** The overview card, and before the world: skills (D-081), specialization, then equipment. */
+  function openOverview(candidate: PersistedAvatar, sourceElement: HTMLElement): void {
     activeSourceRef.current = sourceElement;
     setOverviewOpen(true);
-    if (readAvatarSpecialization(candidate) === null) {
+    continueSetup(candidate);
+  }
+
+  function continueSetup(candidate: PersistedAvatar): void {
+    if (candidate.skillSelection) {
+      setSkillChoiceError(null);
+      setSkillChoiceOpen(true);
+    } else if (readAvatarSpecialization(candidate) === null) {
       setSpecializationError(null);
       setSpecializationPickerOpen(true);
     } else {
@@ -672,9 +692,29 @@ export function AvatarSelectionPanel({
     }
   }
 
+  async function acceptSkills(avatar: PersistedAvatar, skills: number[]): Promise<void> {
+    setSkillChoicePending(true);
+    setSkillChoiceError(null);
+    try {
+      const updated = await chooseAvatarSkills(avatar.id, skills);
+      onAvatarsChanged?.(resolvedAvatars.map((entry) => (entry.id === avatar.id ? updated : entry)));
+      setSkillChoiceOpen(false);
+      continueSetup(updated);
+    } catch (error) {
+      setSkillChoiceError(userFacingApiErrorMessage(error, 'Could not learn these skills.'));
+    } finally {
+      setSkillChoicePending(false);
+    }
+  }
+
   function enterFromOverview(candidate: PersistedAvatar): void {
     const source = activeSourceRef.current;
     if (!source) {
+      return;
+    }
+    // No world before the skills are chosen (D-081).
+    if (candidate.skillSelection) {
+      continueSetup(candidate);
       return;
     }
     // The card shrinks into the big avatar, then the usual enter transition runs.
@@ -752,6 +792,15 @@ export function AvatarSelectionPanel({
       setActiveCreationPreset(null);
       setMessage('');
       setClickable(true);
+      // Choose your skills right after creation (D-081): the overview opens with the choice.
+      const created = refreshedAvatars.find((entry) => entry.id === avatar.id);
+      if (created?.skillSelection) {
+        await waitForNextPaint();
+        const element = slotElementsRef.current.get(created.id);
+        if (element) {
+          openOverview(created, element);
+        }
+      }
     } catch (error) {
       console.error('Avatar creation failed', error);
       setMessage('Could not create avatar. Check the backend connection.');
@@ -875,7 +924,20 @@ export function AvatarSelectionPanel({
           />
         </AvatarOverviewMenuCard>
       ) : null}
-      {cardAvatar && specializationPickerOpen ? (
+      {cardAvatar && skillChoiceOpen && cardAvatar.skillSelection ? (
+        <SkillSelectionPanel
+          avatar={cardAvatar}
+          error={skillChoiceError}
+          key={`${cardAvatar.id}-${cardAvatar.skillSelection.kind}-${cardAvatar.skillSelection.count}`}
+          onAccept={(skills) => {
+            void acceptSkills(cardAvatar, skills);
+          }}
+          onBack={closeCard}
+          pending={skillChoicePending}
+          rule={cardAvatar.skillSelection}
+        />
+      ) : null}
+      {cardAvatar && specializationPickerOpen && !skillChoiceOpen ? (
         <SpecializationPicker
           avatar={cardAvatar}
           error={specializationError}
@@ -889,7 +951,7 @@ export function AvatarSelectionPanel({
           pending={specializationPending}
         />
       ) : null}
-      {cardAvatar && startEquipOpen && !specializationPickerOpen ? (
+      {cardAvatar && startEquipOpen && !specializationPickerOpen && !skillChoiceOpen ? (
         <StartEquipmentPanel
           avatar={cardAvatar}
           error={equipError}

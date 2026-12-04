@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
 
 import type { EncounterRoom } from '../domain/rooms/EncounterRoom.js';
-import { getAvatar, getPlayer } from '../db/postgresDocumentStore.js';
+import { getAvatar, getPlayer, setAvatar } from '../db/postgresDocumentStore.js';
 import { BotAccountError, deriveBotKey, isValidBotKey, registerBotAccount } from './botAccountService.js';
 import { ensureAvatar } from './encounterGenerator.js';
 import { loadInventory, persistInventory } from './inventoryService.js';
@@ -45,11 +45,18 @@ await assert.rejects(registerBotAccount(session.playerId, KEY, 5.5), (error: unk
   error instanceof BotAccountError && error.code === 'INVALID_LEVEL');
 assert.equal((await getPlayer<{ bot?: unknown }>(session.playerId))?.bot, undefined, 'refused calls mark nothing');
 
+// A new avatar from the creation screen's path waits for its skill choice (D-081).
+await setAvatar(session.playerId, avatarId, { skillSelection: { kind: 'creation' } } as never, { merge: true });
 assert.deepEqual(await registerBotAccount(session.playerId, KEY, 7), { fixedLevel: 7, avatarsSet: 1 });
 assert.deepEqual((await getPlayer<{ bot?: unknown }>(session.playerId))?.bot, { fixedLevel: 7 });
-const marked = await getAvatar<{ level: number; experience: number }>(session.playerId, avatarId);
+const marked = await getAvatar<{ level: number; experience: number; skillSelection?: unknown; inventory?: { spellbook: Array<{ permanent?: boolean; uses: number }> } }>(session.playerId, avatarId);
 assert.equal(marked?.level, 7);
 assert.equal(marked?.experience, 0);
+// D-081: a bot chooses its skills at random without the screen: min(16, 7 + 2) = 9, full charges.
+assert.equal(marked?.skillSelection, null);
+const botSkills = marked?.inventory?.spellbook.filter((entry) => entry.permanent) ?? [];
+assert.equal(botSkills.length, 9);
+assert.ok(botSkills.every((entry) => entry.uses === 7));
 
 const startInventory = {
   spellbook: [{ solutionId: 10001, solutionType: 1, uses: 2 }],

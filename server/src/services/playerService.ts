@@ -1,3 +1,4 @@
+import { PERMANENT_SKILLS_VERSION, restoreDueSkillCharges, skillRestoreDue } from './permanentSkillService.js';
 import type { AvatarDocument, AvatarInventory } from '../types/avatar.js';
 import { avatarHeldSpecializationTypes } from './avatarPresentation.js';
 import { readAvatarLifeStatus } from './avatarDeathService.js';
@@ -540,6 +541,8 @@ function raceRewardType(race: AvatarRace): 40 | 41 | 42 | 43 {
 export async function savePlayerAvatar(
   playerId: string,
   payload: PersistedAvatarPayload,
+  /** `chooseSkills`: a new avatar must choose its skills before it plays (D-081; the creation screen's path). */
+  options: { chooseSkills?: boolean } = {},
 ): Promise<AvatarDocument> {
   const now = Date.now();
   const priorAvatar = await loadAvatar(playerId, payload.id);
@@ -596,6 +599,11 @@ export async function savePlayerAvatar(
       inventory,
       // A new avatar's starting skills are where free specialization changes start counting (2026-11-26).
       ...(existing ? {} : { specializationTypesSeen: avatarHeldSpecializationTypes(inventory), specializationFreeChanges: 0 }),
+      // A new avatar chooses two racial and one role skill before it plays (D-081).
+      ...(existing ? {} : {
+        skillsVersion: PERMANENT_SKILLS_VERSION,
+        ...(options.chooseSkills ? { skillSelection: { kind: 'creation' as const } } : {}),
+      }),
     };
     await transaction.setAvatar(playerId, payload.id, avatar, { merge: true });
     if (!existing) {
@@ -645,11 +653,14 @@ export async function loadPlayerAvatars(playerId: string): Promise<AvatarDocumen
 
   return Promise.all(avatars.map(async (avatar) => {
     const avatarId = avatar.data.id ?? avatar.id;
+    const inventory = avatar.data.inventory ?? await loadInventory(playerId, avatarId);
+    // Daily skill restoration (D-081), applied when the avatar is read.
+    const restored = skillRestoreDue(inventory) ? await restoreDueSkillCharges(playerId, avatarId) : null;
 
     return {
       ...avatar.data,
       id: avatarId,
-      inventory: avatar.data.inventory ?? await loadInventory(playerId, avatarId),
+      inventory: restored ?? inventory,
     };
   }));
 }
@@ -668,10 +679,12 @@ export async function loadPlayerActiveAvatar(playerId: string): Promise<AvatarDo
     return null;
   }
 
+  const inventory = avatar.inventory ?? await loadInventory(playerId, activeAvatarId);
+  const restored = skillRestoreDue(inventory) ? await restoreDueSkillCharges(playerId, activeAvatarId) : null;
   return {
     ...avatar,
     id: avatar.id ?? activeAvatarId,
-    inventory: avatar.inventory ?? await loadInventory(playerId, activeAvatarId),
+    inventory: restored ?? inventory,
   };
 }
 

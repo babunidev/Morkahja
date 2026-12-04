@@ -19,7 +19,9 @@
 - [x] The brief's six audit questions answered by Babuni (recorded in the brief).
 - [x] Keep existing avatars: convert them with one free skill reset (D-081, 2026-12-04).
 - [x] Admin tool: database download to Babuni's computer, with a weekly reminder (Babuni, 2026-12-04). Backup taken 2026-12-04 20:11, kept on Babuni's computer.
-- [ ] Stages 1–10: XP from level 10, permanent skills with daily charges (03:00 Stockholm), the "Choose your skills" screen, level-up skill choice and essence roll. Local play-test.
+- [x] Stages 1–10: XP from level 10, permanent skills with daily charges (03:00 Stockholm), the "Choose your skills" screen, level-up skill choice and essence roll. Built, tested and running locally (2026-12-04).
+- [x] Admin endpoints to restore skill charges by hand (one avatar or all), for the admin tool's button (2026-12-04).
+- [ ] Babuni's local play-test.
 - [ ] Stage 11: release with the conversion in the same step, after Babuni's database download and go-ahead.
 - [ ] Later: skill reset as a paid feature (gems or money), reusing the free-reset flow.
 - [ ] Content, in parallel: Aevis and Grimnir still have two Ambush skills and no Performance skill.

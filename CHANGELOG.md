@@ -1,5 +1,18 @@
 # Morkahja — changelog
 
+## 2026-12-04 — Permanent skills and character progression (D-081; local, not released)
+
+- **Babuni's direction:** the brief `docs/DEVELOPER_BRIEF_PERMANENT_SKILLS.md` and D-081, with the reset mix (any N from the racial and role pool together) and an admin restore button added the same evening.
+- **XP:** unchanged up to level 10, then 3,577 × (level − 9) per level (`AvatarProgression.ts`). No level cap.
+- **Permanent skills:** each avatar has 12 racial and 4 role skills to learn (`shared/src/permanentSkills.ts`, `server/src/services/permanentSkillService.ts`). A learned skill (`permanent: true`) keeps its place in the skillbook at 0 charges, shown greyed. Its charges equal the level and return at 03:00 Stockholm time, lazily on read and idempotently under the row lock. Neutral skills are unchanged. Learned skills count for the specialization roster even when spent.
+- **Creation:** new avatars get no random skills (still 5 random items and the essences). "Choose your skills" asks for 2 racial + 1 role skill before specialization and equipment; `POST /avatar/:avatarId/skills` validates and grants them with full charges. A room refuses an avatar whose choice is pending (409 `SKILLS_NOT_CHOSEN`).
+- **Improvised Weapon (10062)** is now a Warrior Combat skill (inventory type 1, type 9) instead of an item.
+- **Level-up:** the choice is any unlearned skill, picked in the same family grid over the game (learned skills greyed), then rolled as before. The new skill starts at the level and every learned skill gains one charge. The roll brings floor(total / 5) essences (0–4) of the race's element, spread at random among its three gods. With all 16 learned there is no choice.
+- **Existing avatars kept:** a start-up conversion (`convertAvatarsToPermanentSkills`, idempotent, one transaction per avatar, a failure stops the start) removes only racial and role skills and the Improvised Weapon item. Level, XP, other items, essences and looks stay. Each converted avatar gets one free reset: "Choose N skills", N = min(16, level + 2), any mix; at level 14 and up all 16 are marked and Accept confirms. Bots take N random skills and keep their fixed levels.
+- **Admin:** `POST /game-data/admin/avatars/:playerId/:avatarId/restore-skills` and `POST /game-data/admin/avatars/restore-skills` restore learned skill charges by hand (documented in `docs/ARCHITECTURE.md`). They are signalled to an open game and don't disturb the 03:00 restoration.
+- **Tests:** new `permanentSkills.test.ts` (16), `adminSkillRestore.test.ts` (5) and client `skillSelection.test.ts`; level-up, inventory and bot tests updated to the new rules.
+- **Verification:** `npm run release:check` passed (client 61/61, server 136/136 test files); `npx tsc -b` in client passed. In a local browser run (Playwright, test player), a converted level-1 avatar chose 3 skills and went on to equipment, and two level-ups showed the grid with learned skills greyed, rolled after the pick and stored the expected charges. The local avatars were converted at start-up (1 avatar). **Not released**: the release needs Babuni's go-ahead and runs the conversion in the same step. Claude Code (Claude Opus 5.5).
+
 ## 2026-12-04 — Ripplesong Dance artwork
 
 - **Babuni's direction:** the new painting of a Verdani dancing on water for Ripplesong Dance (10198), the Verdani Performance skill.

@@ -87,15 +87,16 @@ export interface SpecializationSolutionRecord {
 }
 export type SpecializationSolutionLookup = (solutionId: number) => SpecializationSolutionRecord | undefined;
 
-/** The specialization types the avatar holds a skill of (with a charge), in the roster's order. */
+/** The specialization types the avatar holds a skill of (with a charge, or learned), in the roster's order. */
 export function heldSpecializationTypes(
-  spellbook: ReadonlyArray<{ solutionId: number; uses: number }> | undefined,
+  spellbook: ReadonlyArray<{ solutionId: number; uses: number; permanent?: boolean }> | undefined,
   lookup: SpecializationSolutionLookup,
 ): number[] {
   const held = new Set<number>();
   for (const entry of spellbook ?? []) {
     const record = lookup(entry.solutionId);
-    if (entry.uses > 0 && record?.mSolutionInventoryType === SKILL_INVENTORY_TYPE) {
+    // A learned skill (D-081) is held even when today's charges are spent.
+    if ((entry.uses > 0 || entry.permanent === true) && record?.mSolutionInventoryType === SKILL_INVENTORY_TYPE) {
       held.add(record.mSolutionType);
     }
   }

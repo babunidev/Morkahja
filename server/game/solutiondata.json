@@ -673,11 +673,11 @@
   "10062": {
     "mSolutionID": 10062,
     "mSolutionIconName": "skill_warrior_improweapon",
-    "mSolutionInventoryType": 2,
+    "mSolutionInventoryType": 1,
     "mSolutionName": "Improvised Weapon",
     "mSolutionRewardType": 38,
     "mSolutionText": "The Warrior harnesses the chaos of the surroundings, turning everyday objects into weapons with ingenuity and resourcefulness, striking with unexpected power and precision.",
-    "mSolutionType": 10,
+    "mSolutionType": 9,
     "mSolutionUses": 4,
     "mSolutionIconFrameless": true
   },

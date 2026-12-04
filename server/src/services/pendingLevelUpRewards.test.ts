@@ -200,9 +200,9 @@ await ensureAvatar(session.playerId, avatarId, {
   });
 
   const levelUpRolled = await submitChoice(session.playerId, avatarId, 'dice');
-  // D-049: Continue waits for one of the three offered rewards.
+  // D-081: Continue waits for one of the offered skills (all sixteen, none learned yet).
   const offered = levelUpRolled.participants.find((p) => p.playerId === session.playerId)?.preparedResult?.levelUpChoiceIds ?? [];
-  assert.equal(offered.length, 3, 'a level-up offers three rewards');
+  assert.equal(offered.length, 16, 'a level-up offers every unlearned skill');
   await assert.rejects(submitContinue(session.playerId, avatarId), /level-up reward/);
   // A refresh (away) keeps the open choice for the player's return.
   await processRoomAway(session.playerId, avatarId);

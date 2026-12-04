@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
 
-import { createInitialProgression } from '../domain/avatar/AvatarProgression.js';
+import { createInitialProgression, type AvatarProgression } from '../domain/avatar/AvatarProgression.js';
 import type { EncounterRoom } from '../domain/rooms/EncounterRoom.js';
 import {
   DEATH_ENCOUNTER_NUMERIC_ID,
   LEVEL_UP_ENCOUNTER_NUMERIC_ID,
 } from '../domain/rooms/RoomSystemEvent.js';
-import { setProgression } from '../db/postgresDocumentStore.js';
+import { getProgression, setProgression } from '../db/postgresDocumentStore.js';
 import { ensureAvatar } from './encounterGenerator.js';
 import { getSolutionMap } from './gameData.js';
 import {
@@ -321,24 +321,22 @@ await persistInventory(session.playerId, avatarId, {
     slotEncounterSnapshots: persisted!.slotEncounterSnapshots.map((snapshot, index) => ({
       ...snapshot,
       encounterId: LEVEL_UP_ENCOUNTER_NUMERIC_ID,
-      // 12 gives two rolled rewards (race and role, D-049) and never the rare
-      // type-15 item, which is an essence; a 20 or more always adds one.
+      // 12 gives two own-element essences (D-081: floor(12 / 5)); they are
+      // drawn again from this roll, since the stored ones are cleared.
       rollE: index === slotIndex ? 12 : 50,
-      // Level-up rewards were drawn when the snapshot was created; keep this
-      // test's rewards essence-free so the essence total below stays exact.
-      rewardIds: snapshot.rewardIds?.filter((rewardId) => !isEssenceReward(rewardId)),
+      rewardIds: [] as number[],
       actionReadyAt: Date.now() - 1,
     })) as EncounterRoom['slotEncounterSnapshots'],
     updatedAt: Date.now(),
   });
 
   const levelUpRolled = await submitChoice(session.playerId, avatarId, 'dice');
-  // D-049: Continue waits for one of the three offered rewards.
+  // D-081: Continue waits for one of the offered skills (all sixteen, none learned yet).
   const offered = levelUpRolled.participants.find((p) => p.playerId === session.playerId)?.preparedResult?.levelUpChoiceIds ?? [];
-  assert.equal(offered.length, 3, 'a level-up offers three rewards');
+  assert.equal(offered.length, 16, 'a level-up offers every unlearned skill');
   await assert.rejects(submitContinue(session.playerId, avatarId), /level-up reward/);
-  // An essence among the choices would change the essence total checked below.
-  const chosen = offered.find((rewardId) => !isEssenceReward(rewardId)) ?? offered[0]!;
+  assert.ok(offered.every((rewardId) => !isEssenceReward(rewardId)), 'only skills are offered');
+  const chosen = offered[0]!;
   await chooseLevelUpReward(session.playerId, avatarId, chosen);
   const afterLevelUpContinue = await submitContinue(session.playerId, avatarId);
 
@@ -347,13 +345,12 @@ await persistInventory(session.playerId, avatarId, {
   assert.equal(afterLevelUpContinue.systemEvent, undefined);
 
   const inventoryAfterLevelUp = await loadInventory(session.playerId, avatarId);
-  assert.ok(countSolutionCharges(inventoryAfterLevelUp, chosen) > 0, 'the chosen level-up reward is in the inventory');
+  const learned = inventoryAfterLevelUp.spellbook.find((entry) => entry.solutionId === chosen);
+  assert.equal(learned?.permanent, true, 'the chosen skill is learned for good');
+  const levelNow = (await getProgression<AvatarProgression>(session.playerId, avatarId))?.level ?? 0;
+  assert.equal(learned?.uses, levelNow, 'a new skill starts with full charges (= level)');
   assert.equal(countSolutionCharges(inventoryAfterLevelUp, 10001), 0);
-  assert.equal(totalEssenceUses(inventoryAfterLevelUp), 8, "the level-up adds no essence");
-  assert.ok(
-    inventoryAfterLevelUp.spellbook.length + inventoryAfterLevelUp.items.length >= 1,
-    'level-up system event should add rewards on top of committed normal-encounter inventory',
-  );
+  assert.equal(totalEssenceUses(inventoryAfterLevelUp), 8 + 2, 'two own-element essences for a 12');
 }
 
 console.log('systemEventInventory.test.ts: all assertions passed');

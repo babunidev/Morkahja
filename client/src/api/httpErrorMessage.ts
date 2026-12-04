@@ -9,6 +9,11 @@ export function looksLikeHtml(text: string): boolean {
 
 const ROOM_ERROR_MESSAGES: Record<string, string> = {
   ROOM_FULL: 'This room is already full.',
+  SKILLS_NOT_CHOSEN: 'Choose your skills first: tap your avatar on the main screen.',
+  NO_SELECTION_PENDING: 'These skills are already chosen.',
+  WRONG_COUNT: 'Choose exactly the number of skills asked for.',
+  WRONG_MIX: 'Choose two racial skills and one role skill.',
+  NOT_IN_POOL: 'One of these skills belongs to another race or role.',
   // Travel (D-056)
   TRAVEL_COOLDOWN: 'You cannot travel again yet.',
   TRAVEL_AFTER_CHOICE: 'Travel before anyone chooses in this encounter.',

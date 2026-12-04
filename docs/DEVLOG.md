@@ -1,5 +1,11 @@
 # Morkahja — development-history guide
 
+## 2026-12-04 — Skills become permanent, and no one loses their avatar (D-081)
+
+Tonight's big change. Racial and role skills are now learned for good: each character has twelve of its race and four of its role, every learned skill gets as many charges as the avatar's level, and they come back every night at 03:00 instead of running out. A new avatar chooses two racial skills and one role skill. Every level-up adds one skill of my choice, one charge on every skill already learned, and a roll that brings up to four essences of my race's element. Above level 10 the experience needed grows in even steps of 3,577, and there's no level cap. I didn't want anyone to lose the avatar they made, so existing avatars stay: they keep their level, experience, items and essences, lose only their old racial and role skills, and get a free reset where they pick as many skills as their level allows. I added a button for the admin tool that restores skill charges at once, so I can test the 03:00 restoration without waiting and help a player who's stuck.
+
+Claude Code (Claude Opus 5.5) built the rules in a shared module, the conversion that runs once at server start, the "Choose your skills" screen, the level-up skill grid and the admin endpoints. Improvised Weapon became a Warrior skill on the way. The full test gate passed, and a browser run on a test player showed the reset screen, the level-up grid and the roll. It's running locally for my play-test; not released.
+
 ## 2026-12-04 — Ripplesong Dance gets its painting
 
 Ripplesong Dance, the Verdani's new Performance skill, still showed the old picture of a quiet step. I made the new one, a Verdani dancing barefoot on a forest pool, and Claude Code (Claude Opus 5.5) swapped it into the live game as a frontend-only update.
