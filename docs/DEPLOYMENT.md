@@ -176,6 +176,15 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
 
+## Production release — 2026-12-04, 18:49 UTC (bots play only when called, fixed levels, D-080)
+
+Approved by Babuni with the D-080 decision. `main` at `8b6aca5f` (includes two skill reclassification commits from another session, `d8f2995b` and `cd91d933`).
+
+- **Before:** backend `94c555dc` (beta.97), frontend `20261204-183301`. No uncommitted live files.
+- **Build:** from a clean `git archive` of `8b6aca5f`; `release:check` exited 0 on the rebased main (client 59, server 115). Bundle `94c555dc..main`.
+- **Release:** no database dump and no database script. Backend `8b6aca5f`, health gate and content endpoint passed, frontend `20261204-184946` (script `index-BAc9qEeH.js`, unchanged: no client change). API and bots online; uploads pruned.
+- **Bots after release:** all three signed in with their existing accounts and logged "marked as a bot at level 5 / 7 / 9 (1 avatar(s) set)": the bot mark and the fixed levels were written by the bots' own start, through the API. They wait on the welcome screen for a Call for help.
+
 ## Production release — 2026-12-04, 18:33 UTC (0.9.0-beta.97: rare encounters D-078, roll outcomes D-079, party pause D-075)
 
 Released with Babuni's approval after the local play-test. `main` at `94c555dc`.

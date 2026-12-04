@@ -2,7 +2,7 @@
 
 ## 2026-12-04 — The bots stop adventuring and stop growing (D-080)
 
-I thought the bots were stuck again. Claude Code (Claude Opus 5.5) read the production logs: they had died, all three, and a dead bot just sat in its old room through every shift without saying so. I decided the bots play only when I call them and keep fixed levels (Varrokh 5, Sylvaen 7, Thalyss 9), with no experience, rewards or losses, so the level-up and Atranor paths can no longer catch them. Claude Code removed the shifts, added a server-side bot mark guarded by a key derived from the database URL, froze bot outcomes, and tested it with `botAccount.test.ts` and a local bot run. Released with the backend.
+I thought the bots were stuck again. Claude Code (Claude Opus 5.5) read the production logs: they had died, all three, and a dead bot just sat in its old room through every shift without saying so. I decided the bots play only when I call them and keep fixed levels (Varrokh 5, Sylvaen 7, Thalyss 9), with no experience, rewards or losses, so the level-up and Atranor paths can no longer catch them. Claude Code removed the shifts, added a server-side bot mark guarded by a key derived from the database URL, froze bot outcomes, and tested it with `botAccount.test.ts` and a local bot run. Released at 18:49 UTC (backend `8b6aca5f`); the three bots came back marked at levels 5, 7 and 9 and now wait for my call.
 
 ## 2026-12-04 — Verdani skill distribution completed
 
