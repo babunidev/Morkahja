@@ -19,6 +19,15 @@ import { useLayoutMode, type LayoutMode } from '../layout/useLayoutMode.js';
 export const SOLUTION_GAP = 'clamp(2px, 0.5vw, 4px)';
 
 const SIZE_VAR = '--morkahja-solution-size';
+const STAGE_SCALE_VAR = '--morkahja-stage-scale';
+
+/**
+ * How much the game stage is scaled on screen: 1 inside the stage (which
+ * scales itself) and on a phone, the stage's fit scale on the document. Text
+ * outside the stage multiplied by it looks as big as the same text in the
+ * game (Babuni, 2026-12-04).
+ */
+export const STAGE_SCALE = `var(${STAGE_SCALE_VAR}, 1)`;
 const PANEL_WIDTH_VAR = '--morkahja-solution-panel-width';
 
 /** A solution picture's width and height. */
@@ -38,6 +47,7 @@ export function solutionSizeVars(mode: LayoutMode, scale: number): Record<string
   const panel = stagePanelWidth(mode);
   const size = `calc(${scale} * (${panel} - 2 * ${PANEL_SIDE_PADDING} - 4 * ${SOLUTION_GAP}) / 5)`;
   return {
+    [STAGE_SCALE_VAR]: String(scale),
     [SIZE_VAR]: size,
     // Five pictures plus the panel's own (unscaled) padding and gaps, so a
     // panel outside the stage gets pictures of exactly that size.

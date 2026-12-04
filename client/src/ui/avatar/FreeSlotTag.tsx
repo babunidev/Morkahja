@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, type CSSProperties } from 'react';
 
-import { GAME_TOOLTIP_FONT_SIZE } from '../game/GameTooltip.js';
+import { SKILLBOOK_TOOLTIP_TEXT_SIZE } from '../common/tooltipSize.js';
 
 /**
  * "Free slot" (Babuni, 2026-11-26): a quiet notice instead of a popup. On the
@@ -180,7 +180,7 @@ export function FreeSlotSlotTag() {
           aria-hidden="true"
           className="morkahja-free-slot-tag"
           // In the avatar card: no smaller than the tooltip text (Babuni, 2026-12-04).
-          style={{ ...tagStyle, display: 'inline-block', fontSize: GAME_TOOLTIP_FONT_SIZE, animation: `morkahja-free-slot-hover 1.4s ease-in-out ${FLIGHT_MS}ms infinite` }}
+          style={{ ...tagStyle, display: 'inline-block', fontSize: SKILLBOOK_TOOLTIP_TEXT_SIZE, animation: `morkahja-free-slot-hover 1.4s ease-in-out ${FLIGHT_MS}ms infinite` }}
         >
           {FREE_SLOT_TEXT}
         </span>

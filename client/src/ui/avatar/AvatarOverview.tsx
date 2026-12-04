@@ -2,7 +2,8 @@ import { useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefOb
 
 import type { AvatarInventory, PersistedAvatar } from '../../api/http.js';
 import { assetUrl } from '../../assetUrl.js';
-import { GAME_TOOLTIP_FONT_SIZE, TooltipDivider } from '../game/GameTooltip.js';
+import { TooltipDivider } from '../game/GameTooltip.js';
+import { SKILLBOOK_TOOLTIP_TEXT_SIZE, atLeastTooltipText } from '../common/tooltipSize.js';
 import HelpTip from '../common/HelpTip.js';
 import PanelButton from '../common/PanelButton.js';
 import { useNavButtonPress } from '../transitions/navButtonPress.js';
@@ -28,8 +29,11 @@ import { GAME_PANEL_BACKGROUND } from '../game/blocks/gamePanelBackground.js';
 /** The Play button enters the world from the avatar card (Babuni, 2026-11-23). */
 export const OVERVIEW_PLAY_ASSET = assetUrl('/UI/03_DASHBOARD/im_button_play.webp');
 
-/** No text is smaller than the item and skill tooltips' (Babuni, 2026-11-23). */
-const TOOLTIP_TEXT_SIZE = GAME_TOOLTIP_FONT_SIZE;
+/**
+ * No text is smaller than the skillbook's tooltip as it looks in the game
+ * (Babuni, 2026-11-23 and 2026-12-04).
+ */
+const TOOLTIP_TEXT_SIZE = SKILLBOOK_TOOLTIP_TEXT_SIZE;
 
 /** Inside the panel's own side padding. */
 const CONTENT_SIDE_PADDING = 14;
@@ -64,7 +68,7 @@ const editButtonStyle: CSSProperties = {
   ...simpleFrameStyle({ background: 'rgba(51, 0, 0, 0.82)', opacity: 0.94 }),
   color: '#ffcc66',
   fontFamily: 'Georgia, serif',
-  fontSize: 'clamp(0.82rem, 3.2vw, 0.95rem)',
+  fontSize: atLeastTooltipText('clamp(0.82rem, 3.2vw, 0.95rem)'),
 };
 
 /**
@@ -94,7 +98,7 @@ const headTextStyle: CSSProperties = {
 const titleStyle: CSSProperties = {
   margin: 0,
   fontFamily: 'Breathe Fire, Georgia, serif',
-  fontSize: 'clamp(0.9rem, 3.4vw, 1.1rem)',
+  fontSize: atLeastTooltipText('clamp(0.9rem, 3.4vw, 1.1rem)'),
   letterSpacing: '0.05em',
   color: '#ffcc66',
 };
@@ -103,7 +107,7 @@ const titleStyle: CSSProperties = {
 const nameStyle: CSSProperties = {
   margin: 0,
   fontFamily: 'Breathe Fire, Georgia, serif',
-  fontSize: 'clamp(1.32rem, 5vw, 1.72rem)',
+  fontSize: atLeastTooltipText('clamp(1.32rem, 5vw, 1.72rem)'),
   letterSpacing: '0.04em',
   lineHeight: 1.1,
   color: '#ffcc66',
@@ -129,7 +133,7 @@ const xpShellStyle: CSSProperties = {
   position: 'relative',
   display: 'block',
   width: 'min(100%, 320px)',
-  height: 'clamp(18px, 4.4vw, 22px)',
+  height: `max(clamp(18px, 4.4vw, 22px), calc(${SKILLBOOK_TOOLTIP_TEXT_SIZE} + 8px))`,
   boxSizing: 'border-box',
   padding: 2,
   ...simpleFrameStyle({ background: 'rgba(20, 8, 4, 0.72)', opacity: 0.95, scale: 0.4 }),
@@ -161,7 +165,7 @@ const xpTextStyle: CSSProperties = {
 const sectionHeadingStyle: CSSProperties = {
   margin: 0,
   color: '#ffcc66',
-  fontSize: 'clamp(0.78rem, 3vw, 0.9rem)',
+  fontSize: atLeastTooltipText('clamp(0.78rem, 3vw, 0.9rem)'),
   fontWeight: 700,
 };
 
@@ -183,14 +187,14 @@ const statStyle: CSSProperties = {
 
 const statValueStyle: CSSProperties = {
   color: '#ffcc66',
-  fontSize: '1rem',
+  fontSize: atLeastTooltipText('1rem'),
   fontWeight: 700,
 };
 
 const specializationNameStyle: CSSProperties = {
   margin: 0,
   fontFamily: 'Breathe Fire, Georgia, serif',
-  fontSize: 'clamp(0.9rem, 3.4vw, 1.05rem)',
+  fontSize: atLeastTooltipText('clamp(0.9rem, 3.4vw, 1.05rem)'),
   letterSpacing: '0.05em',
   color: '#ffcc66',
 };
@@ -252,7 +256,7 @@ const specializationButtonStyle: CSSProperties = {
   border: 0,
   color: '#ffcc66',
   fontFamily: 'Georgia, serif',
-  fontSize: 'clamp(0.82rem, 3.2vw, 0.95rem)',
+  fontSize: atLeastTooltipText('clamp(0.82rem, 3.2vw, 0.95rem)'),
   cursor: 'pointer',
 };
 
@@ -673,7 +677,7 @@ export function AvatarOverviewMenuCard({
       ref={overlayRef}
       style={menuOverlayStyle}
     >
-      <section aria-label="Avatar overview" ref={panelRef} role="dialog" style={menuPanelStyle}>
+      <section aria-label="Avatar overview" data-help-tip-bounds="" ref={panelRef} role="dialog" style={menuPanelStyle}>
         <DecorativeEdgeFrame regionLabel={title} zIndex={2} />
         <div style={{ ...menuScrollStyle, position: 'relative', zIndex: 1 }}>{children}</div>
         <div style={{ position: 'relative', zIndex: 1, padding: `0 ${PANEL_SIDE_PADDING}` }}>{footer}</div>

@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { AvatarInventoryDto } from '@shared/contracts';
 import { shownEquipmentSlots } from './equipmentSlots.js';
 import { FreeSlotSlotTag } from './FreeSlotTag.js';
+import { atLeastTooltipText } from '../common/tooltipSize.js';
 import HelpTip from '../common/HelpTip.js';
 import { SOLUTION_GAP, SOLUTION_SIZE } from '../common/solutionSize.js';
 import { SolutionImage } from '../common/SolutionFrame.js';
@@ -132,7 +133,8 @@ const sectionHeadingStyle: CSSProperties = {
   margin: 0,
   color: '#ffcc66',
   fontFamily: 'Georgia, serif',
-  fontSize: 'clamp(0.72rem, 2.8vw, 0.84rem)',
+  // Never smaller than the skillbook's tooltip text (Babuni, 2026-12-04).
+  fontSize: atLeastTooltipText('clamp(0.72rem, 2.8vw, 0.84rem)'),
   fontWeight: 700,
 };
 
