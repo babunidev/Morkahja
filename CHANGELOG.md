@@ -1,5 +1,12 @@
 # Morkahja — changelog
 
+## 2026-12-04 — Ripplesong Dance artwork
+
+- **Babuni's direction:** the new painting of a Verdani dancing on water for Ripplesong Dance (10198), the Verdani Performance skill.
+- **Artwork:** `client/public/game/solutionimages/10198_step.webp` replaced (512 × 512 RGBA, frameless as before; SHA-256 `164dd49b…`). Name, data and other files unchanged.
+- **Release:** frontend-only update of the live build (`morkahja-deploy frontend`), the same build as the last release with only this picture swapped. Claude Code (Claude Opus 5.5).
+
+
 ## 2026-12-04 — Bots play only when called, at fixed levels (D-080)
 
 - **Diagnosis (production, 4 December):** the bots were not stuck in a loop but dead. All three avatars had fallen (`AVATAR_FAILED` when Babuni called them at 05:33 UTC; again at the 18:33 restart), 40 deaths in the current log. A fallen bot sat in its dead avatar's room and did nothing for its shifts; production logs only notable events, so only "shift over" showed. The dead avatar was found only when a call failed or the bots restarted.
