@@ -1,8 +1,8 @@
 # Morkahja — changelog
 
-## Unreleased — permanent skills and progression (D-081), Ambush (D-082), racial skill categories
+## 2026-12-04 — 0.9.0-beta.98: permanent skills and progression (D-081), Ambush (D-082), free equipment changes (D-085), racial skill categories
 
-Running locally for Babuni's play-test; becomes the release entry when it ships. The release needs Babuni's go-ahead and runs the conversion in the same step (database download taken 2026-12-04 20:11).
+Released on Babuni's go-ahead after the local play-test; the conversion of existing avatars and the Stealth-to-Ambush specialization move run at server start in the same step. Database download taken beforehand (2026-12-04 20:11). Full `npm run release:check` passed before the release (data, typecheck, client 61/61, server 145/145 test files). Version 0.9.0-beta.98 and patch note in `PatchNotesOverlay.tsx`. Release time below.
 
 - **Direction:** Babuni, in `docs/DEVELOPER_BRIEF_PERMANENT_SKILLS.md`, D-081 and D-082, with play-test feedback relayed by the manager session. Implemented by Claude Code (Claude Opus 5.5) unless marked ChatGPT (GPT-6.2).
 - **XP:** unchanged up to level 10, then 3,577 × (level − 9) per level (`AvatarProgression.ts`). No level cap.

@@ -29,6 +29,40 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-98',
+    version: '0.9.0-beta.98',
+    period: '4 Dec 2026',
+    groups: [
+      {
+        title: 'Your own skills',
+        notes: [
+          'You now choose your skills yourself: three when you create an avatar, and one more at every level-up, from your race\'s and role\'s sixteen.',
+          'Learned skills are yours for good. Each has as many charges as your level, and they refill every day at 03:00 (Stockholm time). An empty skill waits in your Skillbook until then.',
+          'A level-up adds your new level\'s charges to every skill you have, and the roll brings up to four essences of your own element.',
+          'Existing avatars keep their level, items and essences, and get a free skill reset: choose as many skills as fit your level, then play on.',
+        ],
+      },
+      {
+        title: 'Equipment',
+        notes: [
+          'Change your equipment at any time, for free. During an adventure the change applies from the next encounter. The item you take off loses the charge it gained.',
+        ],
+      },
+      {
+        title: 'Ambush',
+        notes: [
+          'Hunt and Stealth are now one category, Ambush: any Ambush skill or item fits any Ambush slot, and the specialization covers both.',
+        ],
+      },
+      {
+        title: 'Easier to read',
+        notes: [
+          'The avatar card and its "?" tips now use the same size as the tooltips in the game, and the tips stay inside the card.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'beta-97',
     version: '0.9.0-beta.97',
     period: '4 Dec 2026',
