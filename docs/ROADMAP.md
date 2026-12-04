@@ -17,10 +17,11 @@
 
 **Tonight, 4 December 2026 — permanent skills and character progression ([brief](DEVELOPER_BRIEF_PERMANENT_SKILLS.md)):**
 - [x] The brief's six audit questions answered by Babuni (recorded in the brief).
-- [ ] Decide: reset all avatars, or keep them with a light conversion.
+- [x] Keep existing avatars: convert them with one free skill reset (D-081, 2026-12-04).
 - [ ] Admin tool: database download to Babuni's computer (Babuni), needed before the reset.
 - [ ] Stages 1–10: XP from level 10, permanent skills with daily charges (03:00 Stockholm), the "Choose your skills" screen, level-up skill choice and essence roll. Local play-test.
-- [ ] Stage 11: deployment and the reset of all avatars in one step, only on Babuni's explicit go-ahead at that moment.
+- [ ] Stage 11: release with the conversion in the same step, after Babuni's database download and go-ahead.
+- [ ] Later: skill reset as a paid feature (gems or money), reusing the free-reset flow.
 - [ ] Content, in parallel: Aevis and Grimnir still have two Ambush skills and no Performance skill.
 
 **Week 50 (7–13 December 2026) — the complete package, in detail (D-077):**

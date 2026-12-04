@@ -151,9 +151,29 @@ No maximum level. Once all sixteen skills are learned, the selection phase is sk
 
 Permanent skills recover only through daily restoration and level-ups for now. Recovery through favorable rolls or specialization may be considered after play-testing. Not part of this assignment.
 
-## 12. Existing character reset
+## 12. Existing avatars: kept, with a free skill reset (revised 2026-12-04, D-081)
 
-Babuni approved a complete avatar reset for the new system. All existing avatars are deleted so everyone starts with the new creation and progression. Run it as a separate, controlled deployment operation after implementation and verification. Keep player accounts and account-level data. Inspect dependencies (active rooms, equipment, inventories, progression, achievements, avatar references) before deletion. Back up the database first. No legacy skill conversion.
+**Replaces the avatar reset.** Babuni decided to keep every existing avatar: they belong to real people who created them, and some played. Each existing avatar instead gets its structure changed and **one free skill reset**.
+
+- **Kept:** level, XP, items, essences, achievements, portrait, frame and everything else on the avatar.
+- **Removed:** the racial and role skills it holds today (from the old random start and level-ups). Neutral skills (Learn, Trade, encounter rewards) stay as they are.
+- **The Improvised Weapon** item of existing Warriors is removed with them; it becomes a role skill they can choose.
+- **XP:** for avatars at level 10 or higher the new requirement is a little lower; if their stored XP already reaches it, let them level up normally (with the skill choice), don't clamp.
+
+**The skill selection on an avatar without learned skills.** Whenever an avatar has no learned permanent skills (a converted avatar, or after a skill reset), the game shows the same "Choose your skills" screen as avatar creation, before play:
+
+- Header "Choose N skills", with N = min(16, level + 2).
+- All of the avatar's racial and role skills, grouped by family, with the category under each icon and the usual tooltips.
+- Tapping a skill marks it (an extra frame or similar highlight); tapping again unmarks it. A counter shows how many are left.
+- An **Accept** button, active when exactly N are marked. The server validates and grants them with full charges (= level).
+- Then, as after avatar creation, the avatar goes on to specialization and equipment (a specialization that no longer matches a held skill type is cleared, D-067).
+- Proposal for the mix (Babuni to confirm): at creation exactly 2 racial + 1 role, as in section 4. On a reset the player marks any N from the racial and role pool together (at most 12 racial and 4 role). At level 14 and up N = 16, so all skills are granted and the screen only confirms.
+
+**Skill reset as a feature, later:** the same flow as a paid option for any avatar (wrong choice, remaking an avatar), for gems or money. Not part of tonight: only the free reset for existing avatars, built so a paid reset can reuse it.
+
+**Bots:** they keep their avatars too. When a bot avatar has no learned skills, it picks N at random itself, without the screen.
+
+**Before the conversion runs on production:** Babuni takes a database download through the admin tool (Babuni is adding it there). The conversion must be one idempotent migration in the release step, safe to run twice, with no dump left on the server.
 
 ## 13. Stages
 
@@ -167,7 +187,7 @@ Babuni approved a complete avatar reset for the new system. All existing avatars
 8. Progression after all skills are learned.
 9. Integrate separately approved racial skill content revisions.
 10. Verify the whole system; gameplay balancing.
-11. Controlled avatar reset and deployment.
+11. Release with the conversion of existing avatars (free skill reset) in the same step, after Babuni's database download.
 
 ## 14. Acceptance checklist
 
@@ -178,7 +198,7 @@ Babuni approved a complete avatar reset for the new system. All existing avatars
 - Level-ups add one charge without discarding charges; new skills get full charges; learned skills cannot be chosen again.
 - Level-up essences only of the character's element; Atranor and level-up sequencing still work.
 - Levelling continues after all sixteen skills; reload/disconnect cannot duplicate a skill acquisition.
-- The reset leaves no invalid active references.
+- Converted avatars keep level, XP, items and essences, lose only their racial/role skills, and see the selection screen once; active rooms and references stay valid; running the conversion twice changes nothing.
 - Documentation reflects implemented and verified behavior.
 
 ## 15. Code references
@@ -216,10 +236,10 @@ Babuni approved a complete avatar reset for the new system. All existing avatars
 **Babuni's answers (2026-12-04):**
 
 1. New avatars keep the 5 random items and 6 essence charges, alongside the three chosen skills.
-2. The reset takes everything avatar-bound: levels, inventories, portraits, frames, edits, gems spent on them. No announcement and no compensation; it's a beta with very few players. Account purchases stay. (Whether to reset at all, or keep the avatars, is still being weighed; see the roadmap.)
-3. Backup: Babuni will add a database download to the admin tool, so the backup goes straight to Babuni's computer.
-4. The bots are recreated after the reset under the new system at their fixed levels.
+2. First answer: reset everything, no announcement, no compensation. **Revised the same evening (D-081): keep the avatars, convert them with a free skill reset** (section 12).
+3. Backup: Babuni will add a database download to the admin tool, so the backup goes straight to Babuni's computer before the conversion.
+4. The bots keep their avatars (D-080 fixed levels) and pick their skills at random.
 5. Level 1 stays as it is (about three encounters to level 2); no balancing needed now.
 6. Level-up essences are spread at random among the three gods of the character's element.
 
-**Tonight:** stages 1–10 can be built and play-tested locally tonight, if all goes well. The reset and production deployment (stage 11) need Babuni's separate go-ahead at that moment, because they delete every avatar.
+**Tonight:** stages 1–10 and the conversion can be built and play-tested locally tonight. The release with the conversion (stage 11) needs Babuni's go-ahead and the database download first.

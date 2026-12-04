@@ -972,3 +972,11 @@ Not implemented yet; tracked in `docs/ROADMAP.md`.
 - Main and production must not drift: a code change on main, released.
 - Defaults chosen by the AI: the server knows a bot by its account (`bot.fixedLevel` on the player document), set through `POST /player/bot` with a key derived from the server's database URL, so no account ids are in the repository and the bots never see the URL. A bot's encounter leaves its inventory and charges untouched too, so it can never reach Level Up or Atranor. Bots stay unmarked for players (D-012). Every bot start sets its living avatar to the fixed level, so production needs no separate database script.
 
+
+## D-081 — Permanent skills and progression; existing avatars kept with a free skill reset (2026-12-04)
+
+**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5). Brief: `docs/DEVELOPER_BRIEF_PERMANENT_SKILLS.md`.
+
+- **Approved design:** XP unchanged up to level 10, then 3,577 × (level − 9) per level; 12 racial and 4 role skills per character, learned permanently, with charges = level, restored daily at 03:00 Stockholm and kept at 0 instead of removed; "Choose your skills" at creation (2 racial + 1 role); level-ups add a chosen skill, +1 charge per learned skill, and 0–4 essences of the own element by the roll (at random among its three gods); no level cap. New avatars still get 5 random items and 6 essence charges. Level 1 stays as it is.
+- **Existing avatars are kept**, not deleted: they belong to real people who made them. Each keeps level, XP, items, essences and looks, loses only its old racial and role skills, and gets one free skill reset: the selection screen asks for N = min(16, level + 2) skills, marked and confirmed with Accept, then specialization and equipment as after creation. A paid skill reset (gems or money) can follow later on the same flow.
+- **Backup:** Babuni takes a database download through the admin tool before the conversion runs.
