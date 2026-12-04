@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-04 — Grimnir Ambush and Performance; racial category review complete
+
+For my twelve-category racial skill review, Lustrous Gaze (10174) becomes Stoneveil Pursuit, retaining Ambush type 29 and combining tracking and concealment. Shadowstone Blend (10181) becomes Resonant Touch, Performance (41), drawing on the existing [Grimnir Arts lore](https://github.com/babunidev/MorkahjaWorld/blob/main/Magic/Grimnir_Arts.md). Ancestors Muse remains Inspiration. ChatGPT (GPT-6.2) drafted the approved revisions and implemented them in the game catalog. IDs, icon references, inventory and racial reward types and base uses remain unchanged. The four racial catalogs now each represent all twelve core categories once. Artwork review and lore archive synchronization remain separate; this change does not alter global Ambush matching or permanent-skill progression.
+
 ## 2026-12-04 — Aevis Ambush, Performance and Inspiration skills
 
 For my twelve-category racial skill review, Gale Seeker (10170) retains type 29 and combines tracking with concealed approach in its description. Echoes of the Azure (10044) becomes Performance (41), expressing the established Airdance; Whispered Veil (10176) becomes Inspiration (39), using whispers on the breeze to awaken courage and imagination. ChatGPT (GPT-6.2) implemented the approved descriptions and two type changes. Names, IDs, artwork references and base uses stay unchanged. This is a catalog revision, not a change to the global Hunting/Stealth matching rules or to D-081 progression.

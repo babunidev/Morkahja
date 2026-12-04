@@ -1,5 +1,10 @@
 # Morkahja — changelog
 
+## 2026-12-04 — Grimnir skill reclassifications and complete racial category coverage (unreleased)
+
+- Lustrous Gaze (10174) renamed Stoneveil Pursuit, retaining Ambush (29), with a combined tracking and concealment description. Shadowstone Blend (10181) renamed Resonant Touch and reclassified from Stealth (35) to Performance (41), with a mineral resonance description. Ancestors Muse remains unchanged. IDs, icon references and base uses unchanged.
+- Source-data verification: JSON parses; exactly five intended fields changed; no direct encounter references to the revised IDs; all four races have one skill in each of the twelve core categories (48/48). Global Ambush matching unchanged. Artwork, lore synchronization, runtime checks and deployment pending. ChatGPT (GPT-6.2).
+
 ## 2026-12-04 — Aevis skill reclassifications (unreleased)
 
 - Gale Seeker (10170) retains type 29 with a description combining tracking and concealment. Echoes of the Azure (10044) changes from Inspiration (39) to Performance (41); Whispered Veil (10176) changes from Stealth (35) to Inspiration (39). All three descriptions revised; names, IDs, icon references and base uses unchanged.

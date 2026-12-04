@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-04 — Grimnir completes the racial skill distribution
+
+For my racial skill review, Stoneveil Pursuit combines hunting and concealment, and Resonant Touch brings the established Grimnir art of mineral resonance into Performance. ChatGPT (GPT-6.2) reviewed the game records and Grimnir Arts lore, drafted the approved descriptions and names, and implemented them on main. The IDs and existing artwork references stay in place. JavaScript source-data checks parsed the edited JSON, confirmed only five intended fields changed, found no direct encounter references to the two revised IDs, and verified exactly one skill per core category for each of the four races (48 of 48). Artwork review, lore synchronization, runtime tests, existing inventory metadata and production deployment remain pending.
+
 ## 2026-12-04 — Aevis skill distribution completed
 
 For my racial skill review, Gale Seeker combines hunting and stealth in its description, Echoes of the Azure becomes a performance of the Airdance, and Whispered Veil inspires through whispers on the breeze. ChatGPT (GPT-6.2) drafted the approved descriptions after reviewing the Aevis Arts lore and implemented the three catalog revisions on main, retaining the names, IDs, artwork and charges. JavaScript source-data checks parsed the edited JSON, verified that exactly five intended fields changed, confirmed all twelve Aevis core categories represented once and found no direct encounter references to the three IDs. Runtime matching, inventory metadata and the full release gate were not tested in this session; deployment and lore archive synchronization remain pending.
