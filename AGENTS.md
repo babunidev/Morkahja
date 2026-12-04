@@ -27,6 +27,13 @@ Every meaningful implementation, bug fix, security change, or **explicitly appro
 - **Catch-up rule:** at the start of a session, check that the last working day has a DEVLOG entry. If it's missing (the computer went to sleep, the session ended), write it first from the commits and the changelog.
 - `docs/DECISIONS.md` (each decision Babuni makes) and `docs/ROADMAP.md` stay as before. The evidence rules (what was verified, where) apply to every entry.
 
+## Tests and screenshots (Babuni, 4 December 2026, D-084)
+
+- **While working:** run only the tests for what you changed (the relevant `*.test.ts` files with `npx tsx --test <files>`), plus the quick type check (`npx tsc -b` in `client`; `npm run typecheck --prefix server` when server code changed). Don't run the full suite after every small fix.
+- **Before a release:** run the full `npm run release:check` once, on the batch that goes live. It's the release gate and stays mandatory.
+- **Screenshots** only for layout changes where size or placement is the point, or when Babuni asks. Babuni play-tests everything personally.
+- Report which tests you ran; don't call a narrow run a full check.
+
 ## Human–AI collaboration record
 
 `docs/AI_COLLABORATION.md` is the short record of how Babuni works with AI and who did what, with the same text in all of Babuni's repositories. Do not add dated entries, session notes or per-change attribution to it. Record each contribution in `docs/DEVLOG.md` (what Babuni asked for and what the AI did, naming the tool and model) and in `CHANGELOG.md`. Change `docs/AI_COLLABORATION.md` only to add a row to its "Who did what" table when a new AI tool or model starts contributing to this project, or when Babuni revises the shared text.

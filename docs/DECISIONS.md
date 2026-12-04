@@ -1012,3 +1012,9 @@ Not implemented yet; tracked in `docs/ROADMAP.md`.
 **Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5).
 
 Development steps keep being committed and pushed one by one: several sessions share the one checkout, and a commit makes a step safe and visible to the others. `CHANGELOG.md` is still written at every step: each change gets a bullet under "Unreleased", which becomes the release entry. Only `docs/DEVLOG.md` becomes less frequent: one entry per day or feature, with a catch-up check at the start of each session so a day is never left out. Clarified the same evening after Babuni's question "who is going to write, and when?". Rule in `AGENTS.md`, "Commits and log entries".
+
+## D-084 — Narrow tests while working, the full check before a release (2026-12-04)
+
+**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5).
+
+Every small change used to run the full `release:check` (data, typecheck with a client build, all 200 test files, server tests one at a time) plus screenshots, which made each step slow. Now: while working, only the tests for what changed plus the quick type check; the full `release:check` once before each release; screenshots only for layout changes or on request. Rule in `AGENTS.md`, "Tests and screenshots".
