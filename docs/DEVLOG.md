@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-04 — Three essences on the highest total I can actually roll (D-079)
+
+27 cannot be reached with today's bonuses, so I moved the third essence to the highest total that can: 26. Claude Code (Claude Opus 5.5) tied it to `TOP_ROLL_TOTAL`, so it moves up if a bonus ever reaches higher; 20–25 now give two essences. Verified with `npm run release:check` and `npx tsc -b` in client. Committed to main and running locally; not released.
+
 ## 2026-12-04 — Only the Lore pauses a party (D-075)
 
 Claude Code (Claude Opus 5.5) built D-075 in the dev session. An open Lore still holds the whole party, because its gem goes to everyone. An open Inventory or Skillbook now holds the party only while that player is still choosing (or still putting a set together); once they have chosen, the others can move on. The server decides this and the client's hint matches it. Verified with `npm run release:check` and `npx tsc -b` in client; four new tests, and one older room test now pauses with the Lore instead of the Inventory. Committed to main and running locally for my play-test; not released.

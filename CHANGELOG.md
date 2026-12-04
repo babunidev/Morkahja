@@ -1,5 +1,11 @@
 # Morkahja — changelog
 
+## 2026-12-04 — Three essences at the top reachable total (D-079 revision; local, not released)
+
+- **Babuni's change:** three essences on `TOP_ROLL_TOTAL` (26 today) and above, instead of 27, which cannot be reached; 20–25 give two. `essenceRewardCount` in `shared/src/diceInterpreter.ts` compares with `TOP_ROLL_TOTAL`, so the threshold follows that constant.
+- **Tests:** `rollOutcomeRewards.test.ts` checks 25 → two, 26 and 27 → three, and that the threshold is the constant.
+- **Verification:** `npm run release:check` passed (client 59/59, server 114/114 test files); `npx tsc -b` in client passed. **Not released**. Claude Code (Claude Opus 5.5).
+
 ## 2026-12-04 — Only the Lore pauses a party (D-075; local, not released)
 
 - **Rule:** `participantBlocksAdvance` (`server/src/services/roomService.ts`, authoritative; mirrored in `client/src/ui/game/roomContinue.ts`): an open Lore always blocks the room's advance; an open Inventory or Skillbook blocks it only while that player's choice state is `choosing` or `ready` (a set still being put together). Before, all three blocked always.

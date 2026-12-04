@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { essenceRewardCount, failureLossKind, HIGHEST_STORED_ROLL_TOTAL } from '@shared/diceInterpreter.js';
+import { essenceRewardCount, failureLossKind, TOP_ROLL_TOTAL } from '@shared/diceInterpreter.js';
 import type { EncounterResolution } from '../engine/encounterResolver.js';
 import type { AvatarInventory } from '../types/avatar.js';
 import type { EncounterSnapshot } from '../types/encounter.js';
@@ -32,12 +32,15 @@ function uses(inv: AvatarInventory, solutionId: number): number {
 
 test('essences per successful total', () => {
   const expected: Array<[number, number]> = [
-    [13, 0], [15, 0], [16, 1], [18, 1], [19, 1], [20, 2], [24, 2], [26, 2], [27, 3],
+    [13, 0], [15, 0], [16, 1], [18, 1], [19, 1], [20, 2], [24, 2], [25, 2], [26, 3], [27, 3],
   ];
   for (const [total, count] of expected) {
     assert.equal(essenceRewardCount(total), count, `total ${total}`);
   }
-  assert.equal(HIGHEST_STORED_ROLL_TOTAL, 27);
+  // Three on the highest reachable total, tied to the constant (26 today).
+  assert.equal(TOP_ROLL_TOTAL, 26);
+  assert.equal(essenceRewardCount(TOP_ROLL_TOTAL - 1), 2);
+  assert.equal(essenceRewardCount(TOP_ROLL_TOTAL), 3);
 });
 
 test('what a failure takes', () => {
@@ -69,7 +72,7 @@ test('the essences are added to the rewards: the snapshot one first, then random
   assert.deepEqual(essenceRewardsForTest(snapshot, resolution(15), next).rewards, [KEY]);
   assert.deepEqual(essenceRewardsForTest(snapshot, resolution(16), next).rewards, [KEY, ESSENCE]);
   assert.deepEqual(essenceRewardsForTest(snapshot, resolution(20), next).rewards, [KEY, ESSENCE, OTHER_ESSENCE]);
-  assert.deepEqual(essenceRewardsForTest(snapshot, resolution(27), next).rewards, [KEY, ESSENCE, OTHER_ESSENCE, OTHER_ESSENCE]);
+  assert.deepEqual(essenceRewardsForTest(snapshot, resolution(26), next).rewards, [KEY, ESSENCE, OTHER_ESSENCE, OTHER_ESSENCE]);
   const same = (): number => ESSENCE;
   assert.deepEqual(essenceRewardsForTest(snapshot, resolution(22), same).rewards, [KEY, ESSENCE, ESSENCE], 'two of the same');
   assert.deepEqual(essenceRewardsForTest({ ...snapshot, encounterId: 2 } as EncounterSnapshot, resolution(20), next).rewards, [KEY]);

@@ -161,8 +161,10 @@ export function displayRollAsD20(roll: number): number {
 
 /**
  * Essences a successful total gives (D-079, Babuni 2026-12-04): one on
- * 16–19, two on 20–26 (the same or different, at random), three on the
- * highest total, 27. The own-element essence on 24 or higher comes on top.
+ * 16–19, two from 20 (the same or different, at random), three on the
+ * highest total that can be reached, TOP_ROLL_TOTAL (26 today), and above.
+ * It moves with that constant if a bonus ever reaches higher. The
+ * own-element essence on 24 or higher comes on top.
  */
 export const ESSENCE_REWARD_MIN_TOTAL = 16;
 export const DOUBLE_ESSENCE_MIN_TOTAL = 20;
@@ -172,7 +174,7 @@ export function essenceRewardCount(total: number | null | undefined): number {
     return 0;
   }
   const rounded = Math.round(total);
-  if (rounded >= HIGHEST_STORED_ROLL_TOTAL) {
+  if (rounded >= TOP_ROLL_TOTAL) {
     return 3;
   }
   if (rounded >= DOUBLE_ESSENCE_MIN_TOTAL) {
