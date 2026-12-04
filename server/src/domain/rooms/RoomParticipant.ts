@@ -64,6 +64,8 @@ export interface ParticipantPreparedResult extends ParticipantResolutionSummary 
 
 /** Server-only bundle required to commit a prepared encounter outcome. */
 export interface PreparedCommitBundle {
+  /** A bot's outcome (D-080): no room experience bonus either. */
+  frozen?: boolean;
   resolution: EncounterResolution;
   selectedRollOutcome: RollOutcome | null;
   deathTriggered: boolean;

@@ -11,24 +11,24 @@
  * selects it, and plays only through the web client's /room endpoints. Nothing
  * touches the database directly.
  *
- * Each bot plays in shifts (Babuni, 2026-11-27): it adventures in its own room
- * for a while, then waits on the welcome screen, where it answers Call for help.
- * The shifts follow the clock in a 14-minute cycle and are staggered, so at any
- * time at least one bot is adventuring and at least one is free to be called:
+ * Bots play only when called (D-080, Babuni 2026-12-04): they wait on the
+ * welcome screen and answer Call for help; they no longer adventure on their
+ * own (the D-071 shifts are gone). A helper stays until the room ends, the
+ * caller leaves, or the room has not moved for 3 minutes (HELP_STALE_MINUTES),
+ * then goes back to the welcome screen.
  *
- *   Varrokh  Rokur Warrior   plays 7 min, rests 7 min   (plays minutes 0–7 of the cycle)
- *   Sylvaen  Verdani Mage    plays 9 min, rests 5 min   (plays minutes 5–14)
- *   Thalyss  Aevis Rogue     plays 5 min, rests 9 min   (plays minutes 7–12)
+ * Bots never change (D-080): each account is marked as a bot with a fixed
+ * level through POST /player/bot, and the server then gives it no experience,
+ * no level-up, no rewards and no losses. That keeps them out of the level-up
+ * and Atranor paths, where they kept getting stuck or dying.
  *
- * A shift that ends mid-encounter finishes that encounter first. A call heard
- * while adventuring is answered too, once the current encounter is done. A helper stays
- * until the room ends, the caller leaves, or the room has not moved for
- * 3 minutes (HELP_STALE_MINUTES), and then picks its own schedule up again.
+ *   Varrokh  Rokur Warrior   level 5
+ *   Sylvaen  Verdani Mage    level 7
+ *   Thalyss  Aevis Rogue     level 9
  *
- * Bots leave their own room and start over when it has not moved
- * for 3 minutes (STUCK_MINUTES) while another player is in it, e.g. one who
- * joined and walked away without leaving. Alone they only log the stuck state
- * once, because leaving a solo room just pauses it. The log names the state.
+ * Marking the account needs MORKAHJA_BOT_KEY (PM2 derives it in
+ * ecosystem.config.cjs). Locally it is derived from DATABASE_URL or the local
+ * Key.js database config. Without it the bots refuse to play.
  *
  * In an encounter every bot plays by one simple rule: use an item if one solves
  * it, otherwise a skill, otherwise roll the dice (system events always roll).
@@ -38,7 +38,6 @@
  * is why each behavior is its own account.
  *
  *   cd server && BOT_FRIENDS=Babuni npx tsx scripts/bot-adventurers.ts
- *   BOT_SHIFT_SCALE=0.1 ...       # shifts ten times shorter, for testing
  *   BOTS=Sylvaen,Thalyss ...      # run only some of them
  *
  * Identity keys, sessions and avatar ids are kept in gitignored state files
@@ -46,7 +45,7 @@
  * log back in as the same players. With NODE_ENV=production the bots refuse to
  * start unless BOT_ALLOW_PRODUCTION=1 is set deliberately.
  */
-import { generateKeyPairSync, createPrivateKey, sign, type KeyObject } from 'node:crypto';
+import { createHmac, generateKeyPairSync, createPrivateKey, sign, type KeyObject } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -80,9 +79,23 @@ const READ_RESULT_MS: [number, number] = [6300, 7500];
 /** While adventuring, a bot looks for a Call for help this often (between encounters). */
 const HELP_CHECK_WHILE_PLAYING_MS = 5_000;
 const HELP_STALE_MS = Number(process.env.HELP_STALE_MINUTES ?? 3) * 60_000;
-const STUCK_MS = Number(process.env.STUCK_MINUTES ?? 3) * 60_000;
-const SHIFT_SCALE = Number(process.env.BOT_SHIFT_SCALE ?? 1);
-const MINUTE_MS = 60_000 * SHIFT_SCALE;
+
+/** The key that lets a bot mark its account (D-080); same derivation as the API. */
+async function botKey(): Promise<string> {
+  const explicit = process.env.MORKAHJA_BOT_KEY?.trim();
+  if (explicit) return explicit;
+  if (process.env.NODE_ENV !== 'production' && !process.env.DATABASE_URL?.trim()) {
+    // Local runs: the same database config the backend loads (Key.js).
+    await import('../src/db/loadDatabaseConfig.js').catch(() => undefined);
+  }
+  const databaseUrl = process.env.DATABASE_URL?.trim();
+  if (!databaseUrl) {
+    console.error('bot-adventurers: no MORKAHJA_BOT_KEY and no DATABASE_URL; refusing to play as an ordinary player.');
+    process.exit(1);
+  }
+  return createHmac('sha256', databaseUrl).update('morkahja-bot-adventurers').digest('hex');
+}
+const BOT_KEY = await botKey();
 const stateDir = process.env.BOT_STATE_DIR ?? path.dirname(fileURLToPath(import.meta.url));
 // Before any sign-up: an account whose key cannot be saved would be orphaned.
 mkdirSync(stateDir, { recursive: true, mode: 0o700 });
@@ -95,28 +108,15 @@ interface BotConfig {
   name: string;
   race: Race;
   role: Role;
-  /** Minutes of adventuring, then minutes on the welcome screen. */
-  playMinutes: number;
-  restMinutes: number;
-  /** Where in the shared cycle its play starts, in minutes. */
-  startMinute: number;
+  /** The level it always keeps (D-080). */
+  fixedLevel: number;
 }
 
 const BOTS: BotConfig[] = [
-  { name: 'Varrokh', race: 'Rokur', role: 'Warrior', playMinutes: 7, restMinutes: 7, startMinute: 0 },
-  { name: 'Sylvaen', race: 'Verdani', role: 'Mage', playMinutes: 9, restMinutes: 5, startMinute: 5 },
-  { name: 'Thalyss', race: 'Aevis', role: 'Rogue', playMinutes: 5, restMinutes: 9, startMinute: 7 },
+  { name: 'Varrokh', race: 'Rokur', role: 'Warrior', fixedLevel: 5 },
+  { name: 'Sylvaen', race: 'Verdani', role: 'Mage', fixedLevel: 7 },
+  { name: 'Thalyss', race: 'Aevis', role: 'Rogue', fixedLevel: 9 },
 ];
-
-/** Whether the clock puts this bot in its play shift, and how long until the shift changes. */
-function shiftNow(config: BotConfig, now = Date.now()): { playing: boolean; changesInMs: number } {
-  const cycle = (config.playMinutes + config.restMinutes) * MINUTE_MS;
-  const into = (((now - config.startMinute * MINUTE_MS) % cycle) + cycle) % cycle;
-  const playMs = config.playMinutes * MINUTE_MS;
-  return into < playMs
-    ? { playing: true, changesInMs: playMs - into }
-    : { playing: false, changesInMs: cycle - into };
-}
 
 type Jwk = Record<string, unknown>;
 type BotState = {
@@ -179,21 +179,8 @@ class Bot {
   /** While helping: the room's last visible state and when it last changed. */
   private helpRoomFingerprint = '';
   private helpProgressAt = 0;
-  /** In its own room: the room's last visible state and when it last changed. */
-  private ownRoomFingerprint = '';
-  private ownProgressAt = 0;
-  private ownCheckedAt = 0;
   /** Calls the server refused to let it answer (e.g. ROOM_FULL); never tried again. */
   private readonly refusedInvites = new Set<string>();
-  /** When it last looked for a Call for help while adventuring. */
-  private helpCheckedAt = 0;
-  /** In its own room: whether it is between Continue and the next choice (a shift ends only there). */
-  private midEncounter = false;
-  /**
-   * On the welcome screen. Asking for the active room would hand back the
-   * paused solo room, so while resting the bot does not ask.
-   */
-  private onWelcomeScreen = false;
   private readonly stateFile: string;
 
   constructor(private readonly config: BotConfig) {
@@ -204,12 +191,16 @@ class Bot {
     console.log(`[${new Date().toLocaleTimeString()}] ${this.config.name.padEnd(9)} ${message}`);
   }
 
-  private async api<T>(route: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
+  private async api<T>(
+    route: string,
+    init: { method?: string; body?: unknown; headers?: Record<string, string> } = {},
+  ): Promise<T> {
     const response = await fetch(`${API}${route}`, {
       method: init.method ?? (init.body === undefined ? 'GET' : 'POST'),
       headers: {
         'Content-Type': 'application/json',
         ...(this.token ? { Authorization: `Bearer ${this.token}` } : {}),
+        ...init.headers,
       },
       body: init.body === undefined ? undefined : JSON.stringify(init.body),
     });
@@ -313,7 +304,17 @@ class Bot {
     this.state.avatarId = created.avatar.id;
     this.save();
     this.log(`created avatar ${avatar.name}, ${race} ${role} (${avatar.portrait}, ${avatar.frame})`);
+    await this.markAsBot();
     return created.avatar.id;
+  }
+
+  /** D-080: mark the account as a bot and put its avatar on the fixed level. */
+  private async markAsBot(): Promise<void> {
+    const result = await this.api<{ fixedLevel: number; avatarsSet: number }>('/player/bot', {
+      body: { fixedLevel: this.config.fixedLevel },
+      headers: { 'x-morkahja-bot-key': BOT_KEY },
+    });
+    this.log(`marked as a bot at level ${result.fixedLevel} (${result.avatarsSet} avatar(s) set)`);
   }
 
   private async ensureLivingAvatar(): Promise<string> {
@@ -335,6 +336,7 @@ class Bot {
     await this.signIn();
     setGameContent(await this.api('/game-data/content'));
     await this.ensureLivingAvatar();
+    await this.markAsBot();
     for (const name of FRIENDS) {
       try {
         await this.api('/player/friends', { body: { query: name } });
@@ -344,13 +346,9 @@ class Bot {
         if (!/ALREADY/i.test(body)) this.log(`friend ${name}: ${body.slice(0, 80)}`);
       }
     }
-    if (!shiftNow(this.config).playing) {
-      // Start on the welcome screen, like a player who has just opened the game.
-      await this.api('/room/leave/all', { body: {} }).catch(() => undefined);
-      this.onWelcomeScreen = true;
-    }
-    const { playMinutes, restMinutes } = this.config;
-    this.log(`ready: plays ${playMinutes} min, then rests ${restMinutes} min on the welcome screen (answers Call for help while resting)`);
+    // Start on the welcome screen, out of any room an older version left open.
+    await this.api('/room/leave/all', { body: {} }).catch(() => undefined);
+    this.log(`ready on the welcome screen at level ${this.config.fixedLevel}; plays only when called for help`);
     await this.run();
   }
 
@@ -538,7 +536,6 @@ class Bot {
 
   /** Leave the room and go back to the welcome screen; report failures instead of hiding them. */
   private async leaveToWelcomeScreen(): Promise<void> {
-    this.onWelcomeScreen = true;
     try {
       await this.api('/room/leave', { body: { avatarId: this.avatarId } });
       await this.api('/room/leave/all', { body: {} });
@@ -580,39 +577,6 @@ class Bot {
     await this.playStep(room);
   }
 
-  /**
-   * In its own room: when nothing has changed for STUCK_MS, say where it was
-   * stuck, leave, and start over. Returns true when it left.
-   */
-  private async leftStuckRoom(room: Room): Promise<boolean> {
-    const fingerprint = roomFingerprint(room);
-    // A rest on the welcome screen is not being stuck: count from the return.
-    const returning = Date.now() - this.ownCheckedAt > 30_000;
-    this.ownCheckedAt = Date.now();
-    if (fingerprint !== this.ownRoomFingerprint || returning) {
-      this.ownRoomFingerprint = fingerprint;
-      this.ownProgressAt = Date.now();
-      return false;
-    }
-    if (Date.now() - this.ownProgressAt <= STUCK_MS) return false;
-    const me = room.participants.find((entry) => entry.isLocal);
-    const others = room.participants.filter((entry) => !entry.isLocal);
-    const where = `${room.roomState}/${me?.choiceState ?? 'absent'}${me?.continuePressed ? '+continued' : ''}`;
-    if (others.length === 0) {
-      // Leaving a solo room only pauses it, and the bot would come straight
-      // back to it; report the state once and keep trying.
-      this.log(`stuck for ${STUCK_MS / 60_000} min at ${where}, alone (a solo room only pauses, so staying)`);
-      this.ownProgressAt = Number.POSITIVE_INFINITY;
-      return false;
-    }
-    const otherStates = others.map((entry) => entry.choiceState).join(', ');
-    this.log(`stuck for ${STUCK_MS / 60_000} min at ${where} with ${others.length} other player(s) (${otherStates}); leaving and starting over`);
-    this.ownRoomFingerprint = '';
-    this.waitUntil = 0;
-    await this.leaveToWelcomeScreen();
-    return true;
-  }
-
   private async step(): Promise<void> {
     if (Date.now() >= this.nextHeartbeat) {
       // The heartbeat also keeps the account "recently active", which Call for
@@ -626,62 +590,8 @@ class Bot {
       return;
     }
 
-    const shift = shiftNow(this.config);
-    const minutesLeft = Math.ceil(shift.changesInMs / MINUTE_MS);
-
-    if (!shift.playing && !this.midEncounter) {
-      if (!this.onWelcomeScreen) {
-        await this.api('/room/leave/all', { body: {} });
-        this.onWelcomeScreen = true;
-        this.ownRoomFingerprint = '';
-        this.waitUntil = 0;
-        this.log(`shift over; back to the welcome screen for ${minutesLeft} min`);
-        return;
-      }
-      this.status(`resting on the welcome screen (${minutesLeft} min left)`);
-      await this.answerHelp();
-      return;
-    }
-
-    // Adventuring bots come too (2026-11-27): a call heard during play is
-    // answered once the current encounter is done.
-    if (!this.midEncounter && Date.now() - this.helpCheckedAt >= HELP_CHECK_WHILE_PLAYING_MS) {
-      this.helpCheckedAt = Date.now();
-      const invite = await this.pendingHelpInvite();
-      if (invite) {
-        this.log(`heard ${invite.fromPlayerName} call for help while adventuring; leaving to help`);
-        await this.api('/room/leave/all', { body: {} });
-        this.ownRoomFingerprint = '';
-        this.waitUntil = 0;
-        if (await this.answerHelp(invite)) return;
-      }
-    }
-
-    this.onWelcomeScreen = false;
-    const room = await this.activeRoom();
-    if (!room) {
-      this.midEncounter = false;
-    }
-
-    if (!room) {
-      await this.ensureLivingAvatar();
-      await this.api('/room/create', { body: { avatarId: this.avatarId } });
-      this.log(`started an adventure for ${minutesLeft} min`);
-      return;
-    }
-    if (await this.leftStuckRoom(room)) {
-      this.midEncounter = false;
-      return;
-    }
-    const me = room.participants.find((entry) => entry.isLocal);
-    // Once it has chosen, it sees the encounter through to Continue, as a
-    // player would before going back to the menu.
-    if (me && me.choiceState !== 'choosing') {
-      this.midEncounter = true;
-    }
-    if (await this.playStep(room)) {
-      this.midEncounter = false;
-    }
+    this.status('waiting on the welcome screen for a Call for help');
+    await this.answerHelp();
   }
 
   private async run(): Promise<void> {

@@ -887,6 +887,7 @@ Babuni rejected Claude Code's proposals of a chance to save a charge and of usin
 - Animations and waits of a result keep running while a panel is open, so the result can be collected right after closing it.
 - The bot adventurers play in shifts and wait on the welcome screen in between, where they answer Call for help: Varrokh 7 min play / 7 min rest, Sylvaen 9 / 5, Thalyss 5 / 9. They must handle the level-up and every button a player presses.
 - Defaults chosen by the AI: the shifts follow the clock in one staggered 14-minute cycle (Varrokh from minute 0, Sylvaen from 5, Thalyss from 7) so at least one bot always plays and one always rests; a shift ends after the current encounter; flyers stay hidden behind a panel and show again on closing, except the lore gem's flight.
+- **Superseded for the bots by D-080 (2026-12-04):** no more shifts; the bots play only when called and keep fixed levels.
 
 ## D-072 — Rokur physical substance (2026-12-01)
 
@@ -961,3 +962,13 @@ Not implemented yet; tracked in `docs/ROADMAP.md`.
 - The own-element essence on a total of 24 or higher stays as it is, on top.
 - **7 and 8** lose an item instead of essences, by the existing formula (scaled by difficulty; equipped items stay protected).
 - **6 and lower** lose essences as today; 9–12 still take nothing; Misery (1–2) stays as it is, losing items and essences.
+
+## D-080 — Bots play only when called, at fixed levels (2026-12-04)
+
+**Decided by:** Babuni. **Implemented by:** Claude Code (Claude Opus 5.5).
+
+- The bot adventurers no longer play on their own: no shifts and no adventures of their own (replaces the shifts of D-071). They wait on the welcome screen and play only when I call them with Call for help.
+- The bots never progress: no experience, no level-up, no rewards and no losses. Each keeps a fixed level: Varrokh 5, Sylvaen 7, Thalyss 9.
+- Main and production must not drift: a code change on main, released.
+- Defaults chosen by the AI: the server knows a bot by its account (`bot.fixedLevel` on the player document), set through `POST /player/bot` with a key derived from the server's database URL, so no account ids are in the repository and the bots never see the URL. A bot's encounter leaves its inventory and charges untouched too, so it can never reach Level Up or Atranor. Bots stay unmarked for players (D-012). Every bot start sets its living avatar to the fixed level, so production needs no separate database script.
+

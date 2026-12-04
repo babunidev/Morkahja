@@ -15,6 +15,12 @@
 
 ## Planned weeks — decided 2026-12-04 (D-075 to D-077)
 
+**Tonight, 4 December 2026 — permanent skills and character progression ([brief](DEVELOPER_BRIEF_PERMANENT_SKILLS.md)):**
+- [ ] Answer the brief's six open audit questions (starting items/essences, reset announcement or compensation, backup handling, bots, low-level balance, essences among the three gods).
+- [ ] Stages 1–10: XP from level 10, permanent skills with daily charges (03:00 Stockholm), the "Choose your skills" screen, level-up skill choice and essence roll. Local play-test.
+- [ ] Stage 11: deployment and the reset of all avatars in one step, only on Babuni's explicit go-ahead at that moment.
+- [ ] Content, in parallel: Aevis and Grimnir still have two Ambush skills and no Performance skill.
+
 **Week 50 (7–13 December 2026) — the complete package, in detail (D-077):**
 - [ ] Choose the model: a subscription (as planned before), or one package that buys all content (buy to play).
 - [ ] If one package: review the single expansion prices (perhaps make them cheaper) and set the package at a normal indie price, about €20 or less, so the whole bundle does not look expensive next to the separate prices.
@@ -315,6 +321,7 @@ Babuni's decisions D-010 and D-011; details in [CHANGELOG.md](../CHANGELOG.md) a
 - [x] Bot adventurers online in production (D-012), with `morkahja-deploy bots-status|bots-start|bots-stop`.
 - [x] Decided: the bot adventurers stay unmarked (D-012); they appear in the activity feed like players. Their effect on achievements is not reviewed.
 - [x] Bots log a stuck room after 3 minutes, and leave it when another player is in it (released 2026-11-18).
+- [x] Bots play only when called and keep fixed levels 5, 7 and 9 (D-080, 2026-12-04); shifts removed.
 - [x] Rooms stuck at `active_encounter` after everyone chose move on again on the next poll (released 2026-11-18; Thalyss and Varrokh play again). Which older code path stranded them is not known.
 - [x] Closed and abandoned rooms are removed (D-048), released 2026-11-18: the first sweep removed 266 rooms.
 - [x] Level-up reward choice (D-049): released 2026-11-18 in 0.9.0-beta.78, with the faster room sweep. Not yet tried: a party member watching another player's level-up choice.

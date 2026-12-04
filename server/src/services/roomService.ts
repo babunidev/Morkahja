@@ -1123,7 +1123,7 @@ function applyRoomXpBonusToCommitBundle(
   activeParticipantCount: number,
 ): NonNullable<RoomParticipant['preparedCommit']> {
   const bonusExperience = Math.max(0, activeParticipantCount);
-  if (bonusExperience <= 0) {
+  if (bonusExperience <= 0 || preparedCommit.frozen) {
     return preparedCommit;
   }
 

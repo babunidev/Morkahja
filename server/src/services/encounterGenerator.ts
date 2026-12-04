@@ -5,6 +5,9 @@
  * Client must NOT call selection, roll generation, or validation.
  * Client sends actions only; server owns all fate via persisted snapshots.
  */
+import { botFixedLevel } from './botAccountService.js';
+import { getPlayer as getPlayerDocument } from '../db/postgresDocumentStore.js';
+import type { PlayerDocument } from '../types/player.js';
 import { essenceRewardCount, failureLossKind } from '@shared/diceInterpreter.js';
 import { generateEncounterRollSnapshot } from '../engine/encounterRollGenerator.js';
 import { resolveEncounter as runDeterministicResolver } from '../engine/encounterResolver.js';
@@ -1530,7 +1533,7 @@ function computeParticipantOutcome(
   progression: ReturnType<typeof createInitialProgression>,
   encounterSnapshot: EncounterSnapshot,
   action: PlayerEncounterAction,
-  options: { levelUpChoiceId?: number } = {},
+  options: { levelUpChoiceId?: number; frozen?: boolean } = {},
 ): PrepareParticipantOutcomeResult {
   const snapshot = withPrecomputedSnapshotRewards(
     replaceLegacyPercentRolls(encounterSnapshot),
@@ -1558,14 +1561,14 @@ function computeParticipantOutcome(
     ),
     selectedRollOutcome,
   );
-  const progressionResult = applyProgressionForEncounter(
+  let progressionResult = applyProgressionForEncounter(
     progression,
     snapshot.encounterId,
     LEVEL_UP_ENCOUNTER_NUMERIC_ID,
     DEATH_ENCOUNTER_NUMERIC_ID,
     selectedRollOutcome,
   );
-  const gainedExperience = snapshot.encounterId === LEVEL_UP_ENCOUNTER_NUMERIC_ID
+  let gainedExperience = snapshot.encounterId === LEVEL_UP_ENCOUNTER_NUMERIC_ID
     || snapshot.encounterId === DEATH_ENCOUNTER_NUMERIC_ID
     ? 0
     : experienceForSelectedRollOutcome(selectedRollOutcome);
@@ -1627,7 +1630,28 @@ function computeParticipantOutcome(
     };
   }
 
-  const deathTriggered = shouldQueueDeathEncounterAfterFailure(
+  if (options.frozen) {
+    // A bot (D-080) plays the encounter but is never changed by it: no
+    // experience, no level-up, no rewards, no losses, no spent charges. So it
+    // never reaches Level Up or Atranor either.
+    nextInventory = inventory;
+    levelUpReveal = null;
+    gainedExperience = 0;
+    progressionResult = {
+      ...progressionResult,
+      leveledUp: false,
+      progression: { ...progression, lastPlayedAt: progressionResult.progression.lastPlayedAt },
+    };
+    resolution = {
+      ...resolution,
+      rewards: [],
+      lostInventorySolutions: [],
+      equipmentRegain: [],
+      rewardChargeBonus: undefined,
+    };
+  }
+
+  const deathTriggered = !options.frozen && shouldQueueDeathEncounterAfterFailure(
     resolution.success,
     snapshot.encounterId,
     resolution.selectedRoll,
@@ -1684,6 +1708,7 @@ function computeParticipantOutcome(
   };
 
   const preparedCommit: PreparedCommitBundle = {
+    ...(options.frozen ? { frozen: true } : {}),
     resolution,
     selectedRollOutcome,
     deathTriggered,
@@ -1750,6 +1775,8 @@ export async function prepareParticipantOutcome(
     ?? createInitialAvatarInventory(avatar.profile);
   const progression = progressionDocument
     ?? createInitialProgression(avatar.createdAt ?? Date.now());
+  // Read without a row lock: the flag only changes when a bot starts.
+  const frozen = botFixedLevel(await getPlayerDocument<PlayerDocument>(playerId)) !== null;
 
   return computeParticipantOutcome(
     playerId,
@@ -1759,7 +1786,7 @@ export async function prepareParticipantOutcome(
     progression,
     encounterSnapshot,
     action,
-    options,
+    { ...options, frozen },
   );
 }
 

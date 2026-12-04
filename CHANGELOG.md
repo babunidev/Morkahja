@@ -1,5 +1,13 @@
 # Morkahja — changelog
 
+## 2026-12-04 — Bots play only when called, at fixed levels (D-080)
+
+- **Diagnosis (production, 4 December):** the bots were not stuck in a loop but dead. All three avatars had fallen (`AVATAR_FAILED` when Babuni called them at 05:33 UTC; again at the 18:33 restart), 40 deaths in the current log. A fallen bot sat in its dead avatar's room and did nothing for its shifts; production logs only notable events, so only "shift over" showed. The dead avatar was found only when a call failed or the bots restarted.
+- **Play only when called:** `server/scripts/bot-adventurers.ts` has no shifts and no own adventures; a bot waits on the welcome screen and answers Call for help, then returns there when the room ends, the caller leaves or the room stands still for 3 minutes.
+- **No progression:** `server/src/services/botAccountService.ts` marks an account as a bot (`bot.fixedLevel` on the player) through `POST /player/bot`, guarded by a key derived from `DATABASE_URL` (`MORKAHJA_BOT_KEY` overrides; `ecosystem.config.cjs` hands the key, not the URL, to the bots). It sets each living avatar to that level with no experience. For a bot, `computeParticipantOutcome` keeps level, experience and inventory unchanged (no rewards, losses, spent charges, Level Up or Atranor) and the room XP bonus is skipped (`PreparedCommitBundle.frozen`). Levels: Varrokh 5, Sylvaen 7, Thalyss 9.
+- **Tests:** `server/src/services/botAccount.test.ts`: the key check, refused registrations, the level set, and a success, a Misery and a dice Misery that leave level, experience and inventory unchanged.
+- **Verification:** `npm run release:check` passed (client 59/59, server 115/115 test files); `npx tsc -b` in client passed; one bot run locally: marked at level 5, waiting for a call. Claude Code (Claude Opus 5.5).
+
 ## 2026-12-04 — Verdani skill reclassifications (unreleased)
 
 - Melodic Persuasion (10056): Hunting/Ambush (29) → Inspiration (39); revised description. Shadowsong Step (10198): Stealth/Ambush (35) → Performance (41), renamed Ripplesong Dance with a dance description. Nature's Whisper (10192) remains Ambush. IDs, icon references and charges unchanged.

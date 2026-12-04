@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-04 — The bots stop adventuring and stop growing (D-080)
+
+I thought the bots were stuck again. Claude Code (Claude Opus 5.5) read the production logs: they had died, all three, and a dead bot just sat in its old room through every shift without saying so. I decided the bots play only when I call them and keep fixed levels (Varrokh 5, Sylvaen 7, Thalyss 9), with no experience, rewards or losses, so the level-up and Atranor paths can no longer catch them. Claude Code removed the shifts, added a server-side bot mark guarded by a key derived from the database URL, froze bot outcomes, and tested it with `botAccount.test.ts` and a local bot run. Released with the backend.
+
 ## 2026-12-04 — Verdani skill distribution completed
 
 For my racial skill review, Melodic Persuasion now inspires rather than serving as an Ambush skill, and the former Shadowsong Step becomes a flowing dance. ChatGPT (GPT-6.2) chose Ripplesong Dance as its new name at my request and implemented the two catalog revisions. Nature's Whisper remains unchanged. A JavaScript source-data check in ChatGPT parsed the modified JSON, confirmed only the five intended fields changed, verified exactly one Verdani skill per core category, and found no direct encounter references to the two revised IDs. The dance artwork remains for me to remake; the existing icon reference stays in place. MorkahjaWorld's Verdani Arts entries still describe the earlier abilities. Runtime tests, existing inventory metadata verification and deployment remain pending.

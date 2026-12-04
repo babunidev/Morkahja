@@ -63,12 +63,23 @@ if (!fs.existsSync(tsx)) {
 const fileEnv = loadEnvFile(envFilePath);
 
 /**
- * Bot adventurers (server/scripts/bot-adventurers.ts): three always-online
- * players that talk to the API over HTTP like any browser. They get no access
+ * Bot adventurers (server/scripts/bot-adventurers.ts): three players that
+ * wait on the welcome screen and play only when called for help, at fixed
+ * levels (D-080). They talk to the API over HTTP like any browser. They get no access
  * to the database or the .env secrets. Set MORKAHJA_BOTS=0 in .env to leave
  * them out.
  */
 const botsEnabled = (fileEnv.MORKAHJA_BOTS ?? '1') !== '0';
+/**
+ * The bots' key (D-080): lets them mark their own accounts as bots, which
+ * keeps them at a fixed level. Derived from the database URL exactly as the
+ * API does (server/src/services/botAccountService.ts), so the bots get the
+ * key but never the URL. MORKAHJA_BOT_KEY in .env overrides it for both.
+ */
+const botKey = fileEnv.MORKAHJA_BOT_KEY
+  || (fileEnv.DATABASE_URL
+    ? require('node:crypto').createHmac('sha256', fileEnv.DATABASE_URL).update('morkahja-bot-adventurers').digest('hex')
+    : '');
 const botsApp = {
   name: 'morkahja-bots',
   cwd: path.join(repoRoot, 'server'),
@@ -82,6 +93,7 @@ const botsApp = {
     NODE_ENV: 'production',
     BOT_ALLOW_PRODUCTION: '1',
     BOT_API: `http://127.0.0.1:${fileEnv.PORT || 3000}`,
+    MORKAHJA_BOT_KEY: botKey,
   },
 };
 

@@ -1,3 +1,4 @@
+import { BOT_KEY_HEADER, BotAccountError, registerBotAccount } from './services/botAccountService.js';
 import express from 'express';
 import { equipAvatarItem, EquipmentRequestError } from './services/equipmentService.js';
 import { chooseAvatarSpecialization, SpecializationRequestError, syncSpecializationProgressForAllAvatars } from './services/specializationService.js';
@@ -301,6 +302,24 @@ app.get('/player/friends/:friendId/achievements', getFriendAchievementsControlle
 app.get('/player/soul-link', getSoulLinkController);
 app.post('/player/soul-link', createSoulLinkController);
 app.get('/player/profile', getPlayerProfileController);
+// Bot adventurers mark their own account (D-080); refused without the bot key.
+app.post('/player/bot', async (req: Request, res: Response) => {
+  const { playerId } = requireAuth(req);
+  try {
+    const result = await registerBotAccount(
+      playerId,
+      req.get(BOT_KEY_HEADER),
+      (req.body as Record<string, unknown> | undefined)?.fixedLevel,
+    );
+    res.json(result);
+  } catch (error) {
+    if (error instanceof BotAccountError) {
+      res.status(error.code === 'INVALID_BOT_KEY' ? 403 : 400).json({ error: error.code });
+      return;
+    }
+    throw error;
+  }
+});
 app.patch('/avatar/:avatarId/display-title', setAvatarDisplayTitleController);
 
 app.get('/player', async (req: Request, res: Response) => {

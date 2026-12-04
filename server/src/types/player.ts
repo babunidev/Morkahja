@@ -18,6 +18,8 @@ export interface PlayerModeration {
 }
 
 export interface PlayerDocument {
+  /** A bot adventurer (D-080): fixed level, never changed by play. Set only with the bot key. */
+  bot?: { fixedLevel: number };
   playerId: string;
   playerName: string;
   identityPublicKey: string;
