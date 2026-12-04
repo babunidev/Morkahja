@@ -237,9 +237,6 @@ export function randomSkillPicks(rule: SkillSelectionRule, skillPool: SkillPool,
     }
     return picked;
   };
-  if (rule.racial !== undefined || rule.role !== undefined) {
-    return [...take(skillPool.racial, rule.racial ?? 0), ...take(skillPool.role, rule.role ?? 0)];
-  }
   return take([...skillPool.racial, ...skillPool.role], rule.count);
 }
 

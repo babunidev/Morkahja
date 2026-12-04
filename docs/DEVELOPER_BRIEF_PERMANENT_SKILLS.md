@@ -68,13 +68,13 @@ Every character therefore has sixteen available permanent skills: twelve racial 
 
 ## 4. Character creation
 
-A new screen after the existing avatar creation: **Choose your skills**. The player selects exactly two racial skills and one role skill. Starting skills are no longer random. The character starts at level 1 with three learned permanent skills, one charge each. Creation completes only after the server validates and accepts the selection.
+A new screen after the existing avatar creation: **Choose 3 skills**. The player selects any three of the sixteen racial and role skills, in any mix (revised by Babuni, 2026-12-04; it was two racial and one role). Starting skills are no longer random. The character starts at level 1 with three learned permanent skills, one charge each. Creation completes only after the server validates and accepts the selection.
 
 ## 5. Skill selection interface
 
 One reusable component for character creation and level-up encounters.
 
-- Skills grouped by **family** (Combat, Trick, Aid, Social), with the category under each skill icon; counters "Racial 2/2" and "Role 1/1".
+- Skills grouped by **family** (Combat, Trick, Aid, Social), with the category under each skill icon, at the skillbook's size and in its five columns. The heading is only "Choose N skills" (with "N left to choose" under it); the screen never says "racial" or "role" (Babuni, 2026-12-04).
 - Existing circular solution artwork and tooltip system; hover, or inspect on a touchscreen, shows description and mechanics.
 - Already learned skills stay visible at level-up but cannot be selected again.
 - The server validates every selection against race, role and learned skills.
@@ -167,7 +167,7 @@ Permanent skills recover only through daily restoration and level-ups for now. R
 - Tapping a skill marks it (an extra frame or similar highlight); tapping again unmarks it. A counter shows how many are left.
 - An **Accept** button, active when exactly N are marked. The server validates and grants them with full charges (= level).
 - Then, as after avatar creation, the avatar goes on to specialization and equipment (a specialization that no longer matches a held skill type is cleared, D-067).
-- The mix (confirmed by Babuni, 2026-12-04): at creation exactly 2 racial + 1 role, as in section 4. On a reset the choice is free: any N from the racial and role pool together (at most 12 racial and 4 role). At level 14 and up N = 16, so all skills are granted and the screen only confirms.
+- The mix (confirmed by Babuni, 2026-12-04): at creation any 3 (section 4, revised the same evening). On a reset the choice is free: any N from the racial and role pool together (at most 12 racial and 4 role). At level 14 and up N = 16, so all skills are granted and the screen only confirms.
 
 **Skill reset as a feature, later:** the same flow as a paid option for any avatar (wrong choice, remaking an avatar), for gems or money. Not part of tonight: only the free reset for existing avatars, built so a paid reset can reuse it.
 
@@ -192,7 +192,7 @@ Permanent skills recover only through daily restoration and level-ups for now. R
 ## 14. Acceptance checklist
 
 - XP through level 10 unchanged; above 10 matches the table; excess XP carries over.
-- Creation requires two racial and one role skill; no other race's or role's skills selectable.
+- Creation requires exactly three skills of the avatar's sixteen, in any mix; no other race's or role's skills selectable.
 - Permanent skills stay at zero charges; neutral skills stay consumable.
 - Restoration at 03:00 Stockholm, also for offline characters; concurrent requests cannot duplicate charges or rewards.
 - Level-ups add one charge without discarding charges; new skills get full charges; learned skills cannot be chosen again.

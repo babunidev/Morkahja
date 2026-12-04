@@ -15,9 +15,8 @@ export const ROLE_SKILL_REWARD_TYPES = [37, 38, 39] as const;
 export const RACE_SKILL_REWARD_TYPES = [40, 41, 42, 43] as const;
 /** Twelve racial and four role skills. */
 export const MAX_LEARNED_SKILLS = 16;
-/** Avatar creation: exactly two racial and one role skill (section 4 of the brief). */
-export const CREATION_RACIAL_PICKS = 2;
-export const CREATION_ROLE_PICKS = 1;
+/** Avatar creation: any three skills of the sixteen (Babuni, 2026-12-04; section 4 of the brief). */
+export const CREATION_SKILL_PICKS = 3;
 /** Restoration happens at this hour, Stockholm time, daylight saving included. */
 export const SKILL_RESTORE_HOUR = 3;
 export const SKILL_RESTORE_TIME_ZONE = 'Europe/Stockholm';
@@ -124,7 +123,7 @@ export function skillMaxCharges(level: number): number {
 
 /**
  * The skill choice an avatar still has to make before it plays. `creation`:
- * a new avatar picks two racial and one role skill. `reset`: an avatar without
+ * a new avatar picks any three skills of its pool. `reset`: an avatar without
  * learned skills (converted, or after a skill reset) picks any N of its pool.
  */
 export type SkillSelectionKind = 'creation' | 'reset';
@@ -133,17 +132,12 @@ export interface SkillSelectionRule {
   kind: SkillSelectionKind;
   /** Skills to mark. */
   count: number;
-  /** At creation: racial and role picks required. */
-  racial?: number;
-  role?: number;
 }
 
 export function skillSelectionRule(kind: SkillSelectionKind, level: number, pool: SkillPool): SkillSelectionRule {
   const poolSize = pool.racial.length + pool.role.length;
   if (kind === 'creation') {
-    const racial = Math.min(CREATION_RACIAL_PICKS, pool.racial.length);
-    const role = Math.min(CREATION_ROLE_PICKS, pool.role.length);
-    return { kind, count: racial + role, racial, role };
+    return { kind, count: Math.min(poolSize, CREATION_SKILL_PICKS) };
   }
   return { kind, count: Math.min(poolSize, learnedSkillCountForLevel(level)) };
 }
@@ -151,8 +145,7 @@ export function skillSelectionRule(kind: SkillSelectionKind, level: number, pool
 export type SkillSelectionError =
   | 'WRONG_COUNT'
   | 'DUPLICATE'
-  | 'NOT_IN_POOL'
-  | 'WRONG_MIX';
+  | 'NOT_IN_POOL';
 
 /** Whether these picks fulfil the rule; null when they do. */
 export function skillSelectionError(
@@ -171,25 +164,13 @@ export function skillSelectionError(
   if (racial + role !== picks.length) {
     return 'NOT_IN_POOL';
   }
-  if (rule.racial !== undefined && racial !== rule.racial) {
-    return 'WRONG_MIX';
-  }
-  if (rule.role !== undefined && role !== rule.role) {
-    return 'WRONG_MIX';
-  }
   return null;
 }
 
-/** Whether marking `id` next is allowed: the count, and at creation each side's share. */
+/** Whether marking `id` next is allowed: in the pool, not marked, and the count not reached. */
 export function canMarkSkill(rule: SkillSelectionRule, pool: SkillPool, marked: readonly number[], id: number): boolean {
   if (marked.includes(id) || marked.length >= rule.count) {
     return false;
-  }
-  if (rule.racial !== undefined && pool.racial.includes(id)) {
-    return marked.filter((entry) => pool.racial.includes(entry)).length < rule.racial;
-  }
-  if (rule.role !== undefined && pool.role.includes(id)) {
-    return marked.filter((entry) => pool.role.includes(entry)).length < rule.role;
   }
   return pool.racial.includes(id) || pool.role.includes(id);
 }

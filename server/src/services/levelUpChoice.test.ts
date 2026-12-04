@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 
-import { levelUpChoiceIdsForAvatar, levelUpRolledRewardCount } from './encounterGenerator.js';
+import { levelUpChoiceIdsForAvatar, levelUpChoicesStale, levelUpRolledRewardCount, withPrecomputedSnapshotRewards } from './encounterGenerator.js';
+import { LEVEL_UP_ENCOUNTER_NUMERIC_ID } from '../domain/rooms/RoomSystemEvent.js';
+import type { EncounterSnapshot } from '../types/encounter.js';
 import { getSolutionMap } from './gameData.js';
 import type { AvatarDocument } from '../types/avatar.js';
 
@@ -46,3 +48,18 @@ assert.deepEqual(levelUpChoiceIdsForAvatar(complete), [], 'all sixteen learned: 
 assert.deepEqual(levelUpChoiceIdsForAvatar(undefined), []);
 
 console.log('levelUpChoice.test.ts passed');
+
+// D-081: a stored level-up whose choices no longer fit is drawn again; one that fits stays.
+assert.equal(levelUpChoicesStale(undefined, fresh), false, 'nothing stored yet');
+assert.equal(levelUpChoicesStale(all.slice(0, 5), fresh), false, 'still open: kept as drawn');
+assert.equal(levelUpChoicesStale([], fresh), true, 'empty while skills remain');
+assert.equal(levelUpChoicesStale([10001], fresh), true, 'an old choice outside the pool');
+const learnedOne = {
+  ...fresh,
+  inventory: { spellbook: [{ solutionId: all[0]!, solutionType: 9, uses: 1, permanent: true }], items: [], essences: [] },
+} as unknown as AvatarDocument;
+assert.equal(levelUpChoicesStale(all.slice(0, 3), learnedOne), true, 'a learned skill offered again');
+const stale = { encounterId: LEVEL_UP_ENCOUNTER_NUMERIC_ID, levelUpChoiceIds: [], rewardIds: [10001], prosperityRewardId: null } as unknown as EncounterSnapshot;
+const redrawn = withPrecomputedSnapshotRewards(stale, learnedOne);
+assert.equal(redrawn.levelUpChoiceIds?.length, 15, 'drawn again from the open skills');
+assert.ok(!redrawn.levelUpChoiceIds?.includes(all[0]!));

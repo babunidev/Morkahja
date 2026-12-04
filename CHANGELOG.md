@@ -10,6 +10,18 @@
 - Gale Seeker (10170) retains type 29 with a description combining tracking and concealment. Echoes of the Azure (10044) changes from Inspiration (39) to Performance (41); Whispered Veil (10176) changes from Stealth (35) to Inspiration (39). All three descriptions revised; names, IDs, icon references and base uses unchanged.
 - Source-data verification: JSON parses; exactly five intended fields changed; all twelve Aevis core categories represented once; no direct encounter references to the three IDs. No global type-matching change, runtime tests or deployment. ChatGPT (GPT-6.2).
 
+## 2026-12-04 — D-081 play-test fixes: the skill selection screen, any 3 at creation, Performance specialization (local, not released)
+
+- **Babuni's play-test feedback, relayed by the manager session.**
+- **Icons:** the selection grid (creation, reset, level-up) uses the game's solution size (`SOLUTION_SIZE`) and the skillbook's five columns and picture style, inside a panel of the in-game panel's width (`SOLUTION_PANEL_WIDTH`). A marked skill gets a ring and no longer grows. `SkillSelectionGrid.tsx`.
+- **Wording:** the heading is only "Choose N skills" ("Choose 1 skill" at a level-up), with "N left to choose" under it; the explanations are gone. "Racial" and "role" appear nowhere: not under the icons, not in the tooltip (name, category, description), not in the counter.
+- **Creation:** any 3 of the 16 skills, in any mix (`skillSelectionRule('creation')` → count 3; `CREATION_RACIAL_PICKS`/`CREATION_ROLE_PICKS` and the `WRONG_MIX` error removed). Brief sections 4, 5, 12 and 14 updated.
+- **Performance (41)** is a specialization: "Song, dance and story are your craft. When you perform, hearts open and the world listens." (`shared/src/specialization.ts`). The picker has no icons.
+- **Stale level-up snapshots:** a stored level-up whose choices no longer fit the avatar (one learned already or outside the pool, or none while skills remain), as after the conversion or a reset, is drawn again with its rewards (`levelUpChoicesStale`, `withPrecomputedSnapshotRewards`). A fitting list stays as drawn (D-049). Found in the local test: a level-up drawn while all 16 were learned kept its empty choices after a reset.
+- **Content:** rebased onto Babuni's Aevis and Grimnir category commits (`4111055e`, `3aec5e5c`).
+- **Tests:** creation any-mix, the counter and heading, Performance held/not held, the stale check and redraw.
+- **Verification:** `npm run release:check` passed (client 62/62, server 137/137 test files); `npx tsc -b` in client passed; desktop and phone screenshots of the reset screen. **Not released.** Claude Code (Claude Opus 5.5).
+
 ## 2026-12-04 — Permanent skills and character progression (D-081; local, not released)
 
 - **Babuni's direction:** the brief `docs/DEVELOPER_BRIEF_PERMANENT_SKILLS.md` and D-081, with the reset mix (any N from the racial and role pool together) and an admin restore button added the same evening.

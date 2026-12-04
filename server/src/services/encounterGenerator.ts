@@ -501,6 +501,15 @@ export function withPrecomputedSnapshotRewards(
   const hasRewardIds = Array.isArray(snapshot.rewardIds);
   const hasProsperityReward = 'prosperityRewardId' in snapshot;
 
+  // D-081: a level-up stored before the avatar's skills changed (the start-up
+  // conversion, a skill reset) holds choices that no longer fit; it is drawn again.
+  const staleLevelUp = snapshot.encounterId === LEVEL_UP_ENCOUNTER_NUMERIC_ID
+    && avatar !== undefined
+    && levelUpChoicesStale(snapshot.levelUpChoiceIds, avatar);
+  if (staleLevelUp) {
+    const { levelUpChoiceIds: _stale, rewardIds: _staleRewards, ...rest } = snapshot;
+    return withPrecomputedSnapshotRewards(rest as EncounterSnapshot, avatar);
+  }
   const needsLevelUpChoices = snapshot.encounterId === LEVEL_UP_ENCOUNTER_NUMERIC_ID
     && snapshot.levelUpChoiceIds === undefined
     && avatar !== undefined;
@@ -813,6 +822,19 @@ function levelUpRewards(avatar: AvatarDocument, roll: number): number[] {
  * role pool it has not learned. Empty once all are learned: the level-up is
  * then rolled with the dice and gives its essences and charges only.
  */
+/**
+ * Whether stored level-up choices no longer fit the avatar (D-081): one is
+ * learned already or outside its pool, or none is stored while skills remain.
+ * A list that fits stays as it was drawn (D-049).
+ */
+export function levelUpChoicesStale(stored: readonly number[] | undefined, avatar: AvatarDocument): boolean {
+  if (stored === undefined) {
+    return false;
+  }
+  const open = new Set(unlearnedSkillIds(avatar));
+  return stored.length === 0 ? open.size > 0 : stored.some((id) => !open.has(id));
+}
+
 export function levelUpChoiceIdsForAvatar(
   avatar: AvatarDocument | undefined,
   _rolledRewardIds: readonly number[] = [],

@@ -18,10 +18,13 @@ export function skillPoolOfAvatar(avatar: Pick<PersistedAvatar, 'race' | 'role'>
 
 /** What the counter says: "Racial 1/2 · Role 0/1" at creation, otherwise how many are left. */
 export function skillSelectionCounter(rule: SkillSelectionRule, racialMarked: number, roleMarked: number): string {
-  if (rule.racial !== undefined && rule.role !== undefined) {
-    return `Racial ${racialMarked}/${rule.racial} · Role ${roleMarked}/${rule.role}`;
-  }
+  // Only what is left: the screen never names racial or role (Babuni, 2026-12-04).
   const left = rule.count - racialMarked - roleMarked;
-  return left === 0 ? 'All chosen' : `${left} left to choose`;
+  return left > 0 ? `${left} left to choose` : 'All chosen';
 }
 
+
+/** The selection screen's only heading: "Choose 3 skills", "Choose 1 skill". */
+export function chooseSkillsTitle(count: number): string {
+  return `Choose ${count} ${count === 1 ? 'skill' : 'skills'}`;
+}

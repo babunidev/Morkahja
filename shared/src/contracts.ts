@@ -193,9 +193,6 @@ export interface PendingSkillSelectionDto {
   kind: 'creation' | 'reset';
   /** Skills to mark. */
   count: number;
-  /** At creation: racial and role picks required. */
-  racial?: number;
-  role?: number;
 }
 
 export interface PersistedAvatarDto {

@@ -2,18 +2,19 @@ import { useMemo, useState, type CSSProperties } from 'react';
 
 import type { PersistedAvatar } from '../../api/http.js';
 import { canMarkSkill, skillSelectionError, type SkillSelectionRule } from '@shared/permanentSkills';
-import { skillPoolOfAvatar, skillSelectionCounter } from './skillSelection.js';
+import { chooseSkillsTitle, skillPoolOfAvatar, skillSelectionCounter } from './skillSelection.js';
 import { AcceptButton, BackButton } from '../common/WordButton.js';
 import DecorativeEdgeFrame from '../game/blocks/DecorativeEdgeFrame.js';
 import { PANEL_SIDE_PADDING } from '../game/blocks/decorativeFrameShared.js';
+import { SOLUTION_PANEL_WIDTH } from '../common/solutionSize.js';
 import { GAME_PANEL_BACKGROUND } from '../game/blocks/gamePanelBackground.js';
 import { gameTooltipFrameStyle } from '../game/GameTooltip.js';
 import { DEFAULT_BUTTON_SOUND, playSfx } from '../sfx.js';
 import SkillSelectionGrid from './SkillSelectionGrid.js';
 
 /**
- * "Choose your skills" (D-081, Babuni 2026-12-04). After avatar creation the
- * player marks two racial and one role skill. An avatar without learned skills
+ * "Choose N skills" (D-081, Babuni 2026-12-04). After avatar creation the
+ * player marks any three of the sixteen (Babuni, 2026-12-04). An avatar without learned skills
  * (converted from before, or after a skill reset; a paid reset can open the
  * same panel later) marks any N = min(16, level + 2) of its pool. A tap marks
  * a skill, a second tap unmarks it; Accept works at exactly the right count.
@@ -27,7 +28,8 @@ const overlayStyle: CSSProperties = {
   zIndex: 30,
   display: 'grid',
   placeItems: 'center',
-  padding: 'max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom))',
+  // No side margin: the panel width (solutionSize.ts) already leaves the frame's room.
+  padding: 'max(16px, env(safe-area-inset-top)) 0 max(16px, env(safe-area-inset-bottom))',
   boxSizing: 'border-box',
   // Darker than the other pickers: the overview card behind must not show through.
   background: 'rgba(8, 4, 2, 0.94)',
@@ -36,7 +38,8 @@ const overlayStyle: CSSProperties = {
 
 const panelStyle: CSSProperties = {
   position: 'relative',
-  width: 'min(100%, 520px)',
+  // The in-game panel's width: five solutions at the game's size (solutionSize.ts).
+  width: `min(100%, ${SOLUTION_PANEL_WIDTH})`,
   height: 'min(100%, 720px)',
   boxSizing: 'border-box',
   display: 'grid',
@@ -64,13 +67,6 @@ const titleStyle: CSSProperties = {
   fontSize: 'clamp(1.1rem, 4.6vw, 1.4rem)',
   letterSpacing: '0.05em',
   color: '#ffcc66',
-};
-
-const noteStyle: CSSProperties = {
-  margin: 0,
-  fontSize: gameTooltipFrameStyle.fontSize,
-  lineHeight: 1.4,
-  opacity: 0.85,
 };
 
 const counterStyle: CSSProperties = {
@@ -129,13 +125,8 @@ export default function SkillSelectionPanel({
   const racialMarked = marked.filter((id) => pool.racial.includes(id)).length;
   const roleMarked = marked.length - racialMarked;
   const valid = skillSelectionError(rule, pool, marked) === null;
-  const avatarName = avatar.name.trim() || 'Your avatar';
-  const title = rule.kind === 'creation' ? 'Choose your skills' : `Choose ${rule.count} skills`;
-  const note = rule.kind === 'creation'
-    ? `${avatarName} learns two skills of the ${avatar.race} and one of the ${avatar.role}. Learned skills are kept for good; their charges return every day.`
-    : grantsAll
-      ? `At level ${avatar.level} ${avatarName} knows every skill of the ${avatar.race} and the ${avatar.role}.`
-      : `Skills are now learned for good, and their charges (${avatar.level} each at level ${avatar.level}) return every day at 03:00. Choose any ${rule.count} of the ${avatar.race} and ${avatar.role} skills.`;
+  // Just the count, on creation, reset and level-up alike (Babuni, 2026-12-04).
+  const title = chooseSkillsTitle(rule.count);
 
   return (
     <div style={overlayStyle}>
@@ -143,7 +134,6 @@ export default function SkillSelectionPanel({
         <DecorativeEdgeFrame regionLabel="Skills" zIndex={2} />
         <header style={headerStyle}>
           <p style={titleStyle}>{title}</p>
-          <p style={noteStyle}>{note}</p>
           <p aria-live="polite" style={counterStyle}>{skillSelectionCounter(rule, racialMarked, roleMarked)}</p>
         </header>
         <div style={bodyStyle}>

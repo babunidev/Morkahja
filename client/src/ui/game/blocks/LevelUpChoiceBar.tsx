@@ -18,10 +18,12 @@ import { LEVEL_UP_ENCOUNTER_ID, rewardQuantityForVisibleEntry } from '../visible
 import { BOTTOM_EDGE_ANCHOR_STYLE } from './decorativeFrameShared.js';
 import ChoiceBanner from './ChoiceBanner.js';
 import SkillSelectionGrid from '../../avatar/SkillSelectionGrid.js';
+import { chooseSkillsTitle } from '../../avatar/skillSelection.js';
 import DecorativeEdgeFrame from './DecorativeEdgeFrame.js';
 import { GAME_PANEL_BACKGROUND } from './gamePanelBackground.js';
 import { SolutionImage } from '../../common/SolutionFrame.js';
-import { SOLUTION_SIZE } from '../../common/solutionSize.js';
+import { SOLUTION_PANEL_WIDTH, SOLUTION_SIZE } from '../../common/solutionSize.js';
+import { PANEL_SIDE_PADDING } from './decorativeFrameShared.js';
 
 /**
  * Level-up choice (D-049, Babuni 2026-11-18): the three rewards wait in the
@@ -103,14 +105,15 @@ const skillGridShellStyle: CSSProperties = {
   zIndex: 1000,
   display: 'grid',
   placeItems: 'center',
-  padding: 'max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom))',
+  // No side margin: the panel width (solutionSize.ts) already leaves the frame's room.
+  padding: 'max(16px, env(safe-area-inset-top)) 0 max(16px, env(safe-area-inset-bottom))',
   boxSizing: 'border-box',
   background: 'rgba(8, 4, 2, 0.72)',
 };
 
 const skillGridPanelStyle: CSSProperties = {
   position: 'relative',
-  width: 'min(100%, 520px)',
+  width: `min(100%, ${SOLUTION_PANEL_WIDTH})`,
   maxHeight: '100%',
   boxSizing: 'border-box',
   display: 'grid',
@@ -140,8 +143,6 @@ const skillGridTitleStyle: CSSProperties = {
   letterSpacing: '0.05em',
   color: '#ffcc66',
 };
-
-const skillGridNoteStyle: CSSProperties = { margin: 0, fontSize: '0.82rem', lineHeight: 1.4, opacity: 0.85 };
 
 const tooltipTitleStyle: CSSProperties = { margin: 0, color: '#ffcc66', fontWeight: 700 };
 const tooltipMetaStyle: CSSProperties = { margin: 0, color: '#ffcc66' };
@@ -340,7 +341,7 @@ export function LevelUpChoiceBar({
         opacity: shown && phase === 'choose' ? 1 : 0,
         transition: `opacity ${revealed && phase === 'choose' && !hidden ? ENCOUNTER_ACTIONS_FADE_DURATION_MS : 320}ms ease`,
       }}
-      text={gridMode ? 'Choose a skill' : 'Make your choice'}
+      text={gridMode ? chooseSkillsTitle(1) : 'Make your choice'}
     />
     {gridMode && phase === 'choose' ? createPortal(
       <div
@@ -353,16 +354,12 @@ export function LevelUpChoiceBar({
           pointerEvents: shown ? 'auto' : 'none',
         }}
       >
-        <section aria-label="Choose a skill" role="dialog" style={skillGridPanelStyle}>
+        <section aria-label={chooseSkillsTitle(1)} role="dialog" style={skillGridPanelStyle}>
           <DecorativeEdgeFrame regionLabel="Level up" zIndex={2} />
           <header style={skillGridHeaderStyle}>
-            <p style={skillGridTitleStyle}>Choose a skill</p>
-            <p style={skillGridNoteStyle}>
-              Level {avatarLevel}: the new skill starts with {avatarLevel} charges, and every skill learned before gains one.
-              Your roll then brings essences of your gods.
-            </p>
+            <p style={skillGridTitleStyle}>{chooseSkillsTitle(1)}</p>
           </header>
-          <div style={{ position: 'relative', zIndex: 1, minHeight: 0, overflowY: 'auto', scrollbarWidth: 'none', padding: '4px 20px' }}>
+          <div style={{ position: 'relative', zIndex: 1, minHeight: 0, overflowY: 'auto', scrollbarWidth: 'none', padding: `4px ${PANEL_SIDE_PADDING}` }}>
             <SkillSelectionGrid
               canMark={(id) => interactive && choiceIds.includes(id)}
               disabled={!interactive}

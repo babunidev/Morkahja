@@ -32,6 +32,8 @@ export const SPECIALIZATIONS: readonly Specialization[] = [
   { solutionType: 25, name: 'Aid', description: 'You lend a hand where it is needed. A warm fire, a steady shoulder, a shield raised in time: those around you are never left alone.' },
   { solutionType: 33, name: 'Nurture', description: 'You care for the growing and the fragile: creatures, plants and people. Under your hand, what is weak becomes strong.' },
   { solutionType: 39, name: 'Inspiration', description: 'Your words and deeds kindle courage. Others find their strength again because of you.' },
+  // Performance (Babuni, 2026-12-04, D-081): a specialization like the others.
+  { solutionType: 41, name: 'Performance', description: 'Song, dance and story are your craft. When you perform, hearts open and the world listens.' },
   { solutionType: 17, name: 'Speech', description: 'You win with words. Guards step aside, merchants soften, and enemies hesitate when you speak.' },
   { solutionType: 1, name: 'Learn', description: 'Knowledge is your weapon. Old texts, strange runes and new ideas open their secrets to your patient mind.' },
   { solutionType: 3, name: 'Trade', description: 'You know what things are worth and what people want. A good bargain is a victory, and you win many.' },

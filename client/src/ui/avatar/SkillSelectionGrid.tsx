@@ -7,6 +7,7 @@ import {
   type SkillPool,
 } from '@shared/permanentSkills';
 import { assetUrl } from '../../assetUrl.js';
+import { SOLUTION_GAP, SOLUTION_SIZE } from '../common/solutionSize.js';
 import { gameSolutions } from '../../data/gameContent.js';
 import { SolutionImage } from '../common/SolutionFrame.js';
 import { protectedImageProps, preventImageContextMenu } from '../protectedImage.js';
@@ -15,13 +16,14 @@ import { TooltipDivider, useGameTooltip, type GameTooltipContent } from '../game
 /**
  * The skill grid (D-081, Babuni 2026-12-04), one for avatar creation, a skill
  * reset and the level-up: the avatar's sixteen racial and role skills grouped
- * by family (Combat, Trick, Aid, Social), the category under each icon, the
- * usual tooltips. A marked skill gets a golden ring; a learned one, at a
+ * by family (Combat, Trick, Aid, Social), at the skillbook's size and in its
+ * five columns, the category under each icon, the skillbook's tooltip. A marked skill gets a golden ring; a learned one, at a
  * level-up, stays visible but cannot be chosen.
  */
 
 const SOLUTION_IMAGE_ROOT = assetUrl('/game/solutionimages');
-const ICON_SIZE = 'clamp(44px, 12vw, 56px)';
+/** The game's one solution size (inventory, skillbook, solution slots). */
+const ICON_SIZE = SOLUTION_SIZE;
 
 interface SkillRecord {
   mSolutionID: number;
@@ -45,11 +47,14 @@ const familyTitleStyle: CSSProperties = {
   textAlign: 'center',
 };
 
+/** The skillbook's grid: five columns of the solution size, its small gap. */
 const rowStyle: CSSProperties = {
-  display: 'flex',
-  flexWrap: 'wrap',
+  display: 'grid',
+  gridTemplateColumns: `repeat(5, ${ICON_SIZE})`,
+  columnGap: SOLUTION_GAP,
+  rowGap: 6,
   justifyContent: 'center',
-  gap: 'clamp(6px, 2vw, 12px)',
+  justifyItems: 'center',
 };
 
 function skillButtonStyle(marked: boolean, learned: boolean, selectable: boolean): CSSProperties {
@@ -58,8 +63,8 @@ function skillButtonStyle(marked: boolean, learned: boolean, selectable: boolean
     flexDirection: 'column',
     alignItems: 'center',
     gap: 3,
-    width: `calc(${ICON_SIZE} + 18px)`,
-    padding: 0,
+    width: ICON_SIZE,
+    padding: '4px 0',
     border: 0,
     background: 'transparent',
     color: '#f7efe0',
@@ -71,20 +76,28 @@ function skillButtonStyle(marked: boolean, learned: boolean, selectable: boolean
   };
 }
 
-function iconStyle(marked: boolean): CSSProperties {
+/** One fixed square per skill; the mark is a ring around it, never a size change. */
+function iconBoxStyle(marked: boolean): CSSProperties {
   return {
-    display: 'block',
-    width: ICON_SIZE,
-    height: ICON_SIZE,
+    display: 'grid',
+    placeItems: 'center',
+    width: '100%',
+    aspectRatio: '1',
     borderRadius: '50%',
-    objectFit: 'cover',
-    boxShadow: marked
-      ? '0 0 0 3px #ffdf8a, 0 0 16px rgba(255, 204, 102, 0.85)'
-      : '0 4px 10px rgba(0, 0, 0, 0.5)',
-    transform: marked ? 'scale(1.06)' : 'scale(1)',
-    transition: 'box-shadow 160ms ease, transform 160ms ease',
+    boxShadow: marked ? '0 0 0 3px #ffdf8a, 0 0 16px rgba(255, 204, 102, 0.85)' : 'none',
+    transition: 'box-shadow 160ms ease',
   };
 }
+
+/** The skillbook's picture style (SolutionGridOverlay), so every icon matches it. */
+const iconImageStyle: CSSProperties = {
+  display: 'block',
+  width: '100%',
+  height: '100%',
+  objectFit: 'contain',
+  filter: 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55))',
+  pointerEvents: 'none',
+};
 
 const categoryStyle: CSSProperties = {
   fontSize: 'clamp(0.62rem, 2.6vw, 0.72rem)',
@@ -116,7 +129,6 @@ export function SkillSelectionGrid({
 }) {
   const tips = useGameTooltip();
   const solutions = gameSolutions() as Record<string, SkillRecord | undefined>;
-  const role = new Set(pool.role);
   const skills = [...pool.racial, ...pool.role].flatMap((id) => {
     const record = solutions[String(id)];
     return record ? [record] : [];
@@ -131,9 +143,7 @@ export function SkillSelectionGrid({
         <>
           <p style={tooltipTitleStyle}>{skill.mSolutionName}</p>
           <TooltipDivider />
-          <p style={tooltipMetaStyle}>
-            {skillCategoryName(skill.mSolutionType)} · {role.has(skill.mSolutionID) ? 'Role skill' : 'Racial skill'}
-          </p>
+          <p style={tooltipMetaStyle}>{skillCategoryName(skill.mSolutionType)}</p>
           {text ? <p style={tooltipTextStyle}>{text}</p> : null}
         </>
       ),
@@ -175,16 +185,17 @@ export function SkillSelectionGrid({
                     type="button"
                     {...tips.bindTooltip(() => tooltipFor(skill))}
                   >
-                    <SolutionImage
-                      alt=""
-                      aria-hidden="true"
-                      {...protectedImageProps}
-                      src={`${SOLUTION_IMAGE_ROOT}/${skill.mSolutionIconName}.webp`}
-                      style={iconStyle(isMarked)}
-                    />
+                    <span className="morkahja-grid-item-button-visual" style={iconBoxStyle(isMarked)}>
+                      <SolutionImage
+                        alt=""
+                        aria-hidden="true"
+                        {...protectedImageProps}
+                        src={`${SOLUTION_IMAGE_ROOT}/${skill.mSolutionIconName}.webp`}
+                        style={iconImageStyle}
+                      />
+                    </span>
                     <span style={categoryStyle}>
                       {skillCategoryName(skill.mSolutionType)}
-                      {role.has(id) ? <><br />role</> : null}
                       {isLearned ? <><br />learned</> : null}
                     </span>
                   </button>

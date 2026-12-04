@@ -84,20 +84,20 @@ test('the pool: twelve racial and four role skills, and Improvised Weapon is a W
   assert.equal(warrior.role.length, 4);
 });
 
-test('creation takes exactly two racial and one role skill', () => {
+test('creation takes any three skills of the sixteen, in any mix', () => {
   const rule = skillSelectionRule('creation', 1, skillPool);
-  assert.deepEqual(rule, { kind: 'creation', count: 3, racial: 2, role: 1 });
+  assert.deepEqual(rule, { kind: 'creation', count: 3 });
   const [r1, r2, r3] = skillPool.racial;
-  const [m1, m2] = skillPool.role;
+  const [m1, m2, m3] = skillPool.role;
   assert.equal(skillSelectionError(rule, skillPool, [r1!, r2!, m1!]), null);
-  assert.equal(skillSelectionError(rule, skillPool, [r1!, r2!, r3!]), 'WRONG_MIX');
-  assert.equal(skillSelectionError(rule, skillPool, [r1!, m1!, m2!]), 'WRONG_MIX');
+  assert.equal(skillSelectionError(rule, skillPool, [r1!, r2!, r3!]), null, 'three racial skills');
+  assert.equal(skillSelectionError(rule, skillPool, [m1!, m2!, m3!]), null, 'three role skills');
   assert.equal(skillSelectionError(rule, skillPool, [r1!, m1!]), 'WRONG_COUNT');
   assert.equal(skillSelectionError(rule, skillPool, [r1!, r1!, m1!]), 'DUPLICATE');
   const otherRace = skillPoolForAvatar({ race: 'Rokur', role: 'Warrior', profile: {} } as AvatarDocument);
   assert.equal(skillSelectionError(rule, skillPool, [r1!, otherRace.racial[0]!, m1!]), 'NOT_IN_POOL');
-  assert.equal(canMarkSkill(rule, skillPool, [r1!, r2!], r3!), false, 'a third racial skill cannot be marked');
-  assert.equal(canMarkSkill(rule, skillPool, [r1!, r2!], m1!), true);
+  assert.equal(canMarkSkill(rule, skillPool, [r1!, r2!], r3!), true, 'a third racial skill can be marked');
+  assert.equal(canMarkSkill(rule, skillPool, [r1!, r2!, r3!], m1!), false, 'no fourth');
 });
 
 test('a reset takes any N = min(16, level + 2) of the pool together', () => {
@@ -286,4 +286,15 @@ test('level-up essences are of the avatar\'s own element', async () => {
   // The essence pool for a Rokur is fire; checked through the shared table.
   const fire = Object.values(getSolutionMap()).filter((solution) => solution.mSolutionType === 15 && essenceElementOf(solution.mSolutionID) === 'fire');
   assert.equal(fire.length, 3, 'three gods of fire');
+});
+
+test('Performance is a specialization, choosable only while a Performance skill is held', async () => {
+  const { choosableSpecializations, findSpecialization, heldSpecializationTypes, isSpecializationType } = await import('@shared/specialization.js');
+  assert.equal(isSpecializationType(41), true);
+  assert.equal(findSpecialization(41)?.name, 'Performance');
+  const lookup = (id: number) => (id === 1 ? { mSolutionInventoryType: 1, mSolutionType: 41 } : { mSolutionInventoryType: 1, mSolutionType: 9 });
+  const held = heldSpecializationTypes([{ solutionId: 1, uses: 0, permanent: true }], lookup);
+  assert.deepEqual(held, [41]);
+  assert.deepEqual(choosableSpecializations(held, null).map((entry) => entry.solutionType), [41]);
+  assert.deepEqual(choosableSpecializations(heldSpecializationTypes([{ solutionId: 2, uses: 1 }], lookup), null).map((entry) => entry.solutionType), [9]);
 });
