@@ -158,3 +158,47 @@ export function displayRollAsD20(roll: number): number {
   }
   return rounded;
 }
+
+/**
+ * Essences a successful total gives (D-079, Babuni 2026-12-04): one on
+ * 16–19, two on 20–26 (the same or different, at random), three on the
+ * highest total, 27. The own-element essence on 24 or higher comes on top.
+ */
+export const ESSENCE_REWARD_MIN_TOTAL = 16;
+export const DOUBLE_ESSENCE_MIN_TOTAL = 20;
+
+export function essenceRewardCount(total: number | null | undefined): number {
+  if (typeof total !== 'number' || !Number.isFinite(total)) {
+    return 0;
+  }
+  const rounded = Math.round(total);
+  if (rounded >= HIGHEST_STORED_ROLL_TOTAL) {
+    return 3;
+  }
+  if (rounded >= DOUBLE_ESSENCE_MIN_TOTAL) {
+    return 2;
+  }
+  return rounded >= ESSENCE_REWARD_MIN_TOTAL ? 1 : 0;
+}
+
+/**
+ * What a failure takes (D-079): 7–8 lose items instead of essences (equipped
+ * items stay protected), 3–6 lose essences, Misery (2 or lower) loses both,
+ * 9–12 take nothing.
+ */
+export type FailureLossKind = 'none' | 'essences' | 'items' | 'items-and-essences';
+
+export function failureLossKind(total: number | null | undefined): FailureLossKind {
+  if (typeof total !== 'number' || !Number.isFinite(total)) {
+    return 'none';
+  }
+  const rounded = Math.round(total);
+  const outcome = interpretRoll(rounded);
+  if (outcome === 'Misery') {
+    return 'items-and-essences';
+  }
+  if (outcome !== 'Hardship') {
+    return 'none';
+  }
+  return rounded >= 7 ? 'items' : 'essences';
+}

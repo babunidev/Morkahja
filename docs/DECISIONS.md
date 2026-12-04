@@ -945,7 +945,7 @@ Not implemented yet; tracked in `docs/ROADMAP.md`.
 
 ## D-079 — Essences on 16 and up; an item, not an essence, on 7–8 (2026-12-04)
 
-**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5). Not implemented yet.
+**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5). Implemented 2026-12-04 (local, not released).
 
 - A successful roll of **16, 17, 18 or 19** gives one essence (today only 19 and up).
 - A **20 to 26** gives two essences: two of the same or two different ones (confirmed by Babuni, 2026-12-04).

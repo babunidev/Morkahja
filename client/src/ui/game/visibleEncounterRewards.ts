@@ -1,4 +1,4 @@
-import { interpretRoll } from '@shared/diceInterpreter';
+import { essenceRewardCount, interpretRoll } from '@shared/diceInterpreter';
 import {
   ATRANOR_ESSENCE_CHARGES,
   DEATH_ENCOUNTER_ID,
@@ -45,10 +45,12 @@ export function visibleEncounterRewardIds({
     return [];
   }
 
-  // Server resolutions already include the prosperity essence in rewardIds
-  // (withProsperityEssenceReward). Only append for pre-resolution preview.
+  // Server resolutions already include the essences in rewardIds
+  // (withProsperityEssenceReward). Only append for pre-resolution preview:
+  // the first essence, from 16 up (D-079); without a total, a Prosperity.
+  const earnsEssence = typeof roll === 'number' ? essenceRewardCount(roll) > 0 : outcome === 'Prosperity';
   const shouldAppendProsperity =
-    outcome === 'Prosperity'
+    earnsEssence
     && prosperityRewardId != null
     && !rewardIds.includes(prosperityRewardId);
 

@@ -14,4 +14,7 @@ export {
   interpretRoll,
   isD20Face,
   isRollFavorable,
+  essenceRewardCount,
+  failureLossKind,
 } from '@shared/diceInterpreter.js';
+export type { FailureLossKind } from '@shared/diceInterpreter.js';

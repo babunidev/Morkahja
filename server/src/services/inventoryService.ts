@@ -1,3 +1,4 @@
+import { failureLossKind } from '@shared/diceInterpreter.js';
 import { randomInt as cryptoRandomInt } from 'node:crypto';
 import type {
   AvatarInventory,
@@ -446,13 +447,31 @@ export function applyFailurePenaltyToInventoryState(
   inventory: AvatarInventory,
   outcome: InventoryPenaltyOutcome,
   encounterDifficulty = 1,
-  options: { randomInt?: RandomIntFn; ownElement?: EssenceElement | null } = {},
+  options: {
+    randomInt?: RandomIntFn;
+    ownElement?: EssenceElement | null;
+    /** The finished total: on 7–8 Hardship takes items, not essences (D-079). */
+    selectedRoll?: number;
+  } = {},
 ): FailurePenaltyApplyResult {
   const randomInt = options.randomInt ?? defaultRandomInt;
   const amount = scaledUses(1, encounterDifficulty);
 
   if (amount <= 0) {
     return { inventory: normalizeInventory(inventory), lostSolutionIds: [] };
+  }
+
+  if (outcome === 'Hardship' && failureLossKind(options.selectedRoll) === 'items') {
+    // Equipped items are protected from failure losses (D-056).
+    const equipped = equippedSolutionIds(inventory.equipped);
+    const itemLoss = consumeRandomChargesFromContainerState(
+      normalizeInventory(inventory),
+      'items',
+      amount,
+      randomInt,
+      (item) => !equipped.includes(item.solutionId),
+    );
+    return { inventory: itemLoss.inventory, lostSolutionIds: itemLoss.lostSolutionIds };
   }
 
   if (outcome === 'Hardship') {
@@ -537,6 +556,8 @@ export function applyEncounterInventoryChanges(
     ownElement?: EssenceElement | null;
     /** Each used solution's own roll total, in the order of `usedSolutionIds`. */
     usedSolutionRolls?: readonly number[];
+    /** The finished total of the choice (D-079: 7–8 take items). */
+    selectedRoll?: number;
   } = {},
 ): EncounterInventoryApplyResult {
   const spent = spendUsedSolutionsState(inventory, usedSolutionIds, options.usedSolutionRolls);

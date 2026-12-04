@@ -1,5 +1,13 @@
 # Morkahja — changelog
 
+## 2026-12-04 — Roll outcomes: essences from 16, items on 7–8 (D-079; local, not released)
+
+- **Rewards:** a successful total of 16–19 gives one essence, 20–26 two (each further one drawn at random, so the same or different), 27 or higher three (`essenceRewardCount` in `shared/src/diceInterpreter.ts`, applied in `withProsperityEssenceReward`). The first is still the essence drawn with the snapshot. The own-element essence on 24+ (`ownElementEssenceBonus.ts`) is unchanged, on top. The outcome tiers (Fortune, Prosperity, follows, experience) are unchanged.
+- **Losses:** 7–8 lose items instead of essences, `scaledUses(1, difficulty)` charges, equipped items protected (D-056); 3–6 lose essences; 9–12 nothing; Misery unchanged (`failureLossKind`, `applyFailurePenaltyToInventoryState`). A 7–8 failure no longer counts as an essence cost, so it cannot queue Atranor.
+- **Client:** the pre-resolution reward preview shows the snapshot essence from 16 up. No other client text described the old rule (patch notes are history; a new note comes with the release).
+- **Tests:** `server/src/services/rollOutcomeRewards.test.ts` (7 tests); `systemEventInventory.test.ts` now rolls a realistic 24 (its fixture total of 96 would now earn three essences) and expects two essences plus the own-element one.
+- **Verification:** `npm run release:check` passed (client 58/58, server 111/111 test files); `npx tsc -b` in client passed. Local stack restarted; **not released**. Claude Code (Claude Opus 5.5).
+
 ## 2026-12-04 — Rare appearances, no action cap, difficulty triangles (D-078; local, not released)
 
 - **Rarity roll:** when the real next encounter is prepared (first encounter, next encounter, follows, travel, party advance), the server rolls once: 1 in 20 makes the appearance rare at authored difficulty +1 (`server/src/engine/encounterRarity.ts`). Stored in the snapshot as `rare` and `authoredDifficulty`; the shell and all party slots share one roll; a reseeded appearance keeps its stored rarity; snapshots from before count as normal. Atranor (1) and Level Up (2) are excluded. No authored difficulty changed.

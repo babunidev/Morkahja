@@ -5,6 +5,7 @@
  * Client must NOT call selection, roll generation, or validation.
  * Client sends actions only; server owns all fate via persisted snapshots.
  */
+import { essenceRewardCount, failureLossKind } from '@shared/diceInterpreter.js';
 import { generateEncounterRollSnapshot } from '../engine/encounterRollGenerator.js';
 import { resolveEncounter as runDeterministicResolver } from '../engine/encounterResolver.js';
 import { equippedSolutionIds } from '@shared/equipment.js';
@@ -658,7 +659,7 @@ function currentEssence(inventory: AvatarInventory): number {
 function shouldQueueDeathEncounterAfterFailure(
   success: boolean,
   encounterId: number,
-  selectedRollOutcome: RollOutcome | null,
+  selectedRoll: number,
   encounterDifficulty: number,
   inventoryAfterPenalty: AvatarInventory,
 ): boolean {
@@ -670,7 +671,7 @@ function shouldQueueDeathEncounterAfterFailure(
     return false;
   }
 
-  const essenceCost = essenceCostForOutcome(selectedRollOutcome, encounterDifficulty);
+  const essenceCost = essenceCostForOutcome(selectedRoll, encounterDifficulty);
   if (essenceCost <= 0) {
     return false;
   }
@@ -988,37 +989,48 @@ function normalizeSystemEncounterResolution(
   return resolution;
 }
 
+/**
+ * Essences for a successful total (D-079): one on 16–19, two on 20–26, three
+ * on 27. The first is the one drawn with the snapshot; each further one is
+ * drawn at random, so two can be the same or different.
+ */
 function withProsperityEssenceReward(
   snapshot: EncounterSnapshot,
   resolution: EncounterResolution,
-  selectedRollOutcome: ReturnType<typeof interpretRoll>,
+  nextEssence: () => number | null = randomEssenceReward,
 ): EncounterResolution {
+  const count = essenceRewardCount(resolution.selectedRoll);
   if (
     !resolution.success ||
-    selectedRollOutcome !== 'Prosperity' ||
+    count <= 0 ||
     snapshot.encounterId === LEVEL_UP_ENCOUNTER_NUMERIC_ID ||
     snapshot.encounterId === DEATH_ENCOUNTER_NUMERIC_ID
   ) {
     return resolution;
   }
 
-  const essenceReward = snapshot.prosperityRewardId ?? randomEssenceReward();
-
-  if (essenceReward === null) {
-    return resolution;
+  const essences: number[] = [];
+  for (let index = 0; index < count; index += 1) {
+    const essence = index === 0 ? (snapshot.prosperityRewardId ?? nextEssence()) : nextEssence();
+    if (essence !== null) {
+      essences.push(essence);
+    }
   }
 
-  return {
-    ...resolution,
-    rewards: [...resolution.rewards, essenceReward],
-  };
+  return essences.length > 0
+    ? { ...resolution, rewards: [...resolution.rewards, ...essences] }
+    : resolution;
 }
 
+export const essenceRewardsForTest = withProsperityEssenceReward;
+
+/** Essences a failure costs: 7–8 cost items instead (D-079). */
 function essenceCostForOutcome(
-  outcome: ReturnType<typeof interpretRoll>,
+  selectedRoll: number,
   encounterDifficulty: number,
 ): number {
-  if (outcome !== 'Hardship' && outcome !== 'Misery') {
+  const kind = failureLossKind(selectedRoll);
+  if (kind !== 'essences' && kind !== 'items-and-essences') {
     return 0;
   }
 
@@ -1143,7 +1155,6 @@ export async function continueEncounter(
         withProsperityEssenceReward(
           encounterSnapshot,
           baseResolution,
-          selectedRollOutcome,
         ),
         selectedRollOutcome,
       );
@@ -1183,6 +1194,7 @@ export async function continueEncounter(
           {
             ownElement: ownElementForAvatar(avatar),
             usedSolutionRolls: resolution.usedSolutionRolls,
+            selectedRoll: resolution.selectedRoll,
           },
         );
         nextInventory = inventoryApply.inventory;
@@ -1196,7 +1208,7 @@ export async function continueEncounter(
       const deathTriggered = shouldQueueDeathEncounterAfterFailure(
         resolution.success,
         encounterSnapshot.encounterId,
-        selectedRollOutcome,
+        resolution.selectedRoll,
         encounterSnapshot.encounterDifficulty,
         nextInventory,
       );
@@ -1543,7 +1555,6 @@ function computeParticipantOutcome(
     withProsperityEssenceReward(
       snapshot,
       baseResolution,
-      selectedRollOutcome,
     ),
     selectedRollOutcome,
   );
@@ -1605,6 +1616,7 @@ function computeParticipantOutcome(
         chargeBonus: resolution.rewardChargeBonus ?? null,
         ownElement: ownElementForAvatar(avatar),
         usedSolutionRolls: resolution.usedSolutionRolls,
+        selectedRoll: resolution.selectedRoll,
       },
     );
     nextInventory = inventoryApply.inventory;
@@ -1618,7 +1630,7 @@ function computeParticipantOutcome(
   const deathTriggered = shouldQueueDeathEncounterAfterFailure(
     resolution.success,
     snapshot.encounterId,
-    selectedRollOutcome,
+    resolution.selectedRoll,
     snapshot.encounterDifficulty,
     nextInventory,
   );

@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-04 — Essences from 16, items on 7–8 (D-079)
+
+Claude Code (Claude Opus 5.5) built my new roll outcomes in the dev session. A success with a total of 16 to 19 now gives one essence, 20 to 26 two (the same or different, at random), and 27 three; the own-element essence from 24 still comes on top. A total of 7 or 8 takes items instead of essences, as many as the difficulty and never an equipped one, so it can no longer drain the last essence and send me to Atranor; 3 to 6 still take essences, 9 to 12 nothing, and Misery is unchanged. The outcome tiers themselves (Fortune, Prosperity, follow-ups, experience) stay as they were. Verified with `npm run release:check` and `npx tsc -b` in client; seven new tests, and one older room test updated from the old count. Committed to main and running locally for my play-test; not released.
+
 ## 2026-12-04 — Rare encounters in the game, and no ceiling on difficulty (D-078)
 
 Claude Code (Claude Opus 5.5) built D-078 in the dev session. When the next encounter is prepared, the server now rolls a d20 once; a 20 makes that appearance rare, one difficulty above what I authored. The roll is stored with the encounter, so a reload, reconnect or a newcomer to the party never rolls again, and everyone in the party sees the same appearance; Atranor and Level Up never roll. The four-action cap is gone from the code: difficulty N needs N actions, and the Keldor encounters at D5–D7 now ask for their full count. Small triangles in the picture's corners show the difficulty, with a number from 5 up and a tooltip on hover or a long press.
