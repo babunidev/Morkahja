@@ -33,7 +33,7 @@
 **Week 51 (14–20 December 2026):**
 - [ ] The tutorial (see "Tutorial and first-journey tips" below).
 
-**Map refinement (D-076), no week set:**
+**Map refinement (D-076), no week set ([brief](DEVELOPER_BRIEF_MAP_REFINEMENT.md), 2026-12-04):**
 - [ ] Sunstone Oasis: move it into the Desert of Ohgar, at its south end; today it sits outside the desert.
 - [ ] Rotwood: give it its own small region between Evergrove and the Swamp of Karrhu, near Eldertree Forest, the land between swamp and forest.
 - [ ] Stormrift: its own small region just south of Celesterra, near the Desert of Ohgar.
