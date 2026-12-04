@@ -48,6 +48,12 @@ import {
   toSelectedEncounterAction,
 } from '../types/encounterSnapshot.js';
 import { getEncounterById, getEncounters, getSolutionMap } from './gameData.js';
+import {
+  canAppearRare,
+  encounterForAppearance,
+  rollEncounterAppearance,
+  type EncounterAppearance,
+} from '../engine/encounterRarity.js';
 import { HELD_ENCOUNTER_IDS, isExpansionOpen } from './encounterAvailability.js';
 import {
   claimActiveEncounterInTransaction,
@@ -448,14 +454,19 @@ export function buildEncounterSnapshot(
   avatarId: string,
   encounter: EncounterData,
   preparedEncounter: PreparedEncounter,
-  avatar?: AvatarDocument,
+  avatar: AvatarDocument | undefined,
+  /** Rolled once per appearance by the caller and shared by every slot (D-078). */
+  appearance: EncounterAppearance,
 ): EncounterSnapshot {
   const createdAt = Date.now();
-  const rolls = generateSnapshotRolls(encounter.mEncounterDifficulty);
+  const rare = appearance.rare && canAppearRare(encounter.mEncounterID);
+  // A rare appearance plays one difficulty higher with one more reward (D-078).
+  const played = encounterForAppearance(encounter, { rare });
+  const rolls = generateSnapshotRolls(played.mEncounterDifficulty);
   const isLevelUp = encounter.mEncounterID === LEVEL_UP_ENCOUNTER_NUMERIC_ID;
   const rewardIds = isLevelUp
     ? levelUpRewardIdsForSnapshot(avatar, rolls.rollE)
-    : randomRewardsForEncounter(encounter);
+    : randomRewardsForEncounter(played);
 
   return {
     ...(isLevelUp ? { levelUpChoiceIds: levelUpChoiceIdsForAvatar(avatar, rewardIds) } : {}),
@@ -463,7 +474,9 @@ export function buildEncounterSnapshot(
     playerId,
     avatarId,
     encounterId: encounter.mEncounterID,
-    ...encounterToSnapshotFields(encounter),
+    ...encounterToSnapshotFields(played),
+    rare,
+    authoredDifficulty: encounter.mEncounterDifficulty,
     ...rolls,
     rollTotals: true,
     rewardIds,
@@ -1229,6 +1242,7 @@ export async function continueEncounter(
           nextEncounter,
           preparedAfterActiveEncounter,
           avatar,
+          rollEncounterAppearance(nextEncounter.mEncounterID),
         ),
         state: 'active',
       };
@@ -1389,6 +1403,9 @@ export function alignSnapshotToRoomShell(
     encounterImageName: shell.encounterImageName,
     encounterText: shell.encounterText,
     encounterDifficulty: shell.encounterDifficulty,
+    encounterRewardAmount: shell.encounterRewardAmount,
+    rare: shell.rare,
+    authoredDifficulty: shell.authoredDifficulty,
     primarySolutionA: shell.primarySolutionA,
     primarySolutionB: shell.primarySolutionB,
     primarySolutionC: shell.primarySolutionC,
@@ -1432,6 +1449,8 @@ export function buildSlotEncounterSnapshots(
     playerId: string,
     avatarId: string,
   ) => AvatarDocument | undefined,
+  /** One roll for the whole appearance: every slot sees the same rarity (D-078). */
+  appearance: EncounterAppearance,
 ): SlotEncounterSnapshots {
   const shellBase = buildEncounterSnapshot(
     leaderPlayerId,
@@ -1439,6 +1458,7 @@ export function buildSlotEncounterSnapshots(
     encounter,
     preparedEncounter,
     leaderAvatar,
+    appearance,
   );
   const shell: EncounterSnapshot = {
     ...shellBase,
@@ -1462,10 +1482,14 @@ export function buildSlotEncounterSnapshots(
       encounter,
       preparedEncounter,
       avatar,
+      appearance,
     );
 
     if (encounter.mEncounterID !== LEVEL_UP_ENCOUNTER_NUMERIC_ID) {
-      const rewardIds = randomRewardsForEncounter(encounter, claimedRewardIds);
+      const rewardIds = randomRewardsForEncounter(
+        encounterForAppearance(encounter, appearance),
+        claimedRewardIds,
+      );
       slotSnapshot = {
         ...slotSnapshot,
         rewardIds,

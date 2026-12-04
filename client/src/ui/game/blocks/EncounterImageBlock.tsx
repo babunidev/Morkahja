@@ -30,6 +30,7 @@ import { useOpacityPresence } from '../../transitions/opacityPresence.js';
 import ResultBlock, { type ResultBlockHandle } from './ResultBlock.js';
 import SolutionBlock from './SolutionBlock.js';
 import DecorativeEdgeFrame from './DecorativeEdgeFrame.js';
+import DifficultyTriangles from './DifficultyTriangles.js';
 import { FRAME_OUTSET_PX } from './encounterFrameGeometry.js';
 import EncounterHeader from './EncounterHeader.js';
 import { predictUsedSolutionIds } from '../encounterInventoryPreview.js';
@@ -904,6 +905,14 @@ export function EncounterImageBlock({
           regionLabel={inventoryOpen || skillbookOpen || overviewOpen ? null : regionLabel}
           regionPressed={mapOpen}
           showTimer
+        />
+        <DifficultyTriangles
+          authoredDifficulty={encounter.authoredDifficulty}
+          difficulty={encounter.encounterDifficulty ?? 1}
+          encounterId={encounter.encounterId}
+          hidden={panelsOpen}
+          rare={encounter.rare === true}
+          rewardAmount={encounter.encounterRewardAmount}
         />
         {!panelsOpen ? (
           <div

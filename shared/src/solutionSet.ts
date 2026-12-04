@@ -15,8 +15,12 @@ export type SolutionSetSlot = 'A' | 'B' | 'C' | 'D';
 
 export const SOLUTION_SET_SLOTS: readonly SolutionSetSlot[] = ['A', 'B', 'C', 'D'];
 
-/** Upper bound for a set; encounter difficulty is 1–4. */
-export const MAX_SOLUTION_SET_SIZE = 4;
+/**
+ * There is no upper bound: difficulty N needs N actions, without limit (D-078,
+ * Babuni 2026-12-04). Slots refill or spend further charges, and the dice fill
+ * any number of gaps. This only guards a request against absurd lengths.
+ */
+export const SOLUTION_SET_PICKS_SANITY_LIMIT = 1000;
 
 export interface SolutionSetSlotRequirement {
   primarySolutionId: number;
@@ -33,10 +37,10 @@ export interface SolutionSetPickAllocation {
   copyIndex: number;
 }
 
-/** How many solutions an encounter needs (difficulty, at least 1). */
+/** How many actions an encounter needs: its difficulty, at least 1, no upper limit (D-078). */
 export function solutionSetSize(encounterDifficulty: number | undefined): number {
   const difficulty = Math.floor(encounterDifficulty ?? 1);
-  return Math.min(MAX_SOLUTION_SET_SIZE, Math.max(1, difficulty));
+  return Number.isFinite(difficulty) ? Math.max(1, difficulty) : 1;
 }
 
 export function isSolutionSetSlot(value: unknown): value is SolutionSetSlot {

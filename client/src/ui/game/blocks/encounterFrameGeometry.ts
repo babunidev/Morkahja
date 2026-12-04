@@ -388,3 +388,32 @@ export function bannerFieldPath(shape: BannerShape): string {
   const lower = upper.map(([x, y]) => [x, 2 * shape.centerY - y] as Point).reverse();
   return pathOf([...upper, ...lower], true);
 }
+
+/** The picture's corners, in the order difficulty fills them (D-078). */
+export const DIFFICULTY_CORNERS = ['top-left', 'top-right', 'bottom-left', 'bottom-right'] as const;
+export type DifficultyCorner = typeof DIFFICULTY_CORNERS[number];
+
+/** Corners shown for a difficulty: one per step, all four from 4 up. */
+export function difficultyCorners(difficulty: number): DifficultyCorner[] {
+  const count = Math.max(0, Math.min(DIFFICULTY_CORNERS.length, Math.floor(difficulty)));
+  return DIFFICULTY_CORNERS.slice(0, count);
+}
+
+/** Past 4 there are no more corners: the number is shown by the first triangle. */
+export function difficultyNumberShown(difficulty: number): boolean {
+  return Math.floor(difficulty) > DIFFICULTY_CORNERS.length;
+}
+
+/**
+ * The difficulty triangle of the top-left corner (D-078): the corner triangle
+ * mirrored across its long side, `gap` px inward, so the two read as a split
+ * square. Other corners flip it. Coordinates from the picture's corner.
+ */
+export function difficultyTrianglePoints(cut = FRAME_CORNER_CUT_PX, gap = 2.5): Array<[number, number]> {
+  const shift = gap / SQRT2;
+  return [
+    [cut + shift, shift],
+    [cut + shift, cut + shift],
+    [shift, cut + shift],
+  ].map(([x, y]) => [round(x!), round(y!)] as [number, number]);
+}

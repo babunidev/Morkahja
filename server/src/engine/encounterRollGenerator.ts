@@ -6,7 +6,14 @@ import {
 } from './diceInterpreter.js';
 import { createEncounterRollSnapshot } from './encounterResolver.js';
 import type { EncounterRollSnapshot, SolutionSetExtraRolls } from './encounterResolver.js';
-import { MAX_SOLUTION_SET_SIZE } from '@shared/solutionSet.js';
+
+/**
+ * Rolls for further copies of a slot and further dice. Snapshots always held
+ * three (the old four-action cap); difficulty N needs N - 1 (D-078, no cap).
+ */
+export function extraRollCount(difficulty: number): number {
+  return Math.max(3, Math.floor(difficulty) - 1);
+}
 
 /** Inclusive integer in [min, max]. */
 export function randomInt(min: number, max: number): number {
@@ -15,7 +22,7 @@ export function randomInt(min: number, max: number): number {
 
 function laneExtras(bonus: number, difficulty: number): Record<'A' | 'B' | 'C' | 'D', number[]> {
   const extras = (): number[] => Array.from(
-    { length: MAX_SOLUTION_SET_SIZE - 1 },
+    { length: extraRollCount(difficulty) },
     () => finalizeRoll(randomInt(1, 20), bonus, difficulty),
   );
   return { A: extras(), B: extras(), C: extras(), D: extras() };
@@ -62,7 +69,7 @@ export function generateEncounterRollSnapshot(difficulty: number): EncounterRoll
     rollE: finalizeRoll(randomInt(1, 20), DICE_ROLL_BONUS, difficulty),
     extraRolls: generateSolutionSetExtraRolls(difficulty),
     diceFillRolls: Array.from(
-      { length: MAX_SOLUTION_SET_SIZE - 1 },
+      { length: extraRollCount(difficulty) },
       () => finalizeRoll(randomInt(1, 20), DICE_ROLL_BONUS, difficulty),
     ),
   });

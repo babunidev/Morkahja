@@ -35,7 +35,12 @@ export interface EncounterSnapshot {
   encounterExpansion: EncounterData['mEncounterExpansion'];
   encounterRewardType: EncounterData['mEncounterRewardType'];
   encounterRewardAmount: number;
+  /** Effective difficulty of this appearance: authored, +1 when rare (D-078). */
   encounterDifficulty: EncounterData['mEncounterDifficulty'];
+  /** Rolled once when the appearance was prepared (D-078). Absent on older snapshots: normal. */
+  rare?: boolean;
+  /** The catalog difficulty, before a rare appearance raised it. Absent on older snapshots. */
+  authoredDifficulty?: number;
   encounterFollow: number;
   encounterImageName: string;
   encounterTitle: string;

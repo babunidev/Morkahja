@@ -72,7 +72,9 @@ await persistInventory(session.playerId, avatarId, {
 // The request shape is checked before anything else.
 assert.throws(() => parseClientSolutionSet(['A', 'E'], false), RoomError);
 assert.throws(() => parseClientSolutionSet([], false), RoomError);
-assert.throws(() => parseClientSolutionSet(['A', 'A', 'A', 'A', 'A'], false), RoomError);
+// No four-action cap (D-078): a long set parses; the encounter's difficulty decides its size.
+assert.deepEqual(parseClientSolutionSet(['A', 'A', 'A', 'A', 'A'], false), { picks: ['A', 'A', 'A', 'A', 'A'], diceFill: false });
+assert.throws(() => parseClientSolutionSet(Array.from({ length: 1001 }, () => 'A'), false), RoomError);
 assert.deepEqual(parseClientSolutionSet(['A', 'B'], true), { picks: ['A', 'B'], diceFill: true });
 assert.equal(parseClientSolutionSet(undefined, true), undefined);
 

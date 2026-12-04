@@ -132,7 +132,11 @@ export interface EncounterSnapshotDto {
   encounterTitle?: string;
   encounterImageName?: string;
   encounterText?: string;
+  /** Effective difficulty of this appearance (authored, +1 when rare; D-078). */
   encounterDifficulty?: number;
+  /** This appearance rolled rare: one difficulty above `authoredDifficulty` (D-078). */
+  rare?: boolean;
+  authoredDifficulty?: number;
   encounterRewardAmount?: number;
   primarySolutionA?: number;
   primarySolutionB?: number;

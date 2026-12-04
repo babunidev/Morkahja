@@ -1,7 +1,12 @@
+import {
+  NORMAL_APPEARANCE,
+  appearanceOfSnapshot,
+  rollEncounterAppearance,
+} from '../engine/encounterRarity.js';
 import { randomUUID } from 'node:crypto';
 import type { EncounterAction } from '../../../shared/src/contracts.js';
 import {
-  MAX_SOLUTION_SET_SIZE,
+  SOLUTION_SET_PICKS_SANITY_LIMIT,
   isSolutionSetSlot,
   nextSetDieFace,
   solutionSetSize,
@@ -199,7 +204,7 @@ export function parseClientSolutionSet(value: unknown, diceFillValue: unknown): 
   if (
     !Array.isArray(value)
     || value.length === 0
-    || value.length > MAX_SOLUTION_SET_SIZE
+    || value.length > SOLUTION_SET_PICKS_SANITY_LIMIT
     || !value.every(isSolutionSetSlot)
   ) {
     throw new RoomError('Invalid solution set', 400, 'INVALID_SOLUTION_SET');
@@ -854,6 +859,8 @@ async function beginSystemEventInTransaction(
     draftRoom,
     systemEncounter,
     prepared,
+    // Atranor and Level Up never appear rare (D-078).
+    NORMAL_APPEARANCE,
   );
   const shellWithLore = withEncounterLoreGemOffer(seededRoom.activeEncounterSnapshot, nowMs());
   if (shellWithLore.loreGemOffer) {
@@ -1489,6 +1496,7 @@ async function advanceRoomAfterCommit(
     advanceDraft,
     nextEncounter,
     preparedEncounter,
+    rollEncounterAppearance(nextEncounter.mEncounterID),
   );
 
   await transaction.setEncounterRoom(roomId, advanced);
@@ -2074,6 +2082,8 @@ export async function createRoom(
     avoidEncounterIds: recentEncounterIds,
   });
   const preparedEncounter = prepareNextEncounter(encounter, leaderExpansions);
+  // The room's first appearance: one roll, shared by the draft and every slot (D-078).
+  const appearance = rollEncounterAppearance(encounter.mEncounterID);
 
   const draftRoom: EncounterRoom = {
     roomId,
@@ -2087,11 +2097,12 @@ export async function createRoom(
       encounter,
       preparedEncounter,
       avatar,
+      appearance,
     ),
     slotEncounterSnapshots: [
-      buildEncounterSnapshot(playerId, avatarId, encounter, preparedEncounter, avatar),
-      buildEncounterSnapshot(playerId, avatarId, encounter, preparedEncounter, avatar),
-      buildEncounterSnapshot(playerId, avatarId, encounter, preparedEncounter, avatar),
+      buildEncounterSnapshot(playerId, avatarId, encounter, preparedEncounter, avatar, appearance),
+      buildEncounterSnapshot(playerId, avatarId, encounter, preparedEncounter, avatar, appearance),
+      buildEncounterSnapshot(playerId, avatarId, encounter, preparedEncounter, avatar, appearance),
     ],
     roomState: 'active_encounter',
     lastEncounterId: avatar.progression?.lastEncounterId,
@@ -2103,6 +2114,7 @@ export async function createRoom(
     draftRoom,
     encounter,
     preparedEncounter,
+    appearance,
   );
 
   await saveEncounterRoom(room);
@@ -2218,7 +2230,12 @@ export async function travelToExpansion(
       roomState: 'active_encounter',
       updatedAt: nowMs(),
     };
-    const travelled = await seedAllSlotEncountersForRoom(draft, destination, preparedEncounter);
+    const travelled = await seedAllSlotEncountersForRoom(
+      draft,
+      destination,
+      preparedEncounter,
+      rollEncounterAppearance(destination.mEncounterID),
+    );
     await transaction.setEncounterRoom(roomId, travelled);
     await syncActiveEncountersInTransaction(transaction, travelled);
     return { kind: 'room' as const, room: travelled, currencies: nextCurrencies };
@@ -2333,7 +2350,13 @@ export async function joinRoom(
       }
       const prepared = room.activeEncounterSnapshot.preparedEncounter
         ?? prepareNextEncounter(encounter, room.mergedExpansions);
-      room = await seedAllSlotEncountersForRoom(room, encounter, prepared);
+      // Same appearance, seeded again: keep its stored rarity (D-078).
+      room = await seedAllSlotEncountersForRoom(
+        room,
+        encounter,
+        prepared,
+        appearanceOfSnapshot(room.activeEncounterSnapshot),
+      );
     }
 
     const updated: EncounterRoom = {
@@ -2511,7 +2534,7 @@ export async function submitChoice(
     const lockedPicks = findParticipant(room, playerId)?.setPicks;
     if (lockedPicks && lockedPicks.length > 0) {
       const slots = lockedPicks.map((pick) => pick.slot);
-      const setSize = Math.max(1, Math.min(4, room.activeEncounterSnapshot.encounterDifficulty));
+      const setSize = solutionSetSize(room.activeEncounterSnapshot.encounterDifficulty);
       playerAction = {
         ...clientActionToPlayerAction(slots[0]!),
         picks: slots,

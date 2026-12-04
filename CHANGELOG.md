@@ -1,5 +1,13 @@
 # Morkahja — changelog
 
+## 2026-12-04 — Rare appearances, no action cap, difficulty triangles (D-078; local, not released)
+
+- **Rarity roll:** when the real next encounter is prepared (first encounter, next encounter, follows, travel, party advance), the server rolls once: 1 in 20 makes the appearance rare at authored difficulty +1 (`server/src/engine/encounterRarity.ts`). Stored in the snapshot as `rare` and `authoredDifficulty`; the shell and all party slots share one roll; a reseeded appearance keeps its stored rarity; snapshots from before count as normal. Atranor (1) and Level Up (2) are excluded. No authored difficulty changed.
+- **Reward (Babuni's choice, 2026-12-04):** a rare appearance gives one more reward item on a success. The brief assumed difficulty scaled rewards; it only scales actions, the roll penalty and failure losses, which follow the effective difficulty.
+- **No action cap:** `EncounterDifficulty` is any number; `MAX_SOLUTION_SET_SIZE` and the clamp in `solutionSetSize()` are gone (a 1000-pick sanity limit guards the request); further-copy and dice rolls are generated for the whole set; the room's dice-fill check no longer stops at 4. Hovering stacks taller than four are pressed into the height of four.
+- **Difficulty triangles:** the corner triangle mirrored inward, one per step (top left, top right, bottom left, bottom right), the number by the first from difficulty 5 up, brighter gold when rare; tooltip on hover or long press (`client/src/ui/game/blocks/DifficultyTriangles.tsx`).
+- **Verification:** `npm run release:check` passed (client 58/58, server 104/104 test files, including 24 new rarity tests and 3 triangle tests); `npx tsc -b` in client passed. Screenshots in `~/Pictures/Development Screenshots/MorkahjaWebApp/2026-12-04/`. Committed to main, local stack restarted; **not released** (Babuni tests locally first). Claude Code (Claude Opus 5.5).
+
 ## 2026-12-04 — Rarity brief revised; D-078 and D-079 (documentation only)
 
 - **Babuni's decisions:** rare appearances at +1 difficulty with existing reward scaling, no authored difficulty changed, the four-action cap removed, difficulty triangles with a tooltip (D-078); essences on successful 16–19 (one), 20–26 (two) and 27 (three), item loss on 7–8, essence loss on 6 and lower (D-079, not implemented).

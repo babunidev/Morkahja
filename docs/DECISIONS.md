@@ -938,6 +938,7 @@ Not implemented yet; tracked in `docs/ROADMAP.md`.
 
 - **Rarity:** when a geographic encounter is prepared, one roll of 1 in 20 makes the appearance rare: its difficulty is raised by 1 for that appearance. No authored difficulty changes; the brief's earlier step to set Nereval's and Hearthguard Sanctuary to D1 is withdrawn. Those chained sanctuaries are special content that breaks out of the box on purpose; they stay D2 and can roll D3.
 - **Reward:** no new formula. +1 difficulty is +1 reward step under the existing scaling (not always double).
+  - **Revised the same day (Babuni, in the dev session):** the code has no reward scaling by difficulty (only actions, roll penalty and losses scale), so a rare appearance gives **one more reward item** on a success.
 - **No cap:** difficulty N needs N actions — solutions, skills or dice in any mix, with slots that refill or reuse further charges. There is no upper limit; a difficulty 20 encounter would need 20 actions. The four-action cap in the code was never intended and is removed.
 - **Difficulty triangles:** small triangles in the encounter picture's corners, mirroring the one already there, show the difficulty (1 top left; 2 adds top right; 3 adds bottom left; 4 all corners). Hovering one explains the difficulty, whether it was raised, and that the encounter needs that many solutions and gives that many rewards. This replaces the separate "rare frame".
 - Brief: `docs/DEVELOPER_BRIEF_DYNAMIC_ENCOUNTER_RARITY.md`.

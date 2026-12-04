@@ -22,7 +22,7 @@ export const ENCOUNTER_SLOTS: readonly EncounterSlotLetter[] = [
  * How many solution items the player loses on an unsuccessful attempt.
  * The multiplier is shown next to each solution in the UI.
  */
-export type EncounterDifficulty = 1 | 2 | 3 | 4;
+export type EncounterDifficulty = number;
 
 export const EncounterDifficulty = {
   /** Lose 1 solution item when unsuccessful. */
@@ -33,6 +33,7 @@ export const EncounterDifficulty = {
   Three: 3,
   /** Lose 4 solution items when unsuccessful. */
   Four: 4,
+  // No upper limit (D-078): difficulty N loses N and needs N actions.
 } as const satisfies Record<string, EncounterDifficulty>;
 
 /** Loss multiplier for a given encounter difficulty. */

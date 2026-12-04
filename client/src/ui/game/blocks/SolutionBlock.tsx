@@ -426,6 +426,18 @@ const solutionHoverBobStyle: CSSProperties = {
 /** Further copies of the same slot hover above each other, about 0.72 of a picture apart (46 px at 64 px). */
 const SOLUTION_HOVER_STACK_STEP = `calc(${SOLUTION_ACTION_SIZE} * 0.72)`;
 
+/**
+ * A stack keeps its full spacing up to four high. Difficulty has no upper
+ * limit (D-078), so a taller stack is pressed into the height of four.
+ */
+const SOLUTION_HOVER_STACK_FULL_STEPS = 3;
+
+function solutionHoverStackBottom(stackIndex: number, stackLength: number): string {
+  const steps = stackLength - 1;
+  const scale = steps > SOLUTION_HOVER_STACK_FULL_STEPS ? SOLUTION_HOVER_STACK_FULL_STEPS / steps : 1;
+  return `calc(100% + 8px + ${stackIndex * scale} * ${SOLUTION_HOVER_STACK_STEP})`;
+}
+
 /** The roll on a hovering solution or die, the same face as the portrait. */
 const solutionHoverRollStyle: CSSProperties = {
   // Font, colour and outline from .morkahja-result-outcome, as the roll on the avatar.
@@ -1440,7 +1452,7 @@ export function SolutionBlock({
                     role="img"
                     style={{
                       ...solutionHoverButtonStyle,
-                      bottom: `calc(100% + 8px + ${stackIndex} * ${SOLUTION_HOVER_STACK_STEP})`,
+                      bottom: solutionHoverStackBottom(stackIndex, hoveredDice),
                       zIndex: 2 + stackIndex,
                       pointerEvents: 'none',
                       transition: `bottom ${SOLUTION_HOVER_RISE_MS}ms cubic-bezier(0.22, 0.61, 0.36, 1)`,
@@ -1582,7 +1594,7 @@ export function SolutionBlock({
                     role="img"
                     style={{
                       ...solutionHoverButtonStyle,
-                      bottom: `calc(100% + 8px + ${stackIndex} * ${SOLUTION_HOVER_STACK_STEP})`,
+                      bottom: solutionHoverStackBottom(stackIndex, slotPicks.length),
                       zIndex: 2 + stackIndex,
                       pointerEvents: 'none',
                       transition: `bottom ${SOLUTION_HOVER_RISE_MS}ms cubic-bezier(0.22, 0.61, 0.36, 1)`,

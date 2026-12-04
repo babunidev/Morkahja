@@ -1,5 +1,11 @@
 # Morkahja — development-history guide
 
+## 2026-12-04 — Rare encounters in the game, and no ceiling on difficulty (D-078)
+
+Claude Code (Claude Opus 5.5) built D-078 in the dev session. When the next encounter is prepared, the server now rolls a d20 once; a 20 makes that appearance rare, one difficulty above what I authored. The roll is stored with the encounter, so a reload, reconnect or a newcomer to the party never rolls again, and everyone in the party sees the same appearance; Atranor and Level Up never roll. The four-action cap is gone from the code: difficulty N needs N actions, and the Keldor encounters at D5–D7 now ask for their full count. Small triangles in the picture's corners show the difficulty, with a number from 5 up and a tooltip on hover or a long press.
+
+Claude Code found that the brief's reward premise was wrong: a success gives the authored reward items whatever the difficulty, so "the existing scaling" would have made a rare appearance only harder. I chose that a rare appearance gives **one more reward item**. Verified with `npm run release:check` (static data, typecheck, client and server tests) and `npx tsc -b` in client; 27 new tests cover the roll, the shared party appearance, the sanctuaries, and D7, D8 and D20 sets. Screenshots on desktop and phone from a local test player. Committed to main and running locally for my play-test; not released to production.
+
 ## 2026-12-04 — Rare encounters and no ceiling on difficulty
 
 I talked the rarity brief through with Claude Code (Claude Opus 5.5). One encounter in twenty will now come up one step harder, with one step more reward under the existing scaling; no authored difficulty changes, and my sanctuary chains stay D2 because special content may break out of the box. The code still capped an encounter at four actions, which I never intended: difficulty N needs N actions, any mix of solutions, skills and dice, because slots refill. Instead of a rare frame, small triangles in the picture's corners show the difficulty, with a tooltip. I also changed the roll outcomes: essences from 16 up, two on a 20, and 7–8 cost an item instead of essences (D-079, on the list). Claude Code revised the brief and recorded D-078 and D-079; implementation goes to a separate developer session.

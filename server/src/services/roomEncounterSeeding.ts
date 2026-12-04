@@ -13,6 +13,7 @@ import {
 import { loadAvatar, saveActiveEncounter } from './encounterPersistence.js';
 import { getEncounterById } from './gameData.js';
 import { withDocumentTransaction } from '../db/postgresDocumentStore.js';
+import { appearanceOfSnapshot, type EncounterAppearance } from '../engine/encounterRarity.js';
 
 function nowMs(): number {
   return Date.now();
@@ -26,6 +27,7 @@ async function buildSlotSnapshotsForRoom(
   room: EncounterRoom,
   encounter: EncounterData,
   preparedEncounter: ReturnType<typeof prepareNextEncounter>,
+  appearance: EncounterAppearance,
 ): Promise<SlotEncounterSnapshots> {
   const leader = findParticipant(room, room.leaderPlayerId)
     ?? room.participants[0];
@@ -61,6 +63,7 @@ async function buildSlotSnapshotsForRoom(
     participantRefs,
     (playerId, avatarId) =>
       avatarByParticipantKey.get(`${playerId}:${avatarId}`) ?? leaderAvatar,
+    appearance,
   );
 }
 
@@ -100,15 +103,22 @@ export async function syncActiveEncountersForRoom(room: EncounterRoom): Promise<
   }
 }
 
+/**
+ * Seeds every slot for one appearance. `appearance` is rolled once by the
+ * caller for a new appearance, or taken from the stored snapshot when the
+ * same appearance is seeded again (D-078: never rerolled).
+ */
 export async function seedAllSlotEncountersForRoom(
   room: EncounterRoom,
   encounter: EncounterData,
   preparedEncounter: ReturnType<typeof prepareNextEncounter>,
+  appearance: EncounterAppearance,
 ): Promise<EncounterRoom> {
   const slotEncounterSnapshots = await buildSlotSnapshotsForRoom(
     room,
     encounter,
     preparedEncounter,
+    appearance,
   );
   const shellSnapshot: EncounterSnapshot = {
     ...slotEncounterSnapshots[0],
@@ -143,7 +153,13 @@ export async function ensureSlotEncounterSnapshots(room: EncounterRoom): Promise
     }
     const prepared = current.activeEncounterSnapshot.preparedEncounter
       ?? prepareNextEncounter(encounter, current.mergedExpansions);
-    const seeded = await seedAllSlotEncountersForRoom(current, encounter, prepared);
+    // The same appearance seeded again keeps its stored rarity (D-078).
+    const seeded = await seedAllSlotEncountersForRoom(
+      current,
+      encounter,
+      prepared,
+      appearanceOfSnapshot(current.activeEncounterSnapshot),
+    );
     await transaction.setEncounterRoom(seeded.roomId, seeded);
     for (const participant of seeded.participants) {
       if (participant.choiceState !== 'disengaged') {

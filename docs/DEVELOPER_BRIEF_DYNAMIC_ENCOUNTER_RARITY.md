@@ -38,6 +38,8 @@ Keep the four visible slots and the existing combining/averaging rules for a set
 
 ## 3. Difficulty and reward
 
+> **Implementation note (2026-12-04):** success rewards were never scaled by difficulty in the code. Babuni chose that a rare appearance gives one more reward item; losses, actions and the roll penalty follow the effective difficulty as below.
+
 Use the effective difficulty everywhere the authored difficulty is used today: number of actions, dice-fill rolls, essence costs, failure losses (`applyFailurePenaltyToInventoryState`, `essenceCostForOutcome`), reward uses (`scaledUses` in `inventoryService.ts`) and client-visible state. That is the whole reward rule: +1 difficulty means +1 reward step under the existing scaling. Do not add a multiplier, double-apply scaling or reward a failure. Normal encounters must behave exactly as before.
 
 ## 4. Difficulty triangles (replaces the "rare frame")

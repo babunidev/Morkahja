@@ -62,6 +62,8 @@ export function toEncounterSnapshotDto(snapshot: EncounterSnapshot, revealFate: 
     encounterImageName: snapshot.encounterImageName,
     encounterText: snapshot.encounterText,
     encounterDifficulty: snapshot.encounterDifficulty,
+    ...(snapshot.rare ? { rare: true } : {}),
+    ...(snapshot.authoredDifficulty !== undefined ? { authoredDifficulty: snapshot.authoredDifficulty } : {}),
     encounterRewardAmount: snapshot.encounterRewardAmount,
     primarySolutionA: snapshot.primarySolutionA,
     primarySolutionB: snapshot.primarySolutionB,
