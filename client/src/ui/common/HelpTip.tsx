@@ -1,7 +1,7 @@
 import { useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 
-import { GameTooltipFrame, gameTooltipFrameStyle } from '../game/GameTooltip.js';
+import { GAME_TOOLTIP_FONT_SIZE, GameTooltipFrame, gameTooltipFrameStyle } from '../game/GameTooltip.js';
 import { encounterTooltipFrameStyle } from '../game/encounterTooltip.js';
 import { useTipsEnabled } from '../tips.js';
 import { useNavButtonPress } from '../transitions/navButtonPress.js';
@@ -23,7 +23,8 @@ const buttonStyle: CSSProperties = {
   background: 'rgba(51, 0, 0, 0.85)',
   color: '#ffcc66',
   fontFamily: 'Georgia, serif',
-  fontSize: '0.72rem',
+  // Never smaller than the tooltip text (Babuni, 2026-12-04).
+  fontSize: `max(0.72rem, ${GAME_TOOLTIP_FONT_SIZE})`,
   fontWeight: 700,
   lineHeight: 1,
   cursor: 'help',
@@ -35,9 +36,10 @@ const TOOLTIP_MAX_WIDTH_PX = 300;
 
 const tooltipStyle: CSSProperties = {
   ...gameTooltipFrameStyle,
-  // The encounter's solution tooltips' text (Babuni, 2026-11-24).
+  // The encounter's solution tooltips' text (Babuni, 2026-11-24), never
+  // smaller than the skillbook's tooltip text (Babuni, 2026-12-04).
   padding: encounterTooltipFrameStyle.padding,
-  fontSize: encounterTooltipFrameStyle.fontSize,
+  fontSize: `max(${String(encounterTooltipFrameStyle.fontSize)}, ${GAME_TOOLTIP_FONT_SIZE})`,
   lineHeight: encounterTooltipFrameStyle.lineHeight,
   // On the page itself, so no panel or scroll area can cut it off.
   position: 'fixed',

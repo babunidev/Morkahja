@@ -52,11 +52,17 @@ export const TOOLTIP_SHADOW = '0 6px 10px rgba(0, 0, 0, 0.5)';
  * The look every game tooltip shares; its frame is a LineFrame with
  * TOOLTIP_FRAME (see GameTooltipFrame), so the padding clears the lines.
  */
+/**
+ * The skillbook's tooltip text size. No text in the game's cards and tips is
+ * smaller than this (Babuni, 2026-12-04).
+ */
+export const GAME_TOOLTIP_FONT_SIZE = 'clamp(0.68rem, 2.8vw, 0.82rem)';
+
 export const gameTooltipFrameStyle: CSSProperties = {
   padding: '9px 13px',
   color: '#f7efe0',
   fontFamily: 'Georgia, serif',
-  fontSize: 'clamp(0.68rem, 2.8vw, 0.82rem)',
+  fontSize: GAME_TOOLTIP_FONT_SIZE,
   lineHeight: 1.3,
   textAlign: 'center',
   textShadow: '0 2px 6px rgba(0, 0, 0, 0.9)',
@@ -325,6 +331,8 @@ export function useGameTooltip({
 
   const retire = useCallback(() => {
     const shown = shownRef.current;
+    // Taken once: a second retire before the next render fades nothing again.
+    shownRef.current = { active: null, placement: null };
     if (shown.active && shown.placement) {
       setFading({ id: Date.now(), body: shown.active.body, shellStyle: shown.active.shellStyle, placement: shown.placement });
     }

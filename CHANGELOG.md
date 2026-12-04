@@ -1,5 +1,14 @@
 # Morkahja — changelog
 
+## 2026-12-04 — Avatar overview: "Change" button only, no text below the tooltip size (local, not released)
+
+- **Babuni's feedback, relayed by the manager session.**
+- The specialization button in the avatar overview says only "Change" (or "Choose"); the "Free ×N" count and the gem cost appear only in the specialization picker. The unused `FreeChanges` component is removed.
+- The skillbook tooltip's text size is one shared constant, `GAME_TOOLTIP_FONT_SIZE` (`clamp(0.68rem, 2.8vw, 0.82rem)`, `GameTooltip.tsx`), used by `gameTooltipFrameStyle` and the overview.
+- Raised to at least that size: the "?" help tips' text (game-wide, `max(0.78rem, …)`, 12.48 → 13.12 px on desktop), the "?" glyph (game-wide, `max(0.72rem, …)`), and the "Free slot" tag on an equipment slot (9.9 → 10.9 px on phone, 11.8 → 13.1 px on desktop). The tag on the avatar portrait is unchanged.
+- Text that was already at or above that size, including the specialization description, is unchanged.
+- **Verification:** `npx tsc -b` in client; `npm run release:check` (see DEVLOG); computed font sizes measured with Playwright on a local test player at 1440×900 and 390×844, with screenshots. **Not released.** Claude Code (Claude Opus 5.5).
+
 ## 2026-12-04 — Grimnir skill reclassifications and complete racial category coverage (unreleased)
 
 - Lustrous Gaze (10174) renamed Stoneveil Pursuit, retaining Ambush (29), with a combined tracking and concealment description. Shadowstone Blend (10181) renamed Resonant Touch and reclassified from Stealth (35) to Performance (41), with a mineral resonance description. Ancestors Muse remains unchanged. IDs, icon references and base uses unchanged.

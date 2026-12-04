@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-04 — A plain "Change" button and no tiny text in the avatar overview
+
+The specialization button in my avatar overview said "Change · Free ×3", which I never asked for: now it just says "Change", and the free changes and gem cost stay in the picker where the choice is made. The text there also felt too small, so nothing on that screen may be smaller than the skillbook's tooltip text. Claude Code (Claude Opus 5.5), working as the "intern" session, turned that size into one shared constant and measured every text on the screen in a headless browser on a local test player. Most of it, the specialization description included, was already exactly that size. What was smaller (the "?" tips and their "?" glyph, everywhere in the game, and the "Free slot" tag on an equipment slot) now uses it. Typecheck and the release check ran; local only, not released.
+
 ## 2026-12-04 — Grimnir completes the racial skill distribution
 
 For my racial skill review, Stoneveil Pursuit combines hunting and concealment, and Resonant Touch brings the established Grimnir art of mineral resonance into Performance. ChatGPT (GPT-6.2) reviewed the game records and Grimnir Arts lore, drafted the approved descriptions and names, and implemented them on main. The IDs and existing artwork references stay in place. JavaScript source-data checks parsed the edited JSON, confirmed only five intended fields changed, found no direct encounter references to the two revised IDs, and verified exactly one skill per core category for each of the four races (48 of 48). Artwork review, lore synchronization, runtime tests, existing inventory metadata and production deployment remain pending.

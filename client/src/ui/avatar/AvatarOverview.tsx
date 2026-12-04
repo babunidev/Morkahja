@@ -2,13 +2,12 @@ import { useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefOb
 
 import type { AvatarInventory, PersistedAvatar } from '../../api/http.js';
 import { assetUrl } from '../../assetUrl.js';
-import { TooltipDivider, gameTooltipFrameStyle } from '../game/GameTooltip.js';
+import { GAME_TOOLTIP_FONT_SIZE, TooltipDivider } from '../game/GameTooltip.js';
 import HelpTip from '../common/HelpTip.js';
 import PanelButton from '../common/PanelButton.js';
-import GemCost from '../common/GemCost.js';
 import { useNavButtonPress } from '../transitions/navButtonPress.js';
 import { DEFAULT_BUTTON_SOUND, playSfx } from '../sfx.js';
-import { findSpecialization, specializationChangeCost } from '@shared/specialization.js';
+import { findSpecialization } from '@shared/specialization.js';
 import AvatarCard from './AvatarCard.js';
 import { distinctHeld } from './avatarStats.js';
 import { EquipmentSection, experienceRequiredForNextLevel } from './AvatarPartyDetailsCard.js';
@@ -30,7 +29,7 @@ import { GAME_PANEL_BACKGROUND } from '../game/blocks/gamePanelBackground.js';
 export const OVERVIEW_PLAY_ASSET = assetUrl('/UI/03_DASHBOARD/im_button_play.webp');
 
 /** No text is smaller than the item and skill tooltips' (Babuni, 2026-11-23). */
-const TOOLTIP_TEXT_SIZE = gameTooltipFrameStyle.fontSize;
+const TOOLTIP_TEXT_SIZE = GAME_TOOLTIP_FONT_SIZE;
 
 /** Inside the panel's own side padding. */
 const CONTENT_SIDE_PADDING = 14;
@@ -257,11 +256,6 @@ const specializationButtonStyle: CSSProperties = {
   cursor: 'pointer',
 };
 
-/** "Free ×3": free changes earned by new skill types (Babuni, 2026-11-26). */
-export function FreeChanges({ count }: { count: number }) {
-  return <span aria-label={`${count} free change${count === 1 ? '' : 's'}`}>Free ×{count}</span>;
-}
-
 /**
  * The avatar's specialization (D-056). In the main menu a button opens the
  * picker; in the game it is shown only, since it changes only in the menu.
@@ -271,8 +265,6 @@ function SpecializationSection({ avatar, onChoose }: {
   onChoose?: () => void;
 }) {
   const current = findSpecialization(avatar.specialization);
-  const freeChanges = avatar.specializationFreeChanges ?? 0;
-  const cost = specializationChangeCost(current?.solutionType, freeChanges);
   const help = <HelpTip label="What is a specialization?" text={SPECIALIZATION_HELP_TEXT} />;
   if (!onChoose) {
     // In the game: one line, so it fits the panel over the encounter picture.
@@ -299,9 +291,8 @@ function SpecializationSection({ avatar, onChoose }: {
           pressKey="overview-specialization"
           visualStyle={specializationButtonStyle}
         >
-          {current
-            ? <>Change · {freeChanges > 0 ? <FreeChanges count={freeChanges} /> : <GemCost cost={cost} />}</>
-            : 'Choose'}
+          {/* Only "Change": the free changes and the gem cost are in the picker (Babuni, 2026-12-04). */}
+          {current ? 'Change' : 'Choose'}
         </PanelButton>
       </div>
       <p style={specializationDescriptionStyle}>
