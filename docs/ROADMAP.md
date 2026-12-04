@@ -25,7 +25,7 @@
 - [x] Record approved Aid Batch A encounter [20212 — The Fading Current](encounter-drafts/20212.md); artwork and integration pending. Aid 20219 and Nurture 20226 remain queued.
 
 - [x] Publish [active batch assignments](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production--2026-12-03) and synchronize the [ledger](CONTENT_PRODUCTION_LEDGER.md#active-round-2-queue--2026-12-03).
-- [ ] Complete remaining Round 1 integration (20210, missing icon 10376).
+- [x] Complete remaining Round 1 integration (20210, missing icon 10376): integrated 2026-12-03, see below.
 - [x] Record Learn preservation reviews (20011/20074); retain newer Magic Source vortex pending narrative reconciliation.
 - [x] Approve [20256 The Grain of Stone](encounter-drafts/20256.md) specification; artwork and integration pending.
 - [x] Approve [20257 A Memory in Water](encounter-drafts/20257.md) specification; Round 2 Learn writing complete, artwork and integration pending. Round 3 not opened.
@@ -45,7 +45,7 @@
 - [x] Add the Envoy chain for Social (family 6): titles Kind Voice, Storyteller, Heartspeaker, Kindred Soul; same thresholds and daily gem bonus as Combatant/Trickster/Helper.
 - [ ] Replace the placeholder glyph `im_glyph_social.webp` with a painted, approved one.
 - [ ] Learn and Trade still have no encounter achievement.
-- [ ] Release (needs Babuni's approval).
+- [x] Released in 0.9.0-beta.90 (2026-12-03).
 
 
 ## Round 1 skill consolidation — 2026-12-03
@@ -399,7 +399,7 @@ Babuni: the game is sometimes hard to understand, so a new player should get a f
 - [x] Alpha Player visible from the start with a "?" and the Legendborn places left.
 - [x] The inviter's name on the sign-in screen when the game opens from a Soul Link.
 - [x] The daily message pool (support, Soul Link), dashboard only.
-- [ ] Not released yet; patch notes to be written at release.
+- [x] Released in 0.9.0-beta.86 (2026-11-26, 11:32 UTC).
 - [ ] Not yet seen: a real phone's share menu, a gift day reached in real play, a homeland or Stripe purchase showing the card.
 - [ ] Known limitation: Alpha Player progress is a read–modify–write without a row lock (as before); a level-up and a soul-link gift at the same moment could lose points.
 
