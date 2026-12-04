@@ -6,6 +6,27 @@
 
 **Round 2 gate update (2026-12-03, 13:22 CET):** Batch A creative tasks complete; Batch B open (2/10 approved). Batch C held. See [production rounds](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production--2026-12-03).
 
+## Planned weeks — decided 2026-12-04 (D-075 to D-077)
+
+**Week 50 (7–13 December 2026) — the complete package, in detail (D-077):**
+- [ ] Choose the model: a subscription (as planned before), or one package that buys all content (buy to play).
+- [ ] If one package: review the single expansion prices (perhaps make them cheaper) and set the package at a normal indie price, about €20 or less, so the whole bundle does not look expensive next to the separate prices.
+- [ ] Decide whether it is a limited **founder package**, sold until about 100 people have bought it. It could then be a little larger and a little dearer, with unique content: frames and dice that only it unlocks.
+- [ ] Then its implementation: Stripe SKU, unlock of every expansion and homeland (D-065), and the founder-only frames and dice.
+
+**Week 51 (14–20 December 2026):**
+- [ ] The tutorial (see "Tutorial and first-journey tips" below).
+
+**Map refinement (D-076), no week set:**
+- [ ] Sunstone Oasis: move it into the Desert of Ohgar, at its south end; today it sits outside the desert.
+- [ ] Rotwood: give it its own small region between Evergrove and the Swamp of Karrhu, near Eldertree Forest, the land between swamp and forest.
+- [ ] Stormrift: its own small region just south of Celesterra, near the Desert of Ohgar.
+- [ ] Deepstone Hollow: between the Frostwind Mountains, the Swamp of Karrhu and Emberfrost, like Shattered Peaks with its own small region in the north.
+- [ ] Update `docs/WORLD_MAP.md`, the map drawing and the regional expansion markers to match.
+
+**Party pause (D-075):**
+- [ ] Only an open Lore pauses a party. An open Inventory or Skillbook no longer pauses it once that player has made their choice (today all three do: `PAUSE_FOCUS_STATES` in `client/src/ui/game/roomContinue.ts`, the server side in `roomService.ts`).
+
 ## Round 2 content production — 2026-12-03
 
 - [x] Integrate and release Round 2 Batches A and B: 18 new encounters, ten new items, the 20001/20002 Open Lock revisions, approved artwork and map points (0.9.0-beta.95, 2026-12-03).
@@ -149,18 +170,9 @@
 - [x] Climb Round 1 (20068, 20005, 20004) approved and applied (`77f4aaee`, 2026-11-26). Released in 0.9.0-beta.84.
 - [x] Climb Round 2 (20080, 20071, 20088) approved and applied (2026-11-26). The base game now has six Climb encounters. Released in 0.9.0-beta.84.
 - [x] Homecoming (D-065, 2026-11-26): 100 encounters with one avatar open its people's homeland. Released in 0.9.0-beta.84.
-- [ ] The complete package: decide when to offer it and its price; it is the only way to buy a homeland (D-065).
+- [ ] The complete package: decide when to offer it and its price; it is the only way to buy a homeland (D-065). Planned in detail for week 50 (D-077, see the top of this file).
 - [ ] Implement [dynamic encounter rarity](DEVELOPER_BRIEF_DYNAMIC_ENCOUNTER_RARITY.md), normalize existing Vale sanctuaries to D1, and verify reward/frame/persistence and full N-action resolution (refillable slots or dice; no four-action design cap). Migrate taxonomy safely, review existing content and complete new encounters.
 - [ ] Verify and release separately; documentation only at this stage.
-
-## Fourth playable role — approved direction, not implemented (2026-11-25)
-
-- [x] Record [Bard as the fourth role and Mage's Aid emphasis](DECISIONS.md#2026-11-25--bard-and-four-role-direction); Warrior favors Combat, Rogue Trick, Mage Aid and Bard Social.
-- [ ] Define and approve the role-specific skill sets and reward pools, keeping race identity separate and reviewing existing Mage skills without removing owned solutions.
-- [ ] Scope compatible implementation across avatar creation, shared/server role contracts, portrait IDs and assets, ambient audio, initial inventory, level-up rewards, persisted avatars and tests. Exact specialization restrictions and balance changes remain unapproved.
-- [ ] Verify all four races and roles, old saves and reward paths before any release. No runtime changes in the documentation phase.
-
-Artisan is a possible later addition, not a committed fifth role. Guardian remains a lore philosophy; it is not the selected fourth role.
 
 ## Existing source
 
@@ -295,7 +307,7 @@ Babuni's decisions D-010 and D-011; details in [CHANGELOG.md](../CHANGELOG.md) a
 - [x] Closed and abandoned rooms are removed (D-048), released 2026-11-18: the first sweep removed 266 rooms.
 - [x] Level-up reward choice (D-049): released 2026-11-18 in 0.9.0-beta.78, with the faster room sweep. Not yet tried: a party member watching another player's level-up choice.
 - [x] Room updates arrive at once through a waiting request; inactivity leftovers removed (D-050); bots witness quietly and keep a player's pace. Released 2026-11-19 in 0.9.0-beta.79.
-- [ ] Babuni to decide: should open Lore, Inventory or Skillbook keep pausing a party (D-050)?
+- [x] Babuni decided (D-075, 2026-12-04): the Lore keeps pausing a party; Inventory and Skillbook only until that player has chosen. Implementation listed at the top of this file.
 - [ ] Release procedure: build the bundle only after the live encounter file has been reset, so Admin saves made in between are not dropped (happened to 20179 and 20180 on 18 November; restored).
 
 ## Encounter prose — 2026-11-16
@@ -312,7 +324,7 @@ Babuni's decisions D-010 and D-011; details in [CHANGELOG.md](../CHANGELOG.md) a
 - [x] Ambiance stage cycle continues across lands. Unit-tested; not yet heard in play.
 - [x] Babuni tested locally; released as 0.9.0-beta.76 (2026-11-17).
 - [x] World map behind the region plate (D-044); placements in `docs/WORLD_MAP.md`.
-- [ ] Babuni's review of the map's placements, especially the drawing choices (Fyrskar, Lovely Meadows, Deepstone Hollow).
+- [x] Babuni's review of the map's placements (D-076, 2026-12-04): they stay, with four refinements listed at the top of this file.
 
 ## Solution artwork refresh — 2026-11-21 (D-051)
 
@@ -328,8 +340,8 @@ Babuni's decisions D-010 and D-011; details in [CHANGELOG.md](../CHANGELOG.md) a
 - [x] Backup `20261121-135246` proven by a restore (row counts equal).
 - [x] Backup `20261121-155015` proven by a restore (row counts equal).
 - [x] Remade pictures marked frameless in the solution data (`mSolutionIconFrameless`), ticked by the admin tool on upload. Released in 0.9.0-beta.81.
-- [ ] Babuni's review of the three frames and the element symbols.
-- [ ] Babuni's confirmation of which items count as rare.
+- [x] Babuni's review of the three frames and the element symbols: approved 2026-12-04 (D-077).
+- [x] Babuni's confirmation of which items count as rare: confirmed 2026-12-04 (D-077).
 - [ ] Remake the remaining solution pictures without a painted frame (the admin tool marks each one on upload).
 - [x] Frames on pictures in flight (rewards, losses, uses), the hovering used solution, the starfield and the avatar's inflow.
 - [ ] Check in a played encounter and on a phone.
@@ -356,7 +368,7 @@ Babuni's decisions D-010 and D-011; details in [CHANGELOG.md](../CHANGELOG.md) a
 - [x] No Play button: the active avatar big, the other two below; a tap swaps; a tap on the active one opens the overview.
 - [x] Overview in the menu (red back, green enter, shrinking into the avatar) and in the game (red back, Home), with statistics, equipment slots and room for the specialization.
 - [x] Equipment slots the size of the solutions and the Inventory pictures.
-- [ ] Babuni decides whether the dark red background stays for the Inventory, Skillbook and Lore (a trial, 2026-11-23).
+- [x] The dark red background stays for the Inventory, Skillbook and Lore (Babuni, 2026-12-04, D-077).
 - [ ] Check a failed avatar as the active one. (Returning from the game with the new **Main menu** button: checked 2026-11-24 with a new avatar, desktop and phone.) (Creating an avatar from an empty slot: checked 2026-11-23, the slot now glides into the big place first.)
 - [x] Specialization in the overview's reserved space (D-056, 2026-11-23).
 
@@ -365,7 +377,7 @@ Babuni's decisions D-010 and D-011; details in [CHANGELOG.md](../CHANGELOG.md) a
 Babuni: the game is sometimes hard to understand, so a new player should get a few tips here and there at the start of their journey.
 
 - [x] A first in-game help: the "?" next to Equipment in the avatar card (D-057).
-- [ ] Write the tutorial: which moments get a tip (first encounter, solution slots and sets, dice and the roll's math, rewards and losses, essences and Atranor, level-up choice, equipment), and their wording.
+- [ ] Week 51 (D-077). Write the tutorial: which moments get a tip (first encounter, solution slots and sets, dice and the roll's math, rewards and losses, essences and Atranor, level-up choice, equipment), and their wording.
 - [x] A "Tips and tutorial" check mark in the settings turns every "?" help off (D-059, 2026-11-23); new tips should use `HelpTip` or read the same setting.
 - [ ] Decide how tips show and when they stop (once per player, a way to see them again).
 
@@ -411,3 +423,13 @@ Babuni: the game is sometimes hard to understand, so a new player should get a f
 - [x] Bot adventurers stuck since the level-up change: fixed and put on shifts (D-071, 2026-11-27); production follows with the next release.
 - [ ] Later, when many players are online at once: move the one change channel to SSE; with several API processes, PostgreSQL `LISTEN/NOTIFY` for the signals.
 
+## Fourth playable role — approved direction, not implemented (2026-11-25)
+
+**Scheduled (D-077, 2026-12-04):** first or second quarter of 2027, after the content is complete.
+
+- [x] Record [Bard as the fourth role and Mage's Aid emphasis](DECISIONS.md#2026-11-25--bard-and-four-role-direction); Warrior favors Combat, Rogue Trick, Mage Aid and Bard Social.
+- [ ] Define and approve the role-specific skill sets and reward pools, keeping race identity separate and reviewing existing Mage skills without removing owned solutions.
+- [ ] Scope compatible implementation across avatar creation, shared/server role contracts, portrait IDs and assets, ambient audio, initial inventory, level-up rewards, persisted avatars and tests. Exact specialization restrictions and balance changes remain unapproved.
+- [ ] Verify all four races and roles, old saves and reward paths before any release. No runtime changes in the documentation phase.
+
+Artisan is a possible later addition, not a committed fifth role. Guardian remains a lore philosophy; it is not the selected fourth role.

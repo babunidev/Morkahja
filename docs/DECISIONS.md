@@ -903,3 +903,31 @@ An encounter describes a situation and leaves open what the adventurer does abou
 - **Consequence for 20226 The First Shoots:** the open review of the general Nurture skill (10076) and the race-specific culinary skills is closed without change. Their cooking-focused wording stays; any Nurture skill may answer the gardener.
 - **For future writing and review:** keep encounter texts open and imaginative; do not narrow a scene to the one action its slot types suggest, and do not propose skill rewording only to fit a single encounter.
 
+
+## D-075 — Only the Lore pauses a party (2026-12-04)
+
+**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5).
+
+Follows D-050's open question. An open Lore keeps pausing the party: the player is reading, everyone waits, and the gem for reading the Lore goes to the whole party, so the pause pays everyone. An open Inventory or Skillbook no longer pauses the party once that player has made their choice. Not implemented yet; today all three pause (`PAUSE_FOCUS_STATES` in `client/src/ui/game/roomContinue.ts`).
+
+## D-076 — Map placements approved, four refinements (2026-12-04)
+
+**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5).
+
+The world map's placements stay as drawn (`docs/WORLD_MAP.md`). Four refinements are planned:
+
+- **Sunstone Oasis** moves into the Desert of Ohgar, at its south end; it now lies outside the desert.
+- **Rotwood** gets its own small region between Evergrove and the Swamp of Karrhu, near Eldertree Forest: the land between swamp and forest.
+- **Stormrift** gets its own small region just south of Celesterra, near the Desert of Ohgar.
+- **Deepstone Hollow** lies between the Frostwind Mountains, the Swamp of Karrhu and Emberfrost, with its own small region, as Shattered Peaks has in the north.
+
+Not implemented yet; tracked in `docs/ROADMAP.md`.
+
+## D-077 — Reviews closed; the next weeks planned (2026-12-04)
+
+**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5).
+
+- **Kept as they are:** the dark red background of the Inventory, Skillbook and Lore ("very nice… a good contrast"); the three solution frames and the element symbols; the choice of which items count as rare.
+- **Week 50 (7–13 December 2026):** look at the complete package in detail. Open questions: a subscription as planned before, or one package that buys all content (buy to play); whether to lower the separate expansion prices and set the package at a normal indie price of about €20 or less; whether it is a limited founder package, sold until about 100 people have bought it, a little larger and dearer, with unique frames and dice. Nothing is decided on these yet.
+- **Week 51 (14–20 December 2026):** the tutorial.
+- **The Bard (fourth role):** first or second quarter of 2027, after the content is complete, so that the game has room for more content before a new role adds to it.

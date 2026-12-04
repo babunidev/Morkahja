@@ -1,5 +1,12 @@
 # Morkahja — changelog
 
+## 2026-12-04 — Decisions D-075 to D-077 and the next weeks (documentation only)
+
+- **Babuni's decisions:** only the Lore pauses a party; Inventory and Skillbook stop pausing once the player has chosen (D-075, not implemented). Map placements approved with four refinements: Sunstone Oasis, Rotwood, Stormrift, Deepstone Hollow (D-076, not implemented). Dark red panel background, solution frames, element symbols and rare items kept; complete package planned for week 50, tutorial for week 51, the Bard for Q1/Q2 2027 (D-077).
+- **Roadmap (`docs/ROADMAP.md`):** a new "Planned weeks" section at the top; the four reviews ticked; the fourth-role section moved to the end. Earlier the same day: 20210 integration, the Envoy release (beta.90) and the Soul Link release (beta.86) ticked as done (`c9621c3f`).
+- No game, data or release change. Claude Code (Claude Opus 5.5).
+
+
 ## 2026-12-03 — Expansion unlock card scrolls again (0.9.0-beta.96)
 
 - **Babuni's report:** after Homecoming unlocked Celesterra, the unlock card cut off its text and could not be scrolled.

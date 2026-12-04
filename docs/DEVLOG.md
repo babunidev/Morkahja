@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-04 — Closing open questions, planning two weeks
+
+I went through the decisions the roadmap was waiting on. The Lore keeps pausing a party, because the gem for reading it goes to everyone; Inventory and Skillbook should stop pausing once that player has chosen. The dark red panels, the solution frames, the element symbols and the rare items stay as they are. The map placements are good, with four refinements: Sunstone Oasis into the desert, and small regions of their own for Rotwood, Stormrift and Deepstone Hollow. Week 50 is for the complete package (subscription, one buy-to-play package, or a limited founder package with its own frames and dice, and perhaps cheaper single expansions); week 51 for the tutorial. The Bard waits until the first half of 2027, after the content is complete. Claude Code (Claude Opus 5.5) recorded this as D-075 to D-077 and in the roadmap, and earlier ticked off three roadmap items that were already done (`c9621c3f`). Documentation only; nothing changed in the game.
+
+
 ## 2026-12-03 — Reading Celesterra's story
 
 Homecoming unlocked Celesterra for me, but its unlock card cut off the story halfway and wouldn't scroll. Claude Code (Claude Opus 5.5) found that the card's scroll area was laid out as a grid, which squeezed the card to the visible height so it clipped its own text. It made the scroll area a plain block, checked the layout in headless Chromium, and released the fix as 0.9.0-beta.96.
