@@ -17,8 +17,10 @@ import {
   EQUIPMENT_SLOT_COUNT,
   equipmentRegainCharges,
   equippedSolutionIds,
+  hasPendingEquipment,
   isEquippableSolution,
   normalizeEquipmentSlots,
+  normalizePendingEquipment,
 } from '@shared/equipment.js';
 import { STARTING_ESSENCE_CHARGES } from '@shared/deathEncounter.js';
 import { getInventory, setAvatar, setInventory } from '../db/postgresDocumentStore.js';
@@ -69,6 +71,8 @@ function normalizeInventory(value: Partial<AvatarInventory> | undefined): Avatar
     items: (value?.items ?? []).map((item) => ({ ...item })),
     essences: (value?.essences ?? []).map((item) => ({ ...item })),
     ...(value?.equipped !== undefined ? { equipped: normalizeEquipmentSlots(value.equipped) } : {}),
+    // A change waiting for the next encounter and the slots' extra charges travel with the inventory (D-085).
+    ...(hasPendingEquipment(value?.pendingEquipped) ? { pendingEquipped: normalizePendingEquipment(value?.pendingEquipped) } : {}),
     // The restoration day must travel with the charges, or they would be restored again (D-081).
     ...(typeof value?.skillsRestoredOn === 'string' ? { skillsRestoredOn: value.skillsRestoredOn } : {}),
   };
@@ -80,7 +84,20 @@ function chargesOf(inventory: AvatarInventory, solutionId: number): number {
     .reduce((sum, item) => sum + Math.max(0, item.uses), 0);
 }
 
-/** An equipped item with no charge left has broken: its slot is empty again (D-056). */
+/** Whether the inventory holds this item as a permanent item (D-081, Improvised Weapon). */
+function holdsPermanent(inventory: AvatarInventory, solutionId: number): boolean {
+  return inventory.items.some((item) => item.solutionId === solutionId && item.permanent === true);
+}
+
+/** Whether the item can be in a slot: it has a charge, or it is a permanent item (kept at 0). */
+function canStayEquipped(inventory: AvatarInventory, solutionId: number): boolean {
+  return chargesOf(inventory, solutionId) > 0 || holdsPermanent(inventory, solutionId);
+}
+
+/**
+ * An equipped item with no charge left has broken: its slot is empty again
+ * (D-056). A permanent item stays equipped at 0, unusable until restored (D-085).
+ */
 export function pruneBrokenEquipment(inventory: AvatarInventory): AvatarInventory {
   if (inventory.equipped === undefined) {
     return inventory;
@@ -88,7 +105,7 @@ export function pruneBrokenEquipment(inventory: AvatarInventory): AvatarInventor
   return {
     ...inventory,
     equipped: normalizeEquipmentSlots(inventory.equipped).map((id) =>
-      id !== null && chargesOf(inventory, id) > 0 ? id : null,
+      id !== null && canStayEquipped(inventory, id) ? id : null,
     ),
   };
 }
@@ -100,46 +117,117 @@ export class EquipmentError extends Error {
       | 'INVALID_EQUIPMENT_SLOT'
       | 'NOT_EQUIPPABLE'
       | 'NOT_IN_INVENTORY'
-      | 'ALREADY_EQUIPPED'
-      | 'SLOT_OCCUPIED',
+      | 'ALREADY_EQUIPPED',
   ) {
     super(message);
   }
 }
 
 /**
- * Equip an item into an empty slot (D-056). The item goes in with all its
- * charges plus one for the slot. A slot holding an item stays as it is until
- * that item breaks (Babuni, 2026-11-23: no swapping).
+ * The item leaving a slot loses one charge (D-056's swap rule, back with
+ * D-085): on its last charge it is gone, a permanent item stays at 0.
  */
+function takeOneCharge(inventory: AvatarInventory, solutionId: number): AvatarInventory {
+  const items = inventory.items.map((item) => ({ ...item }));
+  const index = items.findIndex((item) => item.solutionId === solutionId && item.uses > 0);
+  if (index === -1) {
+    return inventory;
+  }
+  items[index]!.uses -= 1;
+  return {
+    ...inventory,
+    items: items.filter((item) => item.uses > 0 || item.permanent === true),
+  };
+}
+
+/**
+ * A change of equipment (D-085, Babuni 2026-12-04): free, at any time, as
+ * often as wanted, but it applies from the next encounter. The request is
+ * stored per slot in `pendingEquipped`; `solutionId` null cancels the slot's
+ * change, and choosing the item already active there cancels it too. The
+ * current encounter keeps using `equipped`.
+ */
+export function requestEquipmentChangeState(
+  inventory: AvatarInventory,
+  slot: number,
+  solutionId: number | null,
+): AvatarInventory {
+  if (!Number.isInteger(slot) || slot < 0 || slot >= EQUIPMENT_SLOT_COUNT) {
+    throw new EquipmentError(`Invalid equipment slot: ${slot}`, 'INVALID_EQUIPMENT_SLOT');
+  }
+  const next = pruneBrokenEquipment({
+    ...normalizeInventory(inventory),
+    equipped: normalizeEquipmentSlots(inventory.equipped),
+  });
+  const active = normalizeEquipmentSlots(next.equipped);
+  const pending = normalizePendingEquipment(next.pendingEquipped);
+
+  if (solutionId === null || active[slot] === solutionId) {
+    pending[slot] = null;
+  } else {
+    const solution = getSolutionMap()[String(solutionId)];
+    if (!isEquippableSolution(solution)) {
+      throw new EquipmentError(`Solution ${solutionId} cannot be equipped`, 'NOT_EQUIPPABLE');
+    }
+    if (!canStayEquipped(next, solutionId)) {
+      throw new EquipmentError(`Solution ${solutionId} is not in the inventory`, 'NOT_IN_INVENTORY');
+    }
+    const other = slot === 0 ? 1 : 0;
+    // The other slot will hold it: as its pending item, or as its active one with no change waiting.
+    if (pending[other] === solutionId || (active[other] === solutionId && pending[other] === null)) {
+      throw new EquipmentError(`Solution ${solutionId} is already equipped`, 'ALREADY_EQUIPPED');
+    }
+    pending[slot] = solutionId;
+  }
+
+  const { pendingEquipped: _dropped, ...rest } = next;
+  return pending.some((id) => id !== null) ? { ...rest, pendingEquipped: pending } : rest;
+}
+
+/**
+ * The next encounter begins (D-085): every pending change becomes active.
+ * The item arriving gets one charge, the item leaving loses one (Babuni,
+ * 2026-12-04: D-056's swap rule), so swapping back and forth gains nothing,
+ * and taking a waiting change back costs nothing. A pending item no longer
+ * held is dropped. Without pending changes the inventory is returned as it is.
+ */
+export function activatePendingEquipmentState(inventory: AvatarInventory): AvatarInventory {
+  if (!hasPendingEquipment(inventory.pendingEquipped)) {
+    return inventory;
+  }
+  let next: AvatarInventory = normalizeInventory(inventory);
+  const pending = normalizePendingEquipment(inventory.pendingEquipped);
+  const slots = normalizeEquipmentSlots(inventory.equipped);
+  const finalSlots = slots.map((id, slot) => pending[slot] ?? id);
+
+  for (let slot = 0; slot < EQUIPMENT_SLOT_COUNT; slot += 1) {
+    const arriving = pending[slot];
+    if (arriving === null || arriving === slots[slot]) {
+      continue;
+    }
+    const duplicate = finalSlots.some((id, other) => other !== slot && id === arriving);
+    if (!canStayEquipped(next, arriving) || duplicate) {
+      finalSlots[slot] = slots[slot];
+      continue;
+    }
+    const leaving = slots[slot];
+    if (leaving !== null) {
+      next = takeOneCharge(next, leaving);
+    }
+    next = addRewardToInventoryState(next, arriving, EQUIPMENT_SLOT_CHARGE);
+  }
+
+  const { pendingEquipped: _done, ...rest } = next;
+  return pruneBrokenEquipment({ ...rest, equipped: finalSlots });
+}
+
+/** Request and activate at once: for an avatar that is in no encounter (D-085). */
 export function equipItemInInventoryState(
   inventory: AvatarInventory,
   slot: number,
   solutionId: number,
 ): AvatarInventory {
-  if (!Number.isInteger(slot) || slot < 0 || slot >= EQUIPMENT_SLOT_COUNT) {
-    throw new EquipmentError(`Invalid equipment slot: ${slot}`, 'INVALID_EQUIPMENT_SLOT');
-  }
-  const solution = getSolutionMap()[String(solutionId)];
-  if (!isEquippableSolution(solution)) {
-    throw new EquipmentError(`Solution ${solutionId} cannot be equipped`, 'NOT_EQUIPPABLE');
-  }
-
-  let next = pruneBrokenEquipment({ ...normalizeInventory(inventory), equipped: normalizeEquipmentSlots(inventory.equipped) });
-  if (chargesOf(next, solutionId) <= 0) {
-    throw new EquipmentError(`Solution ${solutionId} is not in the inventory`, 'NOT_IN_INVENTORY');
-  }
-  const slots = normalizeEquipmentSlots(next.equipped);
-  if (slots.includes(solutionId)) {
-    throw new EquipmentError(`Solution ${solutionId} is already equipped`, 'ALREADY_EQUIPPED');
-  }
-
-  if (slots[slot] !== null && slots[slot] !== undefined) {
-    throw new EquipmentError(`Equipment slot ${slot} holds an item`, 'SLOT_OCCUPIED');
-  }
-  next = addRewardToInventoryState(next, solutionId, EQUIPMENT_SLOT_CHARGE);
-  slots[slot] = solutionId;
-  return { ...next, equipped: slots };
+  return activatePendingEquipmentState(requestEquipmentChangeState(inventory, slot, solutionId));
 }
 
 function getSolution(solutionId: number): SolutionData {

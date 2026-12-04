@@ -39,7 +39,7 @@ Bots take no part: they have no equipment and no specialization.
 | --- | --- |
 | Slots | Two. Each holds a different item; any two items, two weapons too. |
 | What can be equipped | Items. Not skills (they have the specialization), not essences, not Atranor items (they have their own rules, D-018, D-053, D-055). |
-| Equipping | The item goes into the slot **with all its charges**, plus **one extra charge** that belongs to the slot. |
+| Equipping | The item goes into the slot **with all its charges**, plus **one extra charge** that belongs to the slot. When an item **leaves** the slot it loses one charge; on its last charge it disappears, a permanent item stays at 0 (D-056's swap rule, back with D-085). Swapping back and forth gains nothing; a change taken back before the next encounter costs nothing. |
 | Using an equipped item, which charge | The extra charge is always spent **first**. |
 | Using an equipped item | It spends a charge as usual. |
 | Total of **12 or higher** | The item gets **1 charge back**: no loss.  It sets off toward the encounter, turns halfway and flies back into the Inventory (2026-11-24). |
@@ -47,9 +47,9 @@ Bots take no part: they have no equipment and no specialization.
 | Total below 12 | The charge is spent. |
 | Several uses in one encounter | In a set (difficulty 2–4) each use is judged by **its own** roll. Two uses at 9 and 14: one charge lost, one charge back. |
 | Hardship and Misery | **Cannot take** an equipped item's charges. Equipment is protected from failure losses. |
-| Breaking | An equipped item can still run empty through rolls below 12. It breaks and the slot is free. |
-| Changing | Only an **empty** slot can be filled. A full slot stays as it is until its item breaks; there is no unequip and no swap (Babuni, 2026-11-23, replacing the first swap rule). |
-| When I can equip | **Any time** a slot is empty: in the avatar selection, or in the game, also while choosing in an encounter. |
+| Breaking | An equipped item can still run empty through rolls below 12. It breaks and the slot is free. A permanent item (the Warrior's Improvised Weapon) stays equipped at 0, unusable until its charges are restored (D-085). |
+| Changing | **Free, any time, as often as I like**, also a full slot (D-085, Babuni 2026-12-04, replacing D-057's "only an empty slot"). During an adventure the change applies **from the next encounter**: the encounter I am in keeps the equipment it started with, for which item is used first and for the protection from losses. The card shows the active item and, on its corner, the one waiting, with "From the next encounter". A waiting change can be changed again or taken back. |
+| When I can equip | **Any time**: in the avatar selection (no encounter running: at once), or in the game, solo or in a party, also while choosing (from the next encounter). |
 | Preference | Where a solution slot accepts several items, the game takes the **equipped** one first, then the lowest id. |
 | Showing the regain | Not as one of the encounter's rewards. It shows on the equipped item itself. |
 

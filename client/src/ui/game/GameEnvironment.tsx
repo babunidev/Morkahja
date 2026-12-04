@@ -6,7 +6,7 @@ import {
   isDiceId,
 } from '@shared/diceCatalog.js';
 import { isEquippableSolution } from '@shared/equipment.js';
-import { nextEmptyEquipSlot, shownEquipmentSlots } from '../avatar/equipmentSlots.js';
+import { canPickForSlot, nextEmptyEquipSlot, shownEquipmentSlots } from '../avatar/equipmentSlots.js';
 import { AVATAR_CARD_PLATE, AvatarOverviewContent, AvatarOverviewFooter, OverviewEquipment } from '../avatar/AvatarOverview.js';
 import { WordButton } from '../common/WordButton.js';
 import { AVATAR_OVERVIEW_PANEL_SELECTOR } from './blocks/AvatarOverviewBlock.js';
@@ -1084,7 +1084,7 @@ export function GameEnvironment({
           const solution = (gameSolutions() as Record<string, { mSolutionInventoryType: number; mSolutionType: number }>)[
             String(entry.solutionId)
           ];
-          return isEquippableSolution(solution) && !equippedNow.includes(entry.solutionId);
+          return isEquippableSolution(solution) && canPickForSlot(displayInventory, equipPickSlot, entry.solutionId);
         },
         onPick: (solutionId) => {
           void equipIntoSlot(equipPickSlot, solutionId);

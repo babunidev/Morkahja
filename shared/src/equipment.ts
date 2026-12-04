@@ -63,6 +63,24 @@ export function normalizeEquipmentSlots(value: unknown): EquipmentSlots {
   return slots;
 }
 
+/**
+ * Pending equipment (D-085): per slot the item that becomes active at the
+ * next encounter, or null for no change. Unlike `normalizeEquipmentSlots`,
+ * the same id may appear here and in the active slots (a move between slots).
+ */
+export function normalizePendingEquipment(value: unknown): EquipmentSlots {
+  const source = Array.isArray(value) ? value : [];
+  return Array.from({ length: EQUIPMENT_SLOT_COUNT }, (_, index) => {
+    const entry = source[index];
+    return typeof entry === 'number' && Number.isInteger(entry) && entry > 0 ? entry : null;
+  });
+}
+
+/** Whether any slot has a change waiting for the next encounter. */
+export function hasPendingEquipment(value: unknown): boolean {
+  return normalizePendingEquipment(value).some((id) => id !== null);
+}
+
 export function equippedSolutionIds(value: unknown): number[] {
   return normalizeEquipmentSlots(value).filter((id): id is number => id !== null);
 }

@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { AvatarInventoryDto } from '@shared/contracts';
-import { shownEquipmentSlots } from './equipmentSlots.js';
+import { pendingEquipmentSlots, shownEquipmentSlots } from './equipmentSlots.js';
 import { FreeSlotSlotTag } from './FreeSlotTag.js';
 import { atLeastTooltipText } from '../common/tooltipSize.js';
 import HelpTip from '../common/HelpTip.js';
@@ -12,6 +12,7 @@ import { DEFAULT_BUTTON_SOUND, playSfx } from '../sfx.js';
 import { readAvatarDisplayTitle } from './avatarDisplayName.js';
 import { simpleFrameClipPath, simpleFrameStyle } from '../common/simpleFrame.js';
 import {
+  GAME_TOOLTIP_FONT_SIZE,
   GAME_SCREEN_SELECTOR,
   TooltipDivider,
   useGameTooltip,
@@ -186,11 +187,42 @@ const emptySlotVisualStyle: CSSProperties = {
   lineHeight: 1,
 };
 
-/** What equipment does and when it can change (D-056), for the "?" next to Equipment. */
+/** What equipment does and when it can change (D-056, D-085), for the "?" next to Equipment. */
 export const EQUIPMENT_HELP_TEXT =
-  'Tap an empty slot to equip an item, at any time. It gets one extra charge, and the game uses it first. '
+  'Tap a slot to equip or change an item, at any time and for free; during an adventure the change applies from the next encounter. '
+  + 'An equipped item gets one extra charge, and the game uses it first. '
   + 'Use it with a roll of 12 or more and you get the charge back; 20 or more gives two. '
   + 'Hardship and Misery cannot take it. It stays in its slot until its last charge is spent; then the slot is free again.';
+
+/** The item waiting for the next encounter (D-085): a small picture on the slot's corner. */
+const pendingMarkStyle: CSSProperties = {
+  position: 'absolute',
+  right: '-12%',
+  bottom: '-12%',
+  width: '52%',
+  height: '52%',
+  borderRadius: '50%',
+  boxShadow: '0 0 0 2px #ffcc66, 0 2px 6px rgba(0, 0, 0, 0.6)',
+  pointerEvents: 'none',
+};
+
+const pendingCaptionStyle: CSSProperties = {
+  margin: '6px 0 0',
+  textAlign: 'center',
+  color: '#ffcc66',
+  fontSize: GAME_TOOLTIP_FONT_SIZE,
+  whiteSpace: 'nowrap',
+};
+
+/** Short, as Babuni likes it (D-085). */
+export const PENDING_EQUIPMENT_CAPTION = 'From the next encounter';
+
+function PendingMark({ solutionId }: { solutionId: number }) {
+  const entry = solutionGridEntryFor(solutionId, 0);
+  return entry ? (
+    <SolutionImage alt="" aria-hidden="true" data-pending-equipment={solutionId} draggable={false} src={entry.imageSrc} style={pendingMarkStyle} />
+  ) : null;
+}
 
 function chargesOf(inventory: AvatarInventoryDto | undefined, solutionId: number): number {
   return [...(inventory?.items ?? []), ...(inventory?.essences ?? [])]
@@ -198,38 +230,65 @@ function chargesOf(inventory: AvatarInventoryDto | undefined, solutionId: number
     .reduce((sum, item) => sum + Math.max(0, item.uses), 0);
 }
 
-/** A full slot: the item, with its tooltip on hover or a long press; a tap does nothing. */
+/**
+ * A full slot: the item, with its tooltip on hover or a long press. A tap
+ * chooses another item for it (D-085), when the slot can be changed here.
+ */
 function FilledEquipmentSlot({
   solutionId,
   charges,
   bindTooltip,
+  pendingId,
+  onChange,
 }: {
   solutionId: number;
   charges: number;
   bindTooltip: ReturnType<typeof useGameTooltip>['bindTooltip'];
+  pendingId: number | null;
+  onChange?: () => void;
 }) {
   const entry = solutionGridEntryFor(solutionId, charges);
   const handlers = bindTooltip(() => (entry
     ? { key: `equipped-${solutionId}-${charges}`, shellStyle: { width: SOLUTION_TOOLTIP_WIDTH_PX, maxWidth: SOLUTION_TOOLTIP_WIDTH_PX }, body: <SolutionGridTooltipBody item={entry} /> }
     : null));
+  const picture = entry ? (
+    <SolutionImage
+      alt=""
+      aria-hidden="true"
+      charges={charges}
+      draggable={false}
+      src={entry.imageSrc}
+      style={slotPictureStyle}
+    />
+  ) : null;
+  const label = `${entry ? `${entry.name}, ${charges} charges` : 'Equipped item'}${pendingId !== null ? `; another item ${PENDING_EQUIPMENT_CAPTION.toLowerCase()}` : ''}`;
+  if (onChange) {
+    return (
+      <button
+        aria-label={`${label}. Change the item`}
+        onClick={() => {
+          playSfx(DEFAULT_BUTTON_SOUND);
+          onChange();
+        }}
+        style={{ ...slotStyle, position: 'relative', cursor: 'pointer' }}
+        type="button"
+        {...handlers}
+      >
+        {picture}
+        {pendingId !== null ? <PendingMark solutionId={pendingId} /> : null}
+      </button>
+    );
+  }
   return (
     <span
-      aria-label={entry ? `${entry.name}, ${charges} charges` : 'Equipped item'}
+      aria-label={label}
       role="img"
-      style={slotStyle}
+      style={{ ...slotStyle, position: 'relative' }}
       tabIndex={0}
       {...handlers}
     >
-      {entry ? (
-        <SolutionImage
-          alt=""
-          aria-hidden="true"
-          charges={charges}
-          draggable={false}
-          src={entry.imageSrc}
-          style={slotPictureStyle}
-        />
-      ) : null}
+      {picture}
+      {pendingId !== null ? <PendingMark solutionId={pendingId} /> : null}
     </span>
   );
 }
@@ -247,7 +306,7 @@ export function EquipmentSection({
   /** This empty slot shows the hovering "Free slot" tag (Babuni, 2026-11-26). */
   freeSlotIndex?: number | null;
   tooltipBoundsSelector: string;
-  /** An empty slot was tapped: choose an item for it. */
+  /** A slot was tapped: choose an item for it (an empty one, or a change, D-085). */
   onEquipSlot?: (slot: number) => void;
   /**
    * Beside another button in the card's bottom row (Babuni, 2026-11-24): only
@@ -258,6 +317,8 @@ export function EquipmentSection({
 }) {
   const itemTips = useGameTooltip({ boundsSelector: tooltipBoundsSelector });
   const slots = shownEquipmentSlots(inventory);
+  const pending = pendingEquipmentSlots(inventory);
+  const canChange = interactive && Boolean(onEquipSlot);
   return (
     <div style={{ position: 'relative', width: inRow ? 'auto' : '100%' }}>
       {itemTips.layer}
@@ -271,6 +332,8 @@ export function EquipmentSection({
             bindTooltip={itemTips.bindTooltip}
             charges={chargesOf(inventory, solutionId)}
             key={slot}
+            onChange={canChange ? () => onEquipSlot?.(slot) : undefined}
+            pendingId={pending[slot]}
             solutionId={solutionId}
           />
         ) : (
@@ -287,9 +350,11 @@ export function EquipmentSection({
           >
             {slot === freeSlotIndex && interactive && onEquipSlot ? <FreeSlotSlotTag /> : null}
             <span aria-hidden="true" style={emptySlotVisualStyle}>+</span>
+            {pending[slot] !== null ? <PendingMark solutionId={pending[slot]!} /> : null}
           </button>
         )))}
       </div>
+      {pending.some((id) => id !== null) ? <p data-pending-equipment-caption="" style={pendingCaptionStyle}>{PENDING_EQUIPMENT_CAPTION}</p> : null}
     </div>
   );
 }

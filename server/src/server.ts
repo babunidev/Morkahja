@@ -550,13 +550,14 @@ app.post('/avatar/:avatarId/equipment', async (req: Request, res: Response) => {
     : req.params.avatarId;
   const body = req.body as Record<string, unknown>;
 
-  if (!avatarId || typeof body.slot !== 'number' || typeof body.solutionId !== 'number') {
-    res.status(400).json({ error: 'avatarId, slot and solutionId are required' });
+  // solutionId null cancels the slot's waiting change (D-085).
+  if (!avatarId || typeof body.slot !== 'number' || (typeof body.solutionId !== 'number' && body.solutionId !== null)) {
+    res.status(400).json({ error: 'avatarId, slot and solutionId (or null) are required' });
     return;
   }
 
   try {
-    const inventory = await equipAvatarItem(playerId, avatarId, body.slot, body.solutionId);
+    const inventory = await equipAvatarItem(playerId, avatarId, body.slot, body.solutionId as number | null);
     res.json({ playerId, avatarId, inventory });
   } catch (error) {
     if (error instanceof EquipmentRequestError) {

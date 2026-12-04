@@ -184,6 +184,8 @@ export interface AvatarInventoryDto {
   essences: InventoryItemDto[];
   /** The two equipment slots (D-056): solution ids or null. */
   equipped?: (number | null)[];
+  /** Per slot, the item that becomes active at the next encounter, or null (D-085). */
+  pendingEquipped?: (number | null)[];
   /** Restoration day the permanent skills were last filled for (D-081). */
   skillsRestoredOn?: string;
 }

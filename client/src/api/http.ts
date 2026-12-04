@@ -232,11 +232,15 @@ export async function setAvatarDisplayTitle(
   };
 }
 
-/** Equip an item into slot 0 or 1 (D-056); returns the avatar's inventory after the change. */
+/**
+ * Equip or change the item of slot 0 or 1 (D-056, D-085); null cancels the
+ * slot's waiting change. In an encounter the change applies from the next one.
+ * Returns the avatar's inventory after the change.
+ */
 export async function equipAvatarItem(
   avatarId: string,
   slot: number,
-  solutionId: number,
+  solutionId: number | null,
 ): Promise<AvatarInventory> {
   const response = await request<{ inventory: AvatarInventory }>(
     `/avatar/${encodeURIComponent(avatarId)}/equipment`,

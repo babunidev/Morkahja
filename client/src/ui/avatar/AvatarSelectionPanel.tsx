@@ -65,7 +65,7 @@ import {
   OverviewEnterButton,
   OverviewEquipment,
 } from './AvatarOverview.js';
-import { nextEmptyEquipSlot, shownEquipmentSlots } from './equipmentSlots.js';
+import { canPickForSlot, nextEmptyEquipSlot } from './equipmentSlots.js';
 import { readAvatarSpecialization } from '@shared/specialization.js';
 
 const CREATE_AVATAR_ASSET = assetUrl('/UI/03_DASHBOARD/CreateAvatar.webp');
@@ -985,7 +985,7 @@ export function AvatarSelectionPanel({
                 String(entry.solutionId)
               ];
               return isEquippableSolution(solution)
-                && !shownEquipmentSlots(cardAvatar.inventory).includes(entry.solutionId);
+                && canPickForSlot(cardAvatar.inventory, equipPickSlot, entry.solutionId);
             }}
             scrollDataAttribute="equipment-inventory-scroll"
             sourceContainer="items"

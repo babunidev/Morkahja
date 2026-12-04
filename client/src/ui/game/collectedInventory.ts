@@ -44,6 +44,8 @@ function copyInventory(inventory: AvatarInventory | undefined): AvatarInventory 
     // The equipment stays (Babuni, 2026-11-26): without it, collecting a
     // reward emptied both slots on screen and showed the "Free slot" tag.
     ...(inventory?.equipped !== undefined ? { equipped: [...inventory.equipped] } : {}),
+    // A change waiting for the next encounter stays too (D-085).
+    ...(inventory?.pendingEquipped !== undefined ? { pendingEquipped: [...inventory.pendingEquipped] } : {}),
   };
 }
 

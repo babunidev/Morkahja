@@ -51,7 +51,7 @@ import type { EncounterSnapshot } from '../types/encounterSnapshot.js';
 import type { AvatarDocument, AvatarInventory } from '../types/avatar.js';
 import { revealSolutionSetPicks } from '../engine/encounterResolver.js';
 import { snapshotToEncounterData, snapshotToRolls } from '../types/encounter.js';
-import { flattenInventorySolutionIds } from './inventoryService.js';
+import { activatePendingEquipmentState, flattenInventorySolutionIds } from './inventoryService.js';
 import { equippedSolutionIds } from '@shared/equipment.js';
 import { readAvatarSpecialization } from '@shared/specialization.js';
 import { getSolutionMap } from './gameData.js';
@@ -1381,6 +1381,28 @@ async function grantRoomLoreGemsOnCommit(
   }
 }
 
+/**
+ * The next encounter begins for this avatar (D-085): its waiting equipment
+ * changes become active, on the locked rows. Called where the next encounter
+ * is committed: after Continue, a new room, joining a room, travel.
+ */
+async function activatePendingEquipmentInTransaction(
+  transaction: DocumentTransaction,
+  playerId: string,
+  avatarId: string,
+): Promise<void> {
+  const inventory = await transaction.getInventory<AvatarInventory>(playerId, avatarId);
+  if (!inventory) {
+    return;
+  }
+  const next = activatePendingEquipmentState(inventory);
+  if (next === inventory) {
+    return;
+  }
+  await transaction.setInventory(playerId, avatarId, next as never);
+  await transaction.setAvatar(playerId, avatarId, { inventory: next } as never, { merge: true });
+}
+
 async function commitPreparedResultsForRoom(
   transaction: DocumentTransaction,
   room: EncounterRoom,
@@ -1496,6 +1518,11 @@ async function advanceRoomAfterCommit(
     };
     await transaction.setEncounterRoom(roomId, closed);
     return closed;
+  }
+
+  // The encounter is over: equipment changes made during it become active (D-085).
+  for (const participant of participants) {
+    await activatePendingEquipmentInTransaction(transaction, participant.playerId, participant.avatarId);
   }
 
   const pendingFlags = await loadPendingLevelUpFlagsForParticipants(
@@ -2185,6 +2212,8 @@ export async function createRoom(
     appearance,
   );
 
+  // A new room is a new encounter: a waiting equipment change becomes active (D-085).
+  await withDocumentTransaction((transaction) => activatePendingEquipmentInTransaction(transaction, playerId, avatarId));
   await saveEncounterRoom(room);
   await syncActiveEncountersForRoom(room);
   await setPresenceInRoom(playerId, roomId);
@@ -2304,6 +2333,10 @@ export async function travelToExpansion(
       preparedEncounter,
       rollEncounterAppearance(destination.mEncounterID),
     );
+    // Travel draws a new encounter for the whole room (D-085).
+    for (const participant of engagedParticipants(travelled)) {
+      await activatePendingEquipmentInTransaction(transaction, participant.playerId, participant.avatarId);
+    }
     await transaction.setEncounterRoom(roomId, travelled);
     await syncActiveEncountersInTransaction(transaction, travelled);
     return { kind: 'room' as const, room: travelled, currencies: nextCurrencies };
@@ -2435,6 +2468,8 @@ export async function joinRoom(
       ],
       updatedAt: nowMs(),
     };
+    // Joining is a new encounter for the joiner: a waiting equipment change becomes active (D-085).
+    await activatePendingEquipmentInTransaction(transaction, playerId, avatarId);
     await transaction.setEncounterRoom(roomId, updated);
     const snapshot = updated.slotEncounterSnapshots[slotIndex];
     if (snapshot) {

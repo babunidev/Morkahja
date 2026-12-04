@@ -10,9 +10,13 @@ import { allocateSolutionSet, slotFaces } from '@shared/solutionSet.js';
 import { getSolutionMap } from './gameData.js';
 import {
   applyEncounterInventoryChanges,
+  activatePendingEquipmentState,
   applyFailurePenaltyToInventoryState,
+  consumeSolutionFromInventoryState,
   equipItemInInventoryState,
   EquipmentError,
+  pruneBrokenEquipment,
+  requestEquipmentChangeState,
 } from './inventoryService.js';
 
 // Real items from the game data: an Explorer's Chart and a Shadowgate Key.
@@ -72,11 +76,20 @@ assert.equal(isEquippableSolution(solutions[String(ATRANOR_ELIXIR)]), false);
   assert.equal(uses(next, CHART), 3);
 }
 
-// A full slot stays as it is until its item breaks: no swapping.
-expectEquipError(
-  () => equipItemInInventoryState(inventory([[CHART, 3], [KEY, 1]], [CHART, null]), 0, KEY),
-  'SLOT_OCCUPIED',
-);
+// D-085: a full slot can be changed (D-056's swap rule): the chart leaving
+// loses a charge, the key arriving gets one. An older inventory works the same.
+{
+  const next = equipItemInInventoryState(inventory([[CHART, 3], [KEY, 1]], [CHART, null]), 0, KEY);
+  assert.deepEqual(next.equipped, [KEY, null]);
+  assert.equal(uses(next, CHART), 2);
+  assert.equal(uses(next, KEY), 2);
+}
+// An item on its last charge disappears when it leaves.
+{
+  const next = equipItemInInventoryState(inventory([[CHART, 1], [KEY, 1]], [CHART, null]), 0, KEY);
+  assert.equal(uses(next, CHART), 0);
+  assert.ok(!next.items.some((item) => item.solutionId === CHART));
+}
 // The other, empty slot takes it.
 {
   const next = equipItemInInventoryState(inventory([[CHART, 3], [KEY, 1]], [CHART, null]), 1, KEY);
@@ -185,3 +198,66 @@ expectEquipError(
 }
 
 console.log('equipment tests passed');
+
+// D-085: a change waits for the next encounter; the current one keeps the active equipment.
+{
+  const start = equipItemInInventoryState(inventory([[CHART, 2], [KEY, 1]]), 0, CHART);
+  const requested = requestEquipmentChangeState(start, 0, KEY);
+  assert.deepEqual(requested.equipped, [CHART, null], 'still the chart');
+  assert.deepEqual(requested.pendingEquipped, [KEY, null]);
+  assert.equal(uses(requested, KEY), 1, 'no charge until it is active');
+  // Changed again, then cancelled: nothing waits.
+  assert.deepEqual(requestEquipmentChangeState(requested, 0, CHART).pendingEquipped, undefined, 'the active item again: no change');
+  assert.deepEqual(requestEquipmentChangeState(requested, 0, null).pendingEquipped, undefined, 'cancelled');
+  // The next encounter: active, with the slot's charge.
+  const active = activatePendingEquipmentState(requested);
+  assert.deepEqual(active.equipped, [KEY, null]);
+  assert.equal(active.pendingEquipped, undefined);
+  assert.equal(uses(active, KEY), 2);
+  assert.equal(activatePendingEquipmentState(active), active, 'nothing waiting: unchanged');
+}
+
+// D-085: swapping back and forth gains nothing; a taken-back change costs nothing.
+{
+  let current = equipItemInInventoryState(inventory([[CHART, 2], [KEY, 1]]), 0, CHART);
+  assert.equal(uses(current, CHART), 3);
+  for (let round = 0; round < 3; round += 1) {
+    current = activatePendingEquipmentState(requestEquipmentChangeState(current, 0, KEY));
+    current = activatePendingEquipmentState(requestEquipmentChangeState(current, 0, CHART));
+  }
+  assert.equal(uses(current, CHART), 3, 'the chart is where it started');
+  assert.equal(uses(current, KEY), 1, 'the key too');
+  const takenBack = activatePendingEquipmentState(requestEquipmentChangeState(requestEquipmentChangeState(current, 0, KEY), 0, null));
+  assert.deepEqual([uses(takenBack, CHART), uses(takenBack, KEY)], [3, 1], 'taken back before the next encounter: free');
+}
+
+// A pending item lost before the next encounter is dropped.
+{
+  const requested = requestEquipmentChangeState(inventory([[CHART, 2], [KEY, 1]], [CHART, null]), 1, KEY);
+  const spent = consumeSolutionFromInventoryState(requested, KEY);
+  const active = activatePendingEquipmentState(spent);
+  assert.deepEqual(active.equipped, [CHART, null]);
+  assert.equal(active.pendingEquipped, undefined);
+}
+
+// D-085: a permanent item stays equipped at 0; a normal item that runs out still leaves.
+{
+  const WEAPON = 10062;
+  const base: AvatarInventory = {
+    spellbook: [],
+    items: [{ solutionId: WEAPON, solutionType: 10, uses: 0, permanent: true }, { solutionId: CHART, solutionType: 6, uses: 0 }],
+    essences: [],
+    equipped: [WEAPON, CHART],
+  };
+  assert.deepEqual(pruneBrokenEquipment(base).equipped, [WEAPON, null]);
+  // Leaving on its last charge, it loses it but stays learned at 0.
+  const one: AvatarInventory = {
+    spellbook: [],
+    items: [{ solutionId: WEAPON, solutionType: 10, uses: 1, permanent: true }, { solutionId: KEY, solutionType: 8, uses: 1 }],
+    essences: [],
+    equipped: [WEAPON, null],
+  };
+  const swapped = equipItemInInventoryState(one, 0, KEY);
+  assert.deepEqual(swapped.items.find((item) => item.solutionId === WEAPON), { solutionId: WEAPON, solutionType: 10, uses: 0, permanent: true });
+}
+
