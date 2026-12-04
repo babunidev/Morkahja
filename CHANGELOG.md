@@ -1,5 +1,12 @@
 # Morkahja — changelog
 
+## 2026-12-04 — Rarity brief revised; D-078 and D-079 (documentation only)
+
+- **Babuni's decisions:** rare appearances at +1 difficulty with existing reward scaling, no authored difficulty changed, the four-action cap removed, difficulty triangles with a tooltip (D-078); essences on successful 16–19 (one) and 20 (two), item loss on 7–8, essence loss on 6 and lower (D-079, not implemented).
+- **`docs/DEVELOPER_BRIEF_DYNAMIC_ENCOUNTER_RARITY.md`** rewritten to match; the sanctuary D1 normalization withdrawn. Roadmap updated.
+- No game, data or release change. Claude Code (Claude Opus 5.5).
+
+
 ## 2026-12-04 — Decisions D-075 to D-077 and the next weeks (documentation only)
 
 - **Babuni's decisions:** only the Lore pauses a party; Inventory and Skillbook stop pausing once the player has chosen (D-075, not implemented). Map placements approved with four refinements: Sunstone Oasis, Rotwood, Stormrift, Deepstone Hollow (D-076, not implemented). Dark red panel background, solution frames, element symbols and rare items kept; complete package planned for week 50, tutorial for week 51, the Bard for Q1/Q2 2027 (D-077).

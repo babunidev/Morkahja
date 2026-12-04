@@ -1,42 +1,62 @@
 # Developer brief — Dynamic encounter rarity
 
 **Creative:** Babuni  
-**Date:** 2026-11-27  
-**Status:** Approved design direction; engineering implementation pending. No release approval.
+**First version:** 2026-11-27, ChatGPT (GPT-6.2). **Revised:** 2026-12-04 with Babuni, Claude Code (Claude Opus 5.5); decision D-078.  
+**Status:** Approved for implementation. Release follows Babuni's usual play-test and approval.
 
-## Objective
+## What changed in the revision (2026-12-04)
 
-Every geographic encounter in my game can appear in its rare form. A single independent server-owned rarity roll of 1 in 20, when that encounter appearance is prepared, determines whether its effective difficulty increases by one. The rare appearance has a greater reward and a distinct encounter frame. It is not a new encounter record, and does not change story, family, subtype, element, map placement, primary item or solution identities.
+- **No difficulty is changed.** The old step "normalize Nereval's Sanctuary 19001 and Hearthguard Sanctuary 19444 to D1" is withdrawn. They stay D2 (they are chained special content) and can roll rare like everything else, becoming D3.
+- **Reward:** no new formula. Rare = authored difficulty + 1, and the existing difficulty scaling does the rest (+1 difficulty, +1 reward step; D1→D2 doubles, D2→D3 is ×1.5).
+- **The 4-action cap goes.** Difficulty N always needs N actions, without any upper limit.
+- **Presentation:** difficulty triangles in the encounter's corners with a tooltip, instead of a separate "rare frame".
 
-| Appearance | Chance | Effective difficulty |
-| --- | ---: | --- |
-| Normal | 95% | Authored base difficulty |
-| Rare | 5% | Authored base difficulty + 1 |
+## 1. The rarity roll
 
-Atranor (1) and Level Up (2) are excluded as universal system events. Apply the rule to geographic encounters in all expansions, including scripted geographic follows. Excluded/locked content remains excluded. Do not change regional selection weights, entitlement checks or existing item rarity. A fixed roll result such as d20 = 20 is a suggested implementation, not a change to the player's action dice.
+When the actual next geographic encounter is prepared, the server rolls once: 1 in 20 (for example a d20 showing 20) makes this appearance **rare**, with effective difficulty = authored difficulty + 1. Otherwise it plays at its authored difficulty.
 
-## 1. Normalize authored base-game difficulty
+- Applies to every geographic encounter in every expansion, including scripted geographic follows and the sanctuary chains. Atranor (1) and Level Up (2) are excluded.
+- Do not change any authored difficulty, regional selection weights, entitlement checks or item rarity. No new encounter or solution IDs.
+- Roll exactly once, after the encounter's identity is chosen and before action rolls or reward calculation, at the point where the real next encounter is committed (`server/src/services/encounterGenerator.ts`, `prepareNextEncounter` and the place where the next draw is actually fixed). Not on a discarded candidate or preview.
+- Cover initial play, random continuation, explicit travel, geographic follows, room lineage, solo and party, and bots. A genuinely new appearance of the same ID gets its own roll.
+- Store the rarity and effective difficulty in the authoritative snapshot (`server/src/types/encounter.ts`, `encounterSnapshot.ts`, persistence, client contracts) and the room lineage. Never mutate the shared static records. Reload, reconnect, retries, joining a room, restarts or a retried commit must not reroll or duplicate rewards. Everyone in a shared appearance sees the same rarity and difficulty.
+- Encounters already prepared or active before the release keep their stored difficulty and count as normal.
 
-In server/game/encountersdata.json, all expansion-0 geographic records use mEncounterDifficulty = 1. At audit commit dbd1a8f819970d629965680089a504164f2ec500, 45 random geographic records already have D1; Nerevals Sanctuary 19001 and Hearthguard Sanctuary 19444 have D2. Change only the two difficulties; keep all other fields and written follow links (20192 -> 19001, 20188 -> 19444). Do not alter Atranor or Level Up. All new Vale records use D1. Preserve all nonzero-expansion records' base difficulty, including set-aside records. No extra rare encounter or solution IDs; no fixed rarity quota.
+## 2. Difficulty N needs N actions — remove the cap
 
-## 2. One persisted rarity decision per appearance
+Babuni's rule: an encounter of difficulty N needs N actions. Each action is a solution (item or skill) or a die, in any mix. A slot can be used again and again: after an item is spent, the slot refills from the inventory, or another charge of the same item is used. A difficulty 20 encounter would need 20 actions. There is no upper limit.
 
-Read both repositories' AGENTS.md and documentation standards, and current game source. In server/src/services/encounterGenerator.ts, prepareNextEncounter presently returns a selected ID and mode; the actual next geographic draw can be selected again at resolution. Establish the authoritative preparation boundary at the committed choice of the actual next encounter, not an unused preview or discarded candidate. Cover initial play, ordinary random continuation, explicit travel, geographic follows, room lineage, solo/multiplayer and bots. Roll exactly once after the encounter identity is selected and before action rolls/reward calculation. A genuinely new appearance of the same ID gets an independent roll.
+The code still caps this at four. All of these must go:
 
-Store immutable appearance rarity, effective difficulty and effective reward information with the authoritative prepared/active snapshot and room lineage as applicable (server/src/types/encounter.ts, encounterSnapshot.ts, persistence and client contracts). Do not mutate shared static records. Prevent reload/reconnect, retries, room joining, participant creation, restarts or retries of commits from rerolling or duplicating rewards. Every participant in a shared appearance sees the same rarity and difficulty; retain existing participant-specific reward and roll semantics. Do not retrofit rarity into already-prepared/active legacy encounters; use a compatible non-rare interpretation of existing snapshots, preserving their original difficulty and rewards. Check system-event interruptions and follow-ups.
+- `EncounterDifficulty = 1 | 2 | 3 | 4` in `server/src/engine/types.ts`.
+- `MAX_SOLUTION_SET_SIZE = 4` and the clamp in `solutionSetSize()` in `shared/src/solutionSet.ts`.
+- The extra-roll arrays sized from that cap in `encounterRollGenerator.ts`, and anything else you find on the way.
 
-## 3. Difficulty and reward compatibility
+Today five Keldor encounters are authored above D3 (D4, D5, D6, D7), and the D5–D7 ones are cut down to four actions. After the change they need their full count, and a rare D7 needs eight.
 
-- Use the effective difficulty consistently for action rolls, penalties, solution sets, dice-fill rolls, essence costs, failures, rewards and client-visible state. Preserve normal encounter behavior.
-- **Clarified creative rule (2026-11-27):** difficulty N requires N actions, not N distinct visible slots. The four solution slots are reusable and refill from available inventory; the dice can fill any or all actions. D7 requires seven actions and rare D8 requires eight; no four-action cap is intended. This is not a pending design decision. The pinned source still declares EncounterDifficulty 1|2|3|4 in server/src/engine/types.ts and clamps solutionSetSize at four in shared/src/solutionSet.ts; encounterRollGenerator.ts sizes extra-roll arrays from that cap. Treat these as implementation verification/correction points, not a gameplay limitation. Verify the actual current execution paths and remove any cap that prevents N actions, with consistent per-action rolls, slot refills, inventory spending, all-dice resolution, persistence and UI. Preserve the four visible slots and existing resolution/averaging rules. No arbitrary new difficulty ceiling.
-- Existing reward paths already scale some reward uses with effective difficulty (inventoryService.ts scaledUses); random reward IDs are sampled using mEncounterRewardAmount. Verify that every rare success has a meaningfully increased reward under existing rules; propose the smallest compatible adjustment where necessary. Exact extra reward amount, reward type and any additional bonus are not specified. Do not double-apply scaling, grant rewards on failure, change outcome tables or promise a particular multiplier without approval. Return the proposed formula with normal/rare examples and evidence.
+Keep the four visible slots and the existing combining/averaging rules for a set's roll. Check per-action rolls, slot refills, inventory and charge spending, all-dice sequences, persistence and the UI with long sequences (D7, D8, and a test at D20).
 
-## 4. Frame presentation
+## 3. Difficulty and reward
 
-Expose server-authoritative rarity and effective difficulty to the client and make rare appearances visually distinguishable before the first action (existing encounter frame/EncounterImageBlock.tsx and relevant room state). Show the rare status explicitly, not just color. Retain the normal encounter artwork and all existing solution/item rarity presentation. Exact frame art/styling is not specified; propose a minimal indicator for review. No unrelated UI redesign.
+Use the effective difficulty everywhere the authored difficulty is used today: number of actions, dice-fill rolls, essence costs, failure losses (`applyFailurePenaltyToInventoryState`, `essenceCostForOutcome`), reward uses (`scaledUses` in `inventoryService.ts`) and client-visible state. That is the whole reward rule: +1 difficulty means +1 reward step under the existing scaling. Do not add a multiplier, double-apply scaling or reward a failure. Normal encounters must behave exactly as before.
+
+## 4. Difficulty triangles (replaces the "rare frame")
+
+The encounter picture gets small triangles in its corners that mirror the triangle already there. They show the difficulty:
+
+| Difficulty | Triangles |
+| --- | --- |
+| 1 | top left |
+| 2 | top left, top right |
+| 3 | top left, top right, bottom left |
+| 4 | all four corners |
+
+- Above 4 there are no more corners: propose a minimal way to show D5 and up (for example a small number by the triangles) for Babuni's review.
+- Hovering a triangle (long press on a phone) shows a tooltip: the difficulty, that it was raised if the appearance is rare, and what it means, for example "Difficulty 3 — this encounter needs 3 solutions and gives 3 rewards." Word it so it is true under the actual reward scaling.
+- Shown from the start, before the first action, in solo and in parties. Keep the encounter artwork and the solution/item rarity frames as they are. No other UI redesign.
 
 ## 5. Acceptance
 
-Test deterministic RNG boundaries (one result in 20 is rare), repeated genuine appearances, independent rarity vs action dice, normal and rare D1, D2, existing D4 and D7, both sanctuary follows, full D7/D8 action sequences using repeated/refilled slots, mixed inventory and dice, and all-dice sequences, system exclusions, unlocked and inactive expansions, room participants, reconnect/resume, retries, legacy active snapshots, and no duplicate or changed rewards for normal encounters. Verify the rare indicator and difficulty/reward behavior on desktop and phone. Confirm all geographic Vale records are authored D1 and all other base difficulties unchanged. Run npm run verify:static-data, npm run typecheck, npm test and npm run release:check where appropriate. Return actual commands, results, unresolved compatibility issues and proposed reward/frame specifics. Protect player data and entitlements. Update documentation and changelog/devlog; no deployment without separate authorization.
+Test: deterministic RNG (one result in 20 is rare), repeated appearances roll independently, rarity independent of action dice; normal and rare D1, D2 (the sanctuaries), D4 and D7; full D7, D8 and D20 sequences with refilled slots, mixed inventory and dice, and all dice; Atranor and Level Up excluded; unlocked and inactive expansions; room participants; reconnect and resume; retried commits; legacy active snapshots; no change to normal encounters' rewards or losses. Confirm no authored difficulty changed. Check the triangles and tooltip on desktop and phone (screenshots per Babuni's global screenshot rule).
 
-Prepared by ChatGPT (GPT-6.2) from Babuni's direction and the pinned current source. No implementation or runtime testing performed in the encounter studio.
+Run `npm run release:check` (and `npx tsc -b` in `client`). Document per `AGENTS.md`: DEVLOG, CHANGELOG, ROADMAP, a D-078 reference; release when the gate passes, per the usual workflow.

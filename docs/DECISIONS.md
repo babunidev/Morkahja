@@ -931,3 +931,22 @@ Not implemented yet; tracked in `docs/ROADMAP.md`.
 - **Week 50 (7–13 December 2026):** look at the complete package in detail. Open questions: a subscription as planned before, or one package that buys all content (buy to play); whether to lower the separate expansion prices and set the package at a normal indie price of about €20 or less; whether it is a limited founder package, sold until about 100 people have bought it, a little larger and dearer, with unique frames and dice. Nothing is decided on these yet.
 - **Week 51 (14–20 December 2026):** the tutorial.
 - **The Bard (fourth role):** first or second quarter of 2027, after the content is complete, so that the game has room for more content before a new role adds to it.
+
+## D-078 — Rare appearances, no action cap, difficulty triangles (2026-12-04)
+
+**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5). Revises the 2026-11-27 rarity brief.
+
+- **Rarity:** when a geographic encounter is prepared, one roll of 1 in 20 makes the appearance rare: its difficulty is raised by 1 for that appearance. No authored difficulty changes; the brief's earlier step to set Nereval's and Hearthguard Sanctuary to D1 is withdrawn. Those chained sanctuaries are special content that breaks out of the box on purpose; they stay D2 and can roll D3.
+- **Reward:** no new formula. +1 difficulty is +1 reward step under the existing scaling (not always double).
+- **No cap:** difficulty N needs N actions — solutions, skills or dice in any mix, with slots that refill or reuse further charges. There is no upper limit; a difficulty 20 encounter would need 20 actions. The four-action cap in the code was never intended and is removed.
+- **Difficulty triangles:** small triangles in the encounter picture's corners, mirroring the one already there, show the difficulty (1 top left; 2 adds top right; 3 adds bottom left; 4 all corners). Hovering one explains the difficulty, whether it was raised, and that the encounter needs that many solutions and gives that many rewards. This replaces the separate "rare frame".
+- Brief: `docs/DEVELOPER_BRIEF_DYNAMIC_ENCOUNTER_RARITY.md`.
+
+## D-079 — Essences on 16 and up; an item, not an essence, on 7–8 (2026-12-04)
+
+**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5). Not implemented yet.
+
+- A successful roll of **16, 17, 18 or 19** gives one essence (today only 19 and up).
+- A **20** gives two essences: two of the same or two different ones. Assumed for totals above 20 as well; to confirm with Babuni.
+- **7 and 8** lose an item instead of essences, by the existing formula (scaled by difficulty; equipped items stay protected).
+- **6 and lower** lose essences as today; 9–12 still take nothing; Misery (1–2) stays as it is, losing items and essences.

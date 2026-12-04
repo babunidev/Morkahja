@@ -1,5 +1,10 @@
 # Morkahja — development-history guide
 
+## 2026-12-04 — Rare encounters and no ceiling on difficulty
+
+I talked the rarity brief through with Claude Code (Claude Opus 5.5). One encounter in twenty will now come up one step harder, with one step more reward under the existing scaling; no authored difficulty changes, and my sanctuary chains stay D2 because special content may break out of the box. The code still capped an encounter at four actions, which I never intended: difficulty N needs N actions, any mix of solutions, skills and dice, because slots refill. Instead of a rare frame, small triangles in the picture's corners show the difficulty, with a tooltip. I also changed the roll outcomes: essences from 16 up, two on a 20, and 7–8 cost an item instead of essences (D-079, on the list). Claude Code revised the brief and recorded D-078 and D-079; implementation goes to a separate developer session.
+
+
 ## 2026-12-04 — Closing open questions, planning two weeks
 
 I went through the decisions the roadmap was waiting on. The Lore keeps pausing a party, because the gem for reading it goes to everyone; Inventory and Skillbook should stop pausing once that player has chosen. The dark red panels, the solution frames, the element symbols and the rare items stay as they are. The map placements are good, with four refinements: Sunstone Oasis into the desert, and small regions of their own for Rotwood, Stormrift and Deepstone Hollow. Week 50 is for the complete package (subscription, one buy-to-play package, or a limited founder package with its own frames and dice, and perhaps cheaper single expansions); week 51 for the tutorial. The Bard waits until the first half of 2027, after the content is complete. Claude Code (Claude Opus 5.5) recorded this as D-075 to D-077 and in the roadmap, and earlier ticked off three roadmap items that were already done (`c9621c3f`). Documentation only; nothing changed in the game.

@@ -24,6 +24,9 @@
 - [ ] Deepstone Hollow: between the Frostwind Mountains, the Swamp of Karrhu and Emberfrost, like Shattered Peaks with its own small region in the north.
 - [ ] Update `docs/WORLD_MAP.md`, the map drawing and the regional expansion markers to match.
 
+**Roll outcomes (D-079):**
+- [ ] Successful 16–19 give one essence, 20 gives two (same or different); 7–8 lose an item instead of essences; 6 and lower lose essences; Misery unchanged. Confirm with Babuni that totals above 20 also give two.
+
 **Party pause (D-075):**
 - [ ] Only an open Lore pauses a party. An open Inventory or Skillbook no longer pauses it once that player has made their choice (today all three do: `PAUSE_FOCUS_STATES` in `client/src/ui/game/roomContinue.ts`, the server side in `roomService.ts`).
 
@@ -171,8 +174,7 @@
 - [x] Climb Round 2 (20080, 20071, 20088) approved and applied (2026-11-26). The base game now has six Climb encounters. Released in 0.9.0-beta.84.
 - [x] Homecoming (D-065, 2026-11-26): 100 encounters with one avatar open its people's homeland. Released in 0.9.0-beta.84.
 - [ ] The complete package: decide when to offer it and its price; it is the only way to buy a homeland (D-065). Planned in detail for week 50 (D-077, see the top of this file).
-- [ ] Implement [dynamic encounter rarity](DEVELOPER_BRIEF_DYNAMIC_ENCOUNTER_RARITY.md), normalize existing Vale sanctuaries to D1, and verify reward/frame/persistence and full N-action resolution (refillable slots or dice; no four-action design cap). Migrate taxonomy safely, review existing content and complete new encounters.
-- [ ] Verify and release separately; documentation only at this stage.
+- [ ] Implement [dynamic encounter rarity](DEVELOPER_BRIEF_DYNAMIC_ENCOUNTER_RARITY.md) as revised 2026-12-04 (D-078): 1-in-20 rare appearance at +1 difficulty, no authored difficulty changed (the sanctuaries stay D2), the four-action cap removed, difficulty triangles with a tooltip. Handed to the dev session 2026-12-04.
 
 ## Existing source
 
