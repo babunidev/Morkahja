@@ -19,6 +19,13 @@ Every meaningful implementation, bug fix, security change, or **explicitly appro
 5. Concurrent writes to player/avatar JSONB documents require extra care: an atomic `setPlayer`/`setAvatar` top-level JSONB merge does **not** make read–modify–write calculations on nested objects safe. For currency, rewards, counters, sessions, and inventory use appropriate row locking/transactions and concurrency regression tests.
 6. On Nobara/Linux, provide a safe **update → run → test** workflow with project paths and PostgreSQL/Podman prerequisites. The developer's main working tree can have unpublished commits and uncommitted changes. Do not reset, clean, force-pull, or change their main checkout without explicit authorization; prefer separate Git worktrees for review.
 
+## Commits and log entries (Babuni, 4 December 2026, D-083)
+
+- **Commit small and often.** Several sessions (dev, intern, the admin tool) share the one checkout on `main`. Commit and push each finished step, with only your own files (`git add <paths>`, never `-A`), so others see it and GitHub keeps it safe. A commit is not a release.
+- **`docs/DEVLOG.md`: one entry per day or per feature**, in Babuni's voice: what was decided and what was built, naming the AI tools and models. Extend the day's entry instead of adding one per fix.
+- **`CHANGELOG.md`: one entry per release**, listing what went live. Fixes between releases are bullets under an "Unreleased" entry at the top, which becomes the release entry when it ships. Documentation-only work needs no changelog entry.
+- **The commit message is the record of an individual small fix.** `docs/DECISIONS.md` (for each decision Babuni makes) and `docs/ROADMAP.md` stay as before. This narrows step 3 of the workflow above; the evidence rules (what was verified, where) still apply to the entries that are written.
+
 ## Human–AI collaboration record
 
 `docs/AI_COLLABORATION.md` is the short record of how Babuni works with AI and who did what, with the same text in all of Babuni's repositories. Do not add dated entries, session notes or per-change attribution to it. Record each contribution in `docs/DEVLOG.md` (what Babuni asked for and what the AI did, naming the tool and model) and in `CHANGELOG.md`. Change `docs/AI_COLLABORATION.md` only to add a row to its "Who did what" table when a new AI tool or model starts contributing to this project, or when Babuni revises the shared text.

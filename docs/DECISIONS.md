@@ -1006,3 +1006,9 @@ Not implemented yet; tracked in `docs/ROADMAP.md`.
 - **The data keeps both type numbers:** inventories store `solutionType`, so nothing is renumbered. Every comparison goes through one shared function, `solutionCategory` (`shared/src/solutionCategory.ts`).
 - **One specialization, Ambush (29):** it counts skills of both types. A Stealth specialization (35) becomes Ambush at no charge, and the recorded types seen map the same way, so the fusion gives no new free change (D-067). The conversion runs at server start and is idempotent.
 - **Not changed:** the engine's internal subtype names (`'Hunt'`, `'Stealth'` in `server/src/engine/types.ts`, `mEncounterSubtype` in the data) are code identifiers, not shown to players. The skill named "Stealth" (10133) keeps its name: it is a skill's name, not a category.
+
+## D-083 — Small commits, fewer log entries (2026-12-04)
+
+**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5).
+
+Development steps keep being committed and pushed one by one: several sessions share the one checkout, and a commit makes a step safe and visible to the others. The log entries become less frequent instead: `docs/DEVLOG.md` gets one entry per day or feature, `CHANGELOG.md` one entry per release (fixes in between go under "Unreleased"), and a small fix is recorded by its commit message. Rule in `AGENTS.md`, "Commits and log entries".
