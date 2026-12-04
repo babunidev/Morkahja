@@ -1,5 +1,10 @@
 # Morkahja — changelog
 
+## 2026-12-04 — 0.9.0-beta.97: rare encounters, roll outcomes, party pause
+
+- **Released together, approved by Babuni after the local play-test:** D-078 (rare appearances, no action cap, difficulty triangles), D-079 (essences from 16, two from 20, three at 26; items on 7–8) and D-075 (only the Lore pauses a party). Entries below.
+- **Version** `0.9.0-beta.97` (client); a patch note in `PatchNotesOverlay.tsx`. Claude Code (Claude Opus 5.5).
+
 ## 2026-12-04 — Three essences at the top reachable total (D-079 revision; local, not released)
 
 - **Babuni's change:** three essences on `TOP_ROLL_TOTAL` (26 today) and above, instead of 27, which cannot be reached; 20–25 give two. `essenceRewardCount` in `shared/src/diceInterpreter.ts` compares with `TOP_ROLL_TOTAL`, so the threshold follows that constant.

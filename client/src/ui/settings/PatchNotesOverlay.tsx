@@ -29,6 +29,34 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-97',
+    version: '0.9.0-beta.97',
+    period: '4 Dec 2026',
+    groups: [
+      {
+        title: 'Rare encounters',
+        notes: [
+          'Now and then an encounter appears rare: one difficulty higher than usual, and a success gives one more reward.',
+          'Small triangles in the corners of the picture show the difficulty: one for each step, and a number from 5 up. Hover over one, or hold it on a phone, to see what the encounter needs and gives.',
+          'An encounter of difficulty 5 or more now needs that many solutions, skills or dice: there is no longer a limit of four.',
+        ],
+      },
+      {
+        title: 'Roll outcomes',
+        notes: [
+          'A success with a total of 16 or more brings an essence, 20 or more two, and the highest total, 26, three. Your own element\'s essence from 24 still comes on top.',
+          'A total of 7 or 8 now costs items instead of essences, never an equipped one. 3 to 6 still cost essences.',
+        ],
+      },
+      {
+        title: 'Parties',
+        notes: [
+          'Only an open Lore keeps the party waiting. Once you have made your choice, your Inventory or Skillbook no longer holds the others up.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'beta-96',
     version: '0.9.0-beta.96',
     period: '3 Dec 2026',
