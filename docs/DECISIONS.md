@@ -1026,7 +1026,7 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 
 - Equipment can be swapped at any time and as often as wanted, in the avatar overview and in the game. A change takes effect from the **next** encounter, never in the current one, so the visible encounter can't be answered by re-equipping. The next encounter is random.
 - An equipped permanent item (Improvised Weapon, D-081) stays equipped at 0 charges and works again after its restoration.
-- **Open, proposed by Claude Code for Babuni to confirm:** the extra charge from equipping (D-056) belongs to the slot and is lost if unspent when the item leaves, so swapping back and forth can't farm charges.
+- **Equip charge (Babuni, the same evening):** D-056's swap rule returns. Equipping adds one charge; the item that leaves loses one charge, and an item on its last charge disappears. Swapping back and forth therefore gains nothing. A permanent item (Improvised Weapon) loses the charge too but never disappears, since it stays learned.
 
 ## D-086 — Babuni's input is captured at every step in a local inbox (2026-12-04)
 
