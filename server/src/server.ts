@@ -2,7 +2,7 @@ import { chooseAvatarSkills, convertAvatarsToPermanentSkills, SkillSelectionRequ
 import { BOT_KEY_HEADER, BotAccountError, registerBotAccount } from './services/botAccountService.js';
 import express from 'express';
 import { equipAvatarItem, EquipmentRequestError } from './services/equipmentService.js';
-import { chooseAvatarSpecialization, SpecializationRequestError, syncSpecializationProgressForAllAvatars } from './services/specializationService.js';
+import { chooseAvatarSpecialization, convertStealthSpecializationsToAmbush, SpecializationRequestError, syncSpecializationProgressForAllAvatars } from './services/specializationService.js';
 import { AvatarEditRequestError, editAvatarLook } from './services/avatarEditService.js';
 import { loadAvatarProgression } from './services/avatarProgressionService.js';
 import type { NextFunction, Request, Response } from 'express';
@@ -704,6 +704,13 @@ try {
   const converted = await convertAvatarsToPermanentSkills();
   if (converted > 0) {
     console.log(`Permanent skills: ${converted} existing avatar(s) converted, each with a free skill reset`);
+  }
+
+  // Hunt and Stealth are one category, Ambush (Babuni, 2026-12-04): a Stealth
+  // specialization becomes Ambush at no charge. Idempotent.
+  const ambush = await convertStealthSpecializationsToAmbush();
+  if (ambush > 0) {
+    console.log(`Ambush: ${ambush} avatar(s) moved from Stealth to the Ambush specialization`);
   }
 
   // All-expansions bundle owners also own expansions added since (Babuni, 2026-11-26).

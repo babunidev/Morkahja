@@ -1,5 +1,14 @@
 # Morkahja — changelog
 
+## 2026-12-04 — Ambush: Hunt and Stealth fused (D-082); skillbook tooltip no longer comes back (local, not released)
+
+- **Babuni's decisions, relayed by the manager session.** Claude Code (Claude Opus 5.5) implemented them.
+- **Ambush (D-082):** Hunt (29/30) and Stealth (35/36) are one category. New `shared/src/solutionCategory.ts` (`solutionCategory`, `sameSolutionCategory`) is used by slot matching (`encounterResolver.ts` secondary lane, `shared/src/solutionSet.ts` `slotFaces`), the slot preview (`SolutionBlock.tsx`), the specialization roll bonus, held types, free changes and the picker's count, and the skillbook's sort. Labels: "Ambush Skill" / "Ambush Item" (`solutionTypeLabels.ts`). Type numbers in the data and in inventories are unchanged.
+- **Specialization:** Hunt and Stealth are one entry, "Ambush" (29), with one description written from the two. A request for 35 is stored as 29. At server start `convertStealthSpecializationsToAmbush()` moves stored Stealth specializations and types seen to Ambush, at no charge and without a new free change; idempotent.
+- **Tooltip fix (Babuni's play-test):** in the skillbook, inventory and the equipment choice after creation (`SolutionGridOverlay`), moving straight from one icon to the next faded the old tooltip out, then showed it again for a second fade. React fires the old icon's leave and the new icon's enter in one event, so the new icon's delayed show (300 ms later) still saw the old tooltip in its render closure and retired it a second time. The shown tooltip is now read from a ref and taken once (`shownTooltip.ts`). The shared `useGameTooltip` retire is take-once too (that part was committed with 4608d9c9).
+- **Tests:** `ambushCategory.test.ts` (category, slots of each Ambush type take the other in the resolver and `slotFaces`, a Combat skill does not, the Ambush specialization and its +1, held types), `ambushSpecialization.test.ts` (the conversion, run twice), `specializationService.test.ts` updated (Stealth stored as 29; types seen recorded as 29), `shownTooltip.test.ts`.
+- **Verification:** see DEVLOG. **Not released.**
+
 ## 2026-12-04 — Avatar overview: "Change" button only, no text below the tooltip size (local, not released)
 
 - **Babuni's feedback, relayed by the manager session.**

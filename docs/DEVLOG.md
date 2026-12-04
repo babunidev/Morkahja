@@ -1,5 +1,15 @@
 # Morkahja — development-history guide
 
+## 2026-12-04 — Hunt and Stealth become Ambush; a tooltip that wouldn't leave
+
+Hunting and sneaking were two categories that meant the same thing in play: getting close unseen and striking first. Now they are one, Ambush (D-082). An Ambush encounter takes any of those skills or items, the labels say "Ambush", and there is one Ambush specialization; an avatar that had chosen Stealth now has Ambush, for free. The type numbers in the data stay as they are, because players' inventories store them; one shared function decides which category a type belongs to, and every comparison in the game goes through it.
+
+I had also noticed that moving the mouse from one icon to the next in the skillbook made the old tooltip fade out, come back and fade out again. Claude Code found the cause: the new icon's delayed tooltip still saw the old one as shown and faded it out a second time. Now a tooltip is faded out once, never twice.
+
+**Who did what:** I decided the fusion and reported the tooltip bug; the manager session relayed both. Claude Code (Claude Opus 5.5) implemented them and wrote the tests.
+
+**Verification:** `npm run release:check` passes in full (client 61 of 61, server 139 of 139, the new tests included). One earlier gate run had failed `systemEventJoinPreservesOutcome.test.ts`, which fails now and then on its own (1 of 6 single runs, then 0 of 15 on this change and 0 of 15 on the commit before it); its encounter has no category slots, so the fusion can't reach it. `npx tsc -b` in client. The tooltip was checked in a local browser with Playwright on a test player: on the old code, a straight move between skillbook icons brought the old tooltip back at full opacity 160 ms after it had faded; with the fix it fades once and the new one appears. **Not released.**
+
 ## 2026-12-04 — A plain "Change" button and no tiny text in the avatar overview
 
 The specialization button in my avatar overview said "Change · Free ×3", which I never asked for: now it just says "Change", and the free changes and gem cost stay in the picker where the choice is made. The text there also felt too small, so nothing on that screen may be smaller than the skillbook's tooltip text. Claude Code (Claude Opus 5.5), working as the "intern" session, turned that size into one shared constant and measured every text on the screen in a headless browser on a local test player. Most of it, the specialization description included, was already exactly that size. What was smaller (the "?" tips and their "?" glyph, everywhere in the game, and the "Free slot" tag on an equipment slot) now uses it. Typecheck and the release check ran; local only, not released.

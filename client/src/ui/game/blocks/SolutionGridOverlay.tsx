@@ -1,3 +1,5 @@
+import { takeShownTooltip } from './shownTooltip.js';
+import { solutionCategory } from '@shared/solutionCategory';
 import {
   Fragment,
   useEffect,
@@ -259,8 +261,9 @@ function inventoryEntries(
   }
 
   return [...entriesById.values()].sort((left, right) => {
-    if (left.solutionType !== right.solutionType) {
-      return left.solutionType - right.solutionType;
+    // Ambush's two types sort together (one category).
+    if (solutionCategory(left.solutionType) !== solutionCategory(right.solutionType)) {
+      return solutionCategory(left.solutionType) - solutionCategory(right.solutionType);
     }
 
     return left.name.localeCompare(right.name);
@@ -309,6 +312,9 @@ export function SolutionGridOverlay({
   const [tooltipPlacement, setTooltipPlacement] = useState<{ left: number; top: number; corner: TooltipCorner } | null>(
     null,
   );
+  /** What is on screen now, for a delayed show's closure (shownTooltip.ts). */
+  const shownTooltipRef = useRef<{ item: SolutionGridEntry; placement: { left: number; top: number; corner: TooltipCorner } } | null>(null);
+  shownTooltipRef.current = tooltip && tooltipPlacement ? { item: tooltip.item, placement: tooltipPlacement } : null;
   const { pulse, isPressed, pressAnimation } = useNavButtonPress();
   const items = useMemo(
     () => {
@@ -457,8 +463,10 @@ export function SolutionGridOverlay({
 
   /** Let the tooltip on screen fade out instead of vanishing. */
   function retireShownTooltip(): void {
-    if (tooltip && tooltipPlacement) {
-      setFadingTooltip({ key: Date.now(), item: tooltip.item, placement: tooltipPlacement });
+    // From the ref, taken once: never the stale closure's tooltip a second time.
+    const shown = takeShownTooltip(shownTooltipRef);
+    if (shown) {
+      setFadingTooltip({ key: Date.now(), item: shown.item, placement: shown.placement });
     }
   }
 

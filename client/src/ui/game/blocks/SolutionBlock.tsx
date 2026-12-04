@@ -1,3 +1,4 @@
+import { sameSolutionCategory } from '@shared/solutionCategory';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { gameSolutions } from '../../../data/gameContent.js';
 import { solutionRollBonus } from '@shared/specialization.js';
@@ -606,7 +607,7 @@ function previewSolutionForRequirement(
 
   if (secondaryType > 0) {
     const solution = Object.values(solutionsById()).find(
-      (record) => record.mSolutionType === secondaryType,
+      (record) => sameSolutionCategory(record.mSolutionType, secondaryType),
     );
 
     if (solution) {

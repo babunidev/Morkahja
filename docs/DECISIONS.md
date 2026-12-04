@@ -997,3 +997,12 @@ Not implemented yet; tracked in `docs/ROADMAP.md`.
 - **Screen layout and tooltips (Babuni, 2026-12-04):** one live heading in a bottom bar between Back and Accept ("Choose 3 skills" … "Choose 1 skill", then "Ready"); the skills take the space above it. Every tooltip of avatar creation and the skill screens has the skillbook's size and style.
 - **Admin restore (Babuni, 2026-12-04):** the admin tool can restore an avatar's, or every avatar's, skill charges by hand, for testing and for stuck players; the 03:00 restoration continues as before.
 - **Implementation notes (Claude Code, Claude Opus 5.5):** a learned skill stays in the spellbook with `permanent: true`; maximum charges are derived from the level, not stored; restoration is lazy and sets charges to the maximum under the row lock; an avatar must make a pending choice (`skillSelection`) before it can enter a room; bots take their N skills at random. Details in `docs/ARCHITECTURE.md` ("Permanent skills").
+
+## D-082 — Hunt and Stealth are one category, Ambush (2026-12-04)
+
+**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5).
+
+- **One category:** Hunt (skill 29, item 30) and Stealth (skill 35, item 36) become **Ambush**. An Ambush slot takes any Ambush solution: a skill of 29 or 35, an item of 30 or 36. Players see "Ambush Skill" and "Ambush Item"; "Hunting" and "Stealth" no longer appear as a category.
+- **The data keeps both type numbers:** inventories store `solutionType`, so nothing is renumbered. Every comparison goes through one shared function, `solutionCategory` (`shared/src/solutionCategory.ts`).
+- **One specialization, Ambush (29):** it counts skills of both types. A Stealth specialization (35) becomes Ambush at no charge, and the recorded types seen map the same way, so the fusion gives no new free change (D-067). The conversion runs at server start and is idempotent.
+- **Not changed:** the engine's internal subtype names (`'Hunt'`, `'Stealth'` in `server/src/engine/types.ts`, `mEncounterSubtype` in the data) are code identifiers, not shown to players. The skill named "Stealth" (10133) keeps its name: it is a skill's name, not a category.

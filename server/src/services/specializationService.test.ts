@@ -78,7 +78,7 @@ assert.equal(await refusal(chooseAvatarSpecialization(playerId, avatarId, 5)), '
 const first = await chooseAvatarSpecialization(playerId, avatarId, 35);
 assert.equal(first.spent, 0);
 assert.equal(first.freeChanges, 0);
-assert.equal(await stored(), 35);
+assert.equal(await stored(), 29, "Stealth is stored as Ambush (29)");
 assert.equal(await gems(), 1);
 
 // The same again: nothing changes, nothing is spent.
@@ -136,7 +136,7 @@ const unrecorded = await getAvatar<Record<string, unknown>>(playerId, avatarId);
 delete unrecorded!.specializationTypesSeen;
 await setAvatar(playerId, avatarId, unrecorded as never);
 assert.ok(await syncSpecializationProgressForAllAvatars() >= 1);
-assert.deepEqual((await getAvatar<AvatarDocument>(playerId, avatarId))?.specializationTypesSeen, [35]);
+assert.deepEqual((await getAvatar<AvatarDocument>(playerId, avatarId))?.specializationTypesSeen, [29], "a Stealth skill counts as Ambush");
 assert.equal(await freeChanges(), 0);
 
 // A new avatar records the types of its starting skills.

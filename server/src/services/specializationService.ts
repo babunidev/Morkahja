@@ -1,3 +1,4 @@
+import { solutionCategory } from '@shared/solutionCategory.js';
 import {
   isSpecializationType,
   readAvatarSpecialization,
@@ -32,11 +33,13 @@ export class SpecializationRequestError extends Error {
 export async function chooseAvatarSpecialization(
   playerId: string,
   avatarId: string,
-  specialization: number,
+  requested: number,
 ): Promise<{ specialization: number; spent: number; freeChanges: number; currencies: PlayerDocument['currencies'] }> {
-  if (!isSpecializationType(specialization)) {
+  if (!isSpecializationType(requested)) {
     throw new SpecializationRequestError('Unknown specialization', 400, 'UNKNOWN_SPECIALIZATION');
   }
+  // Stealth (35) is Ambush (29) since Babuni's fusion, 2026-12-04.
+  const specialization = solutionCategory(requested);
 
   return withDocumentTransaction(async (transaction) => {
     // Avatar first, then player: the same lock order as an encounter's Continue.
@@ -116,4 +119,45 @@ export async function syncSpecializationProgressForAllAvatars(): Promise<number>
     }
   }
   return recorded;
+}
+
+/**
+ * At start-up (Babuni, 2026-12-04): Hunt and Stealth are one category,
+ * Ambush. A stored Stealth specialization (35) becomes Ambush (29) at no
+ * charge, and the recorded types seen map the same way, so the fused type
+ * gives no new free change. Idempotent: a second run finds nothing.
+ */
+export async function convertStealthSpecializationsToAmbush(): Promise<number> {
+  await getPlayer('specialization-schema-check');
+  const fused = solutionCategory;
+  const result = await pool.query<{ player_id: string; id: string }>(
+    `SELECT player_id, id FROM avatars
+      WHERE data->>'specialization' = '35'
+         OR COALESCE(data->'specializationTypesSeen', '[]'::jsonb) @> '[35]'::jsonb`,
+  );
+  let converted = 0;
+  for (const row of result.rows) {
+    const done = await withDocumentTransaction(async (transaction) => {
+      const avatar = await transaction.getAvatar<AvatarDocument>(row.player_id, row.id);
+      if (!avatar) {
+        return false;
+      }
+      const patch: Record<string, unknown> = {};
+      if (avatar.specialization === 35) {
+        patch.specialization = fused(35);
+      }
+      if (Array.isArray(avatar.specializationTypesSeen) && avatar.specializationTypesSeen.includes(35)) {
+        patch.specializationTypesSeen = [...new Set(avatar.specializationTypesSeen.map(fused))];
+      }
+      if (Object.keys(patch).length === 0) {
+        return false;
+      }
+      await transaction.setAvatar(row.player_id, row.id, patch as never, { merge: true });
+      return true;
+    });
+    if (done) {
+      converted += 1;
+    }
+  }
+  return converted;
 }

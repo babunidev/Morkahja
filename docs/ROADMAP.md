@@ -24,10 +24,11 @@
 - [x] Admin tool: database download to Babuni's computer, with a weekly reminder (Babuni, 2026-12-04). Backup taken 2026-12-04 20:11, kept on Babuni's computer.
 - [x] Stages 1–10: XP from level 10, permanent skills with daily charges (03:00 Stockholm), the "Choose your skills" screen, level-up skill choice and essence roll. Built, tested and running locally (2026-12-04).
 - [x] Admin endpoints to restore skill charges by hand (one avatar or all), for the admin tool's button (2026-12-04).
+- [x] Hunt and Stealth fused into Ambush (D-082, 2026-12-04): matching, labels, one specialization, conversion of Stealth specializations.
 - [ ] Babuni's local play-test.
 - [ ] Stage 11: release with the conversion in the same step, after Babuni's database download and go-ahead.
 - [ ] Later: skill reset as a paid feature (gems or money), reusing the free-reset flow.
-- [ ] Content, in parallel: Aevis and Grimnir still have two Ambush skills and no Performance skill.
+- [x] Content, in parallel: Aevis and Grimnir still have two Ambush skills and no Performance skill (done in Babuni's commits 4111055e and 3aec5e5c).
 
 **Week 50 (7–13 December 2026) — the complete package, in detail (D-077):**
 - [ ] Choose the model: a subscription (as planned before), or one package that buys all content (buy to play).

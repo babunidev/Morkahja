@@ -1,3 +1,4 @@
+import { sameSolutionCategory } from '@shared/solutionCategory.js';
 import { randomInt as cryptoRandomInt } from 'node:crypto';
 import { interpretRoll, isRollFavorable } from './diceInterpreter.js';
 import { solutionRollBonus } from '@shared/specialization.js';
@@ -190,7 +191,7 @@ function pickUsedSolutionIdsForSecondary(
   requiredUses: number,
 ): EntityId[] {
   const matches = inventory
-    .filter((solutionId) => lookupSolution(solutions, solutionId)?.mSolutionType === requiredType)
+    .filter((solutionId) => sameSolutionCategory(lookupSolution(solutions, solutionId)?.mSolutionType, requiredType))
     .sort((left, right) => left - right);
 
   if (matches.length < requiredUses) {

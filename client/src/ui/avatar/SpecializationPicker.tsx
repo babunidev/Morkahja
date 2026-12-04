@@ -1,3 +1,4 @@
+import { sameSolutionCategory } from '@shared/solutionCategory';
 import { useState, type CSSProperties } from 'react';
 
 import type { PersistedAvatar } from '../../api/http.js';
@@ -217,8 +218,8 @@ function skillsOfType(avatar: PersistedAvatar, solutionType: number): number {
   return (avatar.inventory?.spellbook ?? []).filter((entry) => {
     const solution = solutions[String(entry.solutionId)];
     return solution?.mSolutionInventoryType === SKILL_INVENTORY_TYPE
-      && solution.mSolutionType === solutionType
-      && entry.uses > 0;
+      && sameSolutionCategory(solution.mSolutionType, solutionType)
+      && (entry.uses > 0 || entry.permanent === true);
   }).length;
 }
 

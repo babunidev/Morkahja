@@ -143,6 +143,10 @@ For testing the restoration without waiting for 03:00, and for helping a stuck p
 
 Every learned skill is filled up to the avatar's level on the locked rows (never lowered: max(current, level)), in the same transaction pattern as the daily restoration; neutral skills are untouched. The stamp becomes today's restoration day, so the next 03:00 restores as usual, and a repeat changes nothing more. The transaction signals the player's change (D-069), so an open game shows the new charges.
 
+### Solution categories (2026-12-04, D-082)
+
+Two solution types can be one category: Hunt (29/30) and Stealth (35/36) are Ambush. The data and inventories keep the stored `solutionType`; `shared/src/solutionCategory.ts` maps a type to its category (`solutionCategory`, `sameSolutionCategory`). Every comparison of types goes through it: the resolver's secondary lane, `slotFaces`/`allocateSolutionSet`, the client's slot preview, the specialization's bonus, held types and free changes. A new fusion is one line in its table plus a start-up conversion for stored specializations (`convertStealthSpecializationsToAmbush` is the pattern).
+
 ## Equipment and prepared outcomes (2026-11-23, D-056)
 
 The two equipment slots live in the inventory document as `inventory.equipped`, so every inventory write carries them: the encounter's charge spending, rewards, losses and the copy mirrored on the avatar document. A room prepares a participant's outcome when they choose (`preparedCommit`, holding the next inventory and avatar) and writes it on Continue; a paused solo run keeps the same bundle in its checkpoint. A change between choice and Continue therefore has to go into that bundle as well, or Continue would overwrite it: `patchOpenOutcomeInventory` (`server/src/services/roomService.ts`) applies the equip to the prepared outcome under the room's or checkpoint's row lock, in the same transaction that updates the inventory. Any later feature that changes the inventory between a choice and Continue needs the same treatment.

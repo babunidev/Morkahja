@@ -1,3 +1,4 @@
+import { sameSolutionCategory } from './solutionCategory.js';
 /**
  * Solution sets (Babuni's design, 2026-11-13): an encounter of difficulty N
  * needs N solutions. The player taps them one at a time (the same slot again
@@ -103,7 +104,7 @@ export function slotFaces(
       .filter(([solutionId, count]) => (
         count >= 1
         && !claimed.has(solutionId)
-        && solutionTypeOf(solutionId) === secondarySolutionType
+        && sameSolutionCategory(solutionTypeOf(solutionId), secondarySolutionType)
       ))
       .sort((left, right) => preferenceOrder(preferred)(left[0], right[0]))[0];
     if (!candidate) {

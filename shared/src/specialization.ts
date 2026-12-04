@@ -1,4 +1,5 @@
 import { solutionRarityRollBonus, type SolutionRarityRecord } from './solutionRarity.js';
+import { sameSolutionCategory, solutionCategory } from './solutionCategory.js';
 
 /**
  * Specialization (D-056, Babuni, 2026-11-23): an avatar chooses one type of
@@ -21,9 +22,9 @@ export interface Specialization {
 
 export const SPECIALIZATIONS: readonly Specialization[] = [
   { solutionType: 9, name: 'Combat', description: 'You meet danger with force. Where others hesitate, you step forward and strike. Your fighting skills are drilled until they are second nature.' },
-  { solutionType: 29, name: 'Hunt', description: 'You read tracks, wind and silence. Prey and predator alike are a trail to follow, and you know when to wait and when to loose.' },
+  // Ambush (Babuni, 2026-12-04): Hunt (29) and Stealth (35) fused; the entry is 29 and counts 35 too.
+  { solutionType: 29, name: 'Ambush', description: 'You read tracks, wind and silence, and pass unseen at the edge of the firelight. Prey and foe alike never see you until you strike.' },
   { solutionType: 27, name: 'Purge', description: 'Corruption, curses and the restless dead have learned to fear you. You cleanse what should not be and burn out what cannot be saved.' },
-  { solutionType: 35, name: 'Stealth', description: 'You are the shadow at the edge of the firelight. You pass unseen, strike unheard, and are gone before anyone thinks to look.' },
   { solutionType: 5, name: 'Find', description: 'Nothing stays hidden from you for long. A loose stone, a faint smell, a footprint in the dust: you notice what others walk past.' },
   { solutionType: 7, name: 'Open Lock', description: 'Locks, seals and wards are puzzles to you, and you enjoy puzzles. Doors that stay closed for others open for you.' },
   { solutionType: 13, name: 'Climb', description: 'Cliffs, walls and towers are paths to you. You trust your grip and your balance, and the heights hold no fear.' },
@@ -52,7 +53,7 @@ export const SPECIALIZATION_CHANGE_GEM_COST = 1;
 
 export function findSpecialization(solutionType: number | null | undefined): Specialization | undefined {
   return typeof solutionType === 'number'
-    ? SPECIALIZATIONS.find((entry) => entry.solutionType === solutionType)
+    ? SPECIALIZATIONS.find((entry) => entry.solutionType === solutionCategory(solutionType))
     : undefined;
 }
 
@@ -63,7 +64,8 @@ export function isSpecializationType(value: unknown): value is number {
 /** An avatar's specialization, or null when none is chosen (or the stored value is unknown). */
 export function readAvatarSpecialization(avatar: { specialization?: unknown } | null | undefined): number | null {
   const value = avatar?.specialization;
-  return isSpecializationType(value) ? value : null;
+  // A stored Stealth (35) reads as Ambush (29).
+  return isSpecializationType(value) ? solutionCategory(value) : null;
 }
 
 /**
@@ -99,7 +101,7 @@ export function heldSpecializationTypes(
     const record = lookup(entry.solutionId);
     // A learned skill (D-081) is held even when today's charges are spent.
     if ((entry.uses > 0 || entry.permanent === true) && record?.mSolutionInventoryType === SKILL_INVENTORY_TYPE) {
-      held.add(record.mSolutionType);
+      held.add(solutionCategory(record.mSolutionType));
     }
   }
   return SPECIALIZATIONS.filter((entry) => held.has(entry.solutionType)).map((entry) => entry.solutionType);
@@ -128,8 +130,10 @@ export function specializationFreeChanges(
     // Not recorded yet: what it holds now is where counting starts.
     return { free: stored, seen: [...held] };
   }
-  const fresh = held.filter((type) => !seenBefore.includes(type));
-  return { free: stored + fresh.length, seen: [...seenBefore, ...fresh] };
+  // Compared by category: a Stealth (35) seen before is the Ambush (29) held now.
+  const seenCategories = [...new Set(seenBefore.map(solutionCategory))];
+  const fresh = held.filter((type) => !seenCategories.includes(solutionCategory(type)));
+  return { free: stored + fresh.length, seen: [...seenCategories, ...fresh] };
 }
 
 /** +1 when the solution is a skill of the avatar's specialization, else 0. */
@@ -140,7 +144,7 @@ export function specializationRollBonus(
   return record
     && isSpecializationType(specialization)
     && record.mSolutionInventoryType === SKILL_INVENTORY_TYPE
-    && record.mSolutionType === specialization
+    && sameSolutionCategory(record.mSolutionType, specialization)
     ? SPECIALIZATION_ROLL_BONUS
     : 0;
 }
