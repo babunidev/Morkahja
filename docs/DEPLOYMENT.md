@@ -176,6 +176,17 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
 
+## Production release — 2026-12-04, 22:27 UTC (0.9.0-beta.98: permanent skills D-081, Ambush D-082, free equipment changes D-085)
+
+Released on Babuni's go-ahead ("i think we can release todays work") after the local play-test, by the manager session (Claude Code, Claude Opus 5.5), since the dev session had ended. `main` at `d2a3cdda`.
+
+- **Before:** backend `faed8589` (Ripplesong artwork), frontend `20261204-190214`. No uncommitted live files.
+- **Database:** Babuni's admin-tool download at 20:11 before the release; no dump on the server. The avatar conversion (permanent skills, free reset) and the Stealth-to-Ambush specialization move run at server start and stop the start on failure; the backend came up healthy.
+- **Build:** in the main checkout. The first `release:check` failed only because the local test database container (`morkahja-db`, port 4242) was stopped; after `podman start morkahja-db` it exited 0 (client 61, server 145). Client built by that check without `VITE_SITE_URL`; the fallback is the same URL, and `og:url` matches the live page. Bundle `faed8589..main`.
+- **Release:** backend `d2a3cdda`, health gate and content endpoint passed, frontend `20261204-222712`, script `index-DI5aINh3.js` (contains `0.9.0-beta.98`). API and bots online; uploads pruned. Disk 9.4 GB used, 27 GB free.
+- **Bots after release:** all three signed in and logged "marked as a bot at level 5 / 7 / 9" and "plays only when called for help".
+- **Not yet checked live:** a converted avatar's free skill reset in the live game, a level-up, the 03:00 restoration, equipment changes in a party. The admin tool's skill-restore button still needs its one-time server setup (separate go-ahead).
+
 ## Production release — 2026-12-04, 18:49 UTC (bots play only when called, fixed levels, D-080)
 
 Approved by Babuni with the D-080 decision. `main` at `8b6aca5f` (includes two skill reclassification commits from another session, `d8f2995b` and `cd91d933`).
