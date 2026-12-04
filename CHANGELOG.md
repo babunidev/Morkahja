@@ -4,7 +4,7 @@
 
 - **Babuni's direction:** the new painting of a Verdani dancing on water for Ripplesong Dance (10198), the Verdani Performance skill.
 - **Artwork:** `client/public/game/solutionimages/10198_step.webp` replaced (512 × 512 RGBA, frameless as before; SHA-256 `164dd49b…`). Name, data and other files unchanged.
-- **Release:** frontend-only update of the live build (`morkahja-deploy frontend`), the same build as the last release with only this picture swapped. Claude Code (Claude Opus 5.5).
+- **Release:** live 2026-12-04, about 19:03 UTC. A frontend update and a regular `release` (backend `faed8589`, docs and this image only) did not change the picture, because the live server serves solution images from the admin upload folder (`/var/www/morkahja-subpath/uploads/Morkahja/game/solutionimages/`) ahead of the release. The new file was copied there, as an admin upload would; the live file now matches the repository copy (SHA-256 `164dd49b…`). Claude Code (Claude Opus 5.5).
 
 
 ## 2026-12-04 — Bots play only when called, at fixed levels (D-080)
