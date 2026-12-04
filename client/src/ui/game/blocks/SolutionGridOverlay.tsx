@@ -20,7 +20,7 @@ import {
 import {
   type TooltipRevealCallbacks,
 } from '../../hooks/useTooltipReveal.js';
-import { SolutionGridTooltipPanel } from './SolutionGridTooltipPanel.js';
+import { SOLUTION_TOOLTIP_WIDTH_PX, SolutionGridTooltipPanel } from './SolutionGridTooltipPanel.js';
 import { GAME_TOOLTIP_DELAY_MS, tooltipCornerMarker } from '../GameTooltip.js';
 import DecorativeEdgeFrame from './DecorativeEdgeFrame.js';
 import { fadeTransition } from '../../transitions/fade.js';
@@ -155,7 +155,7 @@ const itemImageStyle: CSSProperties = {
   pointerEvents: 'none',
 };
 
-const GRID_TOOLTIP_WIDTH_PX = 220;
+const GRID_TOOLTIP_WIDTH_PX = SOLUTION_TOOLTIP_WIDTH_PX;
 
 const gridTooltipShellStyle: CSSProperties = {
   position: 'absolute',

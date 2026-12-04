@@ -69,7 +69,9 @@ import {
   prepareNextEncounter,
   preparedSystemEncounter,
   commitPreparedOutcome,
+  levelUpChoicesStale,
   prepareParticipantOutcome,
+  withPrecomputedSnapshotRewards,
   preparedResultFromResolve,
   replaceLegacyPercentRolls,
   recentAfter,
@@ -458,8 +460,62 @@ function buildLineageFromRoomEncounter(room: EncounterRoom): RoomEncounterLineag
   };
 }
 
+/**
+ * D-081: a room standing on a level-up drawn before the avatar's skills
+ * changed (the start-up conversion, a skill reset) offers choices that no
+ * longer fit. For a participant who has not chosen yet, that slot's level-up
+ * is drawn again, under the room's lock. Fitting choices stay (D-049).
+ */
+async function redrawStaleLevelUpChoices(room: EncounterRoom): Promise<EncounterRoom> {
+  if (room.roomState !== 'system_event') {
+    return room;
+  }
+  const stale = async (current: EncounterRoom): Promise<Map<number, EncounterSnapshot>> => {
+    const redrawn = new Map<number, EncounterSnapshot>();
+    for (const participant of current.participants) {
+      const slot = current.slotEncounterSnapshots?.[participant.slotIndex];
+      if (!slot || slot.encounterId !== LEVEL_UP_ENCOUNTER_NUMERIC_ID
+        || participant.preparedResult) {
+        continue;
+      }
+      const avatar = await loadAvatar(participant.playerId, participant.avatarId);
+      if (avatar && levelUpChoicesStale(slot.levelUpChoiceIds, avatar)) {
+        redrawn.set(participant.slotIndex, withPrecomputedSnapshotRewards(slot, avatar));
+      }
+    }
+    return redrawn;
+  };
+  if ((await stale(room)).size === 0) {
+    return room;
+  }
+  const updated = await withDocumentTransaction(async (transaction) => {
+    const current = await loadEncounterRoomFromTransaction(transaction, room.roomId);
+    if (!current || current.roomState !== 'system_event') {
+      return current ?? room;
+    }
+    const redrawn = await stale(current);
+    if (redrawn.size === 0) {
+      return current;
+    }
+    const next: EncounterRoom = {
+      ...current,
+      slotEncounterSnapshots: current.slotEncounterSnapshots.map((slot, index) => redrawn.get(index) ?? slot) as EncounterRoom['slotEncounterSnapshots'],
+      updatedAt: nowMs(),
+    };
+    await transaction.setEncounterRoom(next.roomId, next);
+    return next;
+  });
+  if (updated && updated !== room) {
+    await syncActiveEncountersForRoom(updated);
+  }
+  return updated ?? room;
+}
+
 async function reconcilePendingLevelUpForRoom(room: EncounterRoom): Promise<EncounterRoom> {
-  if (room.roomState === 'closed' || room.roomState === 'system_event') {
+  if (room.roomState === 'system_event') {
+    return redrawStaleLevelUpChoices(room);
+  }
+  if (room.roomState === 'closed') {
     return room;
   }
 

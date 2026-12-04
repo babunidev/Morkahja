@@ -11,7 +11,9 @@ import { SOLUTION_GAP, SOLUTION_SIZE } from '../common/solutionSize.js';
 import { gameSolutions } from '../../data/gameContent.js';
 import { SolutionImage } from '../common/SolutionFrame.js';
 import { protectedImageProps, preventImageContextMenu } from '../protectedImage.js';
-import { TooltipDivider, useGameTooltip, type GameTooltipContent } from '../game/GameTooltip.js';
+import { useGameTooltip, type GameTooltipContent } from '../game/GameTooltip.js';
+import { solutionGridEntryFor } from '../game/blocks/SolutionGridOverlay.js';
+import { SOLUTION_TOOLTIP_WIDTH_PX, SolutionGridTooltipBody } from '../game/blocks/SolutionGridTooltipPanel.js';
 
 /**
  * The skill grid (D-081, Babuni 2026-12-04), one for avatar creation, a skill
@@ -47,14 +49,18 @@ const familyTitleStyle: CSSProperties = {
   textAlign: 'center',
 };
 
-/** The skillbook's grid: five columns of the solution size, its small gap. */
+/**
+ * The skillbook's size and gap, at most five in a row, each row centred, so a
+ * family with one or two skills left still sits in the middle (Babuni, 2026-12-04).
+ */
 const rowStyle: CSSProperties = {
-  display: 'grid',
-  gridTemplateColumns: `repeat(5, ${ICON_SIZE})`,
+  display: 'flex',
+  flexWrap: 'wrap',
+  justifyContent: 'center',
   columnGap: SOLUTION_GAP,
   rowGap: 6,
-  justifyContent: 'center',
-  justifyItems: 'center',
+  maxWidth: `calc(5 * ${ICON_SIZE} + 4 * ${SOLUTION_GAP})`,
+  margin: '0 auto',
 };
 
 function skillButtonStyle(marked: boolean, learned: boolean, selectable: boolean): CSSProperties {
@@ -106,9 +112,6 @@ const categoryStyle: CSSProperties = {
   color: '#e8d9bf',
 };
 
-const tooltipTitleStyle: CSSProperties = { margin: 0, color: '#ffcc66', fontWeight: 700 };
-const tooltipMetaStyle: CSSProperties = { margin: 0, color: '#ffcc66' };
-const tooltipTextStyle: CSSProperties = { margin: 0, color: '#f7efe0' };
 
 export function SkillSelectionGrid({
   pool,
@@ -117,7 +120,10 @@ export function SkillSelectionGrid({
   canMark,
   onToggle,
   disabled = false,
+  charges = 1,
 }: {
+  /** Charges a chosen skill starts with (the level), shown in the tooltip. */
+  charges?: number;
   pool: SkillPool;
   marked: readonly number[];
   /** Already learned (level-up): shown, never chosen. */
@@ -134,20 +140,16 @@ export function SkillSelectionGrid({
     return record ? [record] : [];
   });
 
-  function tooltipFor(skill: SkillRecord): GameTooltipContent {
-    const text = skill.mSolutionText?.trim();
-    return {
-      key: `skill-choice-${skill.mSolutionID}`,
-      shellStyle: { width: 210, maxWidth: 210 },
-      body: (
-        <>
-          <p style={tooltipTitleStyle}>{skill.mSolutionName}</p>
-          <TooltipDivider />
-          <p style={tooltipMetaStyle}>{skillCategoryName(skill.mSolutionType)}</p>
-          {text ? <p style={tooltipTextStyle}>{text}</p> : null}
-        </>
-      ),
-    };
+  // The skillbook's tooltip, with the charges the skill would start with.
+  function tooltipFor(skill: SkillRecord): GameTooltipContent | null {
+    const entry = solutionGridEntryFor(skill.mSolutionID, charges);
+    return entry
+      ? {
+        key: `skill-choice-${skill.mSolutionID}`,
+        shellStyle: { width: SOLUTION_TOOLTIP_WIDTH_PX, maxWidth: SOLUTION_TOOLTIP_WIDTH_PX },
+        body: <SolutionGridTooltipBody item={entry} />,
+      }
+      : null;
   }
 
   return (

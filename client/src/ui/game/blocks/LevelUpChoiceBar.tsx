@@ -117,7 +117,7 @@ const skillGridPanelStyle: CSSProperties = {
   maxHeight: '100%',
   boxSizing: 'border-box',
   display: 'grid',
-  gridTemplateRows: 'auto minmax(0, 1fr)',
+  gridTemplateRows: 'minmax(0, 1fr) auto',
   gap: 8,
   padding: 'clamp(26px, 6vw, 34px) 0 clamp(18px, 4vw, 26px)',
   background: GAME_PANEL_BACKGROUND,
@@ -201,10 +201,12 @@ export function LevelUpChoiceBar({
   });
   // D-081: more skills than the bar holds are chosen in the family grid over
   // the picture; the pick then moves into the bar's middle and rolls there.
-  const gridMode = choices.length > CHOICE_COLUMNS.length;
+  // Every level-up choice is a skill now: always the grid (Babuni, 2026-12-04).
+  const gridMode = choices.length > 0;
   const shownInBar = gridMode ? choices.filter((solution) => solution.mSolutionID === chosen) : choices;
+  // Only what can still be learned; learned skills are not shown (Babuni, 2026-12-04).
   const gridPool = (() => {
-    const ids = [...new Set([...choiceIds, ...learnedSkillIds])];
+    const ids = [...new Set(choiceIds)].filter((id) => !learnedSkillIds.includes(id));
     const rewardType = (id: number) => (solutions[String(id)] as SolutionRecord & { mSolutionRewardType?: number } | undefined)?.mSolutionRewardType ?? 0;
     return {
       racial: ids.filter((id) => rewardType(id) >= 40 && rewardType(id) <= 43).sort((a, b) => a - b),
@@ -356,21 +358,22 @@ export function LevelUpChoiceBar({
       >
         <section aria-label={chooseSkillsTitle(1)} role="dialog" style={skillGridPanelStyle}>
           <DecorativeEdgeFrame regionLabel="Level up" zIndex={2} />
-          <header style={skillGridHeaderStyle}>
-            <p style={skillGridTitleStyle}>{chooseSkillsTitle(1)}</p>
-          </header>
           <div style={{ position: 'relative', zIndex: 1, minHeight: 0, overflowY: 'auto', scrollbarWidth: 'none', padding: `4px ${PANEL_SIDE_PADDING}` }}>
             <SkillSelectionGrid
               canMark={(id) => interactive && choiceIds.includes(id)}
               disabled={!interactive}
-              learned={learnedSkillIds}
               marked={[]}
               onToggle={(id) => {
                 void choose(id);
               }}
+              charges={avatarLevel}
               pool={gridPool}
             />
           </div>
+          {/* The heading at the bottom, like the creation screen's bar. */}
+          <footer style={skillGridHeaderStyle}>
+            <p style={skillGridTitleStyle}>{chooseSkillsTitle(1)}</p>
+          </footer>
         </section>
       </div>,
       document.body,

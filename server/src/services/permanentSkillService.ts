@@ -104,7 +104,8 @@ export function restoreSkillChargesState(
   }
   const next = cloneInventory(inventory);
   const max = skillMaxCharges(level);
-  next.spellbook = next.spellbook.map((entry) => (entry.permanent ? { ...entry, uses: max } : entry));
+  // Up to the level, never down: a level-up can leave more than the level (D-081).
+  next.spellbook = next.spellbook.map((entry) => (entry.permanent ? { ...entry, uses: Math.max(entry.uses, max) } : entry));
   next.skillsRestoredOn = day;
   return next;
 }
@@ -115,23 +116,27 @@ export function skillRestoreDue(inventory: AvatarInventory | undefined, day: str
 }
 
 /**
- * Level-up growth (D-081): every skill learned before gets one more charge
- * (never past the level), the chosen skill is learned with full charges.
- * Choosing a skill already learned adds nothing more, so a repeated commit
- * cannot learn it twice.
+ * Level-up growth (D-081, revised by Babuni 2026-12-04): every skill learned
+ * before gets the new level's charges added to what it has left, with no cap
+ * (level 2 → 3 with 2 left: 5). The chosen skill is learned with the new
+ * level's charges. When the chosen skill is learned already the level-up was
+ * applied before, and nothing changes, so a repeated commit adds nothing.
  */
 export function applyLevelUpSkillGrowth(
   inventory: AvatarInventory,
   newLevel: number,
   chosenSkillId: number | undefined,
 ): AvatarInventory {
+  if (chosenSkillId !== undefined
+    && inventory.spellbook.some((entry) => entry.permanent && entry.solutionId === chosenSkillId)) {
+    return inventory;
+  }
   const next = cloneInventory(inventory);
   const max = skillMaxCharges(newLevel);
   next.spellbook = next.spellbook.map((entry) => (
-    entry.permanent ? { ...entry, uses: Math.min(max, entry.uses + 1) } : entry
+    entry.permanent ? { ...entry, uses: Math.max(0, entry.uses) + max } : entry
   ));
-  if (chosenSkillId !== undefined && isPermanentSkillId(chosenSkillId)
-    && !next.spellbook.some((entry) => entry.permanent && entry.solutionId === chosenSkillId)) {
+  if (chosenSkillId !== undefined && isPermanentSkillId(chosenSkillId)) {
     // A neutral copy of the same skill is folded into the learned one.
     next.spellbook = next.spellbook.filter((entry) => entry.solutionId !== chosenSkillId);
     next.spellbook.push(permanentEntry(chosenSkillId, max));

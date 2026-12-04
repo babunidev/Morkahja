@@ -2,6 +2,12 @@ import type { CSSProperties } from 'react';
 import { GameTooltipFrame, TooltipDivider, gameTooltipFrameStyle } from '../GameTooltip.js';
 import type { SolutionGridEntry } from './SolutionGridOverlay.js';
 
+/**
+ * The skillbook's tooltip width. Every solution and avatar-creation tooltip
+ * uses it and `gameTooltipFrameStyle`, so they cannot drift apart (Babuni, 2026-12-04).
+ */
+export const SOLUTION_TOOLTIP_WIDTH_PX = 220;
+
 const tooltipPanelStyle: CSSProperties = {
   ...gameTooltipFrameStyle,
   position: 'relative',

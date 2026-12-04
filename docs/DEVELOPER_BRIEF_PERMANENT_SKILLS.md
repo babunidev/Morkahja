@@ -124,12 +124,13 @@ Example, level 5: Healing Waters 0/5 → 5/5, Tidal Strike 2/5 → 5/5, Arcane H
 Keep the existing level-up encounter, artwork, sounds, atmosphere and dice animation. Replace its random item and skill rewards with permanent skill acquisition and essence rewards. The player freely chooses one unlearned skill from their racial and role pool. The level-up grants:
 
 1. The selected skill, permanently.
-2. +1 maximum charge for every previously learned skill.
-3. +1 available charge for every previously learned skill.
-4. Full charges for the new skill.
-5. Essence charges determined by the dice roll.
+2. For every previously learned skill, the new level's charges **added** to the charges it has left, with no cap (revised by Babuni, 2026-12-04; it was +1 up to the level).
+3. The new level's charges for the new skill.
+4. Essence charges determined by the dice roll.
 
-A level-up never overwrites existing available charges with a full restoration. Example, level 5 → 6: Healing Waters 0/5 → 1/6, Tidal Strike 2/5 → 3/6, Arcane Healing 4/5 → 5/6, Morph Lock 5/5 → 6/6, new skill → 6/6. Daily restoration and level-up increases are separate mechanics.
+Babuni's example: level 2 → 3, a skill with 2 charges left has 5 (2 + 3); the new skill starts with 3. Level 5 → 6: Healing Waters 0 → 6, Tidal Strike 2 → 8, Arcane Healing 4 → 10, Morph Lock 5 → 11, new skill 6. The daily restoration at 03:00 fills a skill up to the level but never lowers one that holds more.
+
+The level-up shows only the skills that can still be learned, grouped by family and centred; a family with none left is hidden (Babuni, 2026-12-04).
 
 ## 9. Level-up essence rewards
 
@@ -195,7 +196,7 @@ Permanent skills recover only through daily restoration and level-ups for now. R
 - Creation requires exactly three skills of the avatar's sixteen, in any mix; no other race's or role's skills selectable.
 - Permanent skills stay at zero charges; neutral skills stay consumable.
 - Restoration at 03:00 Stockholm, also for offline characters; concurrent requests cannot duplicate charges or rewards.
-- Level-ups add one charge without discarding charges; new skills get full charges; learned skills cannot be chosen again.
+- Level-ups add the new level's charges to every learned skill, uncapped; new skills get the new level's charges; learned skills are not offered again; the restoration never lowers charges.
 - Level-up essences only of the character's element; Atranor and level-up sequencing still work.
 - Levelling continues after all sixteen skills; reload/disconnect cannot duplicate a skill acquisition.
 - Converted avatars keep level, XP, items and essences, lose only their racial/role skills, and see the selection screen once; active rooms and references stay valid; running the conversion twice changes nothing.

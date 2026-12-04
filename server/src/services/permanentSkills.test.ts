@@ -129,20 +129,28 @@ test('daily restoration fills to the level once a day and does not add up', () =
   assert.deepEqual(restored.spellbook.map((entry) => entry.uses), [5, 5, 5]);
   assert.equal(restored.skillsRestoredOn, '2026-12-05');
   assert.deepEqual(restoreSkillChargesState(restored, 5, '2026-12-05'), restored);
+  // More than the level after a level-up: never lowered.
+  const above = { ...state, spellbook: state.spellbook.map((entry, index) => ({ ...entry, uses: [8, 5, 1][index]! })) };
+  assert.deepEqual(restoreSkillChargesState(above, 5, '2026-12-06').spellbook.map((entry) => entry.uses), [8, 5, 5]);
 });
 
-test('a level-up adds a charge to each learned skill and learns the chosen one full (the brief\'s example)', () => {
+test('a level-up adds the new level\'s charges to each learned skill, uncapped, and learns the chosen one with them', () => {
   const [hw, ts, ah, ml, fresh] = skillPool.racial;
   let state = learnSelectedSkillsState(inventory(), [hw!, ts!, ah!, ml!], 5, 'day');
   const uses: Record<number, number> = { [hw!]: 0, [ts!]: 2, [ah!]: 4, [ml!]: 5 };
   state = { ...state, spellbook: state.spellbook.map((entry) => ({ ...entry, uses: uses[entry.solutionId]! })) };
   const grown = applyLevelUpSkillGrowth(state, 6, fresh);
   const after = Object.fromEntries(grown.spellbook.map((entry) => [entry.solutionId, entry.uses]));
-  assert.deepEqual([after[hw!], after[ts!], after[ah!], after[ml!], after[fresh!]], [1, 3, 5, 6, 6]);
-  const again = applyLevelUpSkillGrowth(grown, 6, fresh);
-  assert.equal(again.spellbook.filter((entry) => entry.solutionId === fresh).length, 1, 'never learned twice');
+  assert.deepEqual([after[hw!], after[ts!], after[ah!], after[ml!], after[fresh!]], [6, 8, 10, 11, 6]);
+  // Babuni's example: level 2 → 3 with 2 left gives 5; the new skill starts at 3.
+  const two = { ...state, spellbook: [{ ...state.spellbook[0]!, uses: 2 }] };
+  const three = applyLevelUpSkillGrowth(two, 3, fresh);
+  assert.deepEqual(three.spellbook.map((entry) => entry.uses), [5, 3]);
+  // The same level-up committed again adds nothing.
+  assert.deepEqual(applyLevelUpSkillGrowth(grown, 6, fresh), grown, 'a repeated commit changes nothing');
   const none = applyLevelUpSkillGrowth(state, 6, undefined);
   assert.equal(none.spellbook.length, 4, 'all learned: charges only');
+  assert.deepEqual(none.spellbook.map((entry) => entry.uses), [6, 8, 10, 11]);
 });
 
 test('the conversion strips racial and role skills and the Improvised Weapon item, nothing else', () => {

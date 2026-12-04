@@ -10,6 +10,17 @@
 - Gale Seeker (10170) retains type 29 with a description combining tracking and concealment. Echoes of the Azure (10044) changes from Inspiration (39) to Performance (41); Whispered Veil (10176) changes from Stealth (35) to Inspiration (39). All three descriptions revised; names, IDs, icon references and base uses unchanged.
 - Source-data verification: JSON parses; exactly five intended fields changed; all twelve Aevis core categories represented once; no direct encounter references to the three IDs. No global type-matching change, runtime tests or deployment. ChatGPT (GPT-6.2).
 
+## 2026-12-04 — D-081: level-up charges add up; skill screen layout and tooltips (local, not released)
+
+- **Babuni's decisions, relayed by the manager session.**
+- **Level-up charges:** every learned skill gets the new level's charges added to what it has left, with no cap (level 2 → 3 with 2 left: 5); the new skill starts with the new level's charges. A repeat of the same level-up (the chosen skill already learned) changes nothing. The 03:00 restoration and the admin restore fill up to the level and never lower a skill: max(current, level). `applyLevelUpSkillGrowth`, `restoreSkillChargesState`. The skillbook shows the number, as before.
+- **Level-up choice:** only skills that can still be learned, families with none left hidden, every row centred; the grid is used for every level-up choice, also with one to three left.
+- **Layout:** the heading is in a bottom bar between Back and Accept and counts down ("Choose 3 skills", "Choose 2 skills", "Choose 1 skill", then "Ready"); the separate counter row is gone and the skills take the space above. The level-up panel has its heading at the bottom too.
+- **Tooltips:** the skill grid uses the skillbook's tooltip body (`SolutionGridTooltipBody`: name, description, charges the skill would start with, type) at its width; the width is one constant (`SOLUTION_TOOLTIP_WIDTH_PX`, 220) used by the skillbook, the skill grid, the avatar card and the race/role tooltips of avatar creation, which now also use the skillbook's text style (they were 320 px at 0.9 rem).
+- **Stale level-up in a reused room:** a room standing on a level-up drawn before the avatar's skills changed now redraws that slot for a participant who has not chosen yet (`redrawStaleLevelUpChoices`, under the room lock). This covers a player whose room stood on a level-up when the conversion runs.
+- **Tests:** uncapped growth with Babuni's example, the repeated commit, restoration never lowering, the heading countdown.
+- **Verification:** `npm run release:check` passed (client 60/60, server 137/137 test files); `npx tsc -b` in client passed; desktop and phone screenshots of the reset screen, a level-up with 11 and with 2 skills left, and the skillbook. **Not released.** Claude Code (Claude Opus 5.5).
+
 ## 2026-12-04 — D-081 play-test fixes: the skill selection screen, any 3 at creation, Performance specialization (local, not released)
 
 - **Babuni's play-test feedback, relayed by the manager session.**

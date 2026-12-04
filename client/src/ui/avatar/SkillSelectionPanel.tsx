@@ -2,7 +2,7 @@ import { useMemo, useState, type CSSProperties } from 'react';
 
 import type { PersistedAvatar } from '../../api/http.js';
 import { canMarkSkill, skillSelectionError, type SkillSelectionRule } from '@shared/permanentSkills';
-import { chooseSkillsTitle, skillPoolOfAvatar, skillSelectionCounter } from './skillSelection.js';
+import { chooseSkillsTitle, skillPoolOfAvatar } from './skillSelection.js';
 import { AcceptButton, BackButton } from '../common/WordButton.js';
 import DecorativeEdgeFrame from '../game/blocks/DecorativeEdgeFrame.js';
 import { PANEL_SIDE_PADDING } from '../game/blocks/decorativeFrameShared.js';
@@ -43,7 +43,8 @@ const panelStyle: CSSProperties = {
   height: 'min(100%, 720px)',
   boxSizing: 'border-box',
   display: 'grid',
-  gridTemplateRows: 'auto minmax(0, 1fr) auto',
+  // The skills take all the room; the bar below never covers them.
+  gridTemplateRows: 'minmax(0, 1fr) auto',
   padding: 'clamp(26px, 6vw, 34px) 0 clamp(18px, 4vw, 26px)',
   background: GAME_PANEL_BACKGROUND,
   boxShadow: '0 18px 40px rgba(0, 0, 0, 0.55)',
@@ -51,29 +52,22 @@ const panelStyle: CSSProperties = {
   fontFamily: 'Georgia, serif',
 };
 
-const headerStyle: CSSProperties = {
-  position: 'relative',
-  zIndex: 1,
+const barCentreStyle: CSSProperties = {
   display: 'grid',
   justifyItems: 'center',
-  gap: 4,
-  padding: `0 ${PANEL_SIDE_PADDING} 10px`,
+  gap: 2,
+  minWidth: 0,
   textAlign: 'center',
 };
 
 const titleStyle: CSSProperties = {
   margin: 0,
   fontFamily: 'Breathe Fire, Georgia, serif',
-  fontSize: 'clamp(1.1rem, 4.6vw, 1.4rem)',
+  // One line between Back and Accept.
+  whiteSpace: 'nowrap',
+  fontSize: 'clamp(1rem, 4.2vw, 1.2rem)',
   letterSpacing: '0.05em',
   color: '#ffcc66',
-};
-
-const counterStyle: CSSProperties = {
-  margin: 0,
-  color: '#ffcc66',
-  fontSize: 'clamp(0.85rem, 3.4vw, 1rem)',
-  fontWeight: 700,
 };
 
 const bodyStyle: CSSProperties = {
@@ -122,23 +116,19 @@ export default function SkillSelectionPanel({
   // At level 14 and up the reset grants everything: all are marked already.
   const grantsAll = rule.kind === 'reset' && rule.count >= everything.length;
   const [marked, setMarked] = useState<number[]>(grantsAll ? everything : []);
-  const racialMarked = marked.filter((id) => pool.racial.includes(id)).length;
-  const roleMarked = marked.length - racialMarked;
   const valid = skillSelectionError(rule, pool, marked) === null;
   // Just the count, on creation, reset and level-up alike (Babuni, 2026-12-04).
-  const title = chooseSkillsTitle(rule.count);
+  // One live heading in the bottom bar, counting down (Babuni, 2026-12-04).
+  const title = chooseSkillsTitle(rule.count - marked.length);
 
   return (
     <div style={overlayStyle}>
-      <section aria-label={title} data-skill-selection={rule.kind} role="dialog" style={panelStyle}>
+      <section aria-label={chooseSkillsTitle(rule.count)} data-skill-selection={rule.kind} role="dialog" style={panelStyle}>
         <DecorativeEdgeFrame regionLabel="Skills" zIndex={2} />
-        <header style={headerStyle}>
-          <p style={titleStyle}>{title}</p>
-          <p aria-live="polite" style={counterStyle}>{skillSelectionCounter(rule, racialMarked, roleMarked)}</p>
-        </header>
         <div style={bodyStyle}>
           <SkillSelectionGrid
             canMark={(id) => !grantsAll && canMarkSkill(rule, pool, marked, id)}
+            charges={rule.kind === 'creation' ? 1 : avatar.level}
             disabled={pending}
             marked={marked}
             onToggle={(id) => {
@@ -153,7 +143,10 @@ export default function SkillSelectionPanel({
         </div>
         <div style={footerStyle}>
           <BackButton disabled={pending} onClick={onBack} pressKey="skill-selection-back" />
-          {error ? <p role="alert" style={errorStyle}>{error}</p> : <span />}
+          <div style={barCentreStyle}>
+            <p aria-live="polite" data-skill-selection-title="" style={titleStyle}>{title}</p>
+            {error ? <p role="alert" style={errorStyle}>{error}</p> : null}
+          </div>
           <AcceptButton
             ariaLabel={grantsAll ? 'Accept all skills' : 'Accept these skills'}
             disabled={pending || !valid}

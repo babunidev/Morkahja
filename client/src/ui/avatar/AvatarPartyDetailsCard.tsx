@@ -6,7 +6,7 @@ import HelpTip from '../common/HelpTip.js';
 import { SOLUTION_GAP, SOLUTION_SIZE } from '../common/solutionSize.js';
 import { SolutionImage } from '../common/SolutionFrame.js';
 import { solutionGridEntryFor } from '../game/blocks/SolutionGridOverlay.js';
-import { SolutionGridTooltipBody } from '../game/blocks/SolutionGridTooltipPanel.js';
+import { SOLUTION_TOOLTIP_WIDTH_PX, SolutionGridTooltipBody } from '../game/blocks/SolutionGridTooltipPanel.js';
 import { DEFAULT_BUTTON_SOUND, playSfx } from '../sfx.js';
 import { readAvatarDisplayTitle } from './avatarDisplayName.js';
 import { simpleFrameClipPath, simpleFrameStyle } from '../common/simpleFrame.js';
@@ -208,7 +208,7 @@ function FilledEquipmentSlot({
 }) {
   const entry = solutionGridEntryFor(solutionId, charges);
   const handlers = bindTooltip(() => (entry
-    ? { key: `equipped-${solutionId}-${charges}`, shellStyle: { width: 200, maxWidth: 200 }, body: <SolutionGridTooltipBody item={entry} /> }
+    ? { key: `equipped-${solutionId}-${charges}`, shellStyle: { width: SOLUTION_TOOLTIP_WIDTH_PX, maxWidth: SOLUTION_TOOLTIP_WIDTH_PX }, body: <SolutionGridTooltipBody item={entry} /> }
     : null));
   return (
     <span

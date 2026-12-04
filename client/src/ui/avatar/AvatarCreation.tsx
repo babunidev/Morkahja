@@ -28,7 +28,8 @@ import { DEFAULT_BUTTON_SOUND, playSfx } from '../sfx.js';
 import { assetUrl } from '../../assetUrl.js';
 import { randomRingDashArray, seedFromText } from '../game/blocks/encounterFrameGeometry.js';
 import { LineFrame, framedStyle } from '../common/LineFrame.js';
-import { GameTooltipFrame } from '../game/GameTooltip.js';
+import { GameTooltipFrame, gameTooltipFrameStyle } from '../game/GameTooltip.js';
+import { SOLUTION_TOOLTIP_WIDTH_PX } from '../game/blocks/SolutionGridTooltipPanel.js';
 import { simpleFrameStyle } from '../common/simpleFrame.js';
 import { amendStep, canRedo, canUndo, recordStep, redoStep, startHistory, undoStep } from './creationHistory.js';
 import {
@@ -424,7 +425,8 @@ const nameInputStyle: CSSProperties = {
   outline: 'none',
 };
 
-const OPTION_TOOLTIP_WIDTH_PX = 320;
+// The skillbook's tooltip size, so creation tooltips read the same (Babuni, 2026-12-04).
+const OPTION_TOOLTIP_WIDTH_PX = SOLUTION_TOOLTIP_WIDTH_PX;
 const OPTION_TOOLTIP_Z_INDEX = 26;
 
 interface OptionTooltipState {
@@ -444,17 +446,9 @@ const optionTooltipShellStyle: CSSProperties = {
 };
 
 const optionTooltipPanelStyle: CSSProperties = {
+  ...gameTooltipFrameStyle,
   margin: 0,
   position: 'relative',
-  isolation: 'isolate',
-  padding: '12px 14px',
-  color: '#f7efe0',
-  fontFamily: 'Georgia, serif',
-  fontSize: '0.9rem',
-  lineHeight: 1.4,
-  textAlign: 'center',
-  textShadow: '0 2px 6px rgba(0, 0, 0, 0.9)',
-  boxSizing: 'border-box',
 };
 
 function wrapIndex(index: number, length: number): number {

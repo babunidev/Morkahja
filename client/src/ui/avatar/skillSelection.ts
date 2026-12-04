@@ -3,12 +3,11 @@ import {
   RACE_SKILL_REWARD_TYPE,
   ROLE_SKILL_REWARD_TYPE,
   skillPoolFor,
-  type SkillSelectionRule,
   type SkillSolutionRecord,
 } from '@shared/permanentSkills';
 import { gameSolutions } from '../../data/gameContent.js';
 
-/** Choose your skills (D-081): the pool and the counter of the selection screen. */
+/** Choose N skills (D-081): the pool and the heading of the selection screen. */
 
 /** The avatar's pool, from its race and role and the game content. */
 export function skillPoolOfAvatar(avatar: Pick<PersistedAvatar, 'race' | 'role'>) {
@@ -17,14 +16,15 @@ export function skillPoolOfAvatar(avatar: Pick<PersistedAvatar, 'race' | 'role'>
 }
 
 /** What the counter says: "Racial 1/2 · Role 0/1" at creation, otherwise how many are left. */
-export function skillSelectionCounter(rule: SkillSelectionRule, racialMarked: number, roleMarked: number): string {
-  // Only what is left: the screen never names racial or role (Babuni, 2026-12-04).
-  const left = rule.count - racialMarked - roleMarked;
-  return left > 0 ? `${left} left to choose` : 'All chosen';
-}
 
 
-/** The selection screen's only heading: "Choose 3 skills", "Choose 1 skill". */
-export function chooseSkillsTitle(count: number): string {
-  return `Choose ${count} ${count === 1 ? 'skill' : 'skills'}`;
+/**
+ * The selection screen's only heading, counting down as skills are marked:
+ * "Choose 3 skills", "Choose 1 skill", then "Ready" (Babuni, 2026-12-04).
+ */
+export function chooseSkillsTitle(remaining: number): string {
+  if (remaining <= 0) {
+    return 'Ready';
+  }
+  return `Choose ${remaining} ${remaining === 1 ? 'skill' : 'skills'}`;
 }
