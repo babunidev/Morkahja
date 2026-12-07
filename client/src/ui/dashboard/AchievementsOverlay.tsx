@@ -16,6 +16,7 @@ import {
   protectedOverlaySurfaceProps,
   protectedOverlayTextStyle,
 } from '../protectedImage.js';
+import HelpTip from '../common/HelpTip.js';
 import { ClosePanelButton } from '../common/ClosePanelButton.js';
 import { assetUrl } from '../../assetUrl.js';
 import { LineFrame, framedStyle } from '../common/LineFrame.js';
@@ -71,6 +72,12 @@ const headerStyle: CSSProperties = {
   alignItems: 'center',
   justifyContent: 'space-between',
   gap: 12,
+};
+
+const titleRowStyle: CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: 8,
 };
 
 const titleStyle: CSSProperties = {
@@ -252,7 +259,10 @@ export function AchievementsOverlay({
       >
         <LineFrame background={panelStyle.background} />
         <header style={headerStyle}>
-          <h2 id="achievements-overlay-title" style={titleStyle}>ACHIEVEMENTS</h2>
+          <div style={titleRowStyle}>
+            <h2 id="achievements-overlay-title" style={titleStyle}>ACHIEVEMENTS</h2>
+            <HelpTip label="What are achievements for?" text="The ranks of your achievements reward you with gems." />
+          </div>
           <ClosePanelButton onClose={onClose} pressKey="achievements-close" />
         </header>
         <div data-achievements-scroll="" style={scrollBodyStyle}>

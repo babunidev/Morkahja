@@ -4,10 +4,10 @@ export const ALPHA_PLAYER_ACHIEVEMENT_ID = 'alpha_player';
 
 export const ALPHA_PLAYER_CHAIN_TITLE = 'Alpha Player';
 export const ALPHA_PLAYER_CHAIN_TEXT =
-  'The first adventurers of Morkahja help shape a world still finding its form. Through their journeys, discoveries, trials and the souls they guide into these lands, they leave a lasting mark upon its history. Every rank grants 20 additional gems whenever the Hearth Blessing is claimed.';
+  'The first adventurers of Morkahja help shape a world still finding its form. Through their journeys, discoveries, trials and the souls they guide into these lands, they leave a lasting mark upon its history.';
 /** Shown with the earned rank once the hundredth Legendborn has sealed the achievement (D-090). */
 export const ALPHA_PLAYER_SEALED_TEXT =
-  'Your place among the early adventurers of Morkahja is forever remembered. The Alpha Player achievement has been sealed, and your earned rank and its blessings remain yours.';
+  'Your place among the early adventurers of Morkahja is forever remembered.';
 
 export const ALPHA_PLAYER_RANK_THRESHOLDS = [20, 40, 80, 160] as const;
 export const ALPHA_PLAYER_MAX_RANK = 4;

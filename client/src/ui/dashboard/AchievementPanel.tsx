@@ -227,10 +227,7 @@ function progressLabel(achievement: AchievementProgressDto): string {
       return `${achievement.progress} points — max rank reached`;
     }
 
-    const places = typeof achievement.legendbornPlacesLeft === 'number'
-      ? ` · ${achievement.legendbornPlacesLeft} of 100 Legendborn places left`
-      : '';
-    return `${achievement.progress} / ${achievement.bandEnd} points${places}`;
+    return `${achievement.progress} / ${achievement.bandEnd} points`;
   }
 
   if (achievement.bandEnd === null) {
@@ -240,16 +237,9 @@ function progressLabel(achievement: AchievementProgressDto): string {
   return `${achievement.progress} / ${achievement.bandEnd} encounters`;
 }
 
-/** How Alpha Player is earned and what it is worth (Babuni, D-068 and D-090), behind the card's "?". */
-function alphaPlayerHelpText(achievement: AchievementProgressDto): string {
-  if (achievement.globallyLocked) {
-    return `Your rank adds ${achievement.rank * 20} gems whenever you claim the Hearth Blessing. It stays yours forever.`;
-  }
-  return 'Earn points through avatar level-ups (+1), deaths (+1), completed soul-link gifts (+5) and new ranks in other achievements (+1). '
-    + 'Ranks at 20, 40, 80 and 160 points. Every rank adds 20 gems whenever you claim the Hearth Blessing. '
-    + `Only the first 100 adventurers become Legendborn, with 80 gems per claim; ${achievement.legendbornPlacesLeft ?? 100} places are left. `
-    + 'When the hundredth rises, the achievement is sealed. Every rank earned before that remains yours forever.';
-}
+/** Only how it progresses: no rewards and no numbers (Babuni, 2026-12-07, D-090). */
+const ALPHA_PLAYER_HELP_TEXT =
+  'Progress through avatar level-ups, deaths, completed soul links and new ranks in your other achievements.';
 
 const titleRowStyle: CSSProperties = {
   display: 'flex',
@@ -287,8 +277,8 @@ function AchievementCard({ achievement }: { achievement: AchievementProgressDto 
             ? achievement.chainTitle
             : achievement.title}
         </h3>
-        {achievement.achievementId === 'alpha_player' ? (
-          <HelpTip label="About Alpha Player" text={alphaPlayerHelpText(achievement)} />
+        {achievement.achievementId === 'alpha_player' && !achievement.globallyLocked ? (
+          <HelpTip label="How does Alpha Player progress?" text={ALPHA_PLAYER_HELP_TEXT} />
         ) : null}
       </div>
       <p style={achievementTextStyle}>

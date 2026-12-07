@@ -339,8 +339,6 @@ export interface AchievementProgressDto {
   ranks: AchievementRankDto[];
   chainTitle?: string;
   globallyLocked?: boolean;
-  /** Alpha Player only: Legendborn (rank 4) places still free of the first 100 (D-068). */
-  legendbornPlacesLeft?: number;
 }
 
 export interface DailyRewardStatusDto {
