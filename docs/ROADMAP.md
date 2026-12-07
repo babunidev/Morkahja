@@ -38,7 +38,7 @@
 - [ ] Test checkout: does Adaptive Pricing apply to the EUR prices (the account's default currency is SEK)?
 - [ ] Decide on VAT: which rules apply, and whether Stripe's Managed Payments is worth its fee.
 - [ ] Design the founder frame and the founder dice.
-- [ ] Build it: the Stripe prices, the limit of 100, the shop entry, every expansion now and later, the homelands (D-065) and all dice, and the founder-only frame and dice.
+- [ ] Build it, switched off until Babuni starts the sale ([brief](DEVELOPER_BRIEF_FOUNDER_PACKAGE.md)): the Stripe prices, the limit of 100, the shop entry, every expansion now and later, the homelands (D-065) and all dice, and the founder-only frame and dice.
 - [ ] Rokur-themed encounters for the Fyrskar Mountains, which have 3 encounters after the Grimnir move.
 
 **Solution swap (D-087), started 2026-12-07 ([brief](DEVELOPER_BRIEF_SOLUTION_SWAP.md)):**
