@@ -476,3 +476,24 @@ Claude Code (Claude Opus 5.5), manager session.
 - **Names approved (2026-12-07):** all names in [frame_names.csv](data/frame_names.csv), including the founder frame's.
 - **Races corrected:** frame 64 is Verdani; 58, 61, 62 and 69 are Grimnir. Frame 86 (Golden Gale) stays Aevis.
 - **Same soul:** a fallen avatar that returns as the same soul is the same avatar and always keeps its frame.
+
+## Build details for the achievement frames (2026-12-07)
+
+Babuni asked to build the feature now; the last frames are almost done. IDs, names and cost are the manager's proposal and one-line data changes.
+
+| Frame | Name | Achievement | Artwork by Babuni |
+|---:|---|---|---|
+| 102 | Trailblazer | Adventurer IV | `trailblazer_frame.webp` |
+| 103 | Fateforger | Firestarter IV | `fateforger_frame.webp` |
+| 104 | Divine Gambler | Blessed IV | `divine_gambler_frame.webp` |
+| 105 | Warlord Eternal | Combatant IV | `warlord_eternal_frame.webp` |
+| 106 | Master of Paradox | Trickster IV | `master_of_paradox_unwarped.webp` |
+| 107 | Beacon of Aid | Helper IV | `beacon_of_aid_frame.webp` |
+| 108 | Kindred Soul | Envoy IV | `kindred_soul_frame.webp` |
+| 109 | Patron | Contributor IV | `patron_frame.webp` |
+| 110 | Elder | Spiritguide IV | `elder_frame.webp` |
+| 111 | Child of Morkahja | Homecoming III | `child_of_morkahja_slim_frame.webp` |
+| 112 | Legendborn | Alpha Player IV | not finished yet |
+
+- Each costs 42 gems after its free first equip, the highest price a frame has today.
+- A frame is added to the data once its picture exists. An account that reached the rank earlier then receives it through the same check.
