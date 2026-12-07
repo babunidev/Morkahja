@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **World map (D-076):** Sunstone Oasis lies inside the Desert of Ohgar, at its south end. Rotwood, Stormrift and Deepstone Hollow are small regions of their own instead of sites. They are not travel targets: they don't light up, and a tap does nothing (`travelTargetFor` returns null for a land without an expansion, where it used to lead into Ethera's Vale). `worldMap.test.ts` now also checks that no lands overlap. Direction: Babuni; outlines and implementation: Claude Code (Claude Opus 5.5). Verified with the map test and `npx tsc -b` in `client`; not released, Babuni reviews the shapes first.
+- **World map (D-076):** Sunstone Oasis lies inside the Desert of Ohgar, at its south end. Rotwood, Stormrift and Deepstone Hollow are small regions of their own instead of sites. They are not travel targets: on the travel map they are red like every closed land, they don't light up, and a tap does nothing (`travelTargetFor` returns null for a land without an expansion, where it used to lead into Ethera's Vale). `worldMap.test.ts` now also checks that no lands overlap. Direction: Babuni; outlines and implementation: Claude Code (Claude Opus 5.5). Verified with the map test and `npx tsc -b` in `client`; not released, Babuni reviews the shapes first.
 
 ## 2026-12-04 — 0.9.0-beta.98: permanent skills and progression (D-081), Ambush (D-082), free equipment changes (D-085), racial skill categories
 

@@ -45,7 +45,8 @@
 - [x] Stormrift: its own small region just south of Celesterra, near the Desert of Ohgar.
 - [x] Deepstone Hollow: between the Frostwind Mountains, the Swamp of Karrhu and Emberfrost, like Shattered Peaks with its own small region in the north.
 - [x] Update `docs/WORLD_MAP.md`, the map drawing and the regional expansion markers to match.
-- [ ] Babuni's review of the new shapes, then release. Drawn 2026-12-07, on main, not released.
+- [x] Babuni's review of the new shapes (approved 2026-12-07; the three closed lands are red).
+- [ ] Babuni's local test, then release. On main, not released.
 
 **Roll outcomes (D-079):**
 - [x] Successful 16–19 give one essence, 20–25 two (same or different), the highest reachable total 26 (`TOP_ROLL_TOTAL`) and above three; the own-element essence at 24+ stays on top. 7–8 lose an item instead of essences; 6 and lower lose essences; Misery unchanged. Built 2026-12-04, on main and running locally.

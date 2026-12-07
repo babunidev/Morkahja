@@ -502,7 +502,8 @@ export function WorldMap({ encounterId, expansion, open, travel }: {
       return false;
     }
     const target = travelTargetFor(key);
-    return target !== null && target.expansion !== 0 && !travel.unlockedExpansions.includes(target.expansion);
+    // A land without an expansion is closed to everyone, so it is red too (D-076).
+    return target === null || target.expansion !== 0 && !travel.unlockedExpansions.includes(target.expansion);
   };
   function targetAt(clientX: number, clientY: number): string | null {
     const element = document.elementFromPoint(clientX, clientY);

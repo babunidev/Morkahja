@@ -37,7 +37,7 @@ Roads leave Aetherion toward every land and streams converge on it, after the Va
 
 **Expansion markers:** 0 → Ethera's Vale, 1001 → Keldor, 1003 → Everwinter Valley, 1004 → Aetherion. Since D-063 (2026-11-26) the other ten lands are regional expansions 1005–1014 (`REGION_EXPANSIONS` in `worldMapData.ts`); while inactive, travel there is closed. Urcogor Ravage (1002) is a world event, not a place, and has no marker.
 
-**Map refinement (D-076, drawn 2026-12-07):** Sunstone Oasis moved into the desert, whose outline now reaches further south. Rotwood, Stormrift and Deepstone Hollow changed from sites to small regions. They have no encounters and no expansion, so they don't light up and a tap on them does nothing. No encounter marker had to move. The shapes await Babuni's review.
+**Map refinement (D-076, drawn 2026-12-07):** Sunstone Oasis moved into the desert, whose outline now reaches further south. Rotwood, Stormrift and Deepstone Hollow changed from sites to small regions. They have no encounters and no expansion, so on the travel map they are red like every closed land, they don't light up, and a tap on them does nothing. No encounter marker had to move. Babuni approved the shapes on 2026-12-07.
 
 ## Per-encounter markers (2026-11-17)
 
