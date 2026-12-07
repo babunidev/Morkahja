@@ -110,17 +110,39 @@ await savePlayerAvatar(playerId, { ...look71, id: avatarId });
 await assert.rejects(savePlayerAvatar(playerId, { ...look71, id: `${avatarId}-new` }), AvatarPictureRefusedError);
 await savePlayerAvatar(playerId, { ...look71, id: `${avatarId}-new`, frame: 'frame_73.webp' });
 
-// A request never changes an existing avatar's race or role, so a Rokur or warrior frame stays closed to it (D-091).
-const posing = { ...look71, id: `${avatarId}-new`, race: 'Rokur' as const, role: 'Warrior' as const };
-for (const frame of ['frame_71.webp', 'frame_50.webp']) {
-  await assert.rejects(savePlayerAvatar(playerId, { ...posing, frame }), AvatarPictureRefusedError);
-}
+// Saving or selecting an existing avatar changes nothing about it, whatever the request says (D-091).
+const keptId = `${avatarId}-new`;
+const keptBefore = (await getAvatar<AvatarDocument>(playerId, keptId))!;
 for (const save of [savePlayerAvatar, selectPlayerAvatar]) {
-  const kept = await save(playerId, { ...posing, frame: 'frame_73.webp' });
-  assert.deepEqual(
-    [kept.race, kept.role, kept.profile.raceRewardType, kept.profile.roleRewardType],
-    ['Verdani', 'Rogue', 41, 39],
-  );
+  const kept = await save(playerId, {
+    id: keptId, name: 'Other', race: 'Rokur', role: 'Warrior', portrait: 'avatar_25.webp', frame: 'frame_71.webp', createdAt: 1,
+  });
+  for (const key of ['name', 'race', 'role', 'portrait', 'frame', 'createdAt'] as const) {
+    assert.equal(kept[key], keptBefore[key], key);
+  }
+  assert.deepEqual([kept.profile.raceRewardType, kept.profile.roleRewardType], [41, 39]);
 }
+
+// A second device with an old copy of the avatar selects it after a paid edit: the edit stays.
+const oldCopy = await stored();
+const balance = await gems();
+const paid = await editAvatarLook(playerId, avatarId, { portraitId: 385, frameId: 3, name: 'Lyriel' });
+assert.equal(paid.spent, 36 + 27 + 50);
+const selected = await selectPlayerAvatar(playerId, {
+  id: avatarId, name: oldCopy.name!, race: oldCopy.race!, role: oldCopy.role!,
+  portrait: oldCopy.portrait!, frame: oldCopy.frame!, createdAt: oldCopy.createdAt,
+});
+for (const avatar of [selected, await stored()]) {
+  assert.deepEqual([avatar.name, avatar.portrait, avatar.frame], ['Lyriel', 'avatar_385.webp', 'frame_3.webp']);
+}
+assert.equal(await gems(), balance - paid.spent);
+
+// An old avatar without stored values takes them from the request once.
+const bareId = `${avatarId}-bare`;
+await setAvatar(playerId, bareId, { id: bareId, profile: {}, progression: {} });
+const bare = { ...look71, id: bareId, frame: 'frame_73.webp', createdAt: 5 };
+await savePlayerAvatar(playerId, bare);
+const filled = await savePlayerAvatar(playerId, { ...bare, name: 'Later', portrait: 'avatar_11.webp', frame: 'frame_1.webp', createdAt: 6 });
+assert.deepEqual([filled.name, filled.portrait, filled.frame, filled.createdAt], ['Lyra', 'avatar_10.webp', 'frame_73.webp', 5]);
 
 console.log('avatarEditService.test.ts: all assertions passed');

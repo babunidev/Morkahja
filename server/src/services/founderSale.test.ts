@@ -305,7 +305,7 @@ test('the founder die and frame are refused for everyone else', async () => {
   }
   await assert.rejects(savePlayerAvatar(playerId, avatar('frame_1.webp', `../Frames/${FOUNDER_FRAME_FILE}`)), AvatarPictureRefusedError);
   await savePlayerAvatar(playerId, avatar('frame_31.webp'));
-  await assert.rejects(selectPlayerAvatar(playerId, avatar(FOUNDER_FRAME_FILE)), AvatarPictureRefusedError);
+  assert.equal((await selectPlayerAvatar(playerId, avatar(FOUNDER_FRAME_FILE))).frame, 'frame_31.webp');
 
   const portraitId = 10;
   const edit = () => editAvatarLook(playerId, avatar('').id, { portraitId, frameId: 101, name: 'Frame' });
@@ -314,7 +314,8 @@ test('the founder die and frame are refused for everyone else', async () => {
   const edited = await edit();
   assert.equal(edited.spent, 0);
   assert.equal(edited.avatar.frame, FOUNDER_FRAME_FILE);
-  await selectPlayerAvatar(playerId, avatar(FOUNDER_FRAME_FILE));
+  assert.equal((await selectPlayerAvatar(playerId, avatar('frame_31.webp'))).frame, FOUNDER_FRAME_FILE);
+  await savePlayerAvatar(playerId, { ...avatar(FOUNDER_FRAME_FILE), id: `${playerId}-founder` });
 });
 
 test('frameType decides which accounts may use a frame, frameRace and frameRole which avatars', () => {

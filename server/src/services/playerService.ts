@@ -641,14 +641,22 @@ export async function savePlayerAvatar(
   // read was solely for the avatar cap, not a document snapshot to write back.
   const { avatar, created } = await withDocumentTransaction(async (transaction) => {
     const existing = await transaction.getAvatar<AvatarDocument>(playerId, payload.id);
-    // An avatar never changes race or role, whatever the request says (D-091).
-    const race = existing?.race ?? payload.race;
-    const role = existing?.role ?? payload.role;
-    await assertAvatarPicturesAllowed(transaction, playerId, { ...payload, race, role }, existing, options.sameSoulOf);
+    // The request describes a new avatar. An existing one keeps what is stored: race and
+    // role never change, and only Edit avatar changes name, portrait and frame (D-091).
+    const identity: PersistedAvatarPayload = {
+      ...payload,
+      name: existing?.name || payload.name,
+      race: existing?.race ?? payload.race,
+      role: existing?.role ?? payload.role,
+      portrait: existing?.portrait || payload.portrait,
+      frame: existing?.frame || payload.frame,
+      createdAt: existing?.createdAt ?? payload.createdAt ?? now,
+    };
+    await assertAvatarPicturesAllowed(transaction, playerId, identity, existing, options.sameSoulOf);
     const profile: AvatarDocument['profile'] = {
       ...existing?.profile,
-      raceRewardType: raceRewardType(race),
-      roleRewardType: roleRewardType(role),
+      raceRewardType: raceRewardType(identity.race),
+      roleRewardType: roleRewardType(identity.role),
       displayTitle: Object.prototype.hasOwnProperty.call(payload, 'displayTitle')
         ? (typeof payload.displayTitle === 'string'
           ? payload.displayTitle.trim() || null
@@ -664,14 +672,14 @@ export async function savePlayerAvatar(
     const avatar: AvatarDocument = {
       ...existing,
       id: payload.id,
-      name: payload.name,
-      race,
-      role,
+      name: identity.name,
+      race: identity.race,
+      role: identity.role,
       level: typeof existing?.level === 'number' ? existing.level : 1,
       experience: typeof existing?.experience === 'number' ? existing.experience : 0,
-      portrait: payload.portrait,
-      frame: payload.frame,
-      createdAt: payload.createdAt ?? existing?.createdAt ?? now,
+      portrait: identity.portrait,
+      frame: identity.frame,
+      createdAt: identity.createdAt,
       lastPlayedAt: now,
       profile,
       progression: existing?.progression ?? {},
