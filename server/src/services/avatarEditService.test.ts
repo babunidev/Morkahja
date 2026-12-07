@@ -4,7 +4,7 @@ import { generateKeyPairSync } from 'node:crypto';
 import type { AvatarDocument } from '../types/avatar.js';
 import { getAvatar, getPlayer, setAvatar, setPlayer } from '../db/postgresDocumentStore.js';
 import { ensureAvatar } from './encounterGenerator.js';
-import { AvatarPictureRefusedError, readYellowRedGemBalance, savePlayerAvatar } from './playerService.js';
+import { AvatarPictureRefusedError, readYellowRedGemBalance, savePlayerAvatar, selectPlayerAvatar } from './playerService.js';
 import { AvatarEditRequestError, editAvatarLook } from './avatarEditService.js';
 import { bootstrapTestSession } from '../tests/sessionAuthTestHelpers.js';
 
@@ -109,5 +109,18 @@ await savePlayerAvatar(playerId, { ...look71, id: avatarId });
 // A new avatar gets no such frame.
 await assert.rejects(savePlayerAvatar(playerId, { ...look71, id: `${avatarId}-new` }), AvatarPictureRefusedError);
 await savePlayerAvatar(playerId, { ...look71, id: `${avatarId}-new`, frame: 'frame_73.webp' });
+
+// A request never changes an existing avatar's race or role, so a Rokur or warrior frame stays closed to it (D-091).
+const posing = { ...look71, id: `${avatarId}-new`, race: 'Rokur' as const, role: 'Warrior' as const };
+for (const frame of ['frame_71.webp', 'frame_50.webp']) {
+  await assert.rejects(savePlayerAvatar(playerId, { ...posing, frame }), AvatarPictureRefusedError);
+}
+for (const save of [savePlayerAvatar, selectPlayerAvatar]) {
+  const kept = await save(playerId, { ...posing, frame: 'frame_73.webp' });
+  assert.deepEqual(
+    [kept.race, kept.role, kept.profile.raceRewardType, kept.profile.roleRewardType],
+    ['Verdani', 'Rogue', 41, 39],
+  );
+}
 
 console.log('avatarEditService.test.ts: all assertions passed');

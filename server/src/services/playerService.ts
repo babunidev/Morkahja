@@ -641,11 +641,14 @@ export async function savePlayerAvatar(
   // read was solely for the avatar cap, not a document snapshot to write back.
   const { avatar, created } = await withDocumentTransaction(async (transaction) => {
     const existing = await transaction.getAvatar<AvatarDocument>(playerId, payload.id);
-    await assertAvatarPicturesAllowed(transaction, playerId, payload, existing, options.sameSoulOf);
+    // An avatar never changes race or role, whatever the request says (D-091).
+    const race = existing?.race ?? payload.race;
+    const role = existing?.role ?? payload.role;
+    await assertAvatarPicturesAllowed(transaction, playerId, { ...payload, race, role }, existing, options.sameSoulOf);
     const profile: AvatarDocument['profile'] = {
       ...existing?.profile,
-      raceRewardType: raceRewardType(payload.race),
-      roleRewardType: roleRewardType(payload.role),
+      raceRewardType: raceRewardType(race),
+      roleRewardType: roleRewardType(role),
       displayTitle: Object.prototype.hasOwnProperty.call(payload, 'displayTitle')
         ? (typeof payload.displayTitle === 'string'
           ? payload.displayTitle.trim() || null
@@ -662,8 +665,8 @@ export async function savePlayerAvatar(
       ...existing,
       id: payload.id,
       name: payload.name,
-      race: payload.race,
-      role: payload.role,
+      race,
+      role,
       level: typeof existing?.level === 'number' ? existing.level : 1,
       experience: typeof existing?.experience === 'number' ? existing.experience : 0,
       portrait: payload.portrait,
