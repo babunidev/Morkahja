@@ -4,6 +4,7 @@
     {
       "frameGem": 42,
       "frameID": 1,
+      "frameName": "Elder Filigree",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -11,6 +12,7 @@
     {
       "frameGem": 42,
       "frameID": 2,
+      "frameName": "Copper Crescents",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -18,6 +20,7 @@
     {
       "frameGem": 27,
       "frameID": 3,
+      "frameName": "Silverleaf Wreath",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -25,6 +28,7 @@
     {
       "frameGem": 30,
       "frameID": 4,
+      "frameName": "Weathered Keep",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -32,6 +36,7 @@
     {
       "frameGem": 32,
       "frameID": 5,
+      "frameName": "Frozen Moat",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -39,6 +44,7 @@
     {
       "frameGem": 32,
       "frameID": 6,
+      "frameName": "Banded Oak",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -46,6 +52,7 @@
     {
       "frameGem": 29,
       "frameID": 7,
+      "frameName": "Flintridge",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -53,6 +60,7 @@
     {
       "frameGem": 25,
       "frameID": 8,
+      "frameName": "Golden Torque",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -60,6 +68,7 @@
     {
       "frameGem": 31,
       "frameID": 9,
+      "frameName": "Crumbling Arch",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -67,6 +76,7 @@
     {
       "frameGem": 32,
       "frameID": 10,
+      "frameName": "Crimson Interlace",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -74,6 +84,7 @@
     {
       "frameGem": 33,
       "frameID": 11,
+      "frameName": "Hearthkeeper",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -81,6 +92,7 @@
     {
       "frameGem": 17,
       "frameID": 12,
+      "frameName": "Wayfarer's Branch",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -88,6 +100,7 @@
     {
       "frameGem": 28,
       "frameID": 13,
+      "frameName": "Four Rubies",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -95,6 +108,7 @@
     {
       "frameGem": 26,
       "frameID": 14,
+      "frameName": "Ruby Compass",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -102,6 +116,7 @@
     {
       "frameGem": 22,
       "frameID": 15,
+      "frameName": "Glacier Crown",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -109,6 +124,7 @@
     {
       "frameGem": 26,
       "frameID": 16,
+      "frameName": "Dusk and Steel",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -116,6 +132,7 @@
     {
       "frameGem": 17,
       "frameID": 17,
+      "frameName": "Moonthorn",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -123,6 +140,7 @@
     {
       "frameGem": 18,
       "frameID": 18,
+      "frameName": "Quiet Gold",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -130,6 +148,7 @@
     {
       "frameGem": 24,
       "frameID": 19,
+      "frameName": "Silver Drift",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -137,6 +156,7 @@
     {
       "frameGem": 20,
       "frameID": 20,
+      "frameName": "Redwood Coil",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -144,6 +164,7 @@
     {
       "frameGem": 19,
       "frameID": 21,
+      "frameName": "Canyon Ring",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -151,6 +172,7 @@
     {
       "frameGem": 21,
       "frameID": 22,
+      "frameName": "Harvest Gold",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -158,6 +180,7 @@
     {
       "frameGem": 24,
       "frameID": 23,
+      "frameName": "Sunlit Court",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -165,6 +188,7 @@
     {
       "frameGem": 32,
       "frameID": 24,
+      "frameName": "Silver Spiral",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -172,6 +196,7 @@
     {
       "frameGem": 30,
       "frameID": 25,
+      "frameName": "Gilded Lily",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -179,6 +204,7 @@
     {
       "frameGem": 28,
       "frameID": 26,
+      "frameName": "Knotted Root",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -186,6 +212,7 @@
     {
       "frameGem": 19,
       "frameID": 27,
+      "frameName": "Darkwood Rose",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -193,6 +220,7 @@
     {
       "frameGem": 33,
       "frameID": 28,
+      "frameName": "Two Feathers",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -200,6 +228,7 @@
     {
       "frameGem": 31,
       "frameID": 29,
+      "frameName": "Crossed Iron",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -207,6 +236,7 @@
     {
       "frameGem": 26,
       "frameID": 30,
+      "frameName": "Shieldwall",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -214,6 +244,7 @@
     {
       "frameGem": 32,
       "frameID": 31,
+      "frameName": "Bloodthorn",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1002
@@ -221,6 +252,7 @@
     {
       "frameGem": 28,
       "frameID": 32,
+      "frameName": "Ivy Embrace",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -228,6 +260,7 @@
     {
       "frameGem": 21,
       "frameID": 33,
+      "frameName": "Amber Watch",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -235,6 +268,7 @@
     {
       "frameGem": 31,
       "frameID": 34,
+      "frameName": "Stone Blossom",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -242,6 +276,7 @@
     {
       "frameGem": 26,
       "frameID": 35,
+      "frameName": "Silverdew",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -249,6 +284,7 @@
     {
       "frameGem": 29,
       "frameID": 36,
+      "frameName": "Autumn Laurel",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -256,6 +292,7 @@
     {
       "frameGem": 19,
       "frameID": 37,
+      "frameName": "Butterfly Bower",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -263,6 +300,7 @@
     {
       "frameGem": 22,
       "frameID": 38,
+      "frameName": "Violet Hedge",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -270,6 +308,7 @@
     {
       "frameGem": 22,
       "frameID": 39,
+      "frameName": "Swallowsong",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -277,6 +316,7 @@
     {
       "frameGem": 16,
       "frameID": 40,
+      "frameName": "Smoldering Slate",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -284,6 +324,7 @@
     {
       "frameGem": 19,
       "frameID": 41,
+      "frameName": "Ember Crescent",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -291,6 +332,7 @@
     {
       "frameGem": 19,
       "frameID": 42,
+      "frameName": "Marigold Vine",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -298,6 +340,7 @@
     {
       "frameGem": 21,
       "frameID": 43,
+      "frameName": "Evening Bronze",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -305,6 +348,7 @@
     {
       "frameGem": 32,
       "frameID": 44,
+      "frameName": "Orchard Gate",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -312,6 +356,7 @@
     {
       "frameGem": 33,
       "frameID": 45,
+      "frameName": "Mossroot",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -319,6 +364,7 @@
     {
       "frameGem": 28,
       "frameID": 46,
+      "frameName": "Argent Star",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -326,6 +372,7 @@
     {
       "frameGem": 15,
       "frameID": 47,
+      "frameName": "Rusted Oath",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -333,6 +380,7 @@
     {
       "frameGem": 19,
       "frameID": 48,
+      "frameName": "Ivory Talons",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -340,6 +388,7 @@
     {
       "frameGem": 15,
       "frameID": 49,
+      "frameName": "Gatekeeper's Ring",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -347,6 +396,7 @@
     {
       "frameGem": 21,
       "frameID": 50,
+      "frameName": "Arena Bronze",
       "frameRace": 0,
       "frameRole": 3,
       "frameType": 1
@@ -354,6 +404,7 @@
     {
       "frameGem": 21,
       "frameID": 51,
+      "frameName": "Spellwoven Copper",
       "frameRace": 0,
       "frameRole": 1,
       "frameType": 1
@@ -361,6 +412,7 @@
     {
       "frameGem": 21,
       "frameID": 52,
+      "frameName": "Nightblade Points",
       "frameRace": 0,
       "frameRole": 2,
       "frameType": 1
@@ -368,6 +420,7 @@
     {
       "frameGem": 21,
       "frameID": 53,
+      "frameName": "Faded Vine",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -375,6 +428,7 @@
     {
       "frameGem": 21,
       "frameID": 54,
+      "frameName": "Deepwater Bands",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -382,6 +436,7 @@
     {
       "frameGem": 21,
       "frameID": 55,
+      "frameName": "Verdigris Bloom",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -389,6 +444,7 @@
     {
       "frameGem": 21,
       "frameID": 56,
+      "frameName": "Old Coin",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -396,6 +452,7 @@
     {
       "frameGem": 37,
       "frameID": 57,
+      "frameName": "Emberwood Eyes",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -403,13 +460,15 @@
     {
       "frameGem": 26,
       "frameID": 58,
-      "frameRace": 2,
+      "frameName": "Riverbed Stone",
+      "frameRace": 1,
       "frameRole": 0,
       "frameType": 1
     },
     {
       "frameGem": 31,
       "frameID": 59,
+      "frameName": "Tidal Slate",
       "frameRace": 2,
       "frameRole": 0,
       "frameType": 1
@@ -417,6 +476,7 @@
     {
       "frameGem": 37,
       "frameID": 60,
+      "frameName": "Pale Waterlily",
       "frameRace": 2,
       "frameRole": 0,
       "frameType": 1
@@ -424,20 +484,23 @@
     {
       "frameGem": 34,
       "frameID": 61,
-      "frameRace": 2,
+      "frameName": "Petrified Garden",
+      "frameRace": 1,
       "frameRole": 0,
       "frameType": 1
     },
     {
       "frameGem": 36,
       "frameID": 62,
-      "frameRace": 2,
+      "frameName": "Bound Riverstone",
+      "frameRace": 1,
       "frameRole": 0,
       "frameType": 1
     },
     {
       "frameGem": 21,
       "frameID": 63,
+      "frameName": "Copper Tendril",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -445,13 +508,15 @@
     {
       "frameGem": 42,
       "frameID": 64,
-      "frameRace": 4,
+      "frameName": "Hummingbird Garden",
+      "frameRace": 2,
       "frameRole": 0,
       "frameType": 1
     },
     {
       "frameGem": 16,
       "frameID": 65,
+      "frameName": "Carved Oakleaf",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -459,6 +524,7 @@
     {
       "frameGem": 19,
       "frameID": 66,
+      "frameName": "Single Knot",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -466,6 +532,7 @@
     {
       "frameGem": 22,
       "frameID": 67,
+      "frameName": "Golden Clasps",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -473,6 +540,7 @@
     {
       "frameGem": 22,
       "frameID": 68,
+      "frameName": "Silver Current",
       "frameRace": 2,
       "frameRole": 0,
       "frameType": 1
@@ -480,13 +548,15 @@
     {
       "frameGem": 22,
       "frameID": 69,
-      "frameRace": 2,
+      "frameName": "Drowned Ruin",
+      "frameRace": 1,
       "frameRole": 0,
       "frameType": 1
     },
     {
       "frameGem": 28,
       "frameID": 70,
+      "frameName": "Open Sky",
       "frameRace": 3,
       "frameRole": 0,
       "frameType": 1
@@ -494,6 +564,7 @@
     {
       "frameGem": 33,
       "frameID": 71,
+      "frameName": "Magma Heart",
       "frameRace": 4,
       "frameRole": 0,
       "frameType": 1
@@ -501,6 +572,7 @@
     {
       "frameGem": 22,
       "frameID": 72,
+      "frameName": "Dancing Flame",
       "frameRace": 4,
       "frameRole": 0,
       "frameType": 1
@@ -508,6 +580,7 @@
     {
       "frameGem": 34,
       "frameID": 73,
+      "frameName": "Cresting Wave",
       "frameRace": 2,
       "frameRole": 0,
       "frameType": 1
@@ -515,6 +588,7 @@
     {
       "frameGem": 17,
       "frameID": 74,
+      "frameName": "Deep Crystal",
       "frameRace": 2,
       "frameRole": 0,
       "frameType": 1
@@ -522,6 +596,7 @@
     {
       "frameGem": 25,
       "frameID": 75,
+      "frameName": "Mountain's Grip",
       "frameRace": 1,
       "frameRole": 0,
       "frameType": 1
@@ -529,6 +604,7 @@
     {
       "frameGem": 25,
       "frameID": 76,
+      "frameName": "Ironbound Ore",
       "frameRace": 1,
       "frameRole": 0,
       "frameType": 1
@@ -536,6 +612,7 @@
     {
       "frameGem": 37,
       "frameID": 77,
+      "frameName": "Broken Summit",
       "frameRace": 1,
       "frameRole": 0,
       "frameType": 1
@@ -543,6 +620,7 @@
     {
       "frameGem": 28,
       "frameID": 78,
+      "frameName": "Eight Ambers",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 1
@@ -550,6 +628,7 @@
     {
       "frameGem": 33,
       "frameID": 79,
+      "frameName": "Twin Flames",
       "frameRace": 4,
       "frameRole": 0,
       "frameType": 1
@@ -557,6 +636,7 @@
     {
       "frameGem": 29,
       "frameID": 80,
+      "frameName": "North Star",
       "frameRace": 3,
       "frameRole": 0,
       "frameType": 1
@@ -564,6 +644,7 @@
     {
       "frameGem": 26,
       "frameID": 81,
+      "frameName": "Volcano's Edge",
       "frameRace": 4,
       "frameRole": 0,
       "frameType": 1
@@ -571,6 +652,7 @@
     {
       "frameGem": 38,
       "frameID": 82,
+      "frameName": "Wildfire",
       "frameRace": 4,
       "frameRole": 0,
       "frameType": 1
@@ -578,6 +660,7 @@
     {
       "frameGem": 34,
       "frameID": 83,
+      "frameName": "Skylight",
       "frameRace": 3,
       "frameRole": 0,
       "frameType": 1
@@ -585,6 +668,7 @@
     {
       "frameGem": 36,
       "frameID": 84,
+      "frameName": "Sandstone Wind",
       "frameRace": 3,
       "frameRole": 0,
       "frameType": 1
@@ -592,6 +676,7 @@
     {
       "frameGem": 27,
       "frameID": 85,
+      "frameName": "Storm Talons",
       "frameRace": 3,
       "frameRole": 0,
       "frameType": 1
@@ -599,6 +684,7 @@
     {
       "frameGem": 24,
       "frameID": 86,
+      "frameName": "Golden Gale",
       "frameRace": 3,
       "frameRole": 0,
       "frameType": 1
@@ -606,6 +692,7 @@
     {
       "frameGem": 33,
       "frameID": 87,
+      "frameName": "Obsidian Blaze",
       "frameRace": 4,
       "frameRole": 0,
       "frameType": 1
@@ -613,6 +700,7 @@
     {
       "frameGem": 21,
       "frameID": 88,
+      "frameName": "Emerald Stream",
       "frameRace": 2,
       "frameRole": 0,
       "frameType": 1
@@ -620,6 +708,7 @@
     {
       "frameGem": 23,
       "frameID": 89,
+      "frameName": "Clearwater",
       "frameRace": 2,
       "frameRole": 0,
       "frameType": 1
@@ -627,6 +716,7 @@
     {
       "frameGem": 33,
       "frameID": 90,
+      "frameName": "Stormtide",
       "frameRace": 2,
       "frameRole": 0,
       "frameType": 1
@@ -634,6 +724,7 @@
     {
       "frameGem": 36,
       "frameID": 91,
+      "frameName": "Kelpwood",
       "frameRace": 2,
       "frameRole": 0,
       "frameType": 1
@@ -641,6 +732,7 @@
     {
       "frameGem": 28,
       "frameID": 92,
+      "frameName": "Warden's Crest",
       "frameRace": 0,
       "frameRole": 3,
       "frameType": 1
@@ -648,6 +740,7 @@
     {
       "frameGem": 24,
       "frameID": 93,
+      "frameName": "Turquoise Vigil",
       "frameRace": 0,
       "frameRole": 3,
       "frameType": 1
@@ -655,6 +748,7 @@
     {
       "frameGem": 27,
       "frameID": 94,
+      "frameName": "Tempered Plate",
       "frameRace": 0,
       "frameRole": 3,
       "frameType": 1
@@ -662,6 +756,7 @@
     {
       "frameGem": 31,
       "frameID": 95,
+      "frameName": "Hunter's Binding",
       "frameRace": 0,
       "frameRole": 2,
       "frameType": 1
@@ -669,6 +764,7 @@
     {
       "frameGem": 37,
       "frameID": 96,
+      "frameName": "Caltrop",
       "frameRace": 0,
       "frameRole": 2,
       "frameType": 1
@@ -676,6 +772,7 @@
     {
       "frameGem": 39,
       "frameID": 97,
+      "frameName": "Runesteel Crown",
       "frameRace": 0,
       "frameRole": 1,
       "frameType": 1
@@ -683,6 +780,7 @@
     {
       "frameGem": 21,
       "frameID": 98,
+      "frameName": "Scarlet Focus",
       "frameRace": 0,
       "frameRole": 1,
       "frameType": 1
@@ -690,6 +788,7 @@
     {
       "frameGem": 27,
       "frameID": 99,
+      "frameName": "Whispering Bark",
       "frameRace": 0,
       "frameRole": 1,
       "frameType": 1
@@ -698,6 +797,7 @@
     {
       "frameGem": 0,
       "frameID": 101,
+      "frameName": "Frame of the First Accord",
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 2

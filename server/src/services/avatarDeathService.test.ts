@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
 
 import { bootstrapTestSession } from '../tests/sessionAuthTestHelpers.js';
-import { savePlayerAvatar, loadPlayer } from './playerService.js';
+import { AvatarPictureRefusedError, savePlayerAvatar, loadPlayer } from './playerService.js';
 import { setPlayer, setSoloRoomCheckpoint } from '../db/postgresDocumentStore.js';
 import {
   applyFailedDeathState,
@@ -27,6 +27,13 @@ function totalEssenceUses(inventory: { essences?: Array<{ uses?: number }> } | u
 const identityKeyPair = generateKeyPairSync('ec', { namedCurve: 'P-256' });
 const identityPublicJwk = JSON.stringify(identityKeyPair.publicKey.export({ format: 'jwk' }));
 const session = await bootstrapTestSession(identityKeyPair, identityPublicJwk, `death-test-${Date.now()}`);
+
+const strangerKeyPair = generateKeyPairSync('ec', { namedCurve: 'P-256' });
+const stranger = await bootstrapTestSession(
+  strangerKeyPair,
+  JSON.stringify(strangerKeyPair.publicKey.export({ format: 'jwk' })),
+  `death-stranger-${Date.now()}`,
+);
 
 const avatarId = `death-avatar-${Date.now()}`;
 const baseAvatar = await savePlayerAvatar(session.playerId, {
@@ -144,6 +151,36 @@ try {
 } catch (error) {
   assert.ok(error instanceof RoomError);
   assert.equal(error.code, 'AVATAR_DECEASED');
+}
+
+// Same soul (D-091): the fallen avatar comes back in its frame, also one that fits neither its race nor its account.
+// Frame 73 is for Verdani, 101 for founders.
+for (const frame of ['frame_73.webp', 'frame_101.webp']) {
+  const look = { name: 'Same Soul', race: 'Rokur' as const, role: 'Warrior' as const, portrait: 'avatar_25.webp', frame };
+  const fallenId = `fallen-${frame}-${Date.now()}`;
+  const fallen = await savePlayerAvatar(session.playerId, { ...look, id: fallenId, frame: 'frame_1.webp' });
+  const wearing = { ...fallen, frame };
+  await saveAvatar(session.playerId, fallenId, wearing);
+  const back = (id: string, change: Partial<typeof look> = {}, sameSoulOf: string | undefined = fallenId, playerId = session.playerId) => (
+    savePlayerAvatar(playerId, { ...look, ...change, id: `${fallenId}-${id}` }, { sameSoulOf })
+  );
+  // Not while it lives, and not before its death is final.
+  await assert.rejects(back('living'), AvatarPictureRefusedError);
+  await saveAvatar(session.playerId, fallenId, applyFailedDeathState(wearing, fallen.inventory, fallen.progression));
+  await assert.rejects(back('failed'), AvatarPictureRefusedError);
+  await finalizeAvatarDeath(session.playerId, fallenId);
+  // Not for another frame, look, race or role, without the fallen avatar, or from another account.
+  await assert.rejects(back('frame', { frame: 'frame_74.webp' }), AvatarPictureRefusedError);
+  await assert.rejects(back('portrait', { portrait: 'avatar_26.webp' }), AvatarPictureRefusedError);
+  await assert.rejects(back('race', { race: 'Grimnir' as never }), AvatarPictureRefusedError);
+  await assert.rejects(back('role', { role: 'Mage' as never }), AvatarPictureRefusedError);
+  await assert.rejects(back('unknown', {}, 'no-such-avatar'), AvatarPictureRefusedError);
+  await assert.rejects(savePlayerAvatar(session.playerId, { ...look, id: `${fallenId}-new` }), AvatarPictureRefusedError);
+  await assert.rejects(back('stranger', {}, fallenId, stranger.playerId), AvatarPictureRefusedError);
+  // Two returns at once: one avatar.
+  const returns = await Promise.allSettled([back('a'), back('b')]);
+  assert.equal(returns.filter((entry) => entry.status === 'fulfilled').length, 1);
+  await assert.rejects(back('again'), AvatarPictureRefusedError);
 }
 
 console.log('avatarDeathService.test.ts passed');

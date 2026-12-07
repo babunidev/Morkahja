@@ -421,7 +421,10 @@ app.post('/avatar', async (req: Request, res: Response) => {
       frame: body.frame as string,
       createdAt: typeof body.createdAt === 'number' ? body.createdAt : undefined,
       lastPlayedAt: typeof body.lastPlayedAt === 'number' ? body.lastPlayedAt : undefined,
-    }, { chooseSkills: true });
+    }, {
+      chooseSkills: true,
+      sameSoulOf: typeof body.sameSoulOf === 'string' ? body.sameSoulOf : undefined,
+    });
 
     const avatarDto = toPersistedAvatarDto(avatar);
     res.status(201).json({ playerId, avatar: avatarDto ?? avatar });

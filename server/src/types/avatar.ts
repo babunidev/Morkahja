@@ -65,6 +65,8 @@ export interface AvatarDocument {
   lastPlayedAt?: number;
   /** Living avatars default to active when omitted. */
   status?: AvatarLifeStatus;
+  /** A fallen avatar that came back as the same soul: the new avatar's id (D-091). */
+  returnedAs?: string;
   /** Captured on Atranor Misery/Hardship before the player chooses sacrifice or final death. */
   preDeathSnapshot?: AvatarPreDeathSnapshot;
   /** Denormalized cache only; authoritative inventory lives in inventory/current. */

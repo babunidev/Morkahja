@@ -551,16 +551,47 @@ export class AvatarPictureRefusedError extends Error {
 /** A plain file name: no folders or encoded characters that could lead to an exclusive frame. */
 const PLAIN_PICTURE_NAME = /^[A-Za-z0-9_-]+(\.webp)?$/;
 
+/**
+ * Same soul, same avatar (Babuni, D-091): a fallen avatar that returns keeps
+ * its frame, whatever the frame rules say. Only the player's own fallen avatar
+ * with exactly this look counts, and each one returns in its frame once.
+ */
+async function claimSameSoulFrame(
+  transaction: DocumentTransaction,
+  playerId: string,
+  payload: PersistedAvatarPayload,
+  fallenAvatarId: string,
+): Promise<boolean> {
+  const fallen = await transaction.getAvatar<AvatarDocument>(playerId, fallenAvatarId);
+  if (
+    !fallen
+    || readAvatarLifeStatus(fallen) !== 'deceased'
+    || fallen.returnedAs
+    || fallen.frame !== payload.frame
+    || fallen.portrait !== payload.portrait
+    || fallen.race !== payload.race
+    || fallen.role !== payload.role
+  ) {
+    return false;
+  }
+  await transaction.setAvatar(playerId, fallenAvatarId, { returnedAs: payload.id }, { merge: true });
+  return true;
+}
+
 async function assertAvatarPicturesAllowed(
   transaction: DocumentTransaction,
   playerId: string,
   payload: PersistedAvatarPayload,
   existing: AvatarDocument | null,
+  sameSoulOf?: string,
 ): Promise<void> {
   if (payload.portrait !== existing?.portrait && !PLAIN_PICTURE_NAME.test(payload.portrait)) {
     throw new AvatarPictureRefusedError();
   }
   if (payload.frame === existing?.frame) {
+    return;
+  }
+  if (!existing && sameSoulOf && await claimSameSoulFrame(transaction, playerId, payload, sameSoulOf)) {
     return;
   }
   if (!PLAIN_PICTURE_NAME.test(payload.frame)) {
@@ -583,8 +614,11 @@ async function assertAvatarPicturesAllowed(
 export async function savePlayerAvatar(
   playerId: string,
   payload: PersistedAvatarPayload,
-  /** `chooseSkills`: a new avatar must choose its skills before it plays (D-081; the creation screen's path). */
-  options: { chooseSkills?: boolean } = {},
+  /**
+   * `chooseSkills`: a new avatar must choose its skills before it plays (D-081; the creation screen's path).
+   * `sameSoulOf`: the fallen avatar that returns as this new one.
+   */
+  options: { chooseSkills?: boolean; sameSoulOf?: string } = {},
 ): Promise<AvatarDocument> {
   const now = Date.now();
   const priorAvatar = await loadAvatar(playerId, payload.id);
@@ -607,7 +641,7 @@ export async function savePlayerAvatar(
   // read was solely for the avatar cap, not a document snapshot to write back.
   const { avatar, created } = await withDocumentTransaction(async (transaction) => {
     const existing = await transaction.getAvatar<AvatarDocument>(playerId, payload.id);
-    await assertAvatarPicturesAllowed(transaction, playerId, payload, existing);
+    await assertAvatarPicturesAllowed(transaction, playerId, payload, existing, options.sameSoulOf);
     const profile: AvatarDocument['profile'] = {
       ...existing?.profile,
       raceRewardType: raceRewardType(payload.race),

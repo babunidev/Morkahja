@@ -442,7 +442,8 @@ export async function fetchAvatars(): Promise<PersistedAvatar[]> {
 }
 
 export async function createAvatar(
-  avatar: PersistedAvatar,
+  /** `sameSoulOf`: the fallen avatar that returns as this one; it keeps its frame (D-091). */
+  avatar: PersistedAvatar & { sameSoulOf?: string },
 ): Promise<PersistedAvatar> {
   const response = await request<AvatarResponse>('/avatar', {
     method: 'POST',

@@ -47,6 +47,11 @@ const gridStyle: CSSProperties = {
 };
 
 const entryStyle: CSSProperties = {
+  // From the top, so a two-line name doesn't push its neighbours down.
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'stretch',
+  justifyContent: 'flex-start',
   minWidth: 0,
   padding: 8,
   border: '1px solid transparent',

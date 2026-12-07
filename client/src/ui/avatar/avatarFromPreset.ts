@@ -1,11 +1,10 @@
 import type { PersistedAvatar } from '../../api/http.js';
-import { gameFrames } from '../../data/gameContent.js';
-import { fittingFrameFile, knownFrames, type FrameRecord } from './avatarFrameList.js';
 
+/** Same soul: the fallen avatar again, from level 1, with the same look. */
 export function buildAvatarFromPreset(
   preset: PersistedAvatar,
   slotIndex: number,
-): PersistedAvatar {
+): PersistedAvatar & { sameSoulOf: string } {
   const now = Date.now();
 
   return {
@@ -16,7 +15,8 @@ export function buildAvatarFromPreset(
     level: 1,
     experience: 0,
     portrait: preset.portrait,
-    frame: fittingFrameFile(preset.frame, knownFrames(gameFrames() as Array<FrameRecord | null>), preset),
+    frame: preset.frame,
+    sameSoulOf: preset.id,
     createdAt: now,
     lastPlayedAt: now,
   };
