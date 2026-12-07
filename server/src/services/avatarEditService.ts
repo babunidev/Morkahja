@@ -100,8 +100,10 @@ export async function editAvatarLook(
     if (!player) {
       throw new AvatarEditRequestError('Player not found', 404, 'PLAYER_NOT_FOUND');
     }
-    if (frameChanged && !mayUseFrame(nextFrame.frameType, player.founder === true)) {
-      throw new AvatarEditRequestError('This frame is not open to this account', 403, 'FRAME_NOT_ALLOWED');
+    // The avatar keeps the frame it has; a new one must be open to the account and fit race and role.
+    const wearer = { race: avatar.race ?? '', role: avatar.role ?? '' };
+    if (frameChanged && !mayUseFrame(nextFrame, { founder: player.founder === true }, wearer)) {
+      throw new AvatarEditRequestError('This avatar cannot use this frame', 403, 'FRAME_NOT_ALLOWED');
     }
     const currencies = player.currencies ?? {};
     if (!portraitChanged && !frameChanged && !nameChanged) {

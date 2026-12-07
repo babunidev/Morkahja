@@ -41,9 +41,11 @@ import {
   PORTRAIT_ROLE_IDS,
   portraitIdFromFile,
 } from '@shared/avatarEdit.js';
-import { mayUseFrame } from '@shared/avatarFrames.js';
+import { ANY_ACCOUNT, frameFits, mayUseFrame } from '@shared/avatarFrames.js';
+import { knownFrames, randomFrameFor, type FrameRecord } from './avatarFrameList.js';
+import FramePicker from './FramePicker.js';
 import GemCost from '../common/GemCost.js';
-import { AcceptButton, BackButton } from '../common/WordButton.js';
+import { AcceptButton, BackButton, WordButton } from '../common/WordButton.js';
 
 const AVATAR_ASSET_ROOT = assetUrl('/UI/02_AvatarCreation/Avatare');
 const FRAME_ASSET_ROOT = assetUrl('/UI/02_AvatarCreation/Frames');
@@ -92,14 +94,6 @@ interface PortraitRecord {
   avatarRace: number;
   avatarRole: number;
   avatarType: number;
-}
-
-interface FrameRecord {
-  frameGem: number;
-  frameID: number;
-  frameRace: number;
-  frameRole: number;
-  frameType: number;
 }
 
 const overlayStyle: CSSProperties = {
@@ -588,12 +582,12 @@ function CreationImageButton({
 
 interface Combination {
   portraitIndex: number;
-  frameIndex: number;
+  frameId: number;
   avatarName: string;
 }
 
 function sameCombination(a: Combination, b: Combination): boolean {
-  return a.portraitIndex === b.portraitIndex && a.frameIndex === b.frameIndex && a.avatarName === b.avatarName;
+  return a.portraitIndex === b.portraitIndex && a.frameId === b.frameId && a.avatarName === b.avatarName;
 }
 
 const nameRowStyle: CSSProperties = {
@@ -740,21 +734,7 @@ export function AvatarCreation({
       cancelled = true;
     };
   }, [visible]);
-  // The frames open to everyone come first, so the list only grows at its end
-  // when the account turns out to be a founder's (`frameType`, avatarFrames.ts).
-  const { frames, openFrameCount } = useMemo(
-    () => {
-      const all = (gameFrames() as Array<FrameRecord | null>).filter(
-        (frame): frame is FrameRecord => frame !== null,
-      );
-      const open = all.filter((frame) => mayUseFrame(frame.frameType, false));
-      const exclusive = all.filter((frame) => !mayUseFrame(frame.frameType, false) && (
-        mayUseFrame(frame.frameType, founder) || (editAvatar !== null && frame.frameID === frameIdFromFile(editAvatar.frame))
-      ));
-      return { frames: [...open, ...exclusive], openFrameCount: open.length };
-    },
-    [editAvatar, founder],
-  );
+  const allFrames = useMemo(() => knownFrames(gameFrames() as Array<FrameRecord | null>), []);
   const initialPortraitIndex = useMemo(
     () => {
       const presetPortraitId = Number(startAvatar?.portrait.match(/avatar_(\d+)\.webp$/)?.[1]);
@@ -764,23 +744,26 @@ export function AvatarCreation({
     },
     [portraits, startAvatar],
   );
-  const initialFrameIndex = useMemo(
+  const initialFrameId = useMemo(
     () => {
-      const presetFrameId = Number(startAvatar?.frame.match(/frame_(\d+)\.webp$/)?.[1]);
-      const presetIndex = frames.findIndex((candidate) => candidate.frameID === presetFrameId);
-
-      return presetIndex >= 0 ? presetIndex : randomIndex(openFrameCount);
+      const portrait = portraits[initialPortraitIndex]!;
+      const wearer = { race: raceFromPortrait(portrait), role: roleFromPortrait(portrait) };
+      const startFrame = allFrames.find((candidate) => candidate.frameID === frameIdFromFile(startAvatar?.frame));
+      // An avatar being edited keeps its frame; a new one gets one that it may use.
+      return startFrame && (editAvatar || mayUseFrame(startFrame, ANY_ACCOUNT, wearer))
+        ? startFrame.frameID
+        : randomFrameFor(allFrames, wearer).frameID;
     },
-    [frames, openFrameCount, startAvatar],
+    [allFrames, editAvatar, initialPortraitIndex, portraits, startAvatar],
   );
   // Every combination chosen, for undo and redo (creationHistory.ts).
   const [history, setHistory] = useState(() => startHistory<Combination>({
     portraitIndex: initialPortraitIndex,
-    frameIndex: initialFrameIndex,
+    frameId: initialFrameId,
     avatarName: startAvatar?.name ?? portraits[initialPortraitIndex]?.avatarName ?? 'Avatar',
   }));
   const current = history.entries[history.index]!;
-  const { portraitIndex, frameIndex, avatarName } = current;
+  const { portraitIndex, frameId, avatarName } = current;
   const commit = (next: Combination): void => {
     setHistory((existing) => recordStep(existing, next, sameCombination));
   };
@@ -841,15 +824,19 @@ export function AvatarCreation({
     };
   }, [optionTooltip]);
   const portrait = portraits[portraitIndex];
-  const frame = frames[frameIndex];
+  const frame = allFrames.find((candidate) => candidate.frameID === frameId)!;
   const race = raceFromPortrait(portrait);
   const role = roleFromPortrait(portrait);
   const gender = genderFromPortrait(portrait);
 
-  function selectPortraitIndex(nextIndex: number, nextFrameIndex = frameIndex): void {
+  function selectPortraitIndex(nextIndex: number, { randomFrame = false } = {}): void {
+    const next = portraits[nextIndex];
     // Editing keeps the avatar's name; creating takes the portrait's own.
-    const nextName = editing ? avatarName : portraits[nextIndex].avatarName;
-    commit({ portraitIndex: nextIndex, frameIndex: nextFrameIndex, avatarName: nextName });
+    const nextName = editing ? avatarName : next.avatarName;
+    // A new avatar's frame changes with its race or role when it no longer fits (D-091).
+    const wearer = { race: raceFromPortrait(next), role: roleFromPortrait(next) };
+    const nextFrame = !editing && (randomFrame || !frameFits(frame, wearer)) ? randomFrameFor(allFrames, wearer) : frame;
+    commit({ portraitIndex: nextIndex, frameId: nextFrame.frameID, avatarName: nextName });
   }
 
   // Edit mode: the portraits of the avatar's race, role and gender, in order.
@@ -893,6 +880,18 @@ export function AvatarCreation({
     })
     : 0;
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [framesOpen, setFramesOpen] = useState(false);
+  const framesScrollTopRef = useRef<number | null>(null);
+  // Every frame this avatar may use; the one it already wears is always among them.
+  const usableFrames = useMemo(
+    () => {
+      const wearer = editAvatar ?? { race, role };
+      return allFrames.filter((candidate) => (
+        candidate.frameID === originalFrameId || mayUseFrame(candidate, { founder }, wearer)
+      ));
+    },
+    [allFrames, editAvatar, founder, originalFrameId, race, role],
+  );
 
   function applyEdit(): void {
     setConfirmOpen(false);
@@ -945,7 +944,7 @@ export function AvatarCreation({
     const nextIndex = portraits.findIndex((candidate) => candidate.avatarID === selectedPortrait.avatarID);
 
     // Portrait and frame change together: one step.
-    selectPortraitIndex(nextIndex >= 0 ? nextIndex : 0, randomIndex(openFrameCount));
+    selectPortraitIndex(nextIndex >= 0 ? nextIndex : 0, { randomFrame: true });
   }
 
   function showOptionTooltip(
@@ -1111,32 +1110,15 @@ export function AvatarCreation({
           <div style={frameAndSexRowStyle}>
             <div aria-label="Choose frame" style={frameControlsColumnStyle}>
               <span style={frameLabelStyle}>Frame</span>
-              <div style={frameControlsStyle}>
-                <CreationImageButton
-                  ariaLabel="Previous frame"
-                  imageSrc={`${UI_ROOT}/im_button_arrowb_left.webp`}
-                  isPressed={isPressed}
-                  onClick={() => {
-                    commit({ ...current, frameIndex: wrapIndex(frameIndex - 1, frames.length) });
-                  }}
-                  pressAnimation={pressAnimation}
-                  pressKey="avatar-frame-prev"
-                  pulse={pulse}
-                  style={arrowButtonStyle}
-                />
-                <CreationImageButton
-                  ariaLabel="Next frame"
-                  imageSrc={`${UI_ROOT}/im_button_arrowb_right.webp`}
-                  isPressed={isPressed}
-                  onClick={() => {
-                    commit({ ...current, frameIndex: wrapIndex(frameIndex + 1, frames.length) });
-                  }}
-                  pressAnimation={pressAnimation}
-                  pressKey="avatar-frame-next"
-                  pulse={pulse}
-                  style={arrowButtonStyle}
-                />
-              </div>
+              <WordButton
+                ariaLabel="Change the frame"
+                onClick={() => {
+                  hideOptionTooltips();
+                  setFramesOpen(true);
+                }}
+                pressKey="avatar-frame-change"
+                word="Change"
+              />
             </div>
             {editing ? (
               <div aria-label="Choose portrait" style={frameControlsColumnStyle}>
@@ -1263,6 +1245,21 @@ export function AvatarCreation({
           ) : null}
         </div>
         </div>
+        {framesOpen ? (
+          <FramePicker
+            frames={usableFrames}
+            onClose={() => setFramesOpen(false)}
+            onPick={(nextFrameId) => {
+              commit({ ...current, frameId: nextFrameId });
+              setFramesOpen(false);
+            }}
+            ownFrameId={originalFrameId}
+            portrait={`avatar_${portrait.avatarID}.webp`}
+            scrollTopRef={framesScrollTopRef}
+            selectedFrameId={frameId}
+            showCosts={editing}
+          />
+        ) : null}
         {confirmOpen ? (
           <div role="presentation" style={confirmShadeStyle}>
             <div aria-label="Spend gems" role="alertdialog" style={confirmBoxStyle}>

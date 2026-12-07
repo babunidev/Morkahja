@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { after, before, beforeEach, test } from 'node:test';
 import Stripe from 'stripe';
-import { mayUseFrame } from '@shared/avatarFrames.js';
+import { ANY_ACCOUNT, mayUseFrame } from '@shared/avatarFrames.js';
 import { FOUNDER_DICE_ID, SOLD_DICE_IDS } from '@shared/diceCatalog.js';
 import { FOUNDER_FRAME_FILE, FOUNDER_SKU } from '@shared/founder.js';
 import { ensureCommerceSchema } from '../db/commerceStore.js';
@@ -317,9 +317,24 @@ test('the founder die and frame are refused for everyone else', async () => {
   await selectPlayerAvatar(playerId, avatar(FOUNDER_FRAME_FILE));
 });
 
-test('frameType decides who may use a frame', () => {
+test('frameType decides which accounts may use a frame, frameRace and frameRole which avatars', () => {
+  const wearers = ['Grimnir', 'Verdani', 'Aevis', 'Rokur'].flatMap((race) => (
+    ['Mage', 'Rogue', 'Warrior'].map((role) => ({ race, role }))
+  ));
   const frames = getFramesData().Frames.filter((frame) => frame !== null);
-  assert.deepEqual(frames.filter((frame) => !mayUseFrame(frame.frameType, false)).map((frame) => frame.frameID), [101]);
-  assert.equal(mayUseFrame(frames.find((frame) => frame.frameID === 101)?.frameType, true), true);
-  for (const unknown of [undefined, 0, 3, 1001]) assert.equal(mayUseFrame(unknown, true), false);
+  assert.deepEqual(frames.filter((frame) => !wearers.some((wearer) => mayUseFrame(frame, ANY_ACCOUNT, wearer))).map((frame) => frame.frameID), [101]);
+  const founder = { founder: true };
+  const wearer = { race: 'Rokur', role: 'Mage' };
+  assert.ok(wearers.every((any) => mayUseFrame(frames.find((frame) => frame.frameID === 101), founder, any)));
+  for (const frameType of [0, 3, 1001]) {
+    assert.equal(mayUseFrame({ frameType, frameRace: 0, frameRole: 0 }, founder, wearer), false);
+  }
+  assert.equal(mayUseFrame(undefined, founder, wearer), false);
+  // Frame 73 is for Verdani, 51 for mages; every avatar has plenty to choose from.
+  const users = (id: number) => wearers.filter((any) => mayUseFrame(frames.find((frame) => frame.frameID === id), ANY_ACCOUNT, any));
+  assert.deepEqual([...new Set(users(73).map((any) => any.race))], ['Verdani']);
+  assert.deepEqual([...new Set(users(51).map((any) => any.role))], ['Mage']);
+  assert.equal(users(73).length, 3);
+  assert.equal(users(51).length, 4);
+  assert.ok(wearers.every((any) => frames.filter((frame) => mayUseFrame(frame, ANY_ACCOUNT, any)).length > 50));
 });

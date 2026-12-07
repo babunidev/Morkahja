@@ -48,6 +48,7 @@ export function AvatarPortraitStack({
   enterTarget = false,
   enterSourceAvatarId,
   onPortraitError,
+  lazy = false,
   style,
 }: {
   portrait: string;
@@ -57,6 +58,8 @@ export function AvatarPortraitStack({
   enterTarget?: boolean;
   enterSourceAvatarId?: string;
   onPortraitError?: () => void;
+  /** In a long list: the frame loads when it comes near the screen. */
+  lazy?: boolean;
   style?: CSSProperties;
 }) {
   const frameSizePercent = frameScale * 100;
@@ -79,6 +82,8 @@ export function AvatarPortraitStack({
         alt=""
         aria-hidden="true"
         draggable={false}
+        decoding={lazy ? 'async' : undefined}
+        loading={lazy ? 'lazy' : undefined}
         src={`${FRAME_ASSET_ROOT}/${frame}`}
         style={{
           ...frameBaseStyle,

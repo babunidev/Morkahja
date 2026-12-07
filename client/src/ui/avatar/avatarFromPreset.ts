@@ -1,4 +1,6 @@
 import type { PersistedAvatar } from '../../api/http.js';
+import { gameFrames } from '../../data/gameContent.js';
+import { fittingFrameFile, knownFrames, type FrameRecord } from './avatarFrameList.js';
 
 export function buildAvatarFromPreset(
   preset: PersistedAvatar,
@@ -14,7 +16,7 @@ export function buildAvatarFromPreset(
     level: 1,
     experience: 0,
     portrait: preset.portrait,
-    frame: preset.frame,
+    frame: fittingFrameFile(preset.frame, knownFrames(gameFrames() as Array<FrameRecord | null>), preset),
     createdAt: now,
     lastPlayedAt: now,
   };

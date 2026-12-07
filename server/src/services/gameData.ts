@@ -13,6 +13,8 @@ import type {
 export interface FrameData {
   frameGem: number;
   frameID: number;
+  /** Babuni approves the names; a frame without one shows none (D-091). */
+  frameName?: string;
   frameRace: number;
   frameRole: number;
   frameType: number;

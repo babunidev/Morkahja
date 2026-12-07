@@ -1,5 +1,5 @@
 import { frameIdFromFile } from '@shared/avatarEdit.js';
-import { mayUseFrame } from '@shared/avatarFrames.js';
+import { ANY_ACCOUNT, mayUseFrame } from '@shared/avatarFrames.js';
 import { PERMANENT_SKILLS_VERSION, restoreDueSkillCharges, skillRestoreDue } from './permanentSkillService.js';
 import type { AvatarDocument, AvatarInventory } from '../types/avatar.js';
 import { avatarHeldSpecializationTypes } from './avatarPresentation.js';
@@ -540,7 +540,7 @@ function raceRewardType(race: AvatarRace): 40 | 41 | 42 | 43 {
   }
 }
 
-/** A frame this account may not use (`frameType`), or a picture name that is not a plain file name. */
+/** A frame this account or avatar may not use (avatarFrames.ts), or a picture name that is not a plain file name. */
 export class AvatarPictureRefusedError extends Error {
   constructor() {
     super('This avatar picture cannot be used');
@@ -570,12 +570,12 @@ async function assertAvatarPicturesAllowed(
   if (frameId === null) {
     return; // Not the name of a frame picture.
   }
-  const frameType = getFramesData().Frames[frameId]?.frameType;
-  if (mayUseFrame(frameType, false)) {
+  const frame = getFramesData().Frames[frameId];
+  if (mayUseFrame(frame, ANY_ACCOUNT, payload)) {
     return;
   }
   const player = await transaction.getPlayer<Partial<PlayerDocument>>(playerId);
-  if (!mayUseFrame(frameType, player?.founder === true)) {
+  if (!mayUseFrame(frame, { founder: player?.founder === true }, payload)) {
     throw new AvatarPictureRefusedError();
   }
 }

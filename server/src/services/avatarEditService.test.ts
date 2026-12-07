@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
 
 import type { AvatarDocument } from '../types/avatar.js';
-import { getAvatar, getPlayer, setPlayer } from '../db/postgresDocumentStore.js';
+import { getAvatar, getPlayer, setAvatar, setPlayer } from '../db/postgresDocumentStore.js';
 import { ensureAvatar } from './encounterGenerator.js';
-import { readYellowRedGemBalance, savePlayerAvatar } from './playerService.js';
+import { AvatarPictureRefusedError, readYellowRedGemBalance, savePlayerAvatar } from './playerService.js';
 import { AvatarEditRequestError, editAvatarLook } from './avatarEditService.js';
 import { bootstrapTestSession } from '../tests/sessionAuthTestHelpers.js';
 
@@ -89,5 +89,25 @@ const winner = (fulfilled[0] as PromiseFulfilledResult<{ avatar: AvatarDocument 
 assert.equal((await stored()).name, winner);
 const rejected = results.find((result) => result.status === 'rejected') as PromiseRejectedResult;
 assert.equal(rejected.reason.code, 'INSUFFICIENT_GEMS');
+
+// Race and role (D-091). Frame 71 is for Rokur, 50 for warriors, 73 (Verdani) and 52 (rogues) fit Lyra.
+await setPlayer(playerId, { currencies: { yellow_red_gem: 500 } }, { merge: true });
+for (const frameId of [71, 50]) {
+  assert.equal(await refusal(editAvatarLook(playerId, avatarId, { portraitId: 385, frameId, name: winner! })), 'FRAME_NOT_ALLOWED');
+}
+assert.equal(await gems(), 500);
+for (const frameId of [73, 52]) {
+  await editAvatarLook(playerId, avatarId, { portraitId: 385, frameId, name: winner! });
+  assert.equal((await stored()).frame, `frame_${frameId}.webp`);
+}
+// A frame from before the rule stays when only the portrait or the name changes, and on selecting the avatar.
+await setAvatar(playerId, avatarId, { frame: 'frame_71.webp' }, { merge: true });
+await editAvatarLook(playerId, avatarId, { portraitId: 10, frameId: 71, name: 'Lyra' });
+assert.equal((await stored()).frame, 'frame_71.webp');
+const look71 = { name: 'Lyra', race: 'Verdani' as const, role: 'Rogue' as const, portrait: 'avatar_10.webp', frame: 'frame_71.webp' };
+await savePlayerAvatar(playerId, { ...look71, id: avatarId });
+// A new avatar gets no such frame.
+await assert.rejects(savePlayerAvatar(playerId, { ...look71, id: `${avatarId}-new` }), AvatarPictureRefusedError);
+await savePlayerAvatar(playerId, { ...look71, id: `${avatarId}-new`, frame: 'frame_73.webp' });
 
 console.log('avatarEditService.test.ts: all assertions passed');
