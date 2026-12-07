@@ -1064,7 +1064,7 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 
 ## D-089 — Two timers per encounter; rewards and losses land when the timer ends (2026-12-07)
 
-**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5), manager session. Built 2026-12-07, not released; [brief](DEVELOPER_BRIEF_ENCOUNTER_RHYTHM.md). Continues D-013.
+**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5), manager session. Built and released 2026-12-07 (0.9.0-beta.100); [brief](DEVELOPER_BRIEF_ENCOUNTER_RHYTHM.md). Continues D-013.
 
 - Rewards and lost essences lay in position while still locked, which felt clumsy. The timer stays for the game's rhythm; the items now leave later and land when it ends.
 - Exactly two timers per encounter: from collecting the result (or Continue) until the next solutions can be used, and from using a solution until the result can be clicked.
@@ -1072,7 +1072,7 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 
 ## D-090 — Alpha Player: points for achievement ranks, a reliable Legendborn limit, permanent closure (2026-12-07)
 
-**Decided by:** Babuni. **Brief:** ChatGPT (GPT-6.2), audited by Claude Code (Claude Opus 5.5). Built 2026-12-07, not released; [brief](DEVELOPER_BRIEF_ALPHA_PLAYER.md).
+**Decided by:** Babuni. **Brief:** ChatGPT (GPT-6.2), audited by Claude Code (Claude Opus 5.5). Built and released 2026-12-07 (0.9.0-beta.100); [brief](DEVELOPER_BRIEF_ALPHA_PLAYER.md).
 
 - Every rank in another achievement gives one Alpha Player point, also the ranks already earned. Thresholds, titles and daily gems stay. Adventurer ranks below the new thresholds are not kept.
 - Only the first 100 accounts become Legendborn; points alone never grant it. With the hundredth, the achievement closes for everyone, and each player's earned rank counts as completed and keeps its daily gems.

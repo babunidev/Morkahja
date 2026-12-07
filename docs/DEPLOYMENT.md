@@ -177,6 +177,16 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
 
+## Production release — 2026-12-07, 20:41 UTC (0.9.0-beta.100: encounter rhythm D-089, frame overview D-091, Alpha Player D-090, founder package switched off D-088)
+
+Released on Babuni's go-ahead by the dev session (Claude Code, Claude Opus 5.5). `main` at `64ee23e1`.
+
+- **Before:** backend `0d7ae99c` (beta.99), frontend `20261207-165430`. No uncommitted live files. The server's `.env` and `ecosystem.config.cjs` set neither `FOUNDER_SALE` nor any `STRIPE_PRICE_*` (checked by name only).
+- **Build:** in the main checkout with `VITE_SITE_URL=https://www.babuni.dev/Morkahja`. `release:check` first failed on one random assertion in `roomService.test.ts` (fixed), then exited 0 (client 69, server 172). Uploads verified by `sha256sum -c`; bundle only `refs/heads/main` from `0d7ae99c`.
+- **Release:** no database dump and no database conversion. Health gate and content endpoint passed, frontend `20261207-204109`, script `index-B_hmNU2L.js` (contains `0.9.0-beta.100`). API and bots online; uploads pruned. Disk 9.4 GB used, 27 GB free.
+- **Checked live:** the Frostchalk die, the founder die and frames 13 and 101 are the files from `main`; `GET /player/package-offer` answers 401 without a login; all three bots signed in and wait for a call for help.
+- **Not done:** the read-only Alpha Player report, `correct` and `credit`. **Not checked live:** anything that needs a signed-in player, and the API error log.
+
 ## Production release — 2026-12-07, 16:54 UTC (0.9.0-beta.99: solution swap D-087, specialization fix D-056, world map refinement D-076, Grimnir encounters in Celesterra)
 
 Released on Babuni's go-ahead by the dev session (Claude Code, Claude Opus 5.5). `main` at `0d7ae99c`.

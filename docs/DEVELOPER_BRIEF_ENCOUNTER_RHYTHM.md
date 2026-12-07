@@ -1,6 +1,6 @@
 # Developer brief — two timers per encounter, and results that land on time (D-089)
 
-**Direction:** Babuni, 2026-12-07 (explained in German). **Written by:** Claude Code (Claude Opus 5.5), manager session. **Status:** built 2026-12-07, not released. Babuni tests locally before any release.
+**Direction:** Babuni, 2026-12-07 (explained in German). **Written by:** Claude Code (Claude Opus 5.5), manager session. **Status:** built and released 2026-12-07 (0.9.0-beta.100). Babuni tests locally before any release.
 
 ## Why
 

@@ -51,11 +51,12 @@
 
 **Encounter rhythm (D-089), started 2026-12-07 ([brief](DEVELOPER_BRIEF_ENCOUNTER_RHYTHM.md)):**
 - [x] Two timers per encounter, results that land when the timer ends, the golden line around the whole encounter. Built 2026-12-07, on main and running locally.
-- [ ] Babuni's local test, then release.
+- [x] Released 2026-12-07 (0.9.0-beta.100).
 
 **Alpha Player (D-090, [brief](DEVELOPER_BRIEF_ALPHA_PLAYER.md)):**
 - [x] Reliable Legendborn limit, points for achievement ranks, permanent closure and its texts. Built 2026-12-07, on main and running locally.
-- [ ] With the release: run the read-only report on the live Alpha Player records and show it to Babuni; then, when Babuni says so, `correct` and `credit` (`server/scripts/alpha-player-records.ts`).
+- [x] Released 2026-12-07 (0.9.0-beta.100).
+- [ ] Run the read-only report on the live Alpha Player records and show it to Babuni; then, when Babuni says so, `correct` and `credit` (`server/scripts/alpha-player-records.ts`).
 
 **Achievement frames (D-091, [brief](DEVELOPER_BRIEF_ACHIEVEMENT_FRAMES.md)):**
 - [ ] Frame overview in Avatar creation and Edit avatar, with race and role rules.
