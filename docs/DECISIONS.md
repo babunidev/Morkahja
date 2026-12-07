@@ -1053,6 +1053,6 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 - **No subscription.** Babuni prefers the founder package.
 - **Founder package, €19.99, limited to 100 copies:** every expansion now and later, the homelands and all dice, plus a frame and dice that only founders get.
 - **Complete package, €14.99, after the founder package:** the same without the founder extras. It replaces the prepared, never offered €11.99 price.
-- Single expansion prices stay. All prices include taxes.
+- Single expansion prices stay. All prices include taxes. The All Dice Skins Bundle stays at €4.99. The All Expansions Bundle (€7.99) is no longer offered: together with the dice bundle it cost less than the complete package.
 - **Same price everywhere** for the founder package; Stripe handles the buyer's currency. Babuni makes the founder frame and dice with the art projects.
 - **Grimnir encounters (same day):** 20015, 20018, 20056 and 20128 move from the Fyrskar Mountains to Celesterra and go out with the next release, although the Rokur homeland is open to players who earned it and then has only 3 encounters. Grimnir do not fit there, and players know the game is still being built. The Fyrskar Mountains should get Rokur-themed encounters.

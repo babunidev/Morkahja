@@ -33,7 +33,10 @@
 **Week 50 (7–13 December 2026) — the complete package, in detail (D-077):**
 - [x] The model (D-088, 2026-12-07): no subscription. A founder package at €19.99, limited to 100 copies, then the complete package at €14.99. Single expansion prices stay; all prices include taxes.
 - [x] Same founder price everywhere, local currency through Stripe (D-088, 2026-12-07).
-- [ ] Check that Adaptive Pricing is on in the Stripe account, and which VAT rules apply.
+- [x] Stripe: Founder Package created (€19.99); Complete Collection Bundle renamed Complete Package with a new €14.99 price (2026-12-07). Adaptive Pricing is on.
+- [ ] Game server: use the €14.99 price and stop selling the All Expansions Bundle. After that is live, archive the €11.99 price and the All Expansions Bundle in Stripe.
+- [ ] Test checkout: does Adaptive Pricing apply to the EUR prices (the account's default currency is SEK)?
+- [ ] Decide on VAT: which rules apply, and whether Stripe's Managed Payments is worth its fee.
 - [ ] Design the founder frame and the founder dice.
 - [ ] Build it: the Stripe prices, the limit of 100, the shop entry, every expansion now and later, the homelands (D-065) and all dice, and the founder-only frame and dice.
 - [ ] Rokur-themed encounters for the Fyrskar Mountains, which have 3 encounters after the Grimnir move.
