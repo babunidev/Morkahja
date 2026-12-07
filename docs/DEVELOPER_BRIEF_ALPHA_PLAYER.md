@@ -314,3 +314,9 @@ Claude Code (Claude Opus 5.5), manager session. Read from source; no live record
 - **All achievement ranks count, also the ones already earned.** The total of an account's ranks in the other achievements is added to its Alpha Player points: once for existing ranks, then one point per new rank.
 - **Earned Adventurer ranks are not kept** under the new thresholds. An account with 900 encounters loses Trailblazer.
 - *Manager's reading:* the one-time credit uses the ranks after the new Adventurer thresholds. Every rank counts once per account, and points already given are never taken away. The credit goes through the normal Legendborn limit, accounts with the most points before the credit first.
+
+## Babuni's correction to the player texts (2026-12-07), replaces section 6
+
+- **The game explains how the achievement progresses, not what it gives.** No gem amounts, no overview of ranks and their points, no Legendborn places left, no notice that the achievement will close.
+- **No unnecessary numbers.** The card shows the same progress line as the other achievements.
+- **A small "?" beside the Achievements title** says that the ranks of your achievements reward gems, without saying how many.
