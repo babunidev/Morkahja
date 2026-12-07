@@ -1037,3 +1037,11 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 - The inbox stays on the local computer (`.gitignore`): the repository is public and raw notes are not for publication. Cloud sessions can't see it, accepted because it is processed daily.
 - A global start-up hook (`~/.claude/hooks/doc-inbox-check.sh`) replaces the manual catch-up check: it reports inbox notes from earlier days and a recent commit day without a DEVLOG entry, in every project.
 - Same system in babuni.dev (its `AGENTS.md`, "Capture now, write up later"). Rule here in `AGENTS.md`, "Commits and log entries".
+
+## D-087 — The solution in a slot can be swapped, and the choice is remembered (2026-12-07)
+
+**Decided by:** Babuni. **Proposed in part and documented by:** Claude Code (Claude Opus 5.5), manager session. Not built yet; [brief](DEVELOPER_BRIEF_SOLUTION_SWAP.md).
+
+- With several fitting solutions, the game always took the lowest ID after the primary and the equipped one, so a player could not choose which skill to spend.
+- A slot now suggests the primary solution first, then an equipped item, then the remembered choice, then a random one. The equipped item goes before the remembered choice, because it is usually the one the player wants.
+- A right click on the solution, or a tap on a small swap symbol, opens the Skillbook or Inventory with only the possible replacements. The symbol sits in the top left corner, away from the thumb. The primary solution can be swapped too; solutions already in another slot are not offered.

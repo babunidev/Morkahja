@@ -25,8 +25,8 @@
 - [x] Stages 1–10: XP from level 10, permanent skills with daily charges (03:00 Stockholm), the "Choose your skills" screen, level-up skill choice and essence roll. Built, tested and running locally (2026-12-04).
 - [x] Admin endpoints to restore skill charges by hand (one avatar or all), for the admin tool's button (2026-12-04).
 - [x] Hunt and Stealth fused into Ambush (D-082, 2026-12-04): matching, labels, one specialization, conversion of Stealth specializations.
-- [ ] Babuni's local play-test.
-- [ ] Stage 11: release with the conversion in the same step, after Babuni's database download and go-ahead.
+- [x] Babuni's local play-test (2026-12-04).
+- [x] Stage 11: released with the conversion in the same step (0.9.0-beta.98, 2026-12-04).
 - [ ] Later: skill reset as a paid feature (gems or money), reusing the free-reset flow.
 - [x] Content, in parallel: Aevis and Grimnir still have two Ambush skills and no Performance skill (done in Babuni's commits 4111055e and 3aec5e5c).
 
@@ -35,6 +35,10 @@
 - [ ] If one package: review the single expansion prices (perhaps make them cheaper) and set the package at a normal indie price, about €20 or less, so the whole bundle does not look expensive next to the separate prices.
 - [ ] Decide whether it is a limited **founder package**, sold until about 100 people have bought it. It could then be a little larger and a little dearer, with unique content: frames and dice that only it unlocks.
 - [ ] Then its implementation: Stripe SKU, unlock of every expansion and homeland (D-065), and the founder-only frames and dice.
+
+**Solution swap (D-087), started 2026-12-07 ([brief](DEVELOPER_BRIEF_SOLUTION_SWAP.md)):**
+- [ ] Build it: suggestion order, swap symbol and right click, choice screen, remembered choice, Ambush refill fix.
+- [ ] Babuni's local test, then release.
 
 **Week 51 (14–20 December 2026):**
 - [ ] The tutorial (see "Tutorial and first-journey tips" below).
