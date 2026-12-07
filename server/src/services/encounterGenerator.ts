@@ -1517,6 +1517,7 @@ function computeParticipantOutcome(
     toSelectedEncounterAction(actionForResolution),
     snapshot.rewardIds,
     equippedSolutionIds(inventory.equipped),
+    readAvatarSpecialization(avatar),
   );
   const selectedRollOutcome = interpretRoll(baseResolution.selectedRoll);
   let resolution = normalizeSystemEncounterResolution(
