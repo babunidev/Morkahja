@@ -87,6 +87,8 @@ try {
   for (let run = 0; run < 2; run += 1) {
     script('credit');
     assert.deepEqual([(await alpha('early'))?.progress, (await alpha('early'))?.rank], [21, 1]);
+    const announced = await pool.query("SELECT 1 FROM game_events WHERE player_id = 'early' AND type = 'achievement_unlocked'");
+    assert.equal(announced.rowCount, 1, 'the rank-up is announced once');
     assert.equal((await alpha('removed'))?.rank, 3, 'a removed account gets no place');
     assert.equal(await points('trail'), 3);
     assert.equal(await points('donor'), 3, 'a rank earned before the credit counts once');

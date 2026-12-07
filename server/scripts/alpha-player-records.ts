@@ -8,7 +8,7 @@
  * `correct` and `credit` can be repeated: what was done is not done again.
  * `credit` starts with the accounts that have the most points, uses today's
  * thresholds, and stops giving points once the achievement is sealed.
- * Neither writes to the Scribes. The report names accounts: keep it private.
+ * Its rank-ups are announced in the Scribes as usual. The report names accounts: keep it private.
  */
 import '../src/db/loadDatabaseConfig.js';
 import type { AchievementProgress } from '../src/domain/achievements/achievementProgress.js';
@@ -26,7 +26,7 @@ const {
   ALPHA_PLAYER_RANK4_SLOT_CAP: CAP,
   alphaPlayerRankFromProgress,
 } = await import('../src/domain/achievements/alphaPlayerAchievement.js');
-const { applyAlphaPlayerPoints, creditAchievementRanks, withPlayerAchievements } = await import('../src/domain/achievements/achievementAwards.js');
+const { announceAlphaPlayerRank, applyAlphaPlayerPoints, creditAchievementRanks, withPlayerAchievements } = await import('../src/domain/achievements/achievementAwards.js');
 
 interface Account {
   id: string;
@@ -159,6 +159,7 @@ if (mode === 'report') {
       return { added, rank: added > 0 ? await applyAlphaPlayerPoints(client, account.id, added, now) : null };
     });
     points += result.added;
+    await announceAlphaPlayerRank(account.id, result.rank);
     console.log(`${account.id}: +${result.added}${result.rank ? `, now rank ${result.rank}` : ''}`);
   }
   console.log(`Done: ${points} points.`);
