@@ -63,7 +63,7 @@
 - [x] Frame overview in Avatar creation and Edit avatar, with race and role rules. Released in 0.9.0-beta.100.
 - [x] Frame ownership, rewards for ranks already reached, and the unlock screen. Released in 0.9.0-beta.102.
 - [x] Names for the existing frames approved by Babuni (2026-12-07).
-- [ ] Babuni: the Legendborn frame; the other ten are made.
+- [x] All eleven achievement frames made by Babuni; Legendborn added 2026-12-07.
 - [x] Adventurer ranks below the new thresholds are not kept (Babuni, 2026-12-07).
 
 **Dice artwork:** Frostchalk is in (2026-12-07).

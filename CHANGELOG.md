@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## Unreleased
+
+- **Legendborn frame (D-091).** Artwork by Babuni; frame 112, rewarded for an awarded Legendborn place. All eleven achievement frames are in.
+
 ## 2026-12-07 — 0.9.0-beta.102: achievement frames (D-091)
 
 Player-facing patch note in `PatchNotesOverlay.tsx`. Released on Babuni's go-ahead; full `npm run release:check` passed (client 69, server 173). Record in `docs/DEPLOYMENT.md`.

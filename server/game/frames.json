@@ -890,6 +890,15 @@
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 3
+    },
+    {
+      "frameAchievement": "alpha_player",
+      "frameGem": 42,
+      "frameID": 112,
+      "frameName": "Legendborn",
+      "frameRace": 0,
+      "frameRole": 0,
+      "frameType": 3
     }
   ]
 }

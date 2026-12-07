@@ -14,7 +14,6 @@ try {
   const { adventurerRankFromProgress } = await import('./adventurerAchievement.js');
   const { contributorRankFromProgress } = await import('./contributorAchievement.js');
   const { handleGameEvent } = await import('./achievementEngine.js');
-  const { getFramesData } = await import('../../services/gameData.js');
   const { acknowledgeFrameReveal, AvatarPictureRefusedError, getPendingFrameReveals, savePlayerAvatar } = await import('../../services/playerService.js');
   const { editAvatarLook } = await import('../../services/avatarEditService.js');
 
@@ -70,19 +69,11 @@ try {
   assert.deepEqual([await owned('old'), await owned('below'), await owned('home')], [[102, 106], [], [111]]);
   assert.equal(await getPlayer('no-account'), null);
 
-  // Legendborn: only an awarded place counts. Its frame has no data yet, so the test adds it.
-  const frames = getFramesData().Frames;
-  const added = !frames.some((frame) => frame?.frameAchievement === 'alpha_player');
-  if (added) {
-    frames[112] = { frameID: 112, frameGem: 42, frameRace: 0, frameRole: 0, frameType: 3, frameAchievement: 'alpha_player' };
-  }
+  // Legendborn: only an awarded place counts.
   await store('below', 'alpha_player', 100_000, 3);
   await store('home', 'alpha_player', 160, 4);
   await syncAchievementFramesForAllPlayers();
   assert.deepEqual([await owned('below'), await owned('home')], [[], [111, 112]]);
-  if (added) {
-    frames.length = 112;
-  }
 
   // Creating an avatar with the frame is free and leaves the free equip alone.
   await savePlayerAvatar('donor', avatar('created', 'frame_109.webp'));

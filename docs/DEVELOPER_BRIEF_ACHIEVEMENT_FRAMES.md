@@ -493,7 +493,7 @@ Babuni asked to build the feature now; the last frames are almost done. IDs, nam
 | 109 | Patron | Contributor IV | `patron_frame.webp` |
 | 110 | Elder | Spiritguide IV | `elder_frame.webp` |
 | 111 | Child of Morkahja | Homecoming III | `child_of_morkahja_slim_frame.webp` |
-| 112 | Legendborn | Alpha Player IV | not finished yet |
+| 112 | Legendborn | Alpha Player IV | `legendborn_frame.webp` |
 
 - Each costs 42 gems after its free first equip, the highest price a frame has today.
 - A frame is added to the data once its picture exists. An account that reached the rank earlier then receives it through the same check.
