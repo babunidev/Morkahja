@@ -14,10 +14,10 @@ The in-game world map (`client/src/ui/game/worldMap/`) opens from the region pla
 | Nereval's Sanctuary | Central meadows of the Vale | `Places/Nerevals_Sanctuary.md` |
 | Eldertree Forest (Emerald Realm inside) | South of the Vale | Babuni; `Places/Eldertree_Forest.md` ("southern central") |
 | Desert of Ohgar | Further south | Babuni ("Orgar"); `Places/Ohgar.md` (desert, no direction) |
-| Sunstone Oasis | Southernmost point | Babuni; `Unplaced_Lands.md` (south) |
+| Sunstone Oasis | South end of the Desert of Ohgar, inside it; still the southernmost site | Babuni (D-076); `Unplaced_Lands.md` (south) |
 | Celesterra | South-west, beneath mountains | Babuni; `Places/Celesterra.md` ("beneath the southwestern mountain ranges") |
 | Grimnir Skylands | Above Celesterra; a few in the north | Babuni; `Places/Grimnir_Skylands.md`, `Races/Grimnir.md` |
-| Stormrift | South-west | `Unplaced_Lands.md` |
+| Stormrift | Small region of its own, south of Celesterra and west of Ohgar | Babuni (D-076); `Unplaced_Lands.md` (southwest); mountain terrain is a drawing choice |
 | Rocky Tundra | West | Babuni; `Unplaced_Lands.md` (west, associated with Fyrskar) |
 | Keldor (Blackwood Abyss, Darkwood Thicket, Verdani's Vigil) | West, above the tundra | Babuni; `Keldor_Landmarks.md` (western), `Wolves_and_Liani.md` (Vale lies to Keldor's south-east) |
 | Fyrskar Mountains (Rokur) | North-west | `Places/Fyrskar_Mountains.md` (northern) — north-west is a drawing choice |
@@ -26,16 +26,18 @@ The in-game world map (`client/src/ui/game/worldMap/`) opens from the region pla
 | Everwinter Valley | Furthest north | Babuni; `Everwinter_Valley.md` (in the Frostwind range) |
 | Everwinter Trading Post | South edge of Everwinter | Babuni; `Everwinter_Trading_Post.md` |
 | Ruins of Nekalos | North-east of Everwinter | Babuni; `Frostweaver_Palace_Ruins.md` names Nekalos, no direction |
-| Deepstone Hollow | Beside Everwinter | `Deepstone_Hollow.md` (vault near Everwinter); Babuni thinks the name is older lore |
+| Deepstone Hollow | Small region of its own between Frostwind, Karrhu and Emberfrost | Babuni (D-076); `Deepstone_Hollow.md` (vault near Everwinter); Babuni thinks the name is older lore |
 | Emberfrost | North-east (top right) | Babuni; `Unplaced_Lands.md` |
 | Embermire | North-east | `Unplaced_Lands.md` |
 | Swamp of Karrhu | East | Babuni ("Karhu"); `Places/Karrhu.md` (swamp, no direction) |
 | Evergrove (Verdani) | South-east | Babuni; `Places/Evergrove.md` (desert realm, no direction) |
-| Rotwood | South-east, toward Eldertree | `Unplaced_Lands.md`; `Eldertree_Forest.md` |
+| Rotwood | Small region of its own between Karrhu and Evergrove, near Eldertree | Babuni (D-076); `Unplaced_Lands.md`; `Eldertree_Forest.md` |
 
 Roads leave Aetherion toward every land and streams converge on it, after the Vale's "trade routes" and "converging elemental streams". Not on the map: Atranor (a divine realm, not a place in the world), the Eternal Twilight Grove and other sites with no region in the archive.
 
 **Expansion markers:** 0 → Ethera's Vale, 1001 → Keldor, 1003 → Everwinter Valley, 1004 → Aetherion. Since D-063 (2026-11-26) the other ten lands are regional expansions 1005–1014 (`REGION_EXPANSIONS` in `worldMapData.ts`); while inactive, travel there is closed. Urcogor Ravage (1002) is a world event, not a place, and has no marker.
+
+**Map refinement (D-076, drawn 2026-12-07):** Sunstone Oasis moved into the desert, whose outline now reaches further south. Rotwood, Stormrift and Deepstone Hollow changed from sites to small regions. They have no encounters and no expansion, so they don't light up and a tap on them does nothing. No encounter marker had to move. The shapes await Babuni's review.
 
 ## Per-encounter markers (2026-11-17)
 

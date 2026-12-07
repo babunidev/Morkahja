@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { EXPANSION_FOCUS, MAP_HEIGHT, MAP_PATHS, MAP_REGIONS, MAP_SITES, MAP_WIDTH } from './worldMapData.js';
+import { EXPANSION_FOCUS, MAP_HEIGHT, MAP_PATHS, MAP_REGIONS, MAP_SITES, MAP_WIDTH, type Point } from './worldMapData.js';
 import { clampView, cornerAngle, pointInPolygon, scaleLimits, scatterInside, zoomAt } from './worldMapGeometry.js';
 
 // Babuni's drawing rule (2026-11-17): angled straight lines, never a right angle.
@@ -34,6 +34,23 @@ assert.ok(centre('eldertree')[1] > centre('vale')[1] && centre('ohgar')[1] > cen
 assert.ok(centre('keldor')[0] < centre('vale')[0] && centre('keldor')[1] < centre('rocky-tundra')[1], 'Keldor in the west, above the Rocky Tundra');
 assert.ok(centre('karrhu')[0] > centre('vale')[0] && centre('emberfrost')[1] < centre('karrhu')[1], 'Karrhu east, Emberfrost north-east');
 assert.ok(centre('evergrove')[0] > centre('vale')[0] && centre('evergrove')[1] > centre('vale')[1], 'Evergrove south-east');
+// D-076: the oasis lies in the desert, and three small lands stand on their own.
+assert.ok(pointInPolygon(at('sunstone-oasis'), region('ohgar').outline), 'Sunstone Oasis lies in the Desert of Ohgar');
+assert.ok(centre('rotwood')[1] > centre('karrhu')[1] && centre('rotwood')[1] < centre('evergrove')[1], 'Rotwood between Karrhu and Evergrove');
+assert.ok(centre('stormrift')[1] > centre('southwest-mountains')[1] && centre('stormrift')[0] < centre('ohgar')[0], 'Stormrift south of Celesterra, west of Ohgar');
+assert.ok(centre('deepstone')[0] > centre('frostwind')[0] && centre('deepstone')[0] < centre('emberfrost')[0] && centre('deepstone')[1] < centre('karrhu')[1], 'Deepstone Hollow between Frostwind, Emberfrost and Karrhu');
+
+// No land overlaps another: no corner inside a neighbour and no borders crossing.
+const side = (a: Point, b: Point, c: Point) => Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
+const edges = (outline: readonly Point[]) => outline.map((point, index) => [point, outline[(index + 1) % outline.length]!] as const);
+MAP_REGIONS.forEach((one, index) => {
+  for (const other of MAP_REGIONS.slice(index + 1)) {
+    const overlaps = one.outline.some((point) => pointInPolygon(point, other.outline))
+      || other.outline.some((point) => pointInPolygon(point, one.outline))
+      || edges(one.outline).some(([a, b]) => edges(other.outline).some(([c, d]) => side(a, b, c) !== side(a, b, d) && side(c, d, a) !== side(c, d, b)));
+    assert.ok(!overlaps, `${one.id} and ${other.id} do not overlap`);
+  }
+});
 assert.ok(at('pantheon-temple')[1] > at('eldridia')[1], 'Pantheon Temple south of Eldridia');
 assert.ok(at('trading-post')[1] > at('nekalos')[1] && at('nekalos')[0] > at('trading-post')[0], 'Nekalos north-east, trading post south in Everwinter');
 for (const [expansion, focus] of Object.entries(EXPANSION_FOCUS)) {
@@ -90,8 +107,15 @@ console.log('worldMap.test.ts passed');
   assert.equal(travelTargetFor('site:aetherion')?.expansion, 1004);
   assert.equal(travelTargetFor('region:eldertree')?.expansion, 1005);
   assert.equal(travelTargetFor('region:vale')?.expansion, 0);
+  // D-076: the three small lands have no encounters yet, so a tap on them leads nowhere.
+  const notTravelTargets = ['rotwood', 'stormrift', 'deepstone'];
   for (const region of MAP_REGIONS) {
-    assert.ok(region.id === 'vale' || region.id in REGION_EXPANSIONS, `${region.id} is an expansion, not the base game`);
+    const target = travelTargetFor(`region:${region.id}`);
+    if (notTravelTargets.includes(region.id)) {
+      assert.equal(target, null, `${region.id} is not a travel target`);
+    } else {
+      assert.ok(target && (target.expansion === 0) === (region.id === 'vale'), `${region.id} is an expansion, not the base game`);
+    }
   }
   for (const [regionId, expansion] of Object.entries(REGION_EXPANSIONS)) {
     const focus = EXPANSION_FOCUS[expansion];

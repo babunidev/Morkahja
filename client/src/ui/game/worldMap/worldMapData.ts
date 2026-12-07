@@ -39,6 +39,8 @@ export interface MapRegion {
   subtitle?: string;
   outline: readonly Point[];
   label: Point;
+  /** Font size of the name; small lands use a smaller one. Default 22. */
+  labelSize?: number;
   border: BorderStyle;
   terrain: Terrain;
   /** How many symbols to scatter inside the outline. */
@@ -167,7 +169,7 @@ export const MAP_REGIONS: readonly MapRegion[] = [
   {
     id: 'ohgar',
     name: 'Desert of Ohgar',
-    outline: [[372, 900], [520, 892], [640, 914], [664, 990], [598, 1046], [470, 1052], [372, 1014], [344, 952]],
+    outline: [[372, 900], [520, 892], [640, 914], [664, 990], [598, 1046], [548, 1098], [470, 1094], [372, 1014], [344, 952]],
     label: [508, 948],
     border: 'wild',
     terrain: 'desert',
@@ -182,6 +184,37 @@ export const MAP_REGIONS: readonly MapRegion[] = [
     border: 'realm',
     terrain: 'desert',
     density: 16,
+  },
+  // Three small lands of their own (D-076, 2026-12-07). Not travel targets yet.
+  {
+    id: 'rotwood',
+    name: 'Rotwood',
+    outline: [[700, 680], [790, 672], [832, 742], [802, 822], [722, 842], [674, 792], [672, 722]],
+    label: [752, 764],
+    labelSize: 20,
+    border: 'wild',
+    terrain: 'cursed-forest',
+    density: 8,
+  },
+  {
+    id: 'stormrift',
+    name: 'Stormrift',
+    outline: [[72, 1010], [200, 994], [298, 986], [338, 1040], [300, 1100], [180, 1112], [98, 1080]],
+    label: [212, 1056],
+    labelSize: 20,
+    border: 'wild',
+    terrain: 'mountain',
+    density: 8,
+  },
+  {
+    id: 'deepstone',
+    name: 'Deepstone Hollow',
+    outline: [[642, 252], [702, 240], [756, 350], [736, 402], [662, 416], [632, 344]],
+    label: [694, 356],
+    labelSize: 13,
+    border: 'hidden',
+    terrain: 'underground',
+    density: 7,
   },
 ];
 
@@ -202,7 +235,6 @@ export const MAP_SITES: readonly MapSite[] = [
   { id: 'trading-post', name: 'Everwinter Trading Post', at: [512, 236], kind: 'city', labelSide: 'below' },
   { id: 'nekalos', name: 'Ruins of Nekalos', at: [598, 102], kind: 'ruin', labelSide: 'below' },
   { id: 'skyreach', name: 'Skyreach Peak', at: [446, 372], kind: 'peak', labelSide: 'right' },
-  { id: 'deepstone', name: 'Deepstone Hollow', at: [632, 236], kind: 'hollow', labelSide: 'right' },
   { id: 'blackwood', name: 'Blackwood Abyss', at: [202, 476], kind: 'hollow', labelSide: 'below' },
   { id: 'darkwood', name: 'Darkwood Thicket', at: [98, 448], kind: 'site', labelSide: 'below' },
   { id: 'verdanis-vigil', name: "Verdani's Vigil", at: [328, 500], kind: 'temple', labelSide: 'below' },
@@ -210,10 +242,8 @@ export const MAP_SITES: readonly MapSite[] = [
   { id: 'emerald-realm', name: 'Emerald Realm of the Liani', at: [500, 784], kind: 'site', labelSide: 'below' },
   { id: 'celesterra-city', name: 'Celesterra', at: [200, 870], kind: 'hollow', labelSide: 'below' },
   { id: 'grimnir-skylands', name: 'Grimnir Skylands', at: [138, 786], kind: 'site', labelSide: 'below' },
-  { id: 'stormrift', name: 'Stormrift', at: [92, 1034], kind: 'site', labelSide: 'below' },
   { id: 'rocks-of-ohgar', name: 'Rocks of Ohgar', at: [440, 990], kind: 'peak', labelSide: 'below' },
-  { id: 'sunstone-oasis', name: 'Sunstone Oasis', at: [506, 1108], kind: 'oasis', labelSide: 'below' },
-  { id: 'rotwood', name: 'Rotwood', at: [674, 878], kind: 'site', labelSide: 'right' },
+  { id: 'sunstone-oasis', name: 'Sunstone Oasis', at: [512, 1058], kind: 'oasis', labelSide: 'below' },
   { id: 'embermire', name: 'Embermire', at: [890, 378], kind: 'site', labelSide: 'below' },
   { id: 'verdani-oases', name: 'Oasis-gardens', at: [858, 990], kind: 'oasis', labelSide: 'below' },
 ];
@@ -223,7 +253,7 @@ export const MAP_PATHS: readonly MapPath[] = [
   { id: 'road-north', kind: 'road', points: [[520, 572], [500, 500], [512, 430], [496, 360], [512, 236]] },
   { id: 'road-west', kind: 'road', points: [[520, 572], [430, 530], [346, 500], [280, 460]] },
   { id: 'road-east', kind: 'road', points: [[520, 572], [620, 560], [728, 540], [810, 520]] },
-  { id: 'road-south', kind: 'road', points: [[520, 572], [474, 652], [468, 700], [440, 760], [470, 900], [500, 1000], [506, 1108]] },
+  { id: 'road-south', kind: 'road', points: [[520, 572], [474, 652], [468, 700], [440, 760], [470, 900], [500, 1000], [512, 1058]] },
   { id: 'road-southeast', kind: 'road', points: [[520, 572], [626, 650], [700, 760], [780, 860], [858, 990]] },
   { id: 'road-southwest', kind: 'road', points: [[520, 572], [400, 660], [310, 740], [220, 820], [200, 870]] },
   { id: 'road-northeast', kind: 'road', points: [[520, 572], [600, 500], [690, 400], [790, 300]] },
@@ -268,6 +298,7 @@ export interface TravelTarget {
 }
 
 export const REGION_EXPANSIONS: Readonly<Record<string, number>> = {
+  vale: 0,
   keldor: 1001,
   everwinter: 1003,
   eldertree: 1005,
@@ -290,7 +321,9 @@ export function travelTargetFor(key: string): TravelTarget | null {
   const [kind, id] = key.split(':');
   if (kind === 'region') {
     const region = MAP_REGIONS.find((entry) => entry.id === id);
-    return region ? { key, name: region.name, expansion: REGION_EXPANSIONS[region.id] ?? 0 } : null;
+    const expansion = region && REGION_EXPANSIONS[region.id];
+    // A land without an expansion (Rotwood, Stormrift, Deepstone Hollow) leads nowhere.
+    return region && expansion !== undefined ? { key, name: region.name, expansion } : null;
   }
   if (kind === 'site' && id && id in SITE_EXPANSIONS) {
     const site = MAP_SITES.find((entry) => entry.id === id);

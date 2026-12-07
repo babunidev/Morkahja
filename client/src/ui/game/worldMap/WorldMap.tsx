@@ -290,7 +290,8 @@ function RegionLand({ region, current, hovered, locked }: {
 }) {
   const d = polyline(region.outline, true);
   return (
-    <g data-map-target={`region:${region.id}`}>
+    // Only a land that can be travelled to lights up and takes a tap.
+    <g data-map-target={travelTargetFor(`region:${region.id}`) ? `region:${region.id}` : undefined}>
       <Layered
         d={d}
         fill={locked ? LOCKED_RED : RED}
@@ -388,7 +389,7 @@ function MapDrawing({ currentRegionId, hoveredKey = null, isLocked = () => false
       </g>
       {MAP_REGIONS.map((region) => (
         <g key={`label-${region.id}`} pointerEvents="none">
-          <MapText size={region.id === 'vale' ? 30 : 22} x={region.label[0]} y={region.label[1]}>
+          <MapText size={region.id === 'vale' ? 30 : region.labelSize ?? 22} x={region.label[0]} y={region.label[1]}>
             {region.name}
           </MapText>
           {region.subtitle ? (
