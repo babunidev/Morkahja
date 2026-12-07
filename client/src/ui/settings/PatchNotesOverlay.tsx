@@ -29,6 +29,23 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-101',
+    version: '0.9.0-beta.101',
+    period: '7 Dec 2026',
+    groups: [
+      {
+        title: 'Founder Package',
+        notes: [
+          'The Founder Package is available in the Expansions menu, with its own avatar frame and the die Confluence.',
+        ],
+      },
+      {
+        title: 'Dice',
+        notes: ['All dice have new artwork and now form one set.'],
+      },
+    ],
+  },
+  {
     id: 'beta-100',
     version: '0.9.0-beta.100',
     period: '7 Dec 2026',
