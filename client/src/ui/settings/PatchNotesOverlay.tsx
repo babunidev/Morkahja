@@ -29,6 +29,12 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-103',
+    version: '0.9.0-beta.103',
+    period: '7 Dec 2026',
+    notes: ['The Legendborn frame has joined the achievement frames.'],
+  },
+  {
     id: 'beta-102',
     version: '0.9.0-beta.102',
     period: '7 Dec 2026',
