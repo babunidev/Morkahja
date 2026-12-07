@@ -541,10 +541,10 @@ function ExpansionCard({
           <p style={summaryStyle}>{expansion.mExtensioSummaryText}</p>
           <div style={metaRowStyle}>
             {!expansion.mExtensioActive ? (
-              // A land not open yet shows its planned gem price (Babuni, 2026-11-26).
+              // A land not open yet shows its planned gem price (Babuni, 2026-11-26), but not to its owner (2026-12-07).
               <p style={{ ...costStyle, ...statusStyle }}>
                 <span>Coming soon</span>
-                {homeland ? (
+                {unlocked ? null : homeland ? (
                   <span>· Homecoming</span>
                 ) : Number.isInteger(expansion.mExtensioCost) ? (
                   <>
@@ -919,7 +919,16 @@ export function ExpansionsOverlay({
               {statusMessage}
             </p>
           ) : null}
-          {packageOffer ? <FounderPackageCard offer={packageOffer} onChanged={refreshPackageOffer} /> : null}
+          {packageOffer ? (
+            <FounderPackageCard
+              offer={packageOffer}
+              onChanged={() => {
+                // The package may just have been granted: the lands below change too.
+                refreshPackageOffer();
+                void refreshPlayer();
+              }}
+            />
+          ) : null}
           <div style={listStyle}>
             {expansions.map((expansion) => (
               <ExpansionCard

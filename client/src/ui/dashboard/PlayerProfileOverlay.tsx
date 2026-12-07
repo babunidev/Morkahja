@@ -7,7 +7,7 @@ import type {
   UnlockedTitleOptionDto,
   WallOfFameEntryDto,
 } from '@shared/contracts';
-import { DICE_CATALOG } from '@shared/diceCatalog.js';
+import { DICE_CATALOG, SOLD_DICE_IDS } from '@shared/diceCatalog.js';
 import { fetchPlayerProfile, selectDice, setAvatarDisplayTitle } from '../../api/http.js';
 import { protectedImageProps } from '../protectedImage.js';
 import { formatAvatarDisplayName } from '../avatar/avatarDisplayName.js';
@@ -500,6 +500,8 @@ export function PlayerProfileOverlay({
   const unlockedDiceCatalog = DICE_CATALOG.filter((entry) => (
     unlockedDiceIds.includes(entry.id)
   ));
+  // The founder die is never sold alone, so it doesn't count here.
+  const canUnlockMoreDice = SOLD_DICE_IDS.some((id) => !unlockedDiceIds.includes(id));
 
   async function handleDiceSelect(diceId: DiceId): Promise<void> {
     if (diceSavePending || diceId === selectedDiceId) {
@@ -681,19 +683,21 @@ export function PlayerProfileOverlay({
                       </button>
                     );
                   })}
-                  <PanelButton
-                    aria-label="Unlock more dice"
-                    onClick={() => {
-                      playSfx(DEFAULT_BUTTON_SOUND);
-                      setDiceShopOpen(true);
-                    }}
-                    pressKey="profile-open-dice-shop"
-                    style={diceAddPanelButtonStyle}
-                    visualStyle={diceAddButtonVisualStyle}
-                  >
-                    <span style={diceAddIconStyle}>+</span>
-                    <span style={diceLabelStyle}>Add</span>
-                  </PanelButton>
+                  {canUnlockMoreDice ? (
+                    <PanelButton
+                      aria-label="Unlock more dice"
+                      onClick={() => {
+                        playSfx(DEFAULT_BUTTON_SOUND);
+                        setDiceShopOpen(true);
+                      }}
+                      pressKey="profile-open-dice-shop"
+                      style={diceAddPanelButtonStyle}
+                      visualStyle={diceAddButtonVisualStyle}
+                    >
+                      <span style={diceAddIconStyle}>+</span>
+                      <span style={diceLabelStyle}>Add</span>
+                    </PanelButton>
+                  ) : null}
                 </div>
               </div>
               <div>
