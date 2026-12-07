@@ -184,7 +184,8 @@ Released on Babuni's go-ahead by the dev session (Claude Code, Claude Opus 5.5).
 - **Build:** in the main checkout with `VITE_SITE_URL=https://www.babuni.dev/Morkahja`. `release:check` exited 0 (client 61, server 156). Uploads verified by `sha256sum -c`; bundle only `refs/heads/main` from `d2a3cdda`.
 - **Release:** no database dump and no database conversion. Backend `0d7ae99c`, health gate and content endpoint passed, frontend `20261207-165430`, script `index-CNw1v22M.js` (contains `0.9.0-beta.99`). API and bots online; uploads pruned. Disk 9.4 GB used, 27 GB free.
 - **Checked live:** `POST /room/swap-solution` answers 401 without a login, the four Grimnir encounters are served with expansion 1009, and all three bots signed in and wait for a call for help.
-- **Not checked live:** a swap by a signed-in player, in a party or in Atranor, and the API's error log, which the deploy login cannot read.
+- **API error log after the restart:** only `Invalid session challenge request`, the deploy tool's own health probe (an empty request to `/session/challenge`).
+- **Not checked live:** a swap by a signed-in player, in a party or in Atranor.
 
 ## Production release — 2026-12-04, 22:27 UTC (0.9.0-beta.98: permanent skills D-081, Ambush D-082, free equipment changes D-085)
 
