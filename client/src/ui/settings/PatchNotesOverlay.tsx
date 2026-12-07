@@ -29,6 +29,41 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-100',
+    version: '0.9.0-beta.100',
+    period: '7 Dec 2026',
+    groups: [
+      {
+        title: 'Encounters',
+        notes: [
+          'Rewards and losses now arrive when you can collect them, instead of lying there locked.',
+          'The golden line runs around the whole encounter and shows how long until you can act.',
+          'Fixed: reloading in the middle of an encounter that needs several solutions could leave you stuck.',
+          'Fixed: a party could get stuck when someone collected their rewards before the others had chosen.',
+          'If continuing fails, the Continue arrow now lets you try again.',
+        ],
+      },
+      {
+        title: 'Avatar frames',
+        notes: [
+          'Choose your frame from an overview that shows each one around your portrait. Every frame has a name.',
+          'Some frames now belong to a race or a role. Your avatars keep the frames they have.',
+        ],
+      },
+      {
+        title: 'Achievements',
+        notes: [
+          'New ranks in your other achievements now count toward Alpha Player.',
+          'Adventurer ranks now need 200, 400, 800 and 1,600 encounters.',
+        ],
+      },
+      {
+        title: 'Dice',
+        notes: ['Frostchalk, the first die, has new artwork.'],
+      },
+    ],
+  },
+  {
     id: 'beta-99',
     version: '0.9.0-beta.99',
     period: '7 Dec 2026',

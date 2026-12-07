@@ -618,9 +618,15 @@ const disengagedAdvanceRoom: EncounterRoom = {
 };
 await saveEncounterRoom(disengagedAdvanceRoom);
 const advancedByContinue = await submitContinue(session.playerId, prepareAvatarId);
-assert.equal(advancedByContinue.roomState, 'active_encounter');
+// A level-up from the dice roll above may come first here too.
+assert.ok(['active_encounter', 'system_event'].includes(advancedByContinue.roomState));
+assert.notEqual(
+  advancedByContinue.activeEncounterSnapshot.snapshotId,
+  disengagedAdvanceRoom.activeEncounterSnapshot.snapshotId,
+  'Continue moved on',
+);
 const roomAfterDisengagedAdvance = await loadEncounterRoom(disengagedAdvanceRoom.roomId);
-assert.equal(roomAfterDisengagedAdvance?.roomState, 'active_encounter');
+assert.equal(roomAfterDisengagedAdvance?.roomState, advancedByContinue.roomState);
 assert.equal(
   roomAfterDisengagedAdvance?.participants.some((participant) => participant.playerId === 'DisengagedTraveler'),
   true,
