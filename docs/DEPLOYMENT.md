@@ -177,6 +177,16 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
 
+## Production release — 2026-12-07, 22:17 UTC (0.9.0-beta.103: Legendborn frame D-091)
+
+Released on Babuni's go-ahead by the dev session (Claude Code, Claude Opus 5.5). `main` at `eac64858`.
+
+- **Before:** backend `d384fa09` (beta.102), frontend `20261207-215258`. No uncommitted live files. `release:check` exited 0 (client 69, server 173), before the version and patch note commit; the client type check and build ran after it.
+- **Release:** no database dump. Health gate and content endpoint passed, frontend `20261207-221758`, script `index-Bv6xsLQJ.js` (contains `0.9.0-beta.103`). API and bots online; uploads pruned.
+- **Frames for ranks already reached:** the server start granted 4 (server log), without an error. They are permanent; a rollback does not take them back.
+- **Checked live:** frame 112 is the file from `main`; `.env` is still `morkahja:babuni` 640 with `FOUNDER_SALE=on`; the latest error log lines hold only the deploy tool's own health probe.
+- **Not checked live:** the frame's unlock screen as a signed-in player.
+
 ## Production release — 2026-12-07, 21:52 UTC (0.9.0-beta.102: achievement frames D-091)
 
 Released on Babuni's go-ahead by the dev session (Claude Code, Claude Opus 5.5). `main` at `d384fa09`.
