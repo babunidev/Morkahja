@@ -34,7 +34,8 @@
 - [x] The model (D-088, 2026-12-07): no subscription. A founder package at €19.99, limited to 100 copies, then the complete package at €14.99. Single expansion prices stay; all prices include taxes.
 - [x] Same founder price everywhere, local currency through Stripe (D-088, 2026-12-07).
 - [x] Stripe: Founder Package created (€19.99); Complete Collection Bundle renamed Complete Package with a new €14.99 price (2026-12-07). Adaptive Pricing is on.
-- [ ] Game server: use the €14.99 price and stop selling the All Expansions Bundle. After that is live, archive the €11.99 price and the All Expansions Bundle in Stripe.
+- [x] Game server: uses the €14.99 price and refuses new All Expansions Bundle checkouts (`647f4c04`, 2026-12-07, not released).
+- [ ] At the release: check that production has no `STRIPE_PRICE_BUNDLE_COMPLETE` override. After it, archive the €11.99 price and the All Expansions Bundle in Stripe.
 - [ ] Test checkout: does Adaptive Pricing apply to the EUR prices (the account's default currency is SEK)?
 - [ ] Decide on VAT: which rules apply, and whether Stripe's Managed Payments is worth its fee.
 - [ ] Design the founder frame and the founder dice.
