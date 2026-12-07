@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-07 — Adventurer achievement thresholds
+
+The Trailblazer title felt too easy to reach at 800 encounters, so my new milestones are 200, 400, 800 and 1,600 encounters played. The doubling pattern, titles and daily gem bonuses stay the same. No change to earned-rank preservation was approved; existing rank reconciliation still applies.
+
 ## 2026-12-04 — Grimnir Ambush and Performance; racial category review complete
 
 For my twelve-category racial skill review, Lustrous Gaze (10174) becomes Stoneveil Pursuit, retaining Ambush type 29 and combining tracking and concealment. Shadowstone Blend (10181) becomes Resonant Touch, Performance (41), drawing on the existing [Grimnir Arts lore](https://github.com/babunidev/MorkahjaWorld/blob/main/Magic/Grimnir_Arts.md). Ancestors Muse remains Inspiration. ChatGPT (GPT-6.2) drafted the approved revisions and implemented them in the game catalog. IDs, icon references, inventory and racial reward types and base uses remain unchanged. The four racial catalogs now each represent all twelve core categories once. Artwork review and lore archive synchronization remain separate; this change does not alter global Ambush matching or permanent-skill progression.

@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-07 — Adventurer progression balance
+
+The Trailblazer milestone felt too low at 800 encounters. My new Adventurer milestones are 200, 400, 800 and 1,600. ChatGPT (GPT-6.2) inspected the achievement source, updated the threshold constants and boundary-test expectations, and recorded the change. Existing accumulated encounter counts are untouched; rank reconciliation can lower previously earned ranks and daily bonuses under the higher thresholds. No rank-preservation change was authorized. Source review only: the repository checkout and test dependencies were unavailable in this cloud environment, so repository tests, type checks, live-game behavior and deployment remain unverified.
+
 ## 2026-12-04 — Open questions closed, rare encounters live, and permanent skills released
 
 **Morning: open questions and two weeks of plans.** The roadmap was waiting on decisions, so this morning went into closing them. The Lore keeps pausing a party, because the gem for reading it goes to everyone; Inventory and Skillbook should stop pausing once that player has chosen. The dark red panels, the solution frames, the element symbols and the rare items stay as they are. The map placements are good, with four refinements: Sunstone Oasis into the desert, and small regions of their own for Rotwood, Stormrift and Deepstone Hollow. Week 50 is for the complete package (subscription, one buy-to-play package, or a limited founder package with its own frames and dice, and perhaps cheaper single expansions); week 51 for the tutorial. The Bard waits until the first half of 2027, after the content is complete. Claude Code (Claude Opus 5.5) recorded this as D-075 to D-077 and in the roadmap, and ticked off three roadmap items that were already done (`c9621c3f`).

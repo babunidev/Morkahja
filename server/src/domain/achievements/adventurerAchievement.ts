@@ -1,6 +1,6 @@
 export const ADVENTURER_ACHIEVEMENT_ID = 'adventurer';
 
-export const ADVENTURER_RANK_THRESHOLDS = [100, 200, 400, 800] as const;
+export const ADVENTURER_RANK_THRESHOLDS = [200, 400, 800, 1600] as const;
 export const ADVENTURER_MAX_RANK = 4;
 
 export interface AchievementRankDefinition {
