@@ -9,9 +9,10 @@ import {
   octagonPerimeter,
   tabbedFrameLine,
   randomGapDashArray,
-  timerSegments,
+  pointAlong,
+  timerHalves,
+  timerTopGap,
 } from './encounterFrameGeometry.js';
-import { fractionAt, planPhase } from '../frameTimer.js';
 
 test('every line cuts its corners along the corner triangles (parallel 45° cuts)', () => {
   // The cut line of a line `offset` outside the picture is x + y = leg - 2*offset
@@ -39,34 +40,25 @@ test('the gapped line is covered end to end, the same way every render', () => {
   }
 });
 
-test('the timer shrinks from both ends toward its target, clamped to the line', () => {
-  assert.deepEqual(timerSegments(500, 250, 10), { left: { from: 10, to: 250 }, right: { from: 250, to: 490 } });
-  assert.deepEqual(timerSegments(500, -40, 10).left, { from: 10, to: 10 });
-  assert.deepEqual(timerSegments(500, 900, 10).right, { from: 490, to: 490 });
-});
-
-test('a phase is one line: later steps re-time it from its current length, never restart it', () => {
-  let ids = 0;
-  const newId = (): number => ++ids;
-  // Using a solution: the phase starts full, guessed to end at 7300.
-  const used = planPhase(null, 'act:1', null, 0, 7300, false, newId)!;
-  assert.equal(used.startFraction, 1);
-  // Rewards start emerging at 2500 and need until 9000: same line, re-timed from what is left.
-  const emerging = planPhase(used, 'act:1', null, 2500, 6500, false, newId)!;
-  assert.equal(emerging.id, used.id);
-  assert.ok(Math.abs(emerging.startFraction - fractionAt(used, 2500)) < 1e-9);
-  assert.equal(emerging.planEnd, 9000);
-  // A shorter guess does not cut the phase short...
-  assert.equal(planPhase(emerging, 'act:1', null, 3000, 1000, false, newId), emerging);
-  // ...but the step that knows the real end may.
-  const exact = planPhase(emerging, 'act:1', null, 4000, 3000, true, newId)!;
-  assert.equal(exact.planEnd, 7000);
-  assert.equal(exact.id, used.id);
-  assert.ok(fractionAt(exact, 4000) > 0 && fractionAt(exact, 7000) === 0);
-  // The next phase starts a new, full line.
-  const next = planPhase(exact, 'actions:2', null, 8000, 5000, false, newId)!;
-  assert.notEqual(next.id, used.id);
-  assert.equal(next.startFraction, 1);
+test('the timer line runs around the picture and closes at the bottom centre', () => {
+  const tab = { straight: 80, half: 10 };
+  const gap = timerTopGap(tab);
+  const { left, right, length } = timerHalves(400, 400, 11, gap);
+  const centre = 11 + 200;
+  // Full: both halves end at the plate, on the top line.
+  assert.deepEqual(pointAlong(right, 1), [centre + gap, 11 - 4]);
+  assert.deepEqual(pointAlong(left, 1), [centre - gap, 11 - 4]);
+  // Half: on the sides, mirrored, below the middle (the plate shortens the top).
+  const [x, y] = pointAlong(right, 0.5);
+  assert.equal(x, 11 + 400 + 4);
+  assert.ok(y > centre && y < 11 + 400);
+  assert.deepEqual(pointAlong(left, 0.5), [2 * centre - x, y]);
+  // Nearly empty: a short piece on the bottom line around the centre.
+  const [endX, endY] = pointAlong(right, 0.05);
+  assert.ok(Math.abs(endX - centre - 0.05 * length) < 1e-9);
+  assert.equal(endY, 11 + 400 + 4);
+  // The corners are cut at 45 degrees, like the frame's lines.
+  assert.ok(Math.abs((right[2]![0] - right[1]![0]) - (right[1]![1] - right[2]![1])) < 1e-9);
 });
 
 test('a selection ring with random gaps closes exactly and differs per item', async () => {

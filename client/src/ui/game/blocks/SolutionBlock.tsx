@@ -64,7 +64,7 @@ import {
   type SolutionSlotInboundFlightSpec,
 } from '../rewardFlyAnimation.js';
 import { BOTTOM_EDGE_ANCHOR_STYLE } from './decorativeFrameShared.js';
-import { RESULT_READY_ESTIMATE_MS, actPhaseKey, actionsPhaseKey, endFramePhase, planFramePhase } from '../frameTimer.js';
+import { RESULT_READY_ESTIMATE_MS, NEXT_PHASE, actPhaseKey, cancelFramePhase, endFramePhase, planFramePhase } from '../frameTimer.js';
 import { SolutionImage } from '../../common/SolutionFrame.js';
 
 const DEFAULT_DICE_BUTTON = assetUrl(diceButtonAssetPath(DEFAULT_DICE_ID));
@@ -98,6 +98,15 @@ const UNAVAILABLE_SOLUTION_OPACITY = 0.37;
 const AVAILABLE_SOLUTION_READY_MS = 560;
 const SOLUTION_REVEAL_TOTAL_MS = ENCOUNTER_ACTIONS_FADE_DURATION_MS + AVAILABLE_SOLUTION_READY_MS;
 const SOLUTION_ENABLE_RATTLE_MS = 520;
+/** The frames between the steps until the solutions can be used, so the timer line never ends early. */
+const REVEAL_FRAMES_MS = 90;
+
+/** How long `count` solutions take to fly into their slots. */
+function inboundFlightsMs(count: number): number {
+  return count > 0
+    ? SOLUTION_SLOT_INBOUND_FLIGHT_MS + (count - 1) * SOLUTION_SLOT_INBOUND_STAGGER_MS + REVEAL_FRAMES_MS
+    : 0;
+}
 const DICE_ROLL_ANIMATION_MS = 1730;
 const SOLUTION_ROLL_REVEAL_MS = 1730;
 
@@ -778,6 +787,7 @@ function storedRollForSolutionSlot(
 
 export function SolutionBlock({
   diceButtonAsset = DEFAULT_DICE_BUTTON,
+  drivesTimer = true,
   encounterRevealKey,
   hidden = false,
   panelOpen = false,
@@ -794,6 +804,8 @@ export function SolutionBlock({
   specialization = null,
 }: {
   diceButtonAsset?: string;
+  /** False when the solutions are not what the player waits for (a level-up's choice, a witness, a result after a reload). */
+  drivesTimer?: boolean;
   encounterRevealKey: string;
   hidden?: boolean;
   /** Lore, Inventory, Skillbook or the map covers the picture: hide everything, the hovering set too. */
@@ -906,6 +918,10 @@ export function SolutionBlock({
     setBoundRevealKey(encounterRevealKey);
     applyCarriedHover(carriedHover());
     setInboundFlownSlots(new Set());
+    // Nor are its solutions and dice usable for a moment on the next one.
+    setActionsVisible(false);
+    setActionsRevealSettled(false);
+    setActionsInteractive(false);
   }
 
   useEffect(() => {
@@ -937,18 +953,18 @@ export function SolutionBlock({
     pickBusyRef.current = false;
 
     let cancelled = false;
-    const phaseKey = actionsPhaseKey(encounter.snapshotId);
-    const diceButton = (): Element | null => blockRef.current?.querySelector('[aria-label="Roll dice"]') ?? null;
 
     async function runActionsReveal(): Promise<void> {
-      // Phase 1 of the frame timer: from the encounter appearing until its
-      // solutions can be used. The solutions' flights are guessed until known.
-      planFramePhase(
-        phaseKey,
-        diceButton(),
-        ENCOUNTER_ACTIONS_REVEAL_DELAY_MS + SOLUTION_REVEAL_TOTAL_MS
-          + SOLUTION_SLOT_INBOUND_FLIGHT_MS + 3 * SOLUTION_SLOT_INBOUND_STAGGER_MS,
-      );
+      // Timer 1 started with the click that left the last encounter; from here
+      // its end is known. Without such a click it starts now.
+      if (drivesTimer) {
+        const inboundCount = (['A', 'B', 'C', 'D'] as const)
+          .filter((slot) => solutionForSlot(encounter, inventory, slot)?.available).length;
+        planFramePhase(
+          NEXT_PHASE,
+          ENCOUNTER_ACTIONS_REVEAL_DELAY_MS + SOLUTION_REVEAL_TOTAL_MS + REVEAL_FRAMES_MS + inboundFlightsMs(inboundCount),
+        );
+      }
       await new Promise<void>((resolve) => {
         window.setTimeout(resolve, ENCOUNTER_ACTIONS_REVEAL_DELAY_MS);
       });
@@ -988,12 +1004,9 @@ export function SolutionBlock({
       const completedInboundFlights = new Set<SlotLetter>();
 
       if (inboundFlights.length > 0) {
-        planFramePhase(
-          phaseKey,
-          diceButton(),
-          SOLUTION_SLOT_INBOUND_FLIGHT_MS + (inboundFlights.length - 1) * SOLUTION_SLOT_INBOUND_STAGGER_MS,
-          { exact: true },
-        );
+        if (drivesTimer) {
+          planFramePhase(NEXT_PHASE, inboundFlightsMs(inboundFlights.length));
+        }
         await playSolutionSlotInboundFlights(inboundFlights, (flightId) => {
           if (cancelled) {
             return;
@@ -1010,8 +1023,10 @@ export function SolutionBlock({
 
       setActionsInteractive(true);
       setDiceEnableRattle(true);
-      // The solutions wobble: phase 1 is over.
-      endFramePhase(phaseKey);
+      // The solutions wobble: timer 1 is over.
+      if (drivesTimer) {
+        endFramePhase(NEXT_PHASE);
+      }
 
       const slotsToRattle = (['A', 'B', 'C', 'D'] as const).filter((slot) => {
         return completedInboundFlights.has(slot);
@@ -1035,7 +1050,6 @@ export function SolutionBlock({
 
     return () => {
       cancelled = true;
-      endFramePhase(phaseKey);
     };
     // Only re-run reveal when the encounter snapshot changes — not on room poll object churn.
   }, [encounterRevealKey]);
@@ -1191,8 +1205,8 @@ export function SolutionBlock({
     pickBusyRef.current = true;
     planFramePhase(
       actPhaseKey(encounter.snapshotId),
-      blockRef.current?.querySelector('[aria-label="Roll dice"]'),
       DICE_ROLL_ANIMATION_MS + RESULT_READY_ESTIMATE_MS,
+      { estimate: true },
     );
     try {
       await playDiceAnimations(1);
@@ -1225,6 +1239,16 @@ export function SolutionBlock({
     hideSolutionTooltip();
     pickBusyRef.current = true;
     const snapshotId = encounter.snapshotId;
+    // Timer 2 starts with the action that completes the set.
+    const completesSet = step !== 'hover';
+    if (completesSet) {
+      planFramePhase(
+        actPhaseKey(encounter.snapshotId),
+        DICE_ROLL_ANIMATION_MS + SOLUTION_HOVER_RISE_MS + SET_LAST_ROLL_READ_MS + RESULT_READY_ESTIMATE_MS,
+        { estimate: true },
+      );
+    }
+    let rolled = false;
     try {
       const [rolls] = await Promise.all([
         onSetDice().catch((error: unknown) => {
@@ -1240,6 +1264,7 @@ export function SolutionBlock({
       if (rolls.length !== expected) {
         return;
       }
+      rolled = true;
       hoveredDiceRef.current = rolls.length;
       setHoveredDice(rolls.length);
       setDiceRolls(rolls);
@@ -1266,14 +1291,17 @@ export function SolutionBlock({
         setChoiceFade({ keepSlot: null, keepDice: true });
         planFramePhase(
           actPhaseKey(snapshotId),
-          blockRef.current?.querySelector('[aria-label="Roll dice"]'),
           RESULT_READY_ESTIMATE_MS,
+          { estimate: true },
         );
         recordCommittedAction(snapshotId, 'dice', { picks: [], diceFill: true });
         onActionReveal?.('dice', encounter.rollE ?? null, undefined, 'commit');
       }, SET_LAST_ROLL_READ_MS);
     } finally {
       pickBusyRef.current = false;
+      if (completesSet && !rolled) {
+        cancelFramePhase(actPhaseKey(snapshotId));
+      }
     }
   }
 
@@ -1342,6 +1370,16 @@ export function SolutionBlock({
     playSfx(pickSolutionSound(), { scale: SOLUTION_PLAYBACK_SCALE });
     setLockpickBurst((burst) => burst + 1);
     setActiveSolutionSlot(solution.slot);
+    // Timer 2 starts with the action that completes the set.
+    const completesSet = next.length + hoveredDiceRef.current === setSize;
+    if (completesSet) {
+      planFramePhase(
+        actPhaseKey(encounter.snapshotId),
+        SOLUTION_ROLL_REVEAL_MS + SOLUTION_HOVER_RISE_MS + SET_LAST_ROLL_READ_MS + RESULT_READY_ESTIMATE_MS,
+        { estimate: true },
+      );
+    }
+    let picked = false;
 
     try {
       const [records] = await Promise.all([
@@ -1356,6 +1394,7 @@ export function SolutionBlock({
         return;
       }
 
+      picked = true;
       if (records.length === 1) {
         // The party sees the first choice, as with a single solution.
         onActionReveal?.(solution.slot, null, records[0]!.solutionId, 'select');
@@ -1382,6 +1421,9 @@ export function SolutionBlock({
       }
     } finally {
       pickBusyRef.current = false;
+      if (completesSet && !picked) {
+        cancelFramePhase(actPhaseKey(encounter.snapshotId));
+      }
     }
   }
 
@@ -1407,10 +1449,8 @@ export function SolutionBlock({
     const spins = diceFill && !skipSpins ? Math.max(1, setSize - picks.length) : 0;
     planFramePhase(
       actPhaseKey(encounter.snapshotId),
-      diceFill
-        ? blockRef.current?.querySelector('[aria-label="Roll dice"]')
-        : blockRef.current?.querySelector(`[data-solution-slot="${first}"]`),
       spins * DICE_ROLL_ANIMATION_MS + RESULT_READY_ESTIMATE_MS,
+      { estimate: true },
     );
     if (spins > 0) {
       await playDiceAnimations(spins);
@@ -1430,11 +1470,11 @@ export function SolutionBlock({
     playSfx(pickSolutionSound(), { scale: SOLUTION_PLAYBACK_SCALE });
     setActiveSolutionSlot(solution.slot);
     setChoiceFade({ keepSlot: solution.slot, keepDice: false });
-    // Phase 2 of the frame timer: from using the solution until the result can be used.
+    // Timer 2: from using the solution until the result can be clicked.
     planFramePhase(
       actPhaseKey(encounter.snapshotId),
-      blockRef.current?.querySelector(`[data-solution-slot="${solution.slot}"]`),
       SOLUTION_ROLL_REVEAL_MS + RESULT_READY_ESTIMATE_MS,
+      { estimate: true },
     );
     onActionReveal?.(solution.slot, null, solution.solutionId, 'select');
     rollRevealTimer.current = window.setTimeout(() => {

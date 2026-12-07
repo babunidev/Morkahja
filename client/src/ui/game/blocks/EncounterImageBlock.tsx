@@ -29,6 +29,7 @@ import {
 import { useOpacityPresence } from '../../transitions/opacityPresence.js';
 import ResultBlock, { type ResultBlockHandle } from './ResultBlock.js';
 import SolutionBlock from './SolutionBlock.js';
+import { NEXT_PHASE, endFramePhase, resetFrameTimer } from '../frameTimer.js';
 import DecorativeEdgeFrame from './DecorativeEdgeFrame.js';
 import DifficultyTriangles from './DifficultyTriangles.js';
 import { FRAME_OUTSET_PX } from './encounterFrameGeometry.js';
@@ -222,6 +223,7 @@ export function EncounterImageBlock({
   continueGlowClass,
   continueWaitingAfterPress = false,
   deferRewardDismiss = false,
+  waitsForOthers = false,
   encounter,
   loreGemCollected = false,
   onRoomSnapshot,
@@ -270,6 +272,8 @@ export function EncounterImageBlock({
   continueGlowClass?: string;
   continueWaitingAfterPress?: boolean;
   deferRewardDismiss?: boolean;
+  /** Another party member still has to continue, so leaving this result starts no timer line. */
+  waitsForOthers?: boolean;
   encounter: EncounterSnapshot;
   loreGemCollected?: boolean;
   onRoomSnapshot?: (room: EncounterRoomSnapshotDto) => void;
@@ -540,6 +544,16 @@ export function EncounterImageBlock({
     };
   }, [currentImageSrc, imageSrc]);
 
+  // Before paint: the last encounter's roll is never shown as the next one's
+  // result (it started a timer line of its own there, D-089).
+  const [rollSnapshotId, setRollSnapshotId] = useState(encounter.snapshotId);
+  if (!holdResultRollReset && rollSnapshotId !== encounter.snapshotId) {
+    setRollSnapshotId(encounter.snapshotId);
+    setRevealedRoll(null);
+    setSelectedAction('dice');
+    setSelectedSolutionId(null);
+  }
+
   useEffect(() => {
     if (holdResultRollReset) {
       return;
@@ -574,6 +588,15 @@ export function EncounterImageBlock({
     witnessSuppressLocalResolution,
     levelUpRollHeld,
   ]);
+
+  // Someone else's fate, or a result that was already there: nothing to wait for.
+  const witnessing = isWitnessingLabel || showWitnessResult;
+  useEffect(() => {
+    if (witnessing) {
+      endFramePhase(NEXT_PHASE);
+    }
+  }, [encounter.snapshotId, witnessing]);
+  useEffect(() => resetFrameTimer, []);
 
   const levelUpChoiceIds = encounter.levelUpChoiceIds ?? [];
   const levelUpChoiceMode = isSystemEventActor
@@ -962,6 +985,7 @@ export function EncounterImageBlock({
           continueGlowClass={continueGlowClass}
           continueWaitingAfterPress={continueWaitingAfterPress}
           deferRewardDismiss={deferRewardDismiss}
+          waitsForOthers={waitsForOthers}
           disabled={continuePending}
           encounterDifficulty={encounter.encounterDifficulty ?? 1}
           avatarLevel={witnessResultSnapRef.current.avatarLevel}
@@ -987,6 +1011,7 @@ export function EncounterImageBlock({
           encounterSnapshotId={encounter.snapshotId}
           continueWaitingAfterPress={continueWaitingAfterPress}
           deferRewardDismiss={deferRewardDismiss}
+          waitsForOthers={waitsForOthers}
           disabled={continuePending}
           encounterId={encounter.encounterId}
           encounterDifficulty={encounter.encounterDifficulty ?? 1}
@@ -1054,6 +1079,7 @@ export function EncounterImageBlock({
       <SolutionBlock
         panelOpen={loreOpen || inventoryOpen || skillbookOpen || overviewOpen || mapOpen}
         diceButtonAsset={diceButtonAsset}
+        drivesTimer={!levelUpChoiceMode && !witnessing && serverResolution === undefined}
         encounter={encounter}
         encounterRevealKey={encounter.snapshotId}
         hidden={

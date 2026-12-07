@@ -7,7 +7,7 @@ import { assetUrl } from '../../../assetUrl.js';
 import { isApiErrorCode } from '../../../api/httpErrorMessage.js';
 import { protectedImageProps, preventImageContextMenu, PROTECTED_SURFACE_ATTR } from '../../protectedImage.js';
 import { DEFAULT_BUTTON_SOUND, pickSolutionSound, playSfx, SOLUTION_PLAYBACK_SCALE } from '../../sfx.js';
-import { flyRollNumbersToAvatar, hoverRollNumbers } from '../rewardFlyAnimation.js';
+import { ROLL_TO_AVATAR_MS, flyRollNumbersToAvatar, hoverRollNumbers } from '../rewardFlyAnimation.js';
 import { releaseAvatarRoll } from '../avatarRollHold.js';
 import {
   ENCOUNTER_ACTIONS_FADE_DURATION_MS,
@@ -16,6 +16,8 @@ import {
 import { TooltipDivider, useGameTooltip, type GameTooltipContent } from '../GameTooltip.js';
 import { LEVEL_UP_ENCOUNTER_ID, rewardQuantityForVisibleEntry } from '../visibleEncounterRewards.js';
 import { BOTTOM_EDGE_ANCHOR_STYLE } from './decorativeFrameShared.js';
+import { NEXT_PHASE, actPhaseKey, cancelFramePhase, endFramePhase, planFramePhase } from '../frameTimer.js';
+import { resultReadyDelayMs } from '../resultTiming.js';
 import ChoiceBanner from './ChoiceBanner.js';
 import SkillSelectionGrid from '../../avatar/SkillSelectionGrid.js';
 import { chooseSkillsTitle } from '../../avatar/skillSelection.js';
@@ -39,6 +41,8 @@ const CHOICE_COLUMNS = [2, 3, 4] as const;
 const USE_ANIMATION_MS = 1730;
 /** How long the roll shows on the pick before its number flies into the avatar (a set's read time). */
 const ROLL_SHOW_MS = 700;
+/** From the result taking over until its rewards can be clicked (no die flies first). */
+const LEVEL_UP_RESULT_MS = resultReadyDelayMs(0, 1, 0);
 const MOVE_TO_MIDDLE_MS = 380;
 
 interface SolutionRecord {
@@ -222,10 +226,13 @@ export function LevelUpChoiceBar({
     setPhase('choose');
     setShift(0);
     const reveal = window.setTimeout(() => setRevealed(true), ENCOUNTER_ACTIONS_REVEAL_DELAY_MS);
-    const ready = window.setTimeout(
-      () => setInteractive(true),
-      ENCOUNTER_ACTIONS_REVEAL_DELAY_MS + ENCOUNTER_ACTIONS_FADE_DURATION_MS,
-    );
+    // Timer 1 ends when a skill can be chosen.
+    const readyMs = ENCOUNTER_ACTIONS_REVEAL_DELAY_MS + ENCOUNTER_ACTIONS_FADE_DURATION_MS;
+    planFramePhase(NEXT_PHASE, readyMs);
+    const ready = window.setTimeout(() => {
+      setInteractive(true);
+      endFramePhase(NEXT_PHASE);
+    }, readyMs);
     return () => {
       window.clearTimeout(reveal);
       window.clearTimeout(ready);
@@ -290,6 +297,12 @@ export function LevelUpChoiceBar({
     setChosen(rewardId);
     setPhase('rolling');
     rollingSinceRef.current = Date.now();
+    // Timer 2: from the choice until the level-up's rewards can be clicked.
+    planFramePhase(
+      actPhaseKey(encounterKey),
+      USE_ANIMATION_MS + ROLL_SHOW_MS + ROLL_TO_AVATAR_MS + LEVEL_UP_RESULT_MS,
+      { estimate: true },
+    );
     playSfx(pickSolutionSound(), { scale: SOLUTION_PLAYBACK_SCALE });
     for (let attempt = 0; attempt < 4; attempt += 1) {
       try {
@@ -303,6 +316,7 @@ export function LevelUpChoiceBar({
         await new Promise((resolve) => window.setTimeout(resolve, 600));
       }
     }
+    cancelFramePhase(actPhaseKey(encounterKey));
     setChosen(null);
     setPhase('choose');
     setShift(0);

@@ -4,16 +4,17 @@ import { fractionAt, subscribeFrameTimer, type FrameTimer } from '../frameTimer.
 import {
   ENCOUNTER_FRAME,
   FRAME_OUTSET_PX,
-  cornerLegAt,
   fitTab,
-  timerSegments,
+  openPath,
+  timerHalves,
+  timerTopGap,
+  type FrameTab,
 } from './encounterFrameGeometry.js';
 
 const FRAME_Z_INDEX = 25;
 export { FRAME_LINE_COLOR } from '../../common/LineFrame.js';
 const TIMER_COLOR = '#fff4cf';
-/** The line the timer runs along: the gapped one, in the middle of the frame. */
-const TIMER_LINE_OFFSET = 4;
+const TIMER_GLOW_COLOR = 'rgb(255, 222, 150)';
 const TIMER_THICKNESS_PX = 4;
 
 const frameLayerStyle: CSSProperties = {
@@ -54,15 +55,34 @@ const regionLabelStyle: CSSProperties = {
 const TIMER_FADE_IN_MS = 280;
 const TIMER_KEYFRAMES = '@keyframes morkahja-frame-timer-fade-in { from { opacity: 0; } to { opacity: 1; } }';
 
-interface ShownTimer {
-  timer: FrameTimer;
-  targetX: number;
-}
+/** The timer's gap at the top while a panel shows its own title plate there. */
+const PANEL_PLATE_GAP: FrameTab = { straight: 130, half: REGION_PLATE_HALF_PX };
+
+const timerSvgStyle: CSSProperties = {
+  position: 'absolute',
+  inset: 0,
+  width: '100%',
+  height: '100%',
+  overflow: 'visible',
+  pointerEvents: 'none',
+  animation: `morkahja-frame-timer-fade-in ${TIMER_FADE_IN_MS}ms ease-out`,
+};
+
+/** Two soft strokes instead of a blur, which would be repainted on every frame. */
+const TIMER_STROKES = [
+  { color: TIMER_GLOW_COLOR, width: 10, opacity: 0.22 },
+  { color: TIMER_GLOW_COLOR, width: 7, opacity: 0.4 },
+  { color: TIMER_COLOR, width: TIMER_THICKNESS_PX, opacity: 1 },
+] as const;
+
+/** The line's dash: `fraction` of each half, from the bottom centre (path length 1). */
+const dashOffset = (fraction: number): string => String(1 - fraction);
 
 /**
  * Lines around the encounter picture with cut-off corners (see
- * encounterFrameGeometry). With `showTimer`, the bottom line also shows the
- * frame timer: it shrinks toward whatever the player is waiting for.
+ * encounterFrameGeometry). With `showTimer`, a golden line around the whole
+ * picture shows the frame timer: it opens behind the region plate and shrinks
+ * down both sides to the bottom centre (D-089).
  */
 export function DecorativeEdgeFrame({
   zIndex = FRAME_Z_INDEX,
@@ -99,69 +119,24 @@ export function DecorativeEdgeFrame({
     void document.fonts?.ready.then(measure);
     return () => observer.disconnect();
   }, [regionLabel]);
-  const [shownTimer, setShownTimer] = useState<ShownTimer | null>(null);
-
-  useEffect(() => {
-    if (!showTimer) {
-      return undefined;
-    }
-    let clearTimer: number | null = null;
-    const unsubscribe = subscribeFrameTimer((timer) => {
-      if (clearTimer !== null) {
-        window.clearTimeout(clearTimer);
-        clearTimer = null;
-      }
-      const node = frameRef.current;
-      if (!timer || !node) {
-        setShownTimer(null);
-        return;
-      }
-      setShownTimer((shown) => {
-        // The line keeps its place for the whole phase; only its timing changes.
-        if (shown?.timer.id === timer.id) {
-          return { ...shown, timer };
-        }
-        // Measured on screen; drawn in the (possibly scaled) stage's own pixels.
-        const frameRect = node.getBoundingClientRect();
-        const scale = node.offsetWidth > 0 ? frameRect.width / node.offsetWidth : 1;
-        const targetRect = timer.target?.isConnected ? timer.target.getBoundingClientRect() : null;
-        const targetX = targetRect && targetRect.width > 0
-          ? (targetRect.left + targetRect.width / 2 - frameRect.left) / scale
-          : node.offsetWidth / 2;
-        return { timer, targetX };
-      });
-      clearTimer = window.setTimeout(() => {
-        setShownTimer((shown) => (shown?.timer.id === timer.id && shown.timer.revision === timer.revision ? null : shown));
-      }, Math.max(0, timer.planEnd - performance.now()));
-    });
-    return () => {
-      unsubscribe();
-      if (clearTimer !== null) {
-        window.clearTimeout(clearTimer);
-      }
-    };
-  }, [showTimer]);
+  const [timer, setTimer] = useState<FrameTimer | null>(null);
+  useEffect(() => (showTimer ? subscribeFrameTimer(setTimer) : undefined), [showTimer]);
 
   // Each plan re-times the shrink from the line's current length to nothing.
-  const barRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const timerRevision = shownTimer ? `${shownTimer.timer.id}:${shownTimer.timer.revision}` : '';
+  const timerRef = useRef<SVGGElement>(null);
+  const drawnTimer = size.width > 0 && size.height > 0 ? timer : null;
   useLayoutEffect(() => {
-    const timer = shownTimer?.timer;
-    if (!timer) {
+    const group = timerRef.current;
+    if (!drawnTimer || !group) {
       return undefined;
     }
     const now = performance.now();
-    const from = fractionAt(timer, now);
-    const duration = Math.max(1, timer.planEnd - now);
-    const animations = barRefs.current
-      .filter((bar): bar is HTMLDivElement => Boolean(bar))
-      .map((bar) => bar.animate(
-        [{ transform: `scaleX(${from})` }, { transform: 'scaleX(0)' }],
-        { duration, easing: 'linear', fill: 'forwards' },
-      ));
-    return () => animations.forEach((animation) => animation.cancel());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [timerRevision, size.width]);
+    const animation = group.animate(
+      [{ strokeDashoffset: dashOffset(fractionAt(drawnTimer, now)) }, { strokeDashoffset: dashOffset(0) }],
+      { duration: Math.max(1, drawnTimer.planEnd - now), easing: 'linear', fill: 'forwards' },
+    );
+    return () => animation.cancel();
+  }, [drawnTimer]);
 
   const pictureWidth = size.width - 2 * FRAME_OUTSET_PX;
   const pictureHeight = size.height - 2 * FRAME_OUTSET_PX;
@@ -174,44 +149,33 @@ export function DecorativeEdgeFrame({
     )
     : null;
 
-  let timerBars = null;
-  if (drawable && shownTimer) {
-    const endInset = FRAME_OUTSET_PX - TIMER_LINE_OFFSET + cornerLegAt(TIMER_LINE_OFFSET);
-    const segments = timerSegments(size.width, shownTimer.targetX, endInset);
-    const barBase: CSSProperties = {
-      position: 'absolute',
-      top: FRAME_OUTSET_PX + pictureHeight + TIMER_LINE_OFFSET - TIMER_THICKNESS_PX / 2,
-      height: TIMER_THICKNESS_PX,
-      borderRadius: TIMER_THICKNESS_PX,
-      background: TIMER_COLOR,
-      boxShadow: '0 0 8px 1px rgba(255, 222, 150, 0.95), 0 0 3px rgba(255, 255, 255, 0.8)',
-      // Fades in when the phase starts; the shrink is animated from the plan above.
-      transform: `scaleX(${fractionAt(shownTimer.timer, performance.now())})`,
-      animation: `morkahja-frame-timer-fade-in ${TIMER_FADE_IN_MS}ms ease-out`,
-    };
-    timerBars = (
-      <>
-        <div
-          key={`l${shownTimer.timer.id}`}
-          ref={(bar) => { barRefs.current[0] = bar; }}
-          style={{
-            ...barBase,
-            left: segments.left.from,
-            width: segments.left.to - segments.left.from,
-            transformOrigin: 'right center',
-          }}
-        />
-        <div
-          key={`r${shownTimer.timer.id}`}
-          ref={(bar) => { barRefs.current[1] = bar; }}
-          style={{
-            ...barBase,
-            left: segments.right.from,
-            width: segments.right.to - segments.right.from,
-            transformOrigin: 'left center',
-          }}
-        />
-      </>
+  let timerLine = null;
+  if (drawable && drawnTimer) {
+    const halves = timerHalves(pictureWidth, pictureHeight, FRAME_OUTSET_PX, timerTopGap(tab ?? PANEL_PLATE_GAP));
+    const paths = [openPath(halves.left), openPath(halves.right)];
+    timerLine = (
+      <svg
+        key={drawnTimer.id}
+        aria-hidden="true"
+        data-frame-timer=""
+        focusable="false"
+        style={timerSvgStyle}
+        viewBox={`0 0 ${size.width} ${size.height}`}
+      >
+        <style>{TIMER_KEYFRAMES}</style>
+        <g ref={timerRef} fill="none" strokeDasharray="1 1" strokeDashoffset={1} strokeLinejoin="round">
+          {TIMER_STROKES.map((stroke) => paths.map((path) => (
+            <path
+              key={`${stroke.width}${path}`}
+              d={path}
+              opacity={stroke.opacity}
+              pathLength={1}
+              stroke={stroke.color}
+              strokeWidth={stroke.width}
+            />
+          )))}
+        </g>
+      </svg>
     );
   }
 
@@ -225,6 +189,7 @@ export function DecorativeEdgeFrame({
         tabFill={REGION_PLATE_FILL}
         width={size.width}
       />
+      {timerLine}
       {regionLabel && tab && onRegionClick ? (
         <button
           aria-label={regionButtonLabel
@@ -263,12 +228,6 @@ export function DecorativeEdgeFrame({
         >
           {regionLabel}
         </span>
-      ) : null}
-      {timerBars ? (
-        <>
-          <style>{TIMER_KEYFRAMES}</style>
-          {timerBars}
-        </>
       ) : null}
     </div>
   );

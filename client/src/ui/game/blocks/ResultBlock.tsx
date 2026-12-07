@@ -2,7 +2,6 @@ import {
   forwardRef,
   useEffect,
   useImperativeHandle,
-  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -17,7 +16,8 @@ import {
   type EncounterInventoryChange,
 } from '../encounterInventoryPreview.js';
 import { BOTTOM_EDGE_ANCHOR_STYLE } from './decorativeFrameShared.js';
-import { actPhaseKey, endFramePhase, middleElement, planFramePhase } from '../frameTimer.js';
+import { NEXT_PHASE, actPhaseKey, endFramePhase, planFramePhase } from '../frameTimer.js';
+import { CONTINUE_APPEAR_MS, RESULT_REST_MS, itemTravelTimes, resultReadyDelayMs } from '../resultTiming.js';
 import { GameTooltipCard, TooltipDivider, useGameTooltip, type GameTooltipContent } from '../GameTooltip.js';
 import type { CollectedInventoryChange } from '../collectedInventory.js';
 import {
@@ -29,17 +29,11 @@ import {
   setRollsPauseMs,
   takeCommittedDiceFlight,
   takeCommittedSolutionSpend,
+  flyResultItem,
   getAvatarPortraitRect,
+  getEncounterArtRect,
   getFooterButtonRect,
-  landingRevealMs,
-  LOSS_ARRIVAL_MS,
-  LOSS_ARRIVAL_STAGGER_MS,
-  LOSS_ROW_FADE_IN_MS,
-  REWARD_EMERGE_MS,
-  REWARD_EMERGE_STAGGER_MS,
-  playLossArrivals,
   playLossBubblesFromTargets,
-  playRewardEmergence,
   playRewardFlights,
   playUsedSolutionsIntoEncounter,
   type UsedSolutionFlightSpec,
@@ -52,10 +46,8 @@ import {
   takeCommittedSingleDiceFlight,
   USED_SOLUTION_FLIGHT_MS,
   USED_SOLUTION_STAGGER_MS,
-  resultLossSequenceDurationMs,
   rewardFlyTargetKind,
   type LossBubbleTargetSpec,
-  type LossArrivalSpec,
   type RewardFlightSpec,
   setResultBehindPanel,
 } from '../rewardFlyAnimation.js';
@@ -71,7 +63,6 @@ import {
   playRewardPickupSound,
   playSfx,
 } from '../../sfx.js';
-import { waitForNextPaint } from '../../transitions/avatarEnterTransition.js';
 import { releaseAvatarRoll } from '../avatarRollHold.js';
 import {
   LEVEL_UP_ENCOUNTER_ID,
@@ -79,6 +70,7 @@ import {
   visibleEncounterRewards,
 } from '../visibleEncounterRewards.js';
 import {
+  ENCOUNTER_ACTIONS_REVEAL_DELAY_MS,
   ENCOUNTER_ACTIONS_FADE_DURATION_MS,
   fadeTransition,
 } from '../../transitions/fade.js';
@@ -163,33 +155,15 @@ const continueImageStyle: CSSProperties = {
   filter: 'drop-shadow(0 5px 9px rgba(0, 0, 0, 0.45))',
 };
 
-const CONTINUE_REVEAL_SPEED = 1.15;
+const CONTINUE_ENABLE_RATTLE_MS = 452;
+/** Leaving the result: the last item's head start, or the arrow's press animation (played twice), before the next encounter. */
+const COLLECT_HEAD_START_MS = 900;
+/** First guess at the server's answer and the solutions' reveal and flights; the next encounter corrects it. */
+const NEXT_ENCOUNTER_ESTIMATE_MS = 250 + ENCOUNTER_ACTIONS_REVEAL_DELAY_MS + ENCOUNTER_ACTIONS_FADE_DURATION_MS + 560 + 1300;
 
-function continueTimingMs(durationMs: number): number {
-  return Math.round(durationMs / CONTINUE_REVEAL_SPEED);
+function prefersReducedMotion(): boolean {
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 }
-
-const LOSS_REVEAL_LEAD_MS = 360;
-const LOSS_ROW_REVEAL_AT_PROGRESS = 0.52;
-
-/** When continue may start — same milestone as loss row reveal (~52% through bubble phase). */
-function lossRowRevealDelayMs(lossCount: number): number {
-  const bubbleDurationMs = Math.max(
-    0,
-    resultLossSequenceDurationMs(lossCount) - LOSS_ROW_FADE_IN_MS - LOSS_REVEAL_LEAD_MS,
-  );
-
-  return Math.max(
-    0,
-    Math.round(bubbleDurationMs * LOSS_ROW_REVEAL_AT_PROGRESS),
-  );
-}
-
-const CONTINUE_REVEAL_DELAY_MS = 0;
-const CONTINUE_REVEAL_FADE_MS = continueTimingMs(ENCOUNTER_ACTIONS_FADE_DURATION_MS);
-const CONTINUE_READY_MS = continueTimingMs(560);
-const CONTINUE_REVEAL_TOTAL_MS = CONTINUE_REVEAL_FADE_MS + CONTINUE_READY_MS;
-const CONTINUE_ENABLE_RATTLE_MS = continueTimingMs(520);
 
 const continueHiddenStyle: CSSProperties = {
   opacity: 0,
@@ -207,7 +181,7 @@ function continueRevealSpinStyle(): CSSProperties {
   return {
     opacity: 0,
     transformOrigin: '50% 50%',
-    animation: `morkahja-continue-reveal-spin ${CONTINUE_REVEAL_TOTAL_MS}ms cubic-bezier(0.55, 0, 0.25, 1) forwards`,
+    animation: `morkahja-continue-reveal-spin ${CONTINUE_APPEAR_MS}ms cubic-bezier(0.55, 0, 0.25, 1) forwards`,
   };
 }
 
@@ -276,8 +250,6 @@ const rewardImageStyle: CSSProperties = {
 };
 
 
-
-const lossRowRevealTransition = `opacity ${LOSS_ROW_FADE_IN_MS}ms cubic-bezier(0.22, 1, 0.36, 1), transform ${LOSS_ROW_FADE_IN_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`;
 
 /** Level-up choice (D-049): the three choices take the bar's middle places. */
 const LEVEL_UP_CHOICE_COLUMNS = [2, 3, 4] as const;
@@ -368,6 +340,7 @@ export const ResultBlock = forwardRef(function ResultBlock(
     continueGlowClass,
     continueWaitingAfterPress = false,
     deferRewardDismiss = false,
+    waitsForOthers = false,
     disabled = false,
     encounterDifficulty: _encounterDifficulty,
     avatarLevel = 1,
@@ -397,6 +370,8 @@ export const ResultBlock = forwardRef(function ResultBlock(
     continueGlowClass?: string;
     continueWaitingAfterPress?: boolean;
     deferRewardDismiss?: boolean;
+    /** Another party member still has to continue: leaving this result starts no timer line. */
+    waitsForOthers?: boolean;
     disabled?: boolean;
     encounterDifficulty: number;
     avatarLevel?: number;
@@ -441,18 +416,11 @@ export const ResultBlock = forwardRef(function ResultBlock(
   const resultTips = useGameTooltip();
   const [rewardsFlyingAway, setRewardsFlyingAway] = useState(false);
   const [lossesFlyingAway, setLossesFlyingAway] = useState(false);
-  const [lossesRevealed, setLossesRevealed] = useState(true);
-  /** Losses that flew into the row appear in place instead of fading in. */
-  const [lossesArrived, setLossesArrived] = useState(false);
-  /** Items revealed one by one as their flyer lands on them. */
-  const [arrivedLossKeys, setArrivedLossKeys] = useState<ReadonlySet<string>>(() => new Set());
-  const [emergedRewardKeys, setEmergedRewardKeys] = useState<ReadonlySet<string>>(() => new Set());
-  /** Rewards stay hidden in their slots until they have grown out of the encounter. */
-  const [rewardsEmerged, setRewardsEmerged] = useState(false);
+  /** Rewards and losses are in their places: from this moment they can be clicked (D-089). */
+  const [landed, setLanded] = useState(false);
   const [collected, setCollected] = useState<ReadonlySet<string>>(() => new Set());
   /** Mirror of `collected` for quick consecutive taps within one render. */
   const collectedRef = useRef<Set<string>>(new Set());
-  const [lossesSequenceDone, setLossesSequenceDone] = useState(true);
   const [continueRevealPlaying, setContinueRevealPlaying] = useState(false);
   const [continueInteractive, setContinueInteractive] = useState(false);
   const [continueEnableRattle, setContinueEnableRattle] = useState(false);
@@ -461,7 +429,9 @@ export const ResultBlock = forwardRef(function ResultBlock(
   const blockRef = useRef<HTMLDivElement | null>(null);
   const rewardButtonRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
   const lossButtonRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
-  const activationRevealDoneRef = useRef(false);
+  /** When this result's items land (`performance.now()`), and which of them are on their way. */
+  const landAtRef = useRef<number | null>(null);
+  const departedRef = useRef<Set<string>>(new Set());
   const postPressContinueRef = useRef(false);
   const outcome = roll === null ? null : interpretRoll(roll);
   const isLevelUp = encounterId === LEVEL_UP_ENCOUNTER_ID;
@@ -551,32 +521,22 @@ export const ResultBlock = forwardRef(function ResultBlock(
     || continuePressAnimating
     || showContinueFloat;
 
-  const lossesKey = useMemo(
-    () => losses.map((loss) => `${loss.solution.mSolutionID}:${loss.quantity}`).join('|'),
-    [losses],
-  );
-
   useEffect(() => {
     setRewardsFlyingAway(false);
     setLossesFlyingAway(false);
-    setLossesRevealed(losses.length === 0);
-    setLossesArrived(false);
-    setArrivedLossKeys(new Set());
-    setEmergedRewardKeys(new Set());
-    setRewardsEmerged(false);
+    setLanded(false);
+    landAtRef.current = null;
+    departedRef.current = new Set();
+    levelUpChoiceMadeRef.current = false;
     collectedRef.current = new Set();
     setCollected(new Set());
-    setLossesSequenceDone(roll === null);
     setContinueRevealPlaying(false);
     setContinueInteractive(false);
     setContinueEnableRattle(false);
     setContinuePressAnimationDone(false);
     setContinueFloatingAfterPress(false);
-    activationRevealDoneRef.current = false;
     postPressContinueRef.current = false;
-    rewardButtonRefs.current.clear();
-    lossButtonRefs.current.clear();
-  }, [roll, losses.length, encounterSnapshotId]);
+  }, [roll, encounterSnapshotId]);
 
   useEffect(() => {
     if (!localContinuePressed || !continueWaitingAfterPress) {
@@ -588,249 +548,6 @@ export const ResultBlock = forwardRef(function ResultBlock(
     setContinueFloatingAfterPress(true);
     setContinueInteractive(false);
   }, [continueWaitingAfterPress, localContinuePressed]);
-
-  useEffect(() => {
-    if (readOnlyWitness) {
-      setLossesSequenceDone(visible);
-      return undefined;
-    }
-
-    if (roll === null) {
-      return undefined;
-    }
-
-    if (losses.length === 0) {
-      setLossesSequenceDone(false);
-      const readyTimer = window.setTimeout(() => {
-        setLossesSequenceDone(true);
-      }, lossRowRevealDelayMs(0));
-
-      return () => {
-        window.clearTimeout(readyTimer);
-      };
-    }
-
-    let cancelled = false;
-    const arrivalKey = `loss-arrive:${encounterSnapshotId ?? `roll-${roll}`}`;
-    const ownResult = readOnlyWitness || committedActionFor(encounterSnapshotId) !== null;
-    if (!ownResult || animationAlreadyPlayed(arrivalKey)) {
-      // Played before for this encounter (the result re-rendered): just show them.
-      setLossesArrived(true);
-      setLossesRevealed(true);
-      setLossesSequenceDone(true);
-      return undefined;
-    }
-    setLossesSequenceDone(false);
-    setLossesRevealed(false);
-
-    async function playLossRevealFlights(): Promise<void> {
-      // Babuni (2026-11-18): a loss starts only once the die or the used
-      // solution has flown into the encounter and is gone, so they never overlap.
-      const flightWaitMs = spentFlightDurationMs();
-      if (flightWaitMs > 0) {
-        await new Promise<void>((resolve) => {
-          window.setTimeout(resolve, flightWaitMs);
-        });
-        if (cancelled) {
-          return;
-        }
-      }
-      await waitForNextPaint();
-
-      if (cancelled) {
-        return;
-      }
-
-      // Each loss appears where it was kept and travels to its place in the
-      // loss row: an essence from the slot holding it on the avatar (which
-      // empties) or, when it was not in a slot, from the Inventory button; an
-      // item or skill from its Inventory or Skillbook button.
-      const avatarRect = getAvatarPortraitRect();
-      const essenceSlotRect = (loss: (typeof losses)[number]): DOMRect | null => {
-        if (readOnlyWitness) {
-          return avatarRect;
-        }
-        const [position] = takeFromEssenceSlots(
-          loss.solution.mSolutionID,
-          loss.quantity,
-          `${arrivalKey}:${loss.solution.mSolutionID}`,
-        );
-        const slot = position === undefined ? null : essenceSlotElement(position);
-        return slot?.getBoundingClientRect()
-          ?? getFooterButtonRect(rewardFlyTargetKind(ESSENCE_INVENTORY_TYPE))
-          ?? avatarRect;
-      };
-      const flights: Array<LossArrivalSpec & { key: string }> = losses.flatMap((loss) => {
-        const inventoryType = loss.solution.mSolutionInventoryType;
-        const sourceRect = inventoryType === ESSENCE_INVENTORY_TYPE
-          ? essenceSlotRect(loss)
-          : getFooterButtonRect(rewardFlyTargetKind(inventoryType));
-        const targetRect = lossButtonRefs.current.get(loss.solution.mSolutionID)?.getBoundingClientRect();
-        if (!sourceRect || !targetRect || sourceRect.width <= 0 || targetRect.width <= 0) {
-          return [];
-        }
-        return [{
-          key: `l:${loss.solution.mSolutionID}`,
-          imageSrc: solutionImagePath(loss.solution),
-          // On-screen size of the loss icon (the stage is scaled, flyers are not).
-          size: Math.round(Math.min(targetRect.width, targetRect.height)),
-          sourceRect,
-          targetRect,
-        }];
-      });
-
-      let rowRevealed = false;
-      const markLossRowRevealed = (): void => {
-        if (cancelled || rowRevealed) {
-          return;
-        }
-
-        rowRevealed = true;
-        setLossesArrived(flights.length > 0);
-        setLossesRevealed(true);
-        setLossesSequenceDone(true);
-      };
-
-      if (flights.length === 0) {
-        // Nothing to fly from (for example a layout without the avatar); fade the row in.
-        const rowRevealTimer = window.setTimeout(markLossRowRevealed, lossRowRevealDelayMs(losses.length));
-        await new Promise<void>((resolve) => {
-          window.setTimeout(resolve, lossRowRevealDelayMs(losses.length) + LOSS_ROW_FADE_IN_MS);
-        });
-        window.clearTimeout(rowRevealTimer);
-        markLossRowRevealed();
-        return;
-      }
-
-      claimAnimationOnce(arrivalKey);
-      // The frame timer's phase 2 lasts at least through the losses' arrival
-      // and the wait until they can be collected.
-      planFramePhase(
-        actPhaseKey(encounterSnapshotId),
-        middleElement(lossButtonRefs.current.values()),
-        LOSS_ARRIVAL_MS + (flights.length - 1) * LOSS_ARRIVAL_STAGGER_MS + CONTINUE_REVEAL_TOTAL_MS,
-      );
-      const flightKeys = flights.map((flight) => flight.key);
-      const arrived = new Set<string>();
-      await playLossArrivals(flights, (index) => {
-        if (cancelled) {
-          return;
-        }
-        arrived.add(flightKeys[index]!);
-        setArrivedLossKeys(new Set(arrived));
-        if (arrived.size === flightKeys.length) {
-          markLossRowRevealed();
-        }
-      });
-      markLossRowRevealed();
-    }
-
-    void playLossRevealFlights();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [roll, lossesKey, losses.length, visible]);
-
-  useEffect(() => {
-    const continueGated = readOnlyWitness
-      ? !witnessShowContinue
-      : !actorShowContinue;
-
-    if (continueGated) {
-      setContinueRevealPlaying(false);
-      setContinueInteractive(false);
-      if (!postPressContinueRef.current) {
-        activationRevealDoneRef.current = false;
-      }
-      return undefined;
-    }
-
-    if (postPressContinueRef.current) {
-      return undefined;
-    }
-
-    if (!visible || !lossesSequenceDone || !rewardsEmerged) {
-      setContinueRevealPlaying(false);
-      setContinueInteractive(false);
-      return undefined;
-    }
-
-    if (activationRevealDoneRef.current) {
-      setContinueInteractive(true);
-      return undefined;
-    }
-
-    let cancelled = false;
-
-    async function revealContinue(): Promise<void> {
-      if (CONTINUE_REVEAL_DELAY_MS > 0) {
-        await new Promise<void>((resolve) => {
-          window.setTimeout(resolve, CONTINUE_REVEAL_DELAY_MS);
-        });
-
-        if (cancelled || postPressContinueRef.current) {
-          return;
-        }
-      }
-
-      await waitForNextPaint();
-      if (cancelled || postPressContinueRef.current) {
-        return;
-      }
-
-      setContinueRevealPlaying(true);
-      // Counts down to the moment the player can act: toward the Continue
-      // arrow, or in collect mode toward the rewards and losses, which can be
-      // picked up when this reveal ends.
-      const waitTarget = blockRef.current?.querySelector('[aria-label="Continue"]')
-        ?? middleElement([...rewardButtonRefs.current.values(), ...lossButtonRefs.current.values()]);
-      // Now the real end of phase 2 is known.
-      planFramePhase(actPhaseKey(encounterSnapshotId), waitTarget, CONTINUE_REVEAL_TOTAL_MS, { exact: true });
-
-      await waitForNextPaint();
-      if (cancelled || postPressContinueRef.current) {
-        return;
-      }
-
-      await new Promise<void>((resolve) => {
-        window.setTimeout(resolve, CONTINUE_REVEAL_TOTAL_MS);
-      });
-
-      if (cancelled || postPressContinueRef.current) {
-        return;
-      }
-
-      setContinueRevealPlaying(false);
-      setContinueEnableRattle(true);
-      setContinueInteractive(true);
-      // Rewards, losses or Continue can be used: phase 2 is over.
-      endFramePhase(actPhaseKey(encounterSnapshotId));
-      activationRevealDoneRef.current = true;
-
-      await new Promise<void>((resolve) => {
-        window.setTimeout(resolve, CONTINUE_ENABLE_RATTLE_MS);
-      });
-
-      if (!cancelled && !postPressContinueRef.current) {
-        setContinueEnableRattle(false);
-      }
-    }
-
-    void revealContinue();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [
-    actorShowContinue,
-    encounterSnapshotId,
-    lossesSequenceDone,
-    rewardsEmerged,
-    visible,
-    readOnlyWitness,
-    witnessShowContinue,
-  ]);
 
   function buildLossFlights(): LossBubbleTargetSpec[] {
     const flights: LossBubbleTargetSpec[] = [];
@@ -938,6 +655,13 @@ export const ResultBlock = forwardRef(function ResultBlock(
       : playDismissAnimations,
   }));
 
+  /** Timer 1 starts with the click that leaves this result, unless the party is still waited for. */
+  function startNextTimer(leavingMs: number): void {
+    if (!waitsForOthers) {
+      planFramePhase(NEXT_PHASE, leavingMs + NEXT_ENCOUNTER_ESTIMATE_MS, { estimate: true });
+    }
+  }
+
   async function handleContinueClick(): Promise<void> {
     if (resultTips.consumeLongPressActivation()) {
       return;
@@ -955,9 +679,9 @@ export const ResultBlock = forwardRef(function ResultBlock(
 
     playSfx(CONTINUE_SOUND);
     hideItemTooltip();
+    startNextTimer((readOnlyWitness ? 1 : 2) * CONTINUE_BOUNCE_MS);
 
     postPressContinueRef.current = true;
-    activationRevealDoneRef.current = true;
     setContinueRevealPlaying(false);
     setContinueEnableRattle(false);
     setContinueInteractive(false);
@@ -974,7 +698,6 @@ export const ResultBlock = forwardRef(function ResultBlock(
       await Promise.resolve(onContinue());
     } catch {
       postPressContinueRef.current = false;
-      activationRevealDoneRef.current = false;
       setContinueFloatingAfterPress(false);
       setContinuePressAnimationDone(false);
       setContinueInteractive(true);
@@ -1026,7 +749,6 @@ export const ResultBlock = forwardRef(function ResultBlock(
 
   async function proceedAfterCollecting(): Promise<void> {
     postPressContinueRef.current = true;
-    activationRevealDoneRef.current = true;
     setContinueInteractive(false);
     setContinueSubmitInFlight(true);
     try {
@@ -1034,7 +756,6 @@ export const ResultBlock = forwardRef(function ResultBlock(
     } catch {
       // Continuing failed: bring the items back so the player can try again.
       postPressContinueRef.current = false;
-      activationRevealDoneRef.current = false;
       collectedRef.current = new Set();
       setCollected(new Set());
       setContinueInteractive(true);
@@ -1097,6 +818,9 @@ export const ResultBlock = forwardRef(function ResultBlock(
       });
     }
     const isLast = collectibleKeys.every((candidate) => collectedRef.current.has(candidate));
+    if (isLast) {
+      startNextTimer(COLLECT_HEAD_START_MS);
+    }
     if (isReward) {
       const inventoryType = rewards.find((reward) => reward.solution.mSolutionID === solutionId)
         ?.solution.mSolutionInventoryType ?? 0;
@@ -1119,7 +843,7 @@ export const ResultBlock = forwardRef(function ResultBlock(
     }
 
     // Let the last item get on its way before the round moves on.
-    await Promise.race([flight, new Promise<void>((resolve) => { window.setTimeout(resolve, 900); })]);
+    await Promise.race([flight, new Promise<void>((resolve) => { window.setTimeout(resolve, COLLECT_HEAD_START_MS); })]);
     await proceedAfterCollecting();
   }
 
@@ -1279,23 +1003,8 @@ export const ResultBlock = forwardRef(function ResultBlock(
   }
 
   function renderLossIcon(loss: EncounterInventoryChange, placement: CSSProperties = {}) {
-    const lossKey = `l:${loss.solution.mSolutionID}`;
-    const landedHere = arrivedLossKeys.has(lossKey);
-    const lossVisible = (lossesRevealed || landedHere) && !lossesFlyingAway;
-    const imageStyle = {
-      ...lossIconStyle(loss.solution.mSolutionInventoryType),
-      opacity: lossVisible ? 1 : 0,
-      // Hidden icons keep their final place: arriving losses fly to exactly this spot.
-      transform: 'translateY(0) scale(1)',
-      transition: lossesFlyingAway
-        ? 'opacity 0ms, transform 0ms'
-        : landedHere || lossesArrived
-          // Fades in under its landed flyer, which then fades out over it.
-          ? `opacity ${landingRevealMs(LOSS_ARRIVAL_MS)}ms ease-out`
-          : lossesRevealed
-            ? lossRowRevealTransition
-            : 'none',
-    };
+    const lossVisible = landed && !lossesFlyingAway;
+    const imageStyle = lossIconStyle(loss.solution.mSolutionInventoryType);
 
     return (
       <button
@@ -1316,6 +1025,10 @@ export const ResultBlock = forwardRef(function ResultBlock(
         style={{
           ...rewardItemStyle,
           ...placement,
+          // Hidden icons keep their final place: arriving losses fly to exactly this spot.
+          opacity: lossVisible ? 1 : 0,
+          // In place at once when it lands; it only fades when it leaves.
+          ...(lossVisible && !collected.has(`l:${loss.solution.mSolutionID}`) && !rewardDismissInProgress ? { transition: 'none' } : {}),
           pointerEvents: lossVisible ? 'auto' : 'none',
           ...(lossVisible ? collectStyle(`l:${loss.solution.mSolutionID}`) : {}),
         }}
@@ -1513,90 +1226,145 @@ export const ResultBlock = forwardRef(function ResultBlock(
       });
   }, [encounterSnapshotId, equipmentRegain, readOnlyWitness, resolutionAction, resultStarted, roll, usedSolutions]);
 
-  // Rewards grow out of the middle of the encounter into their slots, the
-  // reverse of the used solution; after a used solution, just as it vanishes.
+  // The result's one sequence (D-089): after the used solution or the die is
+  // gone, the rewards grow out of the encounter and the losses leave their
+  // slot, the Inventory or the Skillbook, just late enough to land when they
+  // can be clicked. With nothing to collect the Continue arrow appears instead.
+  // The landing is a plain timeout, so no item depends on an animation to
+  // become visible or clickable.
+  const resultItems = [
+    ...rewards
+      .filter((reward) => reward.solution.mSolutionID !== levelUpPickedFirstId)
+      .map((reward) => ({ kind: 'reward' as const, key: `r:${reward.solution.mSolutionID}`, change: reward })),
+    ...losses.map((loss) => ({ kind: 'loss' as const, key: `l:${loss.solution.mSolutionID}`, change: loss })),
+  ];
+  const resultItemsRef = useRef(resultItems);
+  resultItemsRef.current = resultItems;
+  const sequenceReady = resultStarted && !levelUpChoicePending && (readOnlyWitness || actorShowContinue);
+
   useEffect(() => {
-    if (!resultStarted || rewardsEmerged || levelUpChoicePending) {
+    if (!sequenceReady || landed) {
       return undefined;
     }
-
-    // A result the player did not just commit (for example the previous one,
-    // still shown for a moment as a new encounter starts) shows without flying.
-    const ownResult = readOnlyWitness || committedActionFor(encounterSnapshotId) !== null;
-    if (!ownResult || !claimAnimationOnce(`emerge:${encounterSnapshotId ?? `roll-${roll ?? 'witness'}`}`)) {
-      // Already played for this encounter (or interrupted): never leave rewards hidden.
-      setRewardsEmerged(true);
-      return undefined;
-    }
-
-    let cancelled = false;
-    // After a level-up choice the die flew long ago: no wait then.
-    const flightWaitMs = levelUpChoiceMadeRef.current ? 0 : spentFlightDurationMs();
-
-    async function emerge(): Promise<void> {
-      // The frame's bottom line counts down toward the rewards, through the
-      // used solution's flight and the rewards' arrival.
-      const startRewardTimer = (durationMs: number): void => {
-        // Phase 2 lasts at least through this and the wait until collecting.
-        planFramePhase(
-          actPhaseKey(encounterSnapshotId),
-          middleElement(rewardButtonRefs.current.values()),
-          durationMs + CONTINUE_REVEAL_TOTAL_MS,
-        );
-      };
-      if (flightWaitMs > 0) {
-        // Babuni (2026-11-18): rewards grow out only once the die or the used
-        // solution is completely gone, so the two never cross.
-        startRewardTimer(flightWaitMs + REWARD_EMERGE_MS);
-        await new Promise<void>((resolve) => {
-          window.setTimeout(resolve, flightWaitMs);
-        });
+    const phaseKey = actPhaseKey(encounterSnapshotId);
+    const playedKey = `result:${encounterSnapshotId}`;
+    // A result the player did not just commit (after a reload), or one that
+    // was already shown, is simply there.
+    const playsHere = readOnlyWitness
+      || (committedActionFor(encounterSnapshotId) !== null && !animationAlreadyPlayed(playedKey));
+    const now = performance.now();
+    if (landAtRef.current === null) {
+      const items = resultItemsRef.current;
+      const rewardCount = items.filter((item) => item.kind === 'reward').length;
+      // After a choice made on the result only the rewards' way is left; its
+      // timer ended when the choice could be made.
+      const delayMs = !playsHere
+        ? 0
+        : readOnlyWitness || levelUpChoiceMadeRef.current
+          ? itemTravelTimes(items.length)[0] ?? 0
+          : resultReadyDelayMs(spentFlightDurationMs(), rewardCount, items.length - rewardCount);
+      landAtRef.current = now + delayMs;
+      if (!readOnlyWitness && delayMs > 0) {
+        planFramePhase(phaseKey, delayMs);
       }
-      await waitForNextPaint();
-      if (cancelled) {
+    }
+    const landAt = landAtRef.current;
+    const timers: number[] = [];
+    const at = (time: number, run: () => void): void => {
+      timers.push(window.setTimeout(run, Math.max(0, time - performance.now())));
+    };
+
+    /** Empties the slots holding a lost essence (once) and returns where the first one was. */
+    const leaveEssenceSlot = (solutionId: number, quantity: number): DOMRect | null => {
+      const [position] = takeFromEssenceSlots(solutionId, quantity, `loss-arrive:${encounterSnapshotId}:${solutionId}`);
+      return position === undefined ? null : essenceSlotElement(position)?.getBoundingClientRect() ?? null;
+    };
+    const depart = ({ kind, key, change }: (typeof resultItems)[number]): void => {
+      if (departedRef.current.has(key)) {
         return;
       }
-
-      const flights = [...rewardButtonRefs.current.entries()].flatMap(([solutionId, button]) => {
-        if (solutionId === levelUpPickedFirstId) {
-          return [];
-        }
-        const imageSrc = button.querySelector('img')?.src;
-        const targetRect = button.getBoundingClientRect();
-        if (!imageSrc || targetRect.width <= 0) {
-          return [];
-        }
-        return [{
-          key: `r:${solutionId}`,
-          imageSrc,
-          size: Math.round(Math.min(targetRect.width, targetRect.height)),
-          targetRect,
-        }];
-      });
-
-      if (flights.length > 0) {
-        startRewardTimer(REWARD_EMERGE_MS + (flights.length - 1) * REWARD_EMERGE_STAGGER_MS);
+      departedRef.current.add(key);
+      const { mSolutionID: solutionId, mSolutionInventoryType: inventoryType } = change.solution;
+      const targetRect = (kind === 'reward' ? rewardButtonRefs : lossButtonRefs)
+        .current.get(solutionId)?.getBoundingClientRect();
+      const footerRect = getFooterButtonRect(rewardFlyTargetKind(inventoryType));
+      const sourceRect = kind === 'reward'
+        ? getEncounterArtRect()
+        : inventoryType === ESSENCE_INVENTORY_TYPE
+          ? leaveEssenceSlot(solutionId, change.quantity) ?? footerRect ?? getAvatarPortraitRect()
+          : footerRect;
+      if (!sourceRect || !targetRect || sourceRect.width <= 0 || targetRect.width <= 0) {
+        return;
       }
-
-      // Each reward fades in under its own flyer as it lands.
-      const landed = new Set<string>();
-      await playRewardEmergence(flights, (index) => {
-        if (cancelled) {
-          return;
-        }
-        landed.add(flights[index]!.key);
-        setEmergedRewardKeys(new Set(landed));
+      flyResultItem({
+        kind,
+        imageSrc: solutionImagePath(change.solution),
+        // On-screen size of the icon (the stage is scaled, flyers are not).
+        size: Math.round(Math.min(targetRect.width, targetRect.height)),
+        sourceRect,
+        targetRect,
+        landAt,
       });
-      if (!cancelled) {
-        setRewardsEmerged(true);
-      }
-    }
-
-    void emerge();
-    return () => {
-      cancelled = true;
     };
-  }, [encounterSnapshotId, levelUpChoicePending, readOnlyWitness, resolutionAction, resultStarted, roll, rewardsEmerged, usedSolutions.length]);
+
+    if (playsHere && !prefersReducedMotion()) {
+      const items = resultItemsRef.current;
+      itemTravelTimes(items.length).forEach((travelMs, index) => at(landAt - travelMs, () => depart(items[index]!)));
+    }
+    if (!collectMode && !readOnlyWitness) {
+      at(landAt - CONTINUE_APPEAR_MS, () => setContinueRevealPlaying(true));
+    }
+    at(landAt, () => {
+      if (!readOnlyWitness) {
+        if (playsHere) {
+          for (const { kind, change } of resultItemsRef.current) {
+            if (kind === 'loss' && change.solution.mSolutionInventoryType === ESSENCE_INVENTORY_TYPE) {
+              leaveEssenceSlot(change.solution.mSolutionID, change.quantity);
+            }
+          }
+        }
+        claimAnimationOnce(playedKey);
+        enableContinue();
+        endFramePhase(phaseKey);
+      }
+      setLanded(true);
+    });
+
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+    // The items are read when they are needed; their objects change with every render.
+  }, [collectMode, encounterSnapshotId, landed, readOnlyWitness, roll, sequenceReady]);
+
+  // A witness has nothing to collect; their arrow comes once the party may go on.
+  useEffect(() => {
+    if (!readOnlyWitness || !landed || !witnessShowContinue || postPressContinueRef.current) {
+      return undefined;
+    }
+    const appear = window.setTimeout(() => setContinueRevealPlaying(true), RESULT_REST_MS - CONTINUE_APPEAR_MS);
+    const ready = window.setTimeout(enableContinue, RESULT_REST_MS);
+    return () => {
+      window.clearTimeout(appear);
+      window.clearTimeout(ready);
+      setContinueRevealPlaying(false);
+      setContinueInteractive(false);
+    };
+  }, [landed, readOnlyWitness, witnessShowContinue]);
+
+  /** Rewards, losses or the Continue arrow can be clicked from now on. */
+  function enableContinue(): void {
+    setContinueRevealPlaying(false);
+    if (!postPressContinueRef.current) {
+      setContinueInteractive(true);
+      setContinueEnableRattle(true);
+    }
+  }
+
+  useEffect(() => {
+    if (!continueEnableRattle) {
+      return undefined;
+    }
+    const timer = window.setTimeout(() => setContinueEnableRattle(false), CONTINUE_ENABLE_RATTLE_MS);
+    return () => window.clearTimeout(timer);
+  }, [continueEnableRattle]);
 
   // The choices appear once the die has flown into the encounter.
   useEffect(() => {
@@ -1606,7 +1374,11 @@ export const ResultBlock = forwardRef(function ResultBlock(
     }
     const dieFlying = resolutionAction === 'dice' && committedActionFor(encounterSnapshotId) === 'dice';
     const delayMs = dieFlying ? SINGLE_DIE_FACE_MS + USED_SOLUTION_FLIGHT_MS : 0;
-    const timer = window.setTimeout(() => setLevelUpChoiceShown(true), delayMs);
+    const timer = window.setTimeout(() => {
+      setLevelUpChoiceShown(true);
+      // The choice can be made: timer 2 is over.
+      endFramePhase(actPhaseKey(encounterSnapshotId));
+    }, delayMs);
     return () => window.clearTimeout(timer);
   }, [encounterSnapshotId, levelUpChoicePending, resolutionAction, resultStarted]);
 
@@ -1828,11 +1600,11 @@ export const ResultBlock = forwardRef(function ResultBlock(
         const showRewards = !rewardsFlyingAway && !rewardDismissInProgress;
         const showLosses = losses.length > 0 && !lossesFlyingAway;
         const rewardShown = (key: string): CSSProperties => {
-          const arrived = rewardsEmerged || emergedRewardKeys.has(key) || key === `r:${levelUpPickedFirstId}`;
+          const arrived = landed || key === `r:${levelUpPickedFirstId}`;
           return {
             opacity: arrived ? 1 : 0,
-            // Fades in under its landed flyer, which then fades out over it.
-            transition: `opacity ${landingRevealMs(REWARD_EMERGE_MS)}ms ease-out`,
+            // In place at once when it lands; collected, it fades under its flyer.
+            transition: collected.has(key) ? 'opacity 130ms ease-out' : 'none',
             // Babuni (2026-11-21): no tooltip and no tap before the reward has
             // arrived in its place, so a mouse resting where the die was rolled
             // does not open it while the roll hovers and the reward flies in.

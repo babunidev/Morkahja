@@ -294,22 +294,62 @@ export function randomGapDashArray(length: number, seed = FRAME_GAP_SEED, scale 
   return dashes;
 }
 
+/** The line the timer runs along: the gapped one, in the middle of the frame. */
+export const TIMER_LINE_OFFSET = 4;
+
+/** Half of the gap the timer leaves at the top for a plate of this size. */
+export function timerTopGap(tab: FrameTab | null): number {
+  return tab ? tab.straight / 2 + tab.half + TIMER_LINE_OFFSET * (SQRT2 - 1) : 0;
+}
+
 /**
- * The timer on the bottom line: two bright segments that shrink from the
- * frame's ends toward the element being waited for. Returns the segments'
- * extent (in frame-relative px) when the timer starts.
+ * The timer line (D-089) as its two mirrored halves, each from the bottom
+ * centre outward, up its side and along the top to the region plate (`topGap`
+ * px from the centre). Drawing only the first part of both halves shows the
+ * line opening at the top and closing at the bottom centre.
  */
-export function timerSegments(frameWidth: number, targetX: number, endInset: number): {
-  left: { from: number; to: number };
-  right: { from: number; to: number };
-} {
-  const start = Math.min(endInset, frameWidth / 2);
-  const end = Math.max(frameWidth - endInset, frameWidth / 2);
-  const target = Math.min(Math.max(targetX, start), end);
+export function timerHalves(
+  width: number,
+  height: number,
+  origin: number,
+  topGap: number,
+): { left: Point[]; right: Point[]; length: number } {
+  const [, topRight, rightTop, rightBottom, bottomRight] = octagonPoints(
+    width, height, TIMER_LINE_OFFSET, origin, FRAME_CORNER_CUT_PX,
+  ) as [Point, Point, Point, Point, Point];
+  const centerX = origin + width / 2;
+  const right: Point[] = [
+    [centerX, bottomRight[1]],
+    bottomRight,
+    rightBottom,
+    rightTop,
+    topRight,
+    [Math.min(centerX + topGap, topRight[0]), topRight[1]],
+  ];
   return {
-    left: { from: start, to: target },
-    right: { from: target, to: end },
+    left: right.map(([x, y]) => [2 * centerX - x, y]),
+    right,
+    length: lengthOf(right, false),
   };
+}
+
+/** Where each half of the line ends with `fraction` of it left. */
+export function pointAlong(points: readonly Point[], fraction: number): Point {
+  let left = lengthOf(points, false) * Math.min(1, Math.max(0, fraction));
+  for (let index = 0; index < points.length - 1; index += 1) {
+    const [x1, y1] = points[index]!;
+    const [x2, y2] = points[index + 1]!;
+    const step = Math.hypot(x2 - x1, y2 - y1);
+    if (step > 0 && left <= step) {
+      return [x1 + (x2 - x1) * (left / step), y1 + (y2 - y1) * (left / step)];
+    }
+    left -= step;
+  }
+  return points[points.length - 1]!;
+}
+
+export function openPath(points: readonly Point[]): string {
+  return pathOf(points, false);
 }
 
 function round(value: number): number {

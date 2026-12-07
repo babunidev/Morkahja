@@ -65,9 +65,11 @@ import {
   localContinuePressed,
   localOutcomeCommitted,
   localWaitingForRoomAdvance,
+  othersHoldAdvance,
   shouldApplyServerInventory,
   shouldDeferRewardDismiss,
 } from './roomContinue.js';
+import { NEXT_PHASE, endFramePhase } from './frameTimer.js';
 import { witnessSystemEventDisplay, witnessWaitingLabel } from './witnessSystemEventDisplay.js';
 import { committedSolutionSetFor } from './rewardFlyAnimation.js';
 import { revealMenuWhenReady } from '../transitions/menuReadiness.js';
@@ -818,6 +820,8 @@ export function GameEnvironment({
       onAchievementCheck?.();
     } catch (error) {
       console.error('Continue encounter failed', error);
+      // No next encounter is coming: its timer line goes.
+      endFramePhase(NEXT_PHASE);
       if (
         isApiErrorCode(error, 'INVALID_ROOM_STATE')
         || isApiErrorCode(error, 'NOT_READY_TO_CONTINUE')
@@ -1163,6 +1167,7 @@ export function GameEnvironment({
               continuePending={continuePending || deathPending || waitingForResolution}
               continueWaitingAfterPress={continueWaitingAfterPress}
               deferRewardDismiss={deferRewardDismiss}
+              waitsForOthers={othersHoldAdvance(room)}
               encounter={encounter}
               holdResultRollReset={holdResultRollReset}
               loreGemCollected={loreGemCollected}

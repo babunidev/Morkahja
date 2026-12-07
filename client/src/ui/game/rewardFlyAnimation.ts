@@ -79,17 +79,6 @@ export function getAvatarPortraitRect(): DOMRect | null {
 export const LOSS_BUBBLE_MS = 2800;
 export const LOSS_BUBBLE_STAGGER_MS = 200;
 const LOSS_BUBBLE_TIMEOUT_MS = LOSS_BUBBLE_MS + 900;
-export const LOSS_ROW_FADE_IN_MS = 720;
-
-/** Wall-clock time for loss bubbles + row fade-in. */
-export function resultLossSequenceDurationMs(lossCount: number): number {
-  const bubbleMs = lossCount > 0
-    ? LOSS_BUBBLE_MS + Math.max(0, lossCount - 1) * LOSS_BUBBLE_STAGGER_MS
-    : LOSS_BUBBLE_MS;
-
-  return bubbleMs + LOSS_ROW_FADE_IN_MS;
-}
-
 export interface RewardFlightSpec {
   id: string;
   imageSrc: string;
@@ -907,118 +896,81 @@ export async function playUsedSolutionsIntoEncounter(flights: UsedSolutionFlight
   ]);
 }
 
-/**
- * A loss appears where it was kept (an essence in the middle of the avatar, an
- * item or skill at its Inventory or Skillbook button) and travels to its place
- * in the result's loss row.
- */
-export const LOSS_ARRIVAL_MS = 950;
-const LOSS_ARRIVAL_TIMEOUT_MS = LOSS_ARRIVAL_MS + 600;
-export const LOSS_ARRIVAL_STAGGER_MS = 140;
+/** The landed flyer rests on the real item for a moment, then fades out over it. */
+const ITEM_LANDED_HOLD_MS = 60;
+const ITEM_LANDED_FADE_MS = 120;
 
-export interface LossArrivalSpec {
+export interface ResultItemFlightSpec {
+  /**
+   * 'reward' grows out of the middle of the encounter picture, the reverse of
+   * a used solution; 'loss' appears where it was kept and travels from there.
+   */
+  kind: 'reward' | 'loss';
   imageSrc: string;
   size: number;
   sourceRect: DOMRect;
   targetRect: DOMRect;
+  /** `performance.now()` time of the landing: the moment the item can be clicked (D-089). */
+  landAt: number;
 }
 
-function runLossArrival(spec: LossArrivalSpec, onArrive: () => void): Promise<void> {
+/** Flies a reward or loss to its place in the result, arriving at `landAt` however late it got started. */
+export function flyResultItem(spec: ResultItemFlightSpec): void {
   const source = rectCenter(spec.sourceRect);
   const target = rectCenter(spec.targetRect);
-  return runLandingFlight({
-    boxShadow: '0 0 16px rgba(255, 120, 96, 0.5), 0 6px 12px rgba(0, 0, 0, 0.45)',
-    durationMs: LOSS_ARRIVAL_MS,
-    imageSrc: spec.imageSrc,
-    onArrive,
-    points: [
-      { offset: 0, ...source, scale: 0.3, opacity: 0 },
-      { offset: 0.16, ...source, scale: 1.08, opacity: 1 },
-      { offset: 0.24, ...source, scale: 1, opacity: 1 },
-      { offset: LANDING_ARRIVE_AT, ...target, scale: 1, opacity: 1 },
-    ],
-    size: spec.size,
-  });
-}
-
-/** Each loss is handed over as it lands (`onItemArrived(index)`); resolves once all have settled. */
-export async function playLossArrivals(
-  flights: LossArrivalSpec[],
-  onItemArrived?: (index: number) => void,
-): Promise<void> {
-  if (flights.length === 0) {
-    return;
-  }
-
-  await Promise.race([
-    waitForNextFrame().then(() => Promise.all(flights.map((flight, index) => (
-      wait(index * LOSS_ARRIVAL_STAGGER_MS).then(() => runLossArrival(flight, () => onItemArrived?.(index)))
-    )))),
-    wait(LOSS_ARRIVAL_TIMEOUT_MS + flights.length * LOSS_ARRIVAL_STAGGER_MS),
-  ]);
-  flights.forEach((_, index) => onItemArrived?.(index));
-}
-
-/**
- * Rewards grow out of the middle of the encounter picture and travel to their
- * slots: the reverse of a used solution shrinking into it.
- */
-export const REWARD_EMERGE_MS = 950;
-const REWARD_EMERGE_TIMEOUT_MS = REWARD_EMERGE_MS + 600;
-export const REWARD_EMERGE_STAGGER_MS = 130;
-
-export interface RewardEmergenceSpec {
-  imageSrc: string;
-  size: number;
-  targetRect: DOMRect;
-}
-
-function runRewardEmergence(spec: RewardEmergenceSpec, sourceRect: DOMRect, onArrive: () => void): Promise<void> {
-  const source = rectCenter(sourceRect);
-  const target = rectCenter(spec.targetRect);
+  const half = spec.size / 2;
+  const boxShadow = spec.kind === 'reward'
+    ? '0 0 14px rgba(255, 204, 102, 0.45), 0 6px 12px rgba(0, 0, 0, 0.5)'
+    : '0 0 16px rgba(255, 120, 96, 0.5), 0 6px 12px rgba(0, 0, 0, 0.45)';
+  const flyer = createIconFlyer(spec.imageSrc, spec.size, boxShadow);
+  const remove = (): void => flyer.remove();
   const along = (progress: number) => ({
     x: source.x + (target.x - source.x) * progress,
     y: source.y + (target.y - source.y) * progress,
   });
-  return runLandingFlight({
-    boxShadow: '0 0 14px rgba(255, 204, 102, 0.45), 0 6px 12px rgba(0, 0, 0, 0.5)',
-    durationMs: REWARD_EMERGE_MS,
-    imageSrc: spec.imageSrc,
-    onArrive,
-    points: [
-      { offset: 0, ...source, scale: 0, opacity: 0 },
-      { offset: LANDING_ARRIVE_AT * 0.3, ...along(0.3), scale: 0.72, opacity: 1 },
-      { offset: LANDING_ARRIVE_AT, ...target, scale: 1, opacity: 1 },
-    ],
-    size: spec.size,
-  });
-}
+  const points = spec.kind === 'reward'
+    ? [
+      { at: 0, ...source, scale: 0, opacity: 0 },
+      { at: 0.3, ...along(0.3), scale: 0.72, opacity: 1 },
+      { at: 1, ...target, scale: 1, opacity: 1 },
+    ]
+    : [
+      { at: 0, ...source, scale: 0.3, opacity: 0 },
+      { at: 0.22, ...source, scale: 1.08, opacity: 1 },
+      { at: 0.33, ...source, scale: 1, opacity: 1 },
+      { at: 1, ...target, scale: 1, opacity: 1 },
+    ];
 
-/**
- * Each reward is handed over as it lands (`onItemArrived(index)`); resolves
- * once all have settled.
- */
-export async function playRewardEmergence(
-  flights: RewardEmergenceSpec[],
-  onItemArrived?: (index: number) => void,
-): Promise<void> {
-  const sourceRect = getEncounterArtRect();
-  if (!sourceRect || flights.length === 0) {
-    flights.forEach((_, index) => onItemArrived?.(index));
+  const start = (): void => {
+    const travelMs = spec.landAt - performance.now();
+    if (!flyer.isConnected || travelMs < 80 || typeof flyer.animate !== 'function') {
+      remove();
+      return;
+    }
+    const totalMs = travelMs + ITEM_LANDED_HOLD_MS + ITEM_LANDED_FADE_MS;
+    const frames: Keyframe[] = points.map((point) => ({
+      offset: (point.at * travelMs) / totalMs,
+      transform: `translate(${point.x - half}px, ${point.y - half}px) scale(${point.scale})`,
+      opacity: point.opacity,
+      easing: point.at < 1 ? TRAVEL_EASING : 'linear',
+    }));
+    const landed = frames[frames.length - 1]!;
+    frames.push(
+      { ...landed, offset: (travelMs + ITEM_LANDED_HOLD_MS) / totalMs },
+      { ...landed, offset: 1, opacity: 0 },
+    );
+    const animation = flyer.animate(frames, { duration: totalMs, fill: 'forwards' });
+    flyer.style.visibility = 'visible';
+    animation.finished.then(remove).catch(remove);
+  };
+
+  const image = flyerImage(flyer);
+  if (!image || (image.complete && image.naturalWidth > 0)) {
+    start();
     return;
   }
-
-  await Promise.race([
-    waitForNextFrame().then(() => Promise.all(flights.map((flight, index) => (
-      wait(index * REWARD_EMERGE_STAGGER_MS).then(() => runRewardEmergence(
-        flight,
-        sourceRect,
-        () => onItemArrived?.(index),
-      ))
-    )))),
-    wait(REWARD_EMERGE_TIMEOUT_MS + flights.length * REWARD_EMERGE_STAGGER_MS),
-  ]);
-  flights.forEach((_, index) => onItemArrived?.(index));
+  image.addEventListener('load', start, { once: true });
+  image.addEventListener('error', remove, { once: true });
 }
 
 /**

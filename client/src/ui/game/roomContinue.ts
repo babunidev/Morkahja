@@ -241,6 +241,15 @@ export function canAdvanceRoomHint(room: EncounterRoomSnapshotDto): boolean {
   return targets.every((participant) => participant.continuePressed);
 }
 
+/** Someone else in the party still has to continue (or pauses it), so the next encounter cannot come yet. */
+export function othersHoldAdvance(room: EncounterRoomSnapshotDto | null | undefined): boolean {
+  return room
+    ? engagedParticipants(room).some((participant) => (
+      !participant.isLocal && (!participant.continuePressed || participantBlocksAdvance(participant))
+    ))
+    : false;
+}
+
 /** Local player pressed Continue and the room has not advanced yet. */
 export function localWaitingForRoomAdvance(
   room: EncounterRoomSnapshotDto | null | undefined,
