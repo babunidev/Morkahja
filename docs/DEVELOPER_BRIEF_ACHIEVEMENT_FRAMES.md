@@ -473,3 +473,6 @@ Claude Code (Claude Opus 5.5), manager session.
 - **Existing avatars:** the first equip of each achievement frame is free, for one avatar. After that, equipping it on an avatar through Edit avatar costs its gems. The unlock screen offers the free equip. It stays available if the player presses Continue, and using the frame on a newly created avatar does not use it up (manager's reading).
 - **Adventurer:** earned ranks are not kept under the new thresholds, so Trailblazer's frame needs 1,600 encounters, also retroactively. A frame once granted stays.
 - **Names:** the manager session proposes names for the existing frames; Babuni approves them.
+- **Names approved (2026-12-07):** all names in [frame_names.csv](data/frame_names.csv), including the founder frame's.
+- **Races corrected:** frame 64 is Verdani; 58, 61, 62 and 69 are Grimnir. Frame 86 (Golden Gale) stays Aevis.
+- **Same soul:** a fallen avatar that returns as the same soul is the same avatar and always keeps its frame.

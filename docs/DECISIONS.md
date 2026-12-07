@@ -1082,3 +1082,4 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 
 - The highest rank of each of the 11 achievements unlocks its own frame for the whole account, permanently and also for ranks reached earlier. At avatar creation every unlocked frame is free. On existing avatars the first equip of each achievement frame is free; later ones cost gems.
 - Each unlock gets its own screen. Avatar creation and Edit avatar get a scrollable overview of all frames the avatar may use, with the avatar's portrait inside. Every frame gets a name.
+- The names for the 100 existing frames are approved ([list](data/frame_names.csv)). A fallen avatar that returns as the same soul is the same avatar and keeps its frame.
