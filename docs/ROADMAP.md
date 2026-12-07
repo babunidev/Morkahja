@@ -65,7 +65,7 @@
 - [x] Adventurer ranks below the new thresholds are not kept (Babuni, 2026-12-07).
 
 **Dice artwork:** Frostchalk is in (2026-12-07).
-- [ ] The other five, all together once Babuni has remade them.
+- [x] All seven dice, remade by Babuni as one set (2026-12-07).
 
 **Week 51 (14–20 December 2026):**
 - [ ] The tutorial (see "Tutorial and first-journey tips" below).

@@ -61,7 +61,7 @@ const DICE_NAMES: Record<DiceId, string> = {
   d: 'Grimroot',
   e: 'Wellwater',
   f: 'Cloudbone',
-  founder: 'Confluence', // Working name; artwork by Babuni (D-088).
+  founder: 'Confluence', // Artwork by Babuni (D-088).
 };
 
 const DICE_DESCRIPTIONS: Record<DiceId, string> = {
