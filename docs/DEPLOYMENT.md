@@ -176,6 +176,16 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
 
+## Production release — 2026-12-07, 16:54 UTC (0.9.0-beta.99: solution swap D-087, specialization fix D-056, world map refinement D-076, Grimnir encounters in Celesterra)
+
+Released on Babuni's go-ahead by the dev session (Claude Code, Claude Opus 5.5). `main` at `0d7ae99c`.
+
+- **Before:** backend `d2a3cdda` (beta.98), frontend `20261204-222712`. No uncommitted live files.
+- **Build:** in the main checkout with `VITE_SITE_URL=https://www.babuni.dev/Morkahja`. `release:check` exited 0 (client 61, server 156). Uploads verified by `sha256sum -c`; bundle only `refs/heads/main` from `d2a3cdda`.
+- **Release:** no database dump and no database conversion. Backend `0d7ae99c`, health gate and content endpoint passed, frontend `20261207-165430`, script `index-CNw1v22M.js` (contains `0.9.0-beta.99`). API and bots online; uploads pruned. Disk 9.4 GB used, 27 GB free.
+- **Checked live:** `POST /room/swap-solution` answers 401 without a login, the four Grimnir encounters are served with expansion 1009, and all three bots signed in and wait for a call for help.
+- **Not checked live:** a swap by a signed-in player, in a party or in Atranor, and the API's error log, which the deploy login cannot read.
+
 ## Production release — 2026-12-04, 22:27 UTC (0.9.0-beta.98: permanent skills D-081, Ambush D-082, free equipment changes D-085)
 
 Released on Babuni's go-ahead ("i think we can release todays work") after the local play-test, by the manager session (Claude Code, Claude Opus 5.5), since the dev session had ended. `main` at `d2a3cdda`.

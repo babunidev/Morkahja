@@ -40,7 +40,7 @@
 
 **Solution swap (D-087), started 2026-12-07 ([brief](DEVELOPER_BRIEF_SOLUTION_SWAP.md)):**
 - [x] Build it: suggestion order, swap symbol and right click, choice screen, remembered choice, Ambush refill fix. Built 2026-12-07, on main and running locally.
-- [ ] Babuni's local test, then release.
+- [x] Released 2026-12-07 (0.9.0-beta.99).
 
 **Week 51 (14–20 December 2026):**
 - [ ] The tutorial (see "Tutorial and first-journey tips" below).
@@ -52,7 +52,7 @@
 - [x] Deepstone Hollow: between the Frostwind Mountains, the Swamp of Karrhu and Emberfrost, like Shattered Peaks with its own small region in the north.
 - [x] Update `docs/WORLD_MAP.md`, the map drawing and the regional expansion markers to match.
 - [x] Babuni's review of the new shapes (approved 2026-12-07; the three closed lands are red).
-- [ ] Babuni's local test, then release. On main, not released.
+- [x] Released 2026-12-07 (0.9.0-beta.99).
 
 **Roll outcomes (D-079):**
 - [x] Successful 16–19 give one essence, 20–25 two (same or different), the highest reachable total 26 (`TOP_ROLL_TOTAL`) and above three; the own-element essence at 24+ stays on top. 7–8 lose an item instead of essences; 6 and lower lose essences; Misery unchanged. Built 2026-12-04, on main and running locally.

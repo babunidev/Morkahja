@@ -1040,7 +1040,7 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 
 ## D-087 — The solution in a slot can be swapped, and the choice is remembered (2026-12-07)
 
-**Decided by:** Babuni. **Proposed in part and documented by:** Claude Code (Claude Opus 5.5), manager session. Built 2026-12-07, not released; [brief](DEVELOPER_BRIEF_SOLUTION_SWAP.md).
+**Decided by:** Babuni. **Proposed in part and documented by:** Claude Code (Claude Opus 5.5), manager session. Built and released 2026-12-07 (0.9.0-beta.99); [brief](DEVELOPER_BRIEF_SOLUTION_SWAP.md).
 
 - With several fitting solutions, the game always took the lowest ID after the primary and the equipped one, so a player could not choose which skill to spend.
 - A slot now suggests the primary solution first, then an equipped item, then the remembered choice, then a random one. The equipped item goes before the remembered choice, because it is usually the one the player wants.
