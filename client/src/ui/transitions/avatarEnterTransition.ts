@@ -114,8 +114,10 @@ export function waitMs(ms: number): Promise<void> {
   });
 }
 
+/** A hidden tab does not paint, so it waits a moment instead of until the player is back. */
 export async function waitForNextPaint(): Promise<void> {
   return new Promise((resolve) => {
+    window.setTimeout(resolve, 250);
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
         resolve();

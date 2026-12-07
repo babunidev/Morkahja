@@ -298,7 +298,7 @@ export function EncounterImageBlock({
     action: EncounterAction,
     roll: number | null,
     solutionId: number | null,
-  ) => Promise<void>;
+  ) => Promise<boolean>;
   onResultsVisibleChange?: (visible: boolean) => void;
   resultBlockRef?: Ref<ResultBlockHandle>;
   roomState?: RoomStateDto;
@@ -619,13 +619,15 @@ export function EncounterImageBlock({
     }
   }, [onResultsVisibleChange, revealedRoll, showWitnessResult, witnessSuppressLocalResolution]);
 
-  async function handleContinue(): Promise<void> {
-    if (roomState === 'waiting_continue') {
-      await onContinue(selectedAction, revealedRoll, selectedSolutionId);
-      return;
+  /** Counts choices that did not reach the server, so the player can choose again. */
+  const [refusedCommits, setRefusedCommits] = useState(0);
+
+  async function handleContinue(): Promise<boolean> {
+    const continued = await onContinue(selectedAction, revealedRoll, selectedSolutionId);
+    if (!continued || roomState === 'waiting_continue') {
+      return continued;
     }
 
-    await onContinue(selectedAction, revealedRoll, selectedSolutionId);
     if (roomState === 'active_encounter' || roomState === 'system_event') {
       setRevealedRoll(revealedRoll);
     } else {
@@ -633,6 +635,7 @@ export function EncounterImageBlock({
       setSelectedAction('dice');
       setSelectedSolutionId(null);
     }
+    return continued;
   }
 
   function selectionSyncKey(
@@ -705,6 +708,7 @@ export function EncounterImageBlock({
       }
 
       console.error('System event choice commit failed', error);
+      setRefusedCommits((count) => count + 1);
     }
   }
 
@@ -747,7 +751,7 @@ export function EncounterImageBlock({
       .then((nextRoom) => {
         onRoomSnapshot?.(nextRoom);
       })
-      .catch(() => undefined)
+      .catch(() => setRefusedCommits((count) => count + 1))
       .finally(() => {
         choiceCommitInFlightRef.current = false;
       });
@@ -992,9 +996,7 @@ export function EncounterImageBlock({
           encounterId={witnessResultSnapRef.current.encounterId}
           hidden={loreOpen || inventoryOpen || skillbookOpen || overviewOpen || mapOpen}
           localContinuePressed={localContinuePressed}
-          onContinue={() => {
-            void handleContinue();
-          }}
+          onContinue={handleContinue}
           presenceVisible={witnessResultPresence.visible}
           prosperityRewardId={null}
           resolutionAction={witnessResultSnapRef.current.resolutionAction}
@@ -1019,9 +1021,7 @@ export function EncounterImageBlock({
           hidden={loreOpen || inventoryOpen || skillbookOpen || overviewOpen || mapOpen}
           inventory={inventory}
           localContinuePressed={localContinuePressed}
-          onContinue={() => {
-            void handleContinue();
-          }}
+          onContinue={handleContinue}
           prosperityRewardId={
             serverResolution?.rewards ? null : encounter.prosperityRewardId
           }
@@ -1099,6 +1099,7 @@ export function EncounterImageBlock({
         inventory={inventory}
         specialization={specialization}
         onActionReveal={handleActionReveal}
+        refusedCommits={refusedCommits}
         onSwapSolution={onSwapSolution}
         setRolls={serverResolution
           ? {

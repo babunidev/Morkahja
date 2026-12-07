@@ -380,7 +380,8 @@ export const ResultBlock = forwardRef(function ResultBlock(
     hidden?: boolean;
     inventory?: AvatarInventory;
     localContinuePressed?: boolean;
-    onContinue: () => void | Promise<void>;
+    /** Resolves to false when continuing failed. */
+    onContinue: () => Promise<boolean>;
     prosperityRewardId?: number | null;
     readOnlyWitness?: boolean;
     witnessShowContinue?: boolean;
@@ -507,7 +508,11 @@ export const ResultBlock = forwardRef(function ResultBlock(
       ...rewards.map((reward) => `r:${reward.solution.mSolutionID}`),
       ...losses.map((loss) => `l:${loss.solution.mSolutionID}`),
     ];
-  const collectMode = collectibleKeys.length > 0;
+  /** Everything is collected but continuing failed: the Continue arrow tries again. */
+  const [retryContinue, setRetryContinue] = useState(false);
+  const collectMode = collectibleKeys.length > 0 && !retryContinue;
+  const shownSnapshotRef = useRef(encounterSnapshotId);
+  shownSnapshotRef.current = encounterSnapshotId;
 
   const showContinueFloat = continuePressAnimationDone
     && continueFloatingAfterPress
@@ -524,6 +529,7 @@ export const ResultBlock = forwardRef(function ResultBlock(
   useEffect(() => {
     setRewardsFlyingAway(false);
     setLossesFlyingAway(false);
+    setRetryContinue(false);
     setLanded(false);
     landAtRef.current = null;
     departedRef.current = new Set();
@@ -693,19 +699,27 @@ export const ResultBlock = forwardRef(function ResultBlock(
       setContinuePressAnimating(false);
     }, CONTINUE_BOUNCE_MS);
 
-    try {
-      await waitContinueBounce();
-      await Promise.resolve(onContinue());
-    } catch {
+    await waitContinueBounce();
+    leaveResult();
+    window.clearTimeout(pressAnimTimer);
+    setContinuePressAnimating(false);
+    setContinueSubmitInFlight(false);
+  }
+
+  /** Continues the round. If that fails, the Continue arrow can be pressed (again). */
+  function leaveResult(): void {
+    const leavingSnapshotId = encounterSnapshotId;
+    void onContinue().catch(() => false).then((continued) => {
+      if (continued || shownSnapshotRef.current !== leavingSnapshotId) {
+        return;
+      }
       postPressContinueRef.current = false;
       setContinueFloatingAfterPress(false);
       setContinuePressAnimationDone(false);
-      setContinueInteractive(true);
-    } finally {
-      window.clearTimeout(pressAnimTimer);
-      setContinuePressAnimating(false);
-      setContinueSubmitInFlight(false);
-    }
+      // Collected items stay collected, so nothing is counted twice.
+      setRetryContinue(collectedRef.current.size > 0);
+      enableContinue();
+    });
   }
 
   const canCollect = collectMode
@@ -745,23 +759,6 @@ export const ResultBlock = forwardRef(function ResultBlock(
       return { opacity: 0, pointerEvents: 'none' };
     }
     return canCollect ? { cursor: 'pointer' } : {};
-  }
-
-  async function proceedAfterCollecting(): Promise<void> {
-    postPressContinueRef.current = true;
-    setContinueInteractive(false);
-    setContinueSubmitInFlight(true);
-    try {
-      await Promise.resolve(onContinue());
-    } catch {
-      // Continuing failed: bring the items back so the player can try again.
-      postPressContinueRef.current = false;
-      collectedRef.current = new Set();
-      setCollected(new Set());
-      setContinueInteractive(true);
-    } finally {
-      setContinueSubmitInFlight(false);
-    }
   }
 
   async function collectItem(key: string): Promise<void> {
@@ -844,7 +841,9 @@ export const ResultBlock = forwardRef(function ResultBlock(
 
     // Let the last item get on its way before the round moves on.
     await Promise.race([flight, new Promise<void>((resolve) => { window.setTimeout(resolve, COLLECT_HEAD_START_MS); })]);
-    await proceedAfterCollecting();
+    postPressContinueRef.current = true;
+    setContinueInteractive(false);
+    leaveResult();
   }
 
   /**

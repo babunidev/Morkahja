@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
 import type { EncounterRoomSnapshotDto, PersistedAvatar } from '../../api/http.js';
-import { localAvatarDeathPending, sacrificeGemCostForAvatar } from './roomContinue.js';
+import { localAvatarDeathPending, othersHoldAdvance, sacrificeGemCostForAvatar } from './roomContinue.js';
 
 const avatar: PersistedAvatar = {
   id: 'avatar-1',
@@ -129,3 +129,15 @@ function roomWithLocal(
 }
 
 console.log('roomContinue.test.ts passed');
+
+{
+  // While others hold the party back, no timer line runs (D-089).
+  type Participant = EncounterRoomSnapshotDto['participants'][number];
+  const me = { playerId: 'player-1', isLocal: true, choiceState: 'ready_to_continue', continuePressed: false } as Participant;
+  const other = { ...me, playerId: 'player-2', isLocal: false } as Participant;
+  const party = (participant: Participant): EncounterRoomSnapshotDto => roomWithLocal(me, { participants: [me, participant] });
+  assert.equal(othersHoldAdvance(null), false);
+  assert.equal(othersHoldAdvance(roomWithLocal(me)), false);
+  assert.equal(othersHoldAdvance(party(other)), true);
+  assert.equal(othersHoldAdvance(party({ ...other, continuePressed: true })), false);
+}

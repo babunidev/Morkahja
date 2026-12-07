@@ -63,6 +63,7 @@ import {
   continueGlowClassForRoom,
   localAvatarDeathPending,
   localContinuePressed,
+  localNeedsContinueAck,
   localOutcomeCommitted,
   localWaitingForRoomAdvance,
   othersHoldAdvance,
@@ -208,6 +209,8 @@ export function GameEnvironment({
 }: GameEnvironmentProps) {
   const [visible, setVisible] = useState(!deferReveal);
   const [footerReadyToken, setFooterReadyToken] = useState(0);
+  /** The encounter this player already continued from while others were still choosing. */
+  const earlyContinueRef = useRef<string | null>(null);
   /**
    * Rewards and losses collected from the current result, shown in the
    * inventory at once; the server commits them when the round continues. Only
@@ -768,13 +771,14 @@ export function GameEnvironment({
     );
   }
 
+  /** False when continuing failed and the player has to try again. */
   async function handleContinueEncounter(
     action: EncounterAction,
     _selectedRoll: number | null,
     selectedSolutionId: number | null,
-  ): Promise<void> {
+  ): Promise<boolean> {
     if (continuePending || deathPending) {
-      return;
+      return true;
     }
 
     setContinuePending(true);
@@ -786,17 +790,24 @@ export function GameEnvironment({
       }
 
       if (!currentRoom) {
-        return;
+        endFramePhase(NEXT_PHASE);
+        return false;
       }
 
       if (canAcknowledgeRoomContinue(currentRoom)) {
         await acknowledgeRoomContinue(currentRoom);
         onAchievementCheck?.();
-        return;
+        return true;
       }
 
       if (currentRoom.roomState === 'system_event' && witnessSystemEventDisplay(currentRoom).isWitness) {
-        return;
+        return true;
+      }
+
+      // Others still choose: continue as soon as the room takes it.
+      if (currentRoom.roomState === 'active_encounter' && localOutcomeCommitted(currentRoom)) {
+        earlyContinueRef.current = currentRoom.activeEncounter.snapshotId;
+        return true;
       }
 
       if (
@@ -806,7 +817,7 @@ export function GameEnvironment({
           || localOutcomeCommitted(currentRoom)
         )
       ) {
-        return;
+        return true;
       }
 
       const nextRoom = await submitRoomChoice(
@@ -818,6 +829,7 @@ export function GameEnvironment({
       applySnapshotOnly(nextRoom);
 
       onAchievementCheck?.();
+      return true;
     } catch (error) {
       console.error('Continue encounter failed', error);
       // No next encounter is coming: its timer line goes.
@@ -834,13 +846,31 @@ export function GameEnvironment({
         } catch {
           // Room poll will reconcile state shortly.
         }
-        return;
+        return false;
       }
       setHelpToastMessage(userFacingApiErrorMessage(error, 'Could not continue. Try again.'));
+      return false;
     } finally {
       setContinuePending(false);
     }
   }
+
+  // A player who was done before the others; tried again with every room update until it works.
+  useEffect(() => {
+    if (
+      !room
+      || continuePending
+      || earlyContinueRef.current !== room.activeEncounter.snapshotId
+      || !localNeedsContinueAck(room)
+    ) {
+      return;
+    }
+    void handleContinueEncounter('dice', null, null).then((continued) => {
+      if (continued) {
+        earlyContinueRef.current = null;
+      }
+    });
+  }, [room]);
 
   function handleItemCollected(change: CollectedInventoryChange): void {
     const snapshotId = encounter.snapshotId;

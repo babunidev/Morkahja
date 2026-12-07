@@ -1063,7 +1063,7 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 
 ## D-089 — Two timers per encounter; rewards and losses land when the timer ends (2026-12-07)
 
-**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5), manager session. Not built yet; [brief](DEVELOPER_BRIEF_ENCOUNTER_RHYTHM.md). Continues D-013.
+**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5), manager session. Built 2026-12-07, not released; [brief](DEVELOPER_BRIEF_ENCOUNTER_RHYTHM.md). Continues D-013.
 
 - Rewards and lost essences lay in position while still locked, which felt clumsy. The timer stays for the game's rhythm; the items now leave later and land when it ends.
 - Exactly two timers per encounter: from collecting the result (or Continue) until the next solutions can be used, and from using a solution until the result can be clicked.

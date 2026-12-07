@@ -792,6 +792,7 @@ export function SolutionBlock({
   hidden = false,
   panelOpen = false,
   onActionReveal,
+  refusedCommits = 0,
   encounter,
   inventory,
   setRolls = null,
@@ -822,6 +823,8 @@ export function SolutionBlock({
     solutionId?: number,
     phase?: ActionRevealPhase,
   ) => void;
+  /** Goes up when a committed choice did not reach the server. */
+  refusedCommits?: number;
   encounter: EncounterSnapshot;
   inventory: AvatarInventory | undefined;
   /** A committed solution set's own rolls, from the server's result (each dice roll shows on the dice). */
@@ -867,6 +870,7 @@ export function SolutionBlock({
   const setSize = solutionSetSize(encounter.encounterDifficulty);
   const [setPicks, setSetPicks] = useState<SlotLetter[]>([]);
   const [setCommitted, setSetCommitted] = useState(false);
+  /** The choice (a set or a single one) is on its way: nothing more can be pressed. */
   const setCommittedRef = useRef(false);
   /** The server's locked picks: the item each takes and its roll (D-025). */
   const [pickRecords, setPickRecords] = useState<SolutionSetPickRecordView[]>([]);
@@ -1213,6 +1217,7 @@ export function SolutionBlock({
       if (encounterKeyRef.current !== encounter.snapshotId) {
         return;
       }
+      setCommittedRef.current = true;
       recordCommittedAction(encounter.snapshotId, 'dice');
       onActionReveal?.('dice', encounter.rollE ?? null, undefined, 'commit');
     } finally {
@@ -1228,6 +1233,7 @@ export function SolutionBlock({
   async function rollOneDieIntoSet(): Promise<void> {
     const step = nextSetDiceRoll(setSize, setPicksRef.current.length, hoveredDiceRef.current);
     if (step === 'ignore') {
+      commitFullSet();
       return;
     }
 
@@ -1286,16 +1292,7 @@ export function SolutionBlock({
           void commitSolutionSet(picks, true, true);
           return;
         }
-        setCommittedRef.current = true;
-        setSetCommitted(true);
-        setChoiceFade({ keepSlot: null, keepDice: true });
-        planFramePhase(
-          actPhaseKey(snapshotId),
-          RESULT_READY_ESTIMATE_MS,
-          { estimate: true },
-        );
-        recordCommittedAction(snapshotId, 'dice', { picks: [], diceFill: true });
-        onActionReveal?.('dice', encounter.rollE ?? null, undefined, 'commit');
+        commitDiceSet();
       }, SET_LAST_ROLL_READ_MS);
     } finally {
       pickBusyRef.current = false;
@@ -1304,6 +1301,46 @@ export function SolutionBlock({
       }
     }
   }
+
+  function commitDiceSet(): void {
+    setCommittedRef.current = true;
+    setSetCommitted(true);
+    setChoiceFade({ keepSlot: null, keepDice: true });
+    planFramePhase(actPhaseKey(encounter.snapshotId), RESULT_READY_ESTIMATE_MS, { estimate: true });
+    recordCommittedAction(encounter.snapshotId, 'dice', { picks: [], diceFill: true });
+    onActionReveal?.('dice', encounter.rollE ?? null, undefined, 'commit');
+  }
+
+  /** A full set that was never committed (a reload in between, a lost request) resolves now. */
+  function commitFullSet(): void {
+    const picks = setPicksRef.current;
+    const dice = hoveredDiceRef.current;
+    if (setSize <= 1 || setCommittedRef.current || pickBusyRef.current || picks.length + dice < setSize) {
+      return;
+    }
+    if (picks.length > 0) {
+      void commitSolutionSet(picks, dice > 0, true);
+    } else {
+      commitDiceSet();
+    }
+  }
+
+  useEffect(() => {
+    if (actionsReady) {
+      commitFullSet();
+    }
+  }, [actionsReady]);
+
+  // The choice did not arrive: it can be made again.
+  useEffect(() => {
+    if (refusedCommits === 0) {
+      return;
+    }
+    setCommittedRef.current = false;
+    setSetCommitted(false);
+    setChoiceFade(null);
+    cancelFramePhase(actPhaseKey(encounter.snapshotId));
+  }, [refusedCommits]);
 
   function handleSolutionButtonClick(solution: VisibleSolutionSlot): void {
     if (consumeLongPressActivation()) {
@@ -1315,6 +1352,7 @@ export function SolutionBlock({
     }
 
     if (setSize > 1) {
+      commitFullSet();
       void handleSetPick(solution);
       return;
     }
@@ -1463,6 +1501,9 @@ export function SolutionBlock({
   }
 
   function handleSolutionClick(solution: VisibleSolutionSlot): void {
+    if (setCommittedRef.current || pickBusyRef.current) {
+      return;
+    }
     clearRollRevealTimer();
     hideSolutionTooltip();
 
@@ -1478,6 +1519,7 @@ export function SolutionBlock({
     );
     onActionReveal?.(solution.slot, null, solution.solutionId, 'select');
     rollRevealTimer.current = window.setTimeout(() => {
+      setCommittedRef.current = true;
       recordCommittedAction(encounter.snapshotId, solution.slot);
       onActionReveal?.(solution.slot, roll, solution.solutionId, 'commit');
       setActiveSolutionSlot(null);
