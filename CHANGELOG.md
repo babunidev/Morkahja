@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## Unreleased
+
+- **Bundles (D-088):** the server sells `bundle_complete` as "Complete Package" at the new €14.99 Stripe price. A new checkout for the All Expansions Bundle is refused (404 `UNKNOWN_SKU`); earlier buyers keep everything, and a checkout already started is still granted. The Stripe test catalog script matches. Covered by `catalog.test.ts` and `stripeFulfillment.test.ts`. Claude Code (Claude Opus 5.5).
+
 ## 2026-12-07 — 0.9.0-beta.99: solution swap (D-087), specialization fix (D-056), world map refinement (D-076), Grimnir encounters in Celesterra
 
 Player-facing patch note in `PatchNotesOverlay.tsx`. Released 2026-12-07, 16:54 UTC on Babuni's go-ahead; full `npm run release:check` passed (client 61, server 156). Record in `docs/DEPLOYMENT.md`.

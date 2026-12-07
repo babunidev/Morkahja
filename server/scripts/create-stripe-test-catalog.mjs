@@ -40,9 +40,8 @@ const CATALOG = [
   ['expansion_1001', 'Morkahja \u2014 The Cursed Forest of Keldor Expansion', 'Unlock The Cursed Forest of Keldor: 40+ unique encounters, items and skills.', 399],
   ['expansion_1002', 'Morkahja \u2014 Urcogor Ravage Expansion', 'Unlock Urcogor Ravage: 30+ unique encounters, items and skills.', 299],
   ['dice_single', 'Morkahja \u2014 Dice Skin', 'Unlock a cosmetic dice skin of your choice.', 149],
-  ['bundle_expansions_all', 'Morkahja \u2014 All Expansions Bundle', 'Unlock all active expansions.', 799],
   ['bundle_dice_all', 'Morkahja \u2014 All Dice Skins Bundle', 'Unlock all five cosmetic dice skins.', 499],
-  ['bundle_complete', 'Morkahja \u2014 Complete Collection Bundle', 'Unlock all active expansions and all five dice skins.', 1199],
+  ['bundle_complete', 'Morkahja \u2014 Complete Package', 'Every expansion, now and in the future, the homelands and all dice.', 1499],
 ];
 
 async function main() {

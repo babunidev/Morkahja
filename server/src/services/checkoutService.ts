@@ -27,7 +27,7 @@ export async function createCheckoutSession(
   sku: string,
 ): Promise<{ url: string }> {
   const entry = getCatalogEntry(sku);
-  if (!entry) {
+  if (!entry || entry.retired) {
     throw new UnknownSkuError(sku);
   }
 

@@ -47,9 +47,9 @@ const DEFAULT_LIVE_PRICE_IDS: Record<PriceKey, string> = {
   expansion_1001: 'price_1TdCoYDCrMHQh4eQt5eccifv', // Keldor — EUR 3.99
   expansion_1002: 'price_1TdCoZDCrMHQh4eQVwBZlGtI', // Urcogor — EUR 2.99
   dice_single: 'price_1TdCoaDCrMHQh4eQxGqX89Sa', // Any dice skin — EUR 1.49
-  bundle_expansions_all: 'price_1TdCobDCrMHQh4eQMJfsDVFe', // All expansions — EUR 7.99
+  bundle_expansions_all: 'price_1TdCobDCrMHQh4eQMJfsDVFe', // All expansions — EUR 7.99, no longer sold (D-088)
   bundle_dice_all: 'price_1TdCocDCrMHQh4eQQa0INhVU', // All dice skins — EUR 4.99
-  bundle_complete: 'price_1TdCodDCrMHQh4eQtzaWVJGg', // Complete collection — EUR 11.99
+  bundle_complete: 'price_1Uk5C6DCrMHQh4eQ04JM2KRG', // Complete package — EUR 14.99, tax included (D-088)
 };
 
 const repoRoot = path.resolve(

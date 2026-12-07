@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
+import Stripe from 'stripe';
 
 import { getCatalogEntry } from '../domain/commerce/catalog.js';
 import { getPlayer, pool, setPlayer } from '../db/postgresDocumentStore.js';
@@ -7,6 +8,7 @@ import { fulfillStripePurchase, listBuyersOfSkus } from '../db/commerceStore.js'
 import { ALL_EXPANSIONS_SKUS } from '../domain/commerce/catalog.js';
 import { getExpansions } from './gameData.js';
 import { syncAllExpansionOwners } from './playerService.js';
+import { handleStripeWebhook } from './stripeWebhookService.js';
 import type { PlayerDocument } from '../types/player.js';
 
 const entry = getCatalogEntry('bundle_complete');
@@ -18,7 +20,7 @@ await setPlayer(playerId, {
 
 const fulfill = (id: string, eventId: string, grant = entry.grant) =>
   fulfillStripePurchase({
-    id, eventId, playerId, sku: entry.sku, amountTotal: 1199, currency: 'eur',
+    id, eventId, playerId, sku: entry.sku, amountTotal: 1499, currency: 'eur',
   }, (transaction) => grant(playerId, transaction));
 
 const session = `cs_test_${randomUUID()}`;
@@ -88,6 +90,42 @@ for (const id of [playerId, earlyBuyer]) {
 }
 await pool.query('DELETE FROM purchases WHERE player_id = $1', [earlyBuyer]);
 await pool.query('DELETE FROM players WHERE id = $1', [earlyBuyer]);
+
+// The All Expansions Bundle is no longer sold (D-088), but a checkout started
+// before that is still granted when its signed webhook arrives. Signing and
+// checking are local; nothing is sent to Stripe.
+const lateBuyer = `stripe-late-${randomUUID()}`;
+await setPlayer(lateBuyer, { playerId: lateBuyer, playerName: 'Late', unlockedExpansions: [0] });
+process.env.STRIPE_SECRET_KEY = 'sk_test_local_only';
+process.env.STRIPE_WEBHOOK_SECRET = 'whsec_local_only';
+const lateEvent = `evt_${randomUUID()}`;
+const payload = JSON.stringify({
+  id: lateEvent,
+  object: 'event',
+  type: 'checkout.session.completed',
+  data: {
+    object: {
+      id: `cs_test_${randomUUID()}`,
+      object: 'checkout.session',
+      mode: 'payment',
+      payment_status: 'paid',
+      amount_total: 799,
+      currency: 'eur',
+      metadata: { playerId: lateBuyer, sku: 'bundle_expansions_all' },
+    },
+  },
+});
+const signature = new Stripe('sk_test_local_only').webhooks.generateTestHeaderString({ payload, secret: 'whsec_local_only' });
+await handleStripeWebhook(payload, signature);
+const late = await getPlayer<PlayerDocument>(lateBuyer);
+assert.equal(late?.allExpansions, true, 'a started All Expansions checkout is still granted');
+assert.equal(late?.unlockedExpansions.length, getExpansions().length + 1);
+assert.ok((await listBuyersOfSkus(ALL_EXPANSIONS_SKUS)).includes(lateBuyer));
+await pool.query('DELETE FROM game_events WHERE player_id = $1', [lateBuyer]);
+await pool.query('DELETE FROM processed_stripe_events WHERE id = $1', [lateEvent]);
+await pool.query('DELETE FROM purchases WHERE player_id = $1', [lateBuyer]);
+await pool.query('DELETE FROM players WHERE id = $1', [lateBuyer]);
+
 for (const die of ['b','c','d','e','f']) {
   assert.ok(player?.unlockedDiceIds?.includes(die));
 }

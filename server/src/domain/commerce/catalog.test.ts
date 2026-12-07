@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { getCatalogEntry, isKnownSku } from './catalog.js';
 import { PRICE_KEYS, getPriceId } from '../../config/stripeConfig.js';
+import { UnknownSkuError, createCheckoutSession } from '../../services/checkoutService.js';
+import { StripeNotConfiguredError } from '../../services/stripeClient.js';
 
 // Every purchasable SKU resolves to a catalog entry with the expected price key.
 const EXPECTED: Array<[string, string]> = [
@@ -34,5 +36,12 @@ for (const priceKey of PRICE_KEYS) {
   const priceId = getPriceId(priceKey);
   assert.ok(priceId && priceId.startsWith('price_'), `price key ${priceKey} should resolve to a price id`);
 }
+
+// The All Expansions Bundle is no longer sold (D-088); the Complete Package is.
+// Without a key nothing here can reach Stripe: a sold SKU stops at the missing key.
+delete process.env.STRIPE_SECRET_KEY;
+await assert.rejects(createCheckoutSession('nobody', 'bundle_expansions_all'), UnknownSkuError);
+await assert.rejects(createCheckoutSession('nobody', 'bundle_complete'), StripeNotConfiguredError);
+assert.equal(getCatalogEntry('bundle_complete')?.label, 'Complete Package');
 
 console.log('catalog.test.ts: ok');

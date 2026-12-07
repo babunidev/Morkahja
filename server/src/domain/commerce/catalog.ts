@@ -14,12 +14,14 @@ export interface CommerceCatalogEntry {
   sku: string;
   priceKey: PriceKey;
   label: string;
+  /** No longer sold: a new checkout is refused, a payment already started is still granted. */
+  retired?: true;
   grant: (playerId: string, transaction?: DocumentTransaction) => Promise<void>;
 }
 
 const PAID_DICE_IDS: DiceId[] = DICE_IDS.filter((id) => id !== 'a');
 
-/** SKUs that sell every expansion, now and later (Babuni, 2026-11-26). */
+/** SKUs that gave every expansion, now and later (Babuni, 2026-11-26); retired ones keep counting for their buyers. */
 export const ALL_EXPANSIONS_SKUS = ['bundle_expansions_all', 'bundle_complete'] as const;
 
 async function grantExpansions(playerId: string, ids: readonly number[], transaction?: DocumentTransaction): Promise<void> {
@@ -72,6 +74,7 @@ const ENTRIES: CommerceCatalogEntry[] = [
     sku: 'bundle_expansions_all',
     priceKey: 'bundle_expansions_all',
     label: 'All Expansions Bundle',
+    retired: true, // D-088
     grant: async (playerId, transaction) => {
       await grantAllExpansions(playerId, transaction);
     },
@@ -85,7 +88,7 @@ const ENTRIES: CommerceCatalogEntry[] = [
   {
     sku: 'bundle_complete',
     priceKey: 'bundle_complete',
-    label: 'Complete Collection Bundle',
+    label: 'Complete Package',
     grant: async (playerId, transaction) => {
       await grantAllExpansions(playerId, transaction);
       await grantDice(playerId, PAID_DICE_IDS, transaction);
