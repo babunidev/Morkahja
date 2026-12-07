@@ -40,9 +40,10 @@
 - [ ] Decide on VAT: which rules apply, and whether Stripe's Managed Payments is worth its fee.
 - [x] Founder frame: Babuni's final art is in (frame 101).
 - [x] Founder die: Babuni's final art is in (2026-12-07).
-- [ ] Babuni's decision on the names "Frame of the First Accord" and "Confluence".
-- [ ] Before the sale: enable the webhook events `checkout.session.expired` and `checkout.session.async_payment_failed` in Stripe, then set `FOUNDER_SALE=on` on the server.
-- [x] Built 2026-12-07, not released, switched off until Babuni starts the sale ([brief](DEVELOPER_BRIEF_FOUNDER_PACKAGE.md)): the Stripe prices, the limit of 100, the shop entry, every expansion now and later, the homelands (D-065) and all dice, and the founder-only frame and dice.
+- [x] Names "Frame of the First Accord" and "Confluence" approved by Babuni (2026-12-07).
+- [x] Webhook events `checkout.session.expired` and `checkout.session.async_payment_failed` enabled, old €11.99 price and All Expansions Bundle archived, sale started with 0.9.0-beta.101 (2026-12-07).
+- [ ] Look at the live offer and Stripe's page once as a signed-in player; the first real purchase is still to come.
+- [x] Built and released 2026-12-07 ([brief](DEVELOPER_BRIEF_FOUNDER_PACKAGE.md)): the Stripe prices, the limit of 100, the shop entry, every expansion now and later, the homelands (D-065) and all dice, and the founder-only frame and dice.
 - [ ] Rokur-themed encounters for the Fyrskar Mountains, which have 3 encounters after the Grimnir move.
 
 **Solution swap (D-087), started 2026-12-07 ([brief](DEVELOPER_BRIEF_SOLUTION_SWAP.md)):**
@@ -59,9 +60,10 @@
 - [ ] Run the read-only report on the live Alpha Player records and show it to Babuni; then, when Babuni says so, `correct` and `credit` (`server/scripts/alpha-player-records.ts`).
 
 **Achievement frames (D-091, [brief](DEVELOPER_BRIEF_ACHIEVEMENT_FRAMES.md)):**
-- [ ] Frame overview in Avatar creation and Edit avatar, with race and role rules.
+- [x] Frame overview in Avatar creation and Edit avatar, with race and role rules. Released in 0.9.0-beta.100.
 - [ ] Frame ownership, rewards for ranks already reached, and the unlock screen (after D-090).
-- [ ] Babuni: names for the existing frames, the remaining seven frames, gem costs.
+- [x] Names for the existing frames approved by Babuni (2026-12-07).
+- [ ] Babuni: the Legendborn frame; the other ten are made.
 - [x] Adventurer ranks below the new thresholds are not kept (Babuni, 2026-12-07).
 
 **Dice artwork:** Frostchalk is in (2026-12-07).
