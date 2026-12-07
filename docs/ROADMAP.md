@@ -34,15 +34,16 @@
 - [x] The model (D-088, 2026-12-07): no subscription. A founder package at €19.99, limited to 100 copies, then the complete package at €14.99. Single expansion prices stay; all prices include taxes.
 - [x] Same founder price everywhere, local currency through Stripe (D-088, 2026-12-07).
 - [x] Stripe: Founder Package created (€19.99); Complete Collection Bundle renamed Complete Package with a new €14.99 price (2026-12-07). Adaptive Pricing is on.
-- [x] Game server: uses the €14.99 price and refuses new All Expansions Bundle checkouts (`647f4c04`, 2026-12-07, not released).
-- [ ] At the release: check that production has no `STRIPE_PRICE_BUNDLE_COMPLETE` override. After it, archive the €11.99 price and the All Expansions Bundle in Stripe.
+- [x] Game server: uses the €14.99 price and refuses new All Expansions Bundle checkouts (`647f4c04`, released in 0.9.0-beta.100).
+- [x] Production has no `STRIPE_PRICE_BUNDLE_COMPLETE` override (checked at 0.9.0-beta.100).
 - [ ] Test checkout: does Adaptive Pricing apply to the EUR prices (the account's default currency is SEK)?
-- [ ] Decide on VAT: which rules apply, and whether Stripe's Managed Payments is worth its fee.
+- [x] Taxes: Babuni handles them, without Stripe's paid service (2026-12-07).
 - [x] Founder frame: Babuni's final art is in (frame 101).
 - [x] Founder die: Babuni's final art is in (2026-12-07).
 - [x] Names "Frame of the First Accord" and "Confluence" approved by Babuni (2026-12-07).
 - [x] Webhook events `checkout.session.expired` and `checkout.session.async_payment_failed` enabled, old €11.99 price and All Expansions Bundle archived, sale started with 0.9.0-beta.101 (2026-12-07).
-- [ ] Look at the live offer and Stripe's page once as a signed-in player; the first real purchase is still to come.
+- [x] Babuni checked the live offer on phone and computer: Stripe shows €19.99 (2026-12-07).
+- [ ] Watch the first real founder purchase arrive.
 - [x] Built and released 2026-12-07 ([brief](DEVELOPER_BRIEF_FOUNDER_PACKAGE.md)): the Stripe prices, the limit of 100, the shop entry, every expansion now and later, the homelands (D-065) and all dice, and the founder-only frame and dice.
 - [ ] Rokur-themed encounters for the Fyrskar Mountains, which have 3 encounters after the Grimnir move.
 
