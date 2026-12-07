@@ -261,7 +261,7 @@ export function AchievementsOverlay({
         <header style={headerStyle}>
           <div style={titleRowStyle}>
             <h2 id="achievements-overlay-title" style={titleStyle}>ACHIEVEMENTS</h2>
-            <HelpTip label="What are achievements for?" text="The ranks of your achievements reward you with gems." />
+            <HelpTip label="What are achievements for?" text="Every achievement rank increases the gems of your Hearth Blessing. Claim the blessing each day to receive them." />
           </div>
           <ClosePanelButton onClose={onClose} pressKey="achievements-close" />
         </header>

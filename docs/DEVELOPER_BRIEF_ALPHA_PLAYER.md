@@ -319,4 +319,4 @@ Claude Code (Claude Opus 5.5), manager session. Read from source; no live record
 
 - **The game explains how the achievement progresses, not what it gives.** No gem amounts, no overview of ranks and their points, no Legendborn places left, no notice that the achievement will close.
 - **No unnecessary numbers.** The card shows the same progress line as the other achievements.
-- **A small "?" beside the Achievements title** says that the ranks of your achievements reward gems, without saying how many.
+- **A small "?" beside the Achievements title** says that every achievement rank increases the gems of the Hearth Blessing, and that the blessing has to be claimed. It names no amount.

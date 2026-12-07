@@ -1075,7 +1075,7 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 
 - Every rank in another achievement gives one Alpha Player point, also the ranks already earned. Thresholds, titles and daily gems stay. Adventurer ranks below the new thresholds are not kept.
 - Only the first 100 accounts become Legendborn; points alone never grant it. With the hundredth, the achievement closes for everyone, and each player's earned rank counts as completed and keeps its daily gems.
-- Players read how Alpha Player progresses, not its rewards: no gem amounts, rank overview, places left or notice of the closure. A "?" beside the Achievements title says that ranks reward gems, without an amount.
+- Players read how Alpha Player progresses, not its rewards: no gem amounts, rank overview, places left or notice of the closure. A "?" beside the Achievements title says that ranks increase the gems of the Hearth Blessing, which has to be claimed, without an amount.
 
 ## D-091 — Achievement frames and a visual frame overview (2026-12-07)
 
