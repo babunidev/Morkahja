@@ -31,10 +31,11 @@
 - [x] Content, in parallel: Aevis and Grimnir still have two Ambush skills and no Performance skill (done in Babuni's commits 4111055e and 3aec5e5c).
 
 **Week 50 (7–13 December 2026) — the complete package, in detail (D-077):**
-- [ ] Choose the model: a subscription (as planned before), or one package that buys all content (buy to play).
-- [ ] If one package: review the single expansion prices (perhaps make them cheaper) and set the package at a normal indie price, about €20 or less, so the whole bundle does not look expensive next to the separate prices.
-- [ ] Decide whether it is a limited **founder package**, sold until about 100 people have bought it. It could then be a little larger and a little dearer, with unique content: frames and dice that only it unlocks.
-- [ ] Then its implementation: Stripe SKU, unlock of every expansion and homeland (D-065), and the founder-only frames and dice.
+- [x] The model (D-088, 2026-12-07): no subscription. A founder package at €19.99, limited to 100 copies, then the complete package at €14.99. Single expansion prices stay; all prices include taxes.
+- [ ] Decide whether prices differ by country.
+- [ ] Design the founder frame and the founder dice.
+- [ ] Build it: the Stripe prices, the limit of 100, the shop entry, every expansion now and later, the homelands (D-065) and all dice, and the founder-only frame and dice.
+- [ ] Rokur-themed encounters for the Fyrskar Mountains, which have 3 encounters after the Grimnir move.
 
 **Solution swap (D-087), started 2026-12-07 ([brief](DEVELOPER_BRIEF_SOLUTION_SWAP.md)):**
 - [x] Build it: suggestion order, swap symbol and right click, choice screen, remembered choice, Ambush refill fix. Built 2026-12-07, on main and running locally.

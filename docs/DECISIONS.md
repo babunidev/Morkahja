@@ -1045,3 +1045,14 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 - With several fitting solutions, the game always took the lowest ID after the primary and the equipped one, so a player could not choose which skill to spend.
 - A slot now suggests the primary solution first, then an equipped item, then the remembered choice, then a random one. The equipped item goes before the remembered choice, because it is usually the one the player wants.
 - A right click on the solution, or a tap on a small swap symbol, opens the Skillbook or Inventory with only the possible replacements. The symbol sits in the top left corner, away from the thumb. The primary solution can be swapped too; solutions already in another slot are not offered.
+
+## D-088 — A founder package first, then the complete package; no subscription (2026-12-07)
+
+**Decided by:** Babuni. **Prices proposed and documented by:** Claude Code (Claude Opus 5.5), manager session. Not built yet.
+
+- **No subscription.** Babuni prefers the founder package.
+- **Founder package, €19.99, limited to 100 copies:** every expansion now and later, the homelands and all dice, plus a frame and dice that only founders get.
+- **Complete package, €14.99, after the founder package:** the same without the founder extras. It replaces the prepared, never offered €11.99 price.
+- Single expansion prices stay. All prices include taxes.
+- **Open:** different prices in different countries; the founder frame and dice.
+- **Grimnir encounters (same day):** 20015, 20018, 20056 and 20128 move from the Fyrskar Mountains to Celesterra and go out with the next release, although the Rokur homeland is open to players who earned it and then has only 3 encounters. Grimnir do not fit there, and players know the game is still being built. The Fyrskar Mountains should get Rokur-themed encounters.

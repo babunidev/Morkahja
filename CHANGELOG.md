@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Documentation:** decision D-088 (founder package and complete package, not built yet) and the roadmap for it.
 - **Encounters moved to Celesterra:** Weakened Grimnir (20015), Stonefist Ironwill (20018), Venerable Grimnir (20056) and Grimnir Rebels (20128) belong to Celesterra (1009) instead of the Fyrskar Mountains (1010), with new map points. Babuni's decision: the Fyrskar Mountains are the Rokur homeland. Celesterra now has 12 encounters, Fyrskar 3. Claude Code (Claude Opus 5.5).
 - **Swap the solution in a slot (D-087).** A slot suggests its named solution, then an equipped item, then the avatar's remembered choice, then a random one that stays the same for the encounter (before: the lowest ID). A small symbol at the top left of the icon, or a right click, opens the Skillbook or Inventory with only the possible replacements; the named solution can be swapped out and back. A swap never rerolls, changes only its own slot and is refused once the slot is used. New endpoint `POST /room/swap-solution`; the choice is saved as `inventory.rememberedSolutions`. Locked picks of a set are now replayed exactly. Direction: Babuni; implementation: Claude Code (Claude Opus 5.5). Verified with `solutionSwap.test.ts`, `solutionSwapRoom.test.ts`, the related solution and equipment tests, both type checks, and played through in headless Chromium at desktop and phone size. Not released.
 - **Fix (D-082):** a spent Ambush slot refills across Hunt and Stealth.
