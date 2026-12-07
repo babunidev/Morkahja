@@ -323,12 +323,12 @@ test('frameType decides which accounts may use a frame, frameRace and frameRole 
     ['Mage', 'Rogue', 'Warrior'].map((role) => ({ race, role }))
   ));
   const frames = getFramesData().Frames.filter((frame) => frame !== null);
-  assert.deepEqual(frames.filter((frame) => !wearers.some((wearer) => mayUseFrame(frame, ANY_ACCOUNT, wearer))).map((frame) => frame.frameID), [101]);
+  assert.deepEqual(frames.filter((frame) => !wearers.some((wearer) => mayUseFrame(frame, ANY_ACCOUNT, wearer))).map((frame) => frame.frameID), [101, ...frames.filter((frame) => frame.frameType === 3).map((frame) => frame.frameID)]);
   const founder = { founder: true };
   const wearer = { race: 'Rokur', role: 'Mage' };
   assert.ok(wearers.every((any) => mayUseFrame(frames.find((frame) => frame.frameID === 101), founder, any)));
   for (const frameType of [0, 3, 1001]) {
-    assert.equal(mayUseFrame({ frameType, frameRace: 0, frameRole: 0 }, founder, wearer), false);
+    assert.equal(mayUseFrame({ frameID: 1, frameType, frameRace: 0, frameRole: 0 }, founder, wearer), false);
   }
   assert.equal(mayUseFrame(undefined, founder, wearer), false);
   // Frame 73 is for Verdani, 51 for mages; every avatar has plenty to choose from.

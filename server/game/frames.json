@@ -800,6 +800,96 @@
       "frameRace": 0,
       "frameRole": 0,
       "frameType": 2
+    },
+    {
+      "frameAchievement": "adventurer",
+      "frameGem": 42,
+      "frameID": 102,
+      "frameName": "Trailblazer",
+      "frameRace": 0,
+      "frameRole": 0,
+      "frameType": 3
+    },
+    {
+      "frameAchievement": "firestarter",
+      "frameGem": 42,
+      "frameID": 103,
+      "frameName": "Fateforger",
+      "frameRace": 0,
+      "frameRole": 0,
+      "frameType": 3
+    },
+    {
+      "frameAchievement": "blessed",
+      "frameGem": 42,
+      "frameID": 104,
+      "frameName": "Divine Gambler",
+      "frameRace": 0,
+      "frameRole": 0,
+      "frameType": 3
+    },
+    {
+      "frameAchievement": "combatant",
+      "frameGem": 42,
+      "frameID": 105,
+      "frameName": "Warlord Eternal",
+      "frameRace": 0,
+      "frameRole": 0,
+      "frameType": 3
+    },
+    {
+      "frameAchievement": "trickster",
+      "frameGem": 42,
+      "frameID": 106,
+      "frameName": "Master of Paradox",
+      "frameRace": 0,
+      "frameRole": 0,
+      "frameType": 3
+    },
+    {
+      "frameAchievement": "helper",
+      "frameGem": 42,
+      "frameID": 107,
+      "frameName": "Beacon of Aid",
+      "frameRace": 0,
+      "frameRole": 0,
+      "frameType": 3
+    },
+    {
+      "frameAchievement": "envoy",
+      "frameGem": 42,
+      "frameID": 108,
+      "frameName": "Kindred Soul",
+      "frameRace": 0,
+      "frameRole": 0,
+      "frameType": 3
+    },
+    {
+      "frameAchievement": "contributor",
+      "frameGem": 42,
+      "frameID": 109,
+      "frameName": "Patron",
+      "frameRace": 0,
+      "frameRole": 0,
+      "frameType": 3
+    },
+    {
+      "frameAchievement": "spiritguide",
+      "frameGem": 42,
+      "frameID": 110,
+      "frameName": "Elder",
+      "frameRace": 0,
+      "frameRole": 0,
+      "frameType": 3
+    },
+    {
+      "frameAchievement": "homecoming",
+      "frameGem": 42,
+      "frameID": 111,
+      "frameName": "Child of Morkahja",
+      "frameRace": 0,
+      "frameRole": 0,
+      "frameType": 3
     }
   ]
 }

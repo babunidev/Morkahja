@@ -18,6 +18,8 @@ export interface FrameData {
   frameRace: number;
   frameRole: number;
   frameType: number;
+  /** The achievement whose highest rank gives this frame (frameType 3, D-091). */
+  frameAchievement?: string;
 }
 
 export interface PortraitData {

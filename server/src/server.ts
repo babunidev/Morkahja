@@ -22,6 +22,7 @@ import {
 } from './controllers/diceController.js';
 import {
   acknowledgeExpansionRevealController,
+  acknowledgeFrameRevealController,
   getExpansionRevealsController,
   unlockPlayerExpansionController,
 } from './controllers/expansionController.js';
@@ -87,6 +88,7 @@ import {
 import { listBuyersOfSkus } from './db/commerceStore.js';
 import { getStripeSecretKey } from './config/stripeConfig.js';
 import { settleDueFounderReservations } from './services/founderSaleService.js';
+import { syncAchievementFramesForAllPlayers } from './domain/achievements/achievementFrames.js';
 import { syncHomecomingForAllAvatars } from './domain/achievements/homecomingProgress.js';
 import { ALL_EXPANSIONS_SKUS } from './domain/commerce/catalog.js';
 import { loadAllowedClientOrigins } from './config/corsOrigins.js';
@@ -298,6 +300,7 @@ app.post('/player/donate', donatePlayerGemsController);
 app.post('/player/expansions/unlock', unlockPlayerExpansionController);
 app.get('/player/expansions/reveals', getExpansionRevealsController);
 app.post('/player/expansions/reveals/seen', acknowledgeExpansionRevealController);
+app.post('/player/frames/reveals/seen', acknowledgeFrameRevealController);
 app.post('/player/dice/unlock', unlockPlayerDiceController);
 app.post('/player/dice/select', selectPlayerDiceController);
 app.post('/player/checkout/session', createCheckoutSessionController);
@@ -606,6 +609,7 @@ app.post('/avatar/:avatarId/edit', async (req: Request, res: Response) => {
       portraitId: body.portraitId,
       frameId: body.frameId,
       name: body.name,
+      ...(typeof body.expectedCost === 'number' ? { expectedCost: body.expectedCost } : {}),
     });
     res.json({ playerId, avatarId, avatar: toPersistedAvatarDto(result.avatar), spent: result.spent, currencies: result.currencies });
   } catch (error) {
@@ -705,6 +709,15 @@ try {
     }
   } catch (error) {
     console.error('Homecoming start-up check failed', error);
+  }
+
+  try {
+    const added = await syncAchievementFramesForAllPlayers();
+    if (added > 0) {
+      console.log(`Achievement frames: ${added} granted for ranks already reached`);
+    }
+  } catch (error) {
+    console.error('Achievement frames start-up check failed', error);
   }
 
   // Specialization (Babuni, 2026-11-26): existing avatars record the skill types they hold,

@@ -11,14 +11,32 @@ import {
   ExpansionNotFoundError,
   InsufficientGemsForExpansionError,
   acknowledgeExpansionReveal,
+  acknowledgeFrameReveal,
   getPendingExpansionReveals,
+  getPendingFrameReveals,
   unlockPlayerExpansion,
 } from '../services/playerService.js';
 
-/** Expansions whose unlock card is due (D-068). */
+/** Expansions whose unlock card is due (D-068), and achievement frames whose unlock screen is (D-091). */
 export async function getExpansionRevealsController(req: Request, res: Response): Promise<void> {
   const { playerId } = requireAuth(req);
-  res.json({ playerId, expansionIds: await getPendingExpansionReveals(playerId) });
+  res.json({
+    playerId,
+    expansionIds: await getPendingExpansionReveals(playerId),
+    frameIds: await getPendingFrameReveals(playerId),
+  });
+}
+
+/** The player closed a frame's unlock screen with Continue. */
+export async function acknowledgeFrameRevealController(req: Request, res: Response): Promise<void> {
+  const { playerId } = requireAuth(req);
+  const frameId = (req.body as Record<string, unknown>).frameId;
+  if (typeof frameId !== 'number' || !Number.isInteger(frameId) || frameId <= 0) {
+    res.status(400).json({ error: 'INVALID_FRAME_ID' });
+    return;
+  }
+  await acknowledgeFrameReveal(playerId, frameId);
+  res.json({ ok: true });
 }
 
 /** The player closed an unlock card with Proceed. */

@@ -171,6 +171,11 @@ function rowToAchievementProgress(row: {
 export async function loadAllAchievementProgressForPlayer(
   playerId: string,
 ): Promise<AchievementProgress[]> {
+  return loadAchievementRecords(playerId);
+}
+
+/** One player's records, or everyone's. */
+export async function loadAchievementRecords(playerId: string | null = null): Promise<AchievementProgress[]> {
   await ensurePlayerAchievementsReady();
 
   const result = await pool.query<{
@@ -183,7 +188,7 @@ export async function loadAllAchievementProgressForPlayer(
   }>(
     `SELECT player_id, achievement_id, rank, progress, unlocked_at, updated_at
      FROM player_achievements
-     WHERE player_id = $1`,
+     WHERE $1::text IS NULL OR player_id = $1`,
     [playerId],
   );
 

@@ -66,7 +66,7 @@ const DICE_NAMES: Record<DiceId, string> = {
 
 const DICE_DESCRIPTIONS: Record<DiceId, string> = {
   a: 'Pale runes on frost-white bone—the die every new traveler starts with.',
-  b: 'Heavy bronze pips that warm in your palm like banked coals.',
+  b: 'Heavy bronze that warms in your palm like banked coals.',
   c: 'Charred bone marked with Ashlands teeth; it clatters like dry kindling.',
   d: 'Knotted grimwood that lands with a low, stubborn thud.',
   e: 'River-polished stone, cool even after long days on the road.',

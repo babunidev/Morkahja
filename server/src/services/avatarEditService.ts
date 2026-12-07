@@ -6,7 +6,7 @@ import {
   PORTRAIT_ROLE_IDS,
   portraitIdFromFile,
 } from '@shared/avatarEdit.js';
-import { mayUseFrame } from '@shared/avatarFrames.js';
+import { frameEquipGems, mayUseFrame } from '@shared/avatarFrames.js';
 import type { AvatarDocument } from '../types/avatar.js';
 import type { PlayerDocument } from '../types/player.js';
 import { withDocumentTransaction } from '../db/postgresDocumentStore.js';
@@ -30,6 +30,8 @@ export interface AvatarEditRequest {
   /** The new frame's id, or the current one. */
   frameId: number;
   name: string;
+  /** The price the player saw; a higher one is refused instead of charged. */
+  expectedCost?: number;
 }
 
 function findPortrait(id: number | null): PortraitData | null {
@@ -90,24 +92,26 @@ export async function editAvatarLook(
     const portraitChanged = nextPortrait.avatarID !== currentPortrait?.avatarID;
     const frameChanged = nextFrame.frameID !== frameIdFromFile(avatar.frame);
     const nameChanged = name !== (avatar.name?.trim() ?? '');
-    const cost = avatarEditCost({
-      portraitGems: portraitChanged ? nextPortrait.avatarGems : null,
-      frameGems: frameChanged ? nextFrame.frameGem : null,
-      nameChanged,
-    });
-
     const player = await transaction.getPlayer<Partial<PlayerDocument>>(playerId);
     if (!player) {
       throw new AvatarEditRequestError('Player not found', 404, 'PLAYER_NOT_FOUND');
     }
     // The avatar keeps the frame it has; a new one must be open to the account and fit race and role.
     const wearer = { race: avatar.race ?? '', role: avatar.role ?? '' };
-    if (frameChanged && !mayUseFrame(nextFrame, { founder: player.founder === true }, wearer)) {
+    if (frameChanged && !mayUseFrame(nextFrame, player, wearer)) {
       throw new AvatarEditRequestError('This avatar cannot use this frame', 403, 'FRAME_NOT_ALLOWED');
     }
+    const cost = avatarEditCost({
+      portraitGems: portraitChanged ? nextPortrait.avatarGems : null,
+      frameGems: frameChanged ? frameEquipGems(nextFrame, player) : null,
+      nameChanged,
+    });
     const currencies = player.currencies ?? {};
     if (!portraitChanged && !frameChanged && !nameChanged) {
       return { avatar, spent: 0, currencies };
+    }
+    if (request.expectedCost !== undefined && cost > request.expectedCost) {
+      throw new AvatarEditRequestError('The price has changed. Please look again.', 409, 'PRICE_CHANGED');
     }
     const gems = readYellowRedGemBalance(currencies);
     if (gems < cost) {
@@ -115,8 +119,18 @@ export async function editAvatarLook(
     }
 
     const nextCurrencies = cost > 0 ? { ...currencies, yellow_red_gem: gems - cost } : currencies;
-    if (cost > 0) {
-      await transaction.setPlayer(playerId, { currencies: nextCurrencies, updatedAt: Date.now() }, { merge: true });
+    // The first equip of an achievement frame is free, once per account (D-091), and answers its unlock screen.
+    const without = (ids: number[] | undefined): number[] => (ids ?? []).filter((id) => id !== nextFrame.frameID);
+    const freeEquip = frameChanged && player.freeFrameEquips?.includes(nextFrame.frameID) === true;
+    if (cost > 0 || freeEquip) {
+      await transaction.setPlayer(playerId, {
+        ...(cost > 0 ? { currencies: nextCurrencies } : {}),
+        ...(freeEquip ? {
+          freeFrameEquips: without(player.freeFrameEquips),
+          pendingFrameReveals: without(player.pendingFrameReveals),
+        } : {}),
+        updatedAt: Date.now(),
+      }, { merge: true });
     }
     const changes = {
       portrait: `avatar_${nextPortrait.avatarID}.webp`,

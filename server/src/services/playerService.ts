@@ -388,6 +388,21 @@ export async function getPendingExpansionReveals(playerId: string): Promise<numb
   return normalizeExpansionReveals(player?.pendingExpansionReveals);
 }
 
+/** Achievement frames whose unlock screen the player has not answered yet (D-091). */
+export async function getPendingFrameReveals(playerId: string): Promise<number[]> {
+  return (await getPlayer<Partial<PlayerDocument>>(playerId))?.pendingFrameReveals ?? [];
+}
+
+/** The player closed a frame's unlock screen with Continue; its free equip stays. */
+export async function acknowledgeFrameReveal(playerId: string, frameId: number): Promise<void> {
+  await withDocumentTransaction(async (transaction) => {
+    const pending = (await transaction.getPlayer<Partial<PlayerDocument>>(playerId))?.pendingFrameReveals ?? [];
+    if (pending.includes(frameId)) {
+      await transaction.setPlayer(playerId, { pendingFrameReveals: pending.filter((id) => id !== frameId) }, { merge: true });
+    }
+  });
+}
+
 /** The player closed an expansion's unlock card with Proceed. */
 export async function acknowledgeExpansionReveal(playerId: string, expansionId: number): Promise<number[]> {
   return withDocumentTransaction(async (transaction) => {
@@ -606,7 +621,7 @@ async function assertAvatarPicturesAllowed(
     return;
   }
   const player = await transaction.getPlayer<Partial<PlayerDocument>>(playerId);
-  if (!mayUseFrame(frame, { founder: player?.founder === true }, payload)) {
+  if (!mayUseFrame(frame, player ?? ANY_ACCOUNT, payload)) {
     throw new AvatarPictureRefusedError();
   }
 }

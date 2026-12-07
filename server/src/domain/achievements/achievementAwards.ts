@@ -6,6 +6,7 @@ import {
   loadAchievementProgress,
   writeAchievementProgress,
 } from './achievementPersistence.js';
+import { syncAchievementFrames } from './achievementFrames.js';
 import type { AchievementProgress } from './achievementProgress.js';
 import {
   ALPHA_PLAYER_ACHIEVEMENT_ID,
@@ -96,6 +97,7 @@ export async function creditAchievementRanks(
 
 export async function announceAlphaPlayerRank(playerId: string, rank: number | null): Promise<void> {
   if (rank !== null) {
+    await syncAchievementFrames(playerId);
     await recordAchievementUnlockedEvent(playerId, {
       achievementId: ALPHA_PLAYER_ACHIEVEMENT_ID,
       rank,
@@ -149,6 +151,7 @@ export async function advanceAchievement(
     notifyPlayerChanged(playerId);
   }
   if (result.rank > result.previousRank) {
+    await syncAchievementFrames(playerId);
     await recordAchievementUnlockedEvent(playerId, {
       achievementId,
       rank: result.rank,

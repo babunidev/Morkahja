@@ -1,5 +1,10 @@
 # Morkahja — changelog
 
+## Unreleased
+
+- **Achievement frames, server (D-091).** An achievement's highest rank (Homecoming: rank III) gives the account its frame for good. The check runs after every rank-up and at server start, which also covers ranks already reached; Adventurer counts with today's thresholds, Legendborn only as an awarded place. Frames 102 to 111 with Babuni's artwork; Legendborn's frame follows. Creating an avatar with an owned frame is free. On existing avatars the first equip of each frame is free once, then 42 gems. The server refuses an edit that would cost more than the player saw. Direction and artwork: Babuni; implemented by Claude Code (Claude Opus 5.5), covered by `achievementFrames.test.ts`.
+- **Dice:** new description for Urbronze.
+
 ## 2026-12-07 — 0.9.0-beta.101: new dice artwork, founder package display and sale (D-088)
 
 Player-facing patch note in `PatchNotesOverlay.tsx`. Released on Babuni's go-ahead; full `npm run release:check` passed (client 69, server 172). The founder sale started right after the release (`FOUNDER_SALE=on` in production since 2026-12-07, 21:07 UTC), on Babuni's go-ahead. Record in `docs/DEPLOYMENT.md`.

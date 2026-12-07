@@ -42,6 +42,12 @@ export interface PlayerDocument {
   homecoming?: number[];
   /** Bought the founder package (D-088): may use the founder frame. */
   founder?: boolean;
+  /** Achievement frames the account owns, for good (D-091). */
+  achievementFrames?: number[];
+  /** Owned achievement frames whose free first equip on an existing avatar is not used yet. */
+  freeFrameEquips?: number[];
+  /** Achievement frames whose unlock screen is not answered yet; each is still free to equip. */
+  pendingFrameReveals?: number[];
   /** Cosmetic dice skins unlocked for this account. */
   unlockedDiceIds?: string[];
   /** Active dice skin used in encounters. */
