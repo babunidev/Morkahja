@@ -1081,7 +1081,7 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 
 ## D-091 — Achievement frames and a visual frame overview (2026-12-07)
 
-**Decided by:** Babuni, who makes the artwork. **Brief:** ChatGPT (GPT-6.2), audited by Claude Code (Claude Opus 5.5). Not built yet; [brief](DEVELOPER_BRIEF_ACHIEVEMENT_FRAMES.md).
+**Decided by:** Babuni, who makes the artwork. **Brief:** ChatGPT (GPT-6.2), audited by Claude Code (Claude Opus 5.5). Built and released 2026-12-07 (0.9.0-beta.102), except the Legendborn frame; [brief](DEVELOPER_BRIEF_ACHIEVEMENT_FRAMES.md).
 
 - The highest rank of each of the 11 achievements unlocks its own frame for the whole account, permanently and also for ranks reached earlier. At avatar creation every unlocked frame is free. On existing avatars the first equip of each achievement frame is free; later ones cost gems.
 - Each unlock gets its own screen. Avatar creation and Edit avatar get a scrollable overview of all frames the avatar may use, with the avatar's portrait inside. Every frame gets a name.
