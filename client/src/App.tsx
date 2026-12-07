@@ -822,7 +822,16 @@ export default function App() {
           }}
         />
         <SoulLinkInviteJoin playerId={playerId} ready={isAchievementWatchScreen(screen)} />
-        <ExpansionRevealHost active={Boolean(playerId) && screen === 'dashboard'} />
+        <ExpansionRevealHost
+          active={Boolean(playerId) && screen === 'dashboard'}
+          avatars={avatarSelectionAvatars}
+          key={playerId}
+          onAvatarEquipped={(avatar) => {
+            setAvatarSelectionAvatars((current) => current.map((entry) => (
+              entry.id === avatar.id ? { ...entry, frame: avatar.frame } : entry
+            )));
+          }}
+        />
         {screen === 'loading' ? (
           <LoadingScreen
             hooks={loadingHooks}

@@ -257,12 +257,14 @@ export async function equipAvatarItem(
 export async function editAvatarLook(
   avatarId: string,
   change: { portraitId: number; frameId: number; name: string },
+  /** The price shown to the player; the server never charges more. */
+  expectedCost: number,
 ): Promise<{ avatar: PersistedAvatar | null; spent: number; currencies: { yellow_red_gem?: number } }> {
   return request(
     `/avatar/${encodeURIComponent(avatarId)}/edit`,
     {
       method: 'POST',
-      body: JSON.stringify(change),
+      body: JSON.stringify({ ...change, expectedCost }),
     },
   );
 }
@@ -337,6 +339,11 @@ export async function acknowledgeExpansionReveal(expansionId: number): Promise<E
     method: 'POST',
     body: JSON.stringify({ expansionId }),
   });
+}
+
+/** The player closed a frame's unlock screen without equipping it (D-091). */
+export async function acknowledgeFrameReveal(frameId: number): Promise<void> {
+  await request('/player/frames/reveals/seen', { method: 'POST', body: JSON.stringify({ frameId }) });
 }
 
 /** Public, before sign-in: the name of the adventurer who sent a Soul Link invite. */

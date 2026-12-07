@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { acknowledgeExpansionReveal, fetchExpansionReveals } from '../../api/http.js';
-import { gameExpansions } from '../../data/gameContent.js';
+import { acknowledgeExpansionReveal, acknowledgeFrameReveal, fetchExpansionReveals, type PersistedAvatar } from '../../api/http.js';
+import { gameExpansions, gameFrames } from '../../data/gameContent.js';
+import type { FrameRecord } from '../avatar/avatarFrameList.js';
+import FrameUnlockCard from '../avatar/FrameUnlockCard.js';
 import { AcceptButton } from '../common/WordButton.js';
 import { LineFrame, framedStyle } from '../common/LineFrame.js';
 import { simpleFrameClipPath, simpleFrameStyle, simpleFrameVariant } from '../common/simpleFrame.js';
@@ -201,6 +203,17 @@ function findExpansion(expansionId: number): ExpansionRecord | null {
   return Object.values(records).find((entry) => entry.mExtensioID === expansionId) ?? null;
 }
 
+function findFrame(frameId: number): FrameRecord | null {
+  return (gameFrames() as Array<FrameRecord | null>).find((entry) => entry?.frameID === frameId) ?? null;
+}
+
+/** The living avatar played last. */
+function lastPlayedAvatar(avatars: readonly PersistedAvatar[]): PersistedAvatar | null {
+  return avatars
+    .filter((avatar) => (avatar.status ?? 'active') === 'active')
+    .sort((left, right) => (right.lastPlayedAt ?? 0) - (left.lastPlayedAt ?? 0))[0] ?? null;
+}
+
 function Band({ word, color, visible, popped }: {
   word: string;
   color: string;
@@ -313,10 +326,19 @@ export function ExpansionUnlockCard({ expansion, onProceed }: {
 
 /**
  * Shows due unlock cards one after another while the dashboard is open, so
- * an unlock earned during play waits until the encounter is over.
+ * an unlock earned during play waits until the encounter is over: expansions
+ * first, then achievement frames (D-091).
  */
-export function ExpansionRevealHost({ active }: { active: boolean }) {
+export function ExpansionRevealHost({ active, avatars, onAvatarEquipped }: {
+  active: boolean;
+  avatars: readonly PersistedAvatar[];
+  /** An avatar put on a new frame. */
+  onAvatarEquipped: (avatar: PersistedAvatar) => void;
+}) {
   const [queue, setQueue] = useState<number[]>([]);
+  const [frameQueue, setFrameQueue] = useState<number[]>([]);
+  // Answered here, so a check that was already under way doesn't bring the frame back.
+  const answeredFramesRef = useRef(new Set<number>());
   const acknowledgingRef = useRef(false);
 
   const refresh = useCallback(async () => {
@@ -329,6 +351,7 @@ export function ExpansionRevealHost({ active }: { active: boolean }) {
       if (!acknowledgingRef.current) {
         setQueue(response.expansionIds.filter((id) => findExpansion(id) !== null));
       }
+      setFrameQueue((response.frameIds ?? []).filter((id) => findFrame(id) && !answeredFramesRef.current.has(id)));
     } catch {
       // Tried again on the next check.
     }
@@ -364,8 +387,36 @@ export function ExpansionRevealHost({ active }: { active: boolean }) {
     }
   }, []);
 
-  if (!active || !expansion) {
+  function frameAnswered(frameId: number): void {
+    answeredFramesRef.current.add(frameId);
+    setFrameQueue((current) => current.filter((entry) => entry !== frameId));
+  }
+
+  if (!active) {
     return null;
+  }
+
+  if (!expansion) {
+    const frame = frameQueue[0] !== undefined ? findFrame(frameQueue[0]) : null;
+    return frame ? (
+      <FrameUnlockCard
+        avatar={lastPlayedAvatar(avatars)}
+        frame={frame}
+        key={frame.frameID}
+        onContinue={() => {
+          frameAnswered(frame.frameID);
+          acknowledgeFrameReveal(frame.frameID).catch((error: unknown) => {
+            // Not saved: the next check shows it again.
+            answeredFramesRef.current.delete(frame.frameID);
+            console.error('Could not mark the frame unlock as seen', error);
+          });
+        }}
+        onEquipped={(avatar) => {
+          frameAnswered(frame.frameID);
+          onAvatarEquipped(avatar);
+        }}
+      />
+    ) : null;
   }
 
   return (

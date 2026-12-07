@@ -25,6 +25,10 @@ export interface PlayerResponse {
   selectedDiceId?: DiceId;
   /** Bought the founder package (D-088). */
   founder?: boolean;
+  /** Achievement frames the account owns (D-091). */
+  achievementFrames?: number[];
+  /** Those whose first equip on an existing avatar is still free. */
+  freeFrameEquips?: number[];
 }
 
 export interface WallOfFameEntryDto {
@@ -460,6 +464,8 @@ export interface SoulLinkInviteResponse {
 export interface ExpansionRevealsResponse {
   playerId: string;
   expansionIds: number[];
+  /** Achievement frames whose unlock screen is due (D-091). */
+  frameIds?: number[];
 }
 
 export interface CreateSoulLinkResponse {

@@ -3,9 +3,10 @@ import { ANY_ACCOUNT, mayUseFrame, type AvatarFrameRule, type FrameWearer } from
 /** A frame's entry in `frames.json`. */
 export interface FrameRecord extends AvatarFrameRule {
   frameGem: number;
-  frameID: number;
   /** Shown in the frame overview, when there is one (D-091). */
   frameName?: string;
+  /** The achievement whose highest rank gives it (D-091). */
+  frameAchievement?: string;
 }
 
 export function knownFrames(frames: ReadonlyArray<FrameRecord | null>): FrameRecord[] {

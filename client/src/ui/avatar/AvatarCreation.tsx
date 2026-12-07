@@ -41,7 +41,7 @@ import {
   PORTRAIT_ROLE_IDS,
   portraitIdFromFile,
 } from '@shared/avatarEdit.js';
-import { ANY_ACCOUNT, frameFits, mayUseFrame } from '@shared/avatarFrames.js';
+import { ANY_ACCOUNT, frameEquipGems, frameFits, mayUseFrame, type FrameAccount } from '@shared/avatarFrames.js';
 import { knownFrames, randomFrameFor, type FrameRecord } from './avatarFrameList.js';
 import FramePicker from './FramePicker.js';
 import GemCost from '../common/GemCost.js';
@@ -719,7 +719,7 @@ export function AvatarCreation({
   );
   const editing = editAvatar !== null;
   const startAvatar = editAvatar ?? presetAvatar;
-  const [founder, setFounder] = useState(false);
+  const [account, setAccount] = useState<FrameAccount>(ANY_ACCOUNT);
   useEffect(() => {
     if (!visible) {
       return undefined;
@@ -727,14 +727,19 @@ export function AvatarCreation({
     let cancelled = false;
     fetchPlayer(null).then((player) => {
       if (!cancelled) {
-        setFounder(player.founder === true);
+        setAccount(player);
       }
     }).catch(() => undefined); // Without an answer the exclusive frames stay hidden.
     return () => {
       cancelled = true;
     };
   }, [visible]);
-  const allFrames = useMemo(() => knownFrames(gameFrames() as Array<FrameRecord | null>), []);
+  // With what each frame costs this account now: an achievement frame's first equip is free (D-091).
+  const allFrames = useMemo(
+    () => knownFrames(gameFrames() as Array<FrameRecord | null>)
+      .map((entry) => ({ ...entry, frameGem: frameEquipGems(entry, account) })),
+    [account],
+  );
   const initialPortraitIndex = useMemo(
     () => {
       const presetPortraitId = Number(startAvatar?.portrait.match(/avatar_(\d+)\.webp$/)?.[1]);
@@ -887,10 +892,10 @@ export function AvatarCreation({
     () => {
       const wearer = editAvatar ?? { race, role };
       return allFrames.filter((candidate) => (
-        candidate.frameID === originalFrameId || mayUseFrame(candidate, { founder }, wearer)
+        candidate.frameID === originalFrameId || mayUseFrame(candidate, account, wearer)
       ));
     },
-    [allFrames, editAvatar, founder, originalFrameId, race, role],
+    [account, allFrames, editAvatar, originalFrameId, race, role],
   );
 
   function applyEdit(): void {

@@ -522,11 +522,12 @@ export function AvatarSelectionPanel({
   async function saveAvatarEdit(
     avatar: PersistedAvatar,
     change: { portraitId: number; frameId: number; name: string },
+    cost: number,
   ): Promise<void> {
     setEditPending(true);
     setEditError(null);
     try {
-      const result = await editAvatarLook(avatar.id, change);
+      const result = await editAvatarLook(avatar.id, change, cost);
       const edited = result.avatar;
       onAvatarsChanged?.(resolvedAvatars.map((entry) => (
         entry.id === avatar.id && edited
@@ -1003,8 +1004,8 @@ export function AvatarSelectionPanel({
             setEditError(null);
           }}
           onConfirm={() => undefined}
-          onConfirmEdit={(change) => {
-            void saveAvatarEdit(cardAvatar, change);
+          onConfirmEdit={(change, cost) => {
+            void saveAvatarEdit(cardAvatar, change, cost);
           }}
           slotIndex={0}
           visible
