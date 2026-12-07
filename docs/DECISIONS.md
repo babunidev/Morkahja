@@ -1071,7 +1071,7 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 
 ## D-090 — Alpha Player: points for achievement ranks, a reliable Legendborn limit, permanent closure (2026-12-07)
 
-**Decided by:** Babuni. **Brief:** ChatGPT (GPT-6.2), audited by Claude Code (Claude Opus 5.5). Not built yet; [brief](DEVELOPER_BRIEF_ALPHA_PLAYER.md).
+**Decided by:** Babuni. **Brief:** ChatGPT (GPT-6.2), audited by Claude Code (Claude Opus 5.5). Built 2026-12-07, not released; [brief](DEVELOPER_BRIEF_ALPHA_PLAYER.md).
 
 - Every rank in another achievement gives one Alpha Player point, also the ranks already earned. Thresholds, titles and daily gems stay. Adventurer ranks below the new thresholds are not kept.
 - Only the first 100 accounts become Legendborn; points alone never grant it. With the hundredth, the achievement closes for everyone, and each player's earned rank counts as completed and keeps its daily gems.

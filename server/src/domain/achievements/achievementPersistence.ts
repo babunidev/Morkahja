@@ -1,3 +1,4 @@
+import type { PoolClient } from 'pg';
 import { HOMECOMING_ACHIEVEMENT_ID, homecomingRankFromProgress } from './homecomingAchievement.js';
 import { pool } from '../../db/postgresDocumentStore.js';
 import { notifyPlayerChanged } from '../../db/playerChanges.js';
@@ -7,7 +8,7 @@ import {
 } from './adventurerAchievement.js';
 import {
   ALPHA_PLAYER_ACHIEVEMENT_ID,
-  alphaPlayerRankFromProgress,
+  alphaPlayerAwardedRank,
 } from './alphaPlayerAchievement.js';
 import {
   CONTRIBUTOR_ACHIEVEMENT_ID,
@@ -42,7 +43,8 @@ export function achievementRankFromProgress(achievementId: string, progress: num
   }
 
   if (achievementId === ALPHA_PLAYER_ACHIEVEMENT_ID) {
-    return alphaPlayerRankFromProgress(progress);
+    // Points alone never make Legendborn (D-090); the stored rank does.
+    return alphaPlayerAwardedRank({ rank: 0, progress });
   }
 
   if (achievementId === CONTRIBUTOR_ACHIEVEMENT_ID) {
@@ -70,11 +72,11 @@ export function achievementRankFromProgress(achievementId: string, progress: num
   return 0;
 }
 
-/** Re-apply rank thresholds to stored progress (e.g. after threshold changes). */
-export async function reconcileAchievementProgress(
-  record: AchievementProgress,
-): Promise<AchievementProgress> {
-  let rank = achievementRankFromProgress(record.achievementId, record.progress);
+/** The rank a stored record stands for under the current thresholds. */
+export function currentAchievementRank(record: AchievementProgress): number {
+  if (record.achievementId === ALPHA_PLAYER_ACHIEVEMENT_ID) {
+    return alphaPlayerAwardedRank(record);
+  }
   if (record.achievementId === FIRESTARTER_ACHIEVEMENT_ID) {
     // Decode historic rank-4 encoding before applying current milestones.
     const { peakAvatarCount, peakTotalLevels } = decodeFirestarterProgress(
@@ -82,8 +84,19 @@ export async function reconcileAchievementProgress(
       record.rank,
     );
     // Ranks never go down: keep a rank earned under earlier milestones.
-    rank = Math.max(record.rank, firestarterRankFromState(peakAvatarCount, peakTotalLevels));
+    return Math.max(record.rank, firestarterRankFromState(peakAvatarCount, peakTotalLevels));
   }
+  return achievementRankFromProgress(record.achievementId, record.progress);
+}
+
+/**
+ * Re-apply rank thresholds to stored progress (e.g. after threshold changes).
+ * Awards nothing, and leaves a record alone that has changed since it was read.
+ */
+export async function reconcileAchievementProgress(
+  record: AchievementProgress,
+): Promise<AchievementProgress> {
+  const rank = currentAchievementRank(record);
 
   if (record.rank === rank && (rank > 0 || record.unlockedAt === undefined)) {
     return record;
@@ -96,7 +109,14 @@ export async function reconcileAchievementProgress(
     updatedAt: Date.now(),
   };
 
-  await saveAchievementProgress(updated);
+  const saved = await pool.query(
+    `UPDATE player_achievements SET rank = $3, unlocked_at = $4, updated_at = $5
+     WHERE player_id = $1 AND achievement_id = $2 AND rank = $6 AND progress = $7`,
+    [record.playerId, record.achievementId, rank, updated.unlockedAt ?? null, updated.updatedAt, record.rank, record.progress],
+  );
+  if (saved.rowCount) {
+    notifyPlayerChanged(record.playerId);
+  }
   return updated;
 }
 
@@ -116,6 +136,15 @@ export async function ensurePlayerAchievementsReady(): Promise<void> {
 
     CREATE INDEX IF NOT EXISTS player_achievements_player_id_idx
       ON player_achievements (player_id);
+
+    -- Ranks that already gave their Alpha Player point (D-090): each counts once per account.
+    CREATE TABLE IF NOT EXISTS alpha_player_rank_credits (
+      player_id TEXT NOT NULL,
+      achievement_id TEXT NOT NULL,
+      rank INTEGER NOT NULL,
+      credited_at BIGINT NOT NULL,
+      PRIMARY KEY (player_id, achievement_id, rank)
+    );
   `).then(() => undefined);
 
   await schemaReady;
@@ -164,10 +193,11 @@ export async function loadAllAchievementProgressForPlayer(
 export async function loadAchievementProgress(
   playerId: string,
   achievementId: string,
+  db: Pick<PoolClient, 'query'> = pool,
 ): Promise<AchievementProgress | null> {
   await ensurePlayerAchievementsReady();
 
-  const result = await pool.query<{
+  const result = await db.query<{
     player_id: string;
     achievement_id: string;
     rank: number;
@@ -187,12 +217,22 @@ export async function loadAchievementProgress(
 
 export async function saveAchievementProgress(progress: AchievementProgress): Promise<void> {
   await ensurePlayerAchievementsReady();
+  if (await writeAchievementProgress(pool, progress)) {
+    notifyPlayerChanged(progress.playerId);
+  }
+}
+
+/** Returns whether anything a player can see changed; inside a transaction the caller signals it after the commit. */
+export async function writeAchievementProgress(
+  db: Pick<PoolClient, 'query'>,
+  progress: AchievementProgress,
+): Promise<boolean> {
 
   // `old` reads the row as it was before this statement, so the answer tells
   // whether rank, progress or unlock really changed. Reading achievements
   // re-saves some of them; only a real change may wake the player's waiting
   // `/player/changes` request, or that read would wake it again and again.
-  const result = await pool.query<{ changed: boolean }>(
+  const result = await db.query<{ changed: boolean }>(
     `WITH old AS (
       SELECT rank, progress, unlocked_at
       FROM player_achievements
@@ -232,7 +272,5 @@ export async function saveAchievementProgress(progress: AchievementProgress): Pr
       progress.updatedAt,
     ],
   );
-  if (result.rows[0]?.changed) {
-    notifyPlayerChanged(progress.playerId);
-  }
+  return result.rows[0]?.changed === true;
 }

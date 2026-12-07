@@ -1,8 +1,4 @@
-import { recordAchievementUnlockedEvent } from '../../services/gameEventService.js';
-import {
-  loadAchievementProgress,
-  saveAchievementProgress,
-} from './achievementPersistence.js';
+import { addToCount, advanceAchievement } from './achievementAwards.js';
 import {
   SPIRITGUIDE_ACHIEVEMENT_ID,
   spiritguideRankDefinition,
@@ -18,27 +14,11 @@ export async function awardSpiritguidePoint(
   playerId: string,
   timestamp = Date.now(),
 ): Promise<void> {
-  const existing = await loadAchievementProgress(playerId, SPIRITGUIDE_ACHIEVEMENT_ID);
-  const previousProgress = existing?.progress ?? 0;
-  const previousRank = spiritguideRankFromProgress(previousProgress);
-  const nextProgress = previousProgress + 1;
-  const nextRank = spiritguideRankFromProgress(nextProgress);
-
-  await saveAchievementProgress({
-    achievementId: SPIRITGUIDE_ACHIEVEMENT_ID,
+  await advanceAchievement(
     playerId,
-    rank: nextRank,
-    progress: nextProgress,
-    updatedAt: timestamp,
-    unlockedAt: existing?.unlockedAt ?? (nextRank >= 1 ? timestamp : undefined),
-  });
-
-  if (nextRank > previousRank) {
-    const rankDefinition = spiritguideRankDefinition(nextRank);
-    await recordAchievementUnlockedEvent(playerId, {
-      achievementId: SPIRITGUIDE_ACHIEVEMENT_ID,
-      rank: nextRank,
-      rankTitle: rankDefinition?.title ?? `Rank ${nextRank}`,
-    });
-  }
+    SPIRITGUIDE_ACHIEVEMENT_ID,
+    timestamp,
+    addToCount(1, spiritguideRankFromProgress),
+    (rank) => spiritguideRankDefinition(rank)?.title,
+  );
 }

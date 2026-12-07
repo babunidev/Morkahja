@@ -1,17 +1,11 @@
 import type { GameEvent } from '../events/GameEvent.js';
-import {
-  recordAchievementUnlockedEvent,
-} from '../../services/gameEventService.js';
+import { addToCount, advanceAchievement } from './achievementAwards.js';
 import { addAlphaPlayerProgress } from './alphaPlayerProgress.js';
 import {
   ADVENTURER_ACHIEVEMENT_ID,
   adventurerRankDefinition,
   adventurerRankFromProgress,
 } from './adventurerAchievement.js';
-import {
-  loadAchievementProgress,
-  saveAchievementProgress,
-} from './achievementPersistence.js';
 import { recordDailyEncounterPlayed } from './dailyRewardService.js';
 import { tryEarnHomeland } from './homecomingProgress.js';
 import { syncFirestarterAchievementProgress } from './firestarterProgress.js';
@@ -125,62 +119,26 @@ async function incrementEncounterSolveAchievement(
   config: EncounterSolveAchievementConfig,
   timestamp: number,
 ): Promise<void> {
-  const existing = await loadAchievementProgress(playerId, config.achievementId);
-  const previousProgress = existing?.progress ?? 0;
-  const previousRank = encounterSolveRankFromProgress(config, previousProgress);
-  const nextProgress = previousProgress + 1;
-  const nextRank = encounterSolveRankFromProgress(config, nextProgress);
-
-  const updated = {
-    achievementId: config.achievementId,
+  await advanceAchievement(
     playerId,
-    rank: nextRank,
-    progress: nextProgress,
-    updatedAt: timestamp,
-    unlockedAt: existing?.unlockedAt ?? (nextRank >= 1 ? timestamp : undefined),
-  };
-
-  await saveAchievementProgress(updated);
-
-  if (nextRank > previousRank) {
-    const rankDefinition = encounterSolveRankDefinition(config, nextRank);
-    await recordAchievementUnlockedEvent(playerId, {
-      achievementId: config.achievementId,
-      rank: nextRank,
-      rankTitle: rankDefinition?.title ?? `Rank ${nextRank}`,
-    });
-  }
+    config.achievementId,
+    timestamp,
+    addToCount(1, (progress) => encounterSolveRankFromProgress(config, progress)),
+    (rank) => encounterSolveRankDefinition(config, rank)?.title,
+  );
 }
 
 async function processBlessedLuckyEncounter(
   playerId: string,
   timestamp: number,
 ): Promise<void> {
-  const existing = await loadAchievementProgress(playerId, BLESSED_ACHIEVEMENT_ID);
-  const previousProgress = existing?.progress ?? 0;
-  const previousRank = blessedRankFromProgress(previousProgress);
-  const nextProgress = previousProgress + 1;
-  const nextRank = blessedRankFromProgress(nextProgress);
-
-  const updated = {
-    achievementId: BLESSED_ACHIEVEMENT_ID,
+  await advanceAchievement(
     playerId,
-    rank: nextRank,
-    progress: nextProgress,
-    updatedAt: timestamp,
-    unlockedAt: existing?.unlockedAt ?? (nextRank >= 1 ? timestamp : undefined),
-  };
-
-  await saveAchievementProgress(updated);
-
-  if (nextRank > previousRank) {
-    const rankDefinition = blessedRankDefinition(nextRank);
-    await recordAchievementUnlockedEvent(playerId, {
-      achievementId: BLESSED_ACHIEVEMENT_ID,
-      rank: nextRank,
-      rankTitle: rankDefinition?.title ?? `Rank ${nextRank}`,
-    });
-  }
+    BLESSED_ACHIEVEMENT_ID,
+    timestamp,
+    addToCount(1, blessedRankFromProgress),
+    (rank) => blessedRankDefinition(rank)?.title,
+  );
 }
 
 function readDonationAmount(payload: Record<string, unknown>): number {
@@ -195,61 +153,25 @@ async function processContributorGemsDonated(
   amount: number,
   timestamp: number,
 ): Promise<void> {
-  const existing = await loadAchievementProgress(playerId, CONTRIBUTOR_ACHIEVEMENT_ID);
-  const previousProgress = existing?.progress ?? 0;
-  const previousRank = contributorRankFromProgress(previousProgress);
-  const nextProgress = previousProgress + amount;
-  const nextRank = contributorRankFromProgress(nextProgress);
-
-  const updated = {
-    achievementId: CONTRIBUTOR_ACHIEVEMENT_ID,
+  await advanceAchievement(
     playerId,
-    rank: nextRank,
-    progress: nextProgress,
-    updatedAt: timestamp,
-    unlockedAt: existing?.unlockedAt ?? (nextRank >= 1 ? timestamp : undefined),
-  };
-
-  await saveAchievementProgress(updated);
-
-  if (nextRank > previousRank) {
-    const rankDefinition = contributorRankDefinition(nextRank);
-    await recordAchievementUnlockedEvent(playerId, {
-      achievementId: CONTRIBUTOR_ACHIEVEMENT_ID,
-      rank: nextRank,
-      rankTitle: rankDefinition?.title ?? `Rank ${nextRank}`,
-    });
-  }
+    CONTRIBUTOR_ACHIEVEMENT_ID,
+    timestamp,
+    addToCount(amount, contributorRankFromProgress),
+    (rank) => contributorRankDefinition(rank)?.title,
+  );
 }
 
 async function processAdventurerEncounterPlayed(
   playerId: string,
   timestamp: number,
 ): Promise<void> {
-  const existing = await loadAchievementProgress(playerId, ADVENTURER_ACHIEVEMENT_ID);
-  const previousProgress = existing?.progress ?? 0;
-  const previousRank = adventurerRankFromProgress(previousProgress);
-  const nextProgress = previousProgress + 1;
-  const nextRank = adventurerRankFromProgress(nextProgress);
-
-  const updated = {
-    achievementId: ADVENTURER_ACHIEVEMENT_ID,
+  await advanceAchievement(
     playerId,
-    rank: nextRank,
-    progress: nextProgress,
-    updatedAt: timestamp,
-    unlockedAt: existing?.unlockedAt ?? (nextRank >= 1 ? timestamp : undefined),
-  };
-
-  await saveAchievementProgress(updated);
-
-  if (nextRank > previousRank) {
-    const rankDefinition = adventurerRankDefinition(nextRank);
-    await recordAchievementUnlockedEvent(playerId, {
-      achievementId: ADVENTURER_ACHIEVEMENT_ID,
-      rank: nextRank,
-      rankTitle: rankDefinition?.title ?? `Rank ${nextRank}`,
-    });
-  }
+    ADVENTURER_ACHIEVEMENT_ID,
+    timestamp,
+    addToCount(1, adventurerRankFromProgress),
+    (rank) => adventurerRankDefinition(rank)?.title,
+  );
 }
 

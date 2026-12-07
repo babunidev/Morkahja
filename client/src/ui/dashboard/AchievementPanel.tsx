@@ -218,18 +218,19 @@ function progressLabel(achievement: AchievementProgressDto): string {
   }
 
   if (achievement.achievementId === 'alpha_player') {
-    if (achievement.globallyLocked && achievement.rank < 4) {
-      return `${achievement.progress} activity — sealed (100 Legendborn claimed)`;
+    // Once sealed, the earned rank is the player's highest (D-090).
+    if (achievement.globallyLocked) {
+      return `Completed — ${achievement.title}`;
     }
 
     if (achievement.bandEnd === null) {
-      return `${achievement.progress} activity — max rank reached`;
+      return `${achievement.progress} points — max rank reached`;
     }
 
     const places = typeof achievement.legendbornPlacesLeft === 'number'
       ? ` · ${achievement.legendbornPlacesLeft} of 100 Legendborn places left`
       : '';
-    return `${achievement.progress} / ${achievement.bandEnd} activity${places}`;
+    return `${achievement.progress} / ${achievement.bandEnd} points${places}`;
   }
 
   if (achievement.bandEnd === null) {
@@ -239,12 +240,15 @@ function progressLabel(achievement: AchievementProgressDto): string {
   return `${achievement.progress} / ${achievement.bandEnd} encounters`;
 }
 
-/** How Alpha Player is earned (Babuni, 2026-11-26, D-068), behind the card's "?". */
+/** How Alpha Player is earned and what it is worth (Babuni, D-068 and D-090), behind the card's "?". */
 function alphaPlayerHelpText(achievement: AchievementProgressDto): string {
-  const places = achievement.globallyLocked
-    ? 'All 100 Legendborn places are taken, and the achievement is sealed.'
-    : `Only the first 100 adventurers to reach Legendborn earn rank 4; ${achievement.legendbornPlacesLeft ?? 100} places are left. When they are taken, the achievement is sealed for everyone.`;
-  return `Every level-up and every death of your avatars counts 1, and every soul link that receives its Gift of the Gods counts 5. Ranks at 20, 40, 80 and 160. Each rank pays 20 gems a day with your daily reward, up to 80 at Legendborn. ${places}`;
+  if (achievement.globallyLocked) {
+    return `Your rank adds ${achievement.rank * 20} gems whenever you claim the Hearth Blessing. It stays yours forever.`;
+  }
+  return 'Earn points through avatar level-ups (+1), deaths (+1), completed soul-link gifts (+5) and new ranks in other achievements (+1). '
+    + 'Ranks at 20, 40, 80 and 160 points. Every rank adds 20 gems whenever you claim the Hearth Blessing. '
+    + `Only the first 100 adventurers become Legendborn, with 80 gems per claim; ${achievement.legendbornPlacesLeft ?? 100} places are left. `
+    + 'When the hundredth rises, the achievement is sealed. Every rank earned before that remains yours forever.';
 }
 
 const titleRowStyle: CSSProperties = {
@@ -284,16 +288,14 @@ function AchievementCard({ achievement }: { achievement: AchievementProgressDto 
             : achievement.title}
         </h3>
         {achievement.achievementId === 'alpha_player' ? (
-          <HelpTip label="How is Alpha Player earned?" text={alphaPlayerHelpText(achievement)} />
+          <HelpTip label="About Alpha Player" text={alphaPlayerHelpText(achievement)} />
         ) : null}
       </div>
       <p style={achievementTextStyle}>
-        {achievement.globallyLocked && achievement.rank < 4
-          ? `${achievement.text} This limited achievement has been permanently sealed.`
-          : achievement.text}
+        {achievement.text}
       </p>
       <div
-        aria-label="Progress toward next rank"
+        aria-label={achievement.bandEnd === null ? 'Completed' : 'Progress toward next rank'}
         aria-valuemax={100}
         aria-valuemin={0}
         aria-valuenow={progressPercent}

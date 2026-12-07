@@ -7,7 +7,7 @@ import {
 } from '../../services/gameEventService.js';
 import type { PlayerDocument } from '../../types/player.js';
 import { ADVENTURER_ACHIEVEMENT_ID } from './adventurerAchievement.js';
-import { ALPHA_PLAYER_ACHIEVEMENT_ID } from './alphaPlayerAchievement.js';
+import { ALPHA_PLAYER_ACHIEVEMENT_ID, alphaPlayerAwardedRank } from './alphaPlayerAchievement.js';
 import { BLESSED_ACHIEVEMENT_ID } from './blessedAchievement.js';
 import { CONTRIBUTOR_ACHIEVEMENT_ID } from './contributorAchievement.js';
 import {
@@ -140,9 +140,9 @@ export async function resolveDailyRewardRanks(
       SPIRITGUIDE_ACHIEVEMENT_ID,
       readProgress(SPIRITGUIDE_ACHIEVEMENT_ID),
     ),
-    alphaPlayer: achievementRankFromProgress(
-      ALPHA_PLAYER_ACHIEVEMENT_ID,
-      readProgress(ALPHA_PLAYER_ACHIEVEMENT_ID),
+    // The awarded rank, not the points: Legendborn needs one of the 100 places (D-090).
+    alphaPlayer: alphaPlayerAwardedRank(
+      records.find((record) => record.achievementId === ALPHA_PLAYER_ACHIEVEMENT_ID),
     ),
     homecoming: achievementRankFromProgress(
       HOMECOMING_ACHIEVEMENT_ID,

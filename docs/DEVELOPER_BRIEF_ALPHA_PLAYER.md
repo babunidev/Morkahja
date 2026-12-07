@@ -1,7 +1,7 @@
 # Morkahja — Developer Brief: Alpha Player Achievement
 
 **Date:** 2026-12-07  
-**Status:** Approved creative direction — implementation pending  
+**Status:** Built 2026-12-07, not released; live records not yet checked  
 **Scope:** Achievement progression, technical reliability, permanent rank closure and player communication.
 
 ## 1. Design intention

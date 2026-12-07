@@ -5,11 +5,11 @@ import {
   pool,
   withDocumentTransaction,
 } from '../../db/postgresDocumentStore.js';
-import { recordAchievementUnlockedEvent, recordHomelandOpenedEvent } from '../../services/gameEventService.js';
+import { recordHomelandOpenedEvent } from '../../services/gameEventService.js';
 import { getExpansionById, getExpansions } from '../../services/gameData.js';
 import { grantPlayerExpansion } from '../../services/playerService.js';
 import type { PlayerDocument } from '../../types/player.js';
-import { loadAchievementProgress, saveAchievementProgress } from './achievementPersistence.js';
+import { advanceAchievement } from './achievementAwards.js';
 import {
   HOMECOMING_ACHIEVEMENT_ID,
   HOMECOMING_ENCOUNTERS_REQUIRED,
@@ -27,28 +27,20 @@ export function homelandForRace(race: unknown): number | null {
 
 /** Keeps the achievement's progress equal to the homelands the account earned. */
 async function syncHomecomingProgress(playerId: string, earned: readonly number[], timestamp: number): Promise<void> {
-  const existing = await loadAchievementProgress(playerId, HOMECOMING_ACHIEVEMENT_ID);
-  const previousProgress = existing?.progress ?? 0;
-  if (earned.length <= previousProgress) {
-    return;
-  }
-  const previousRank = homecomingRankFromProgress(previousProgress);
-  const nextRank = homecomingRankFromProgress(earned.length);
-  await saveAchievementProgress({
-    achievementId: HOMECOMING_ACHIEVEMENT_ID,
+  await advanceAchievement(
     playerId,
-    rank: nextRank,
-    progress: earned.length,
-    updatedAt: timestamp,
-    unlockedAt: existing?.unlockedAt ?? (nextRank >= 1 ? timestamp : undefined),
-  });
-  if (nextRank > previousRank) {
-    await recordAchievementUnlockedEvent(playerId, {
-      achievementId: HOMECOMING_ACHIEVEMENT_ID,
-      rank: nextRank,
-      rankTitle: homecomingRankDefinition(nextRank)?.title ?? `Rank ${nextRank}`,
-    });
-  }
+    HOMECOMING_ACHIEVEMENT_ID,
+    timestamp,
+    (existing) => {
+      const previous = existing?.progress ?? 0;
+      return earned.length <= previous ? null : {
+        progress: earned.length,
+        rank: homecomingRankFromProgress(earned.length),
+        previousRank: homecomingRankFromProgress(previous),
+      };
+    },
+    (rank) => homecomingRankDefinition(rank)?.title,
+  );
 }
 
 /**

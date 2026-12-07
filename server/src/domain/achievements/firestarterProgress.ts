@@ -1,5 +1,4 @@
 import { loadPlayerAvatars } from '../../services/playerService.js';
-import type { AchievementProgress } from './achievementProgress.js';
 import {
   FIRESTARTER_ACHIEVEMENT_ID,
   decodeFirestarterProgress,
@@ -8,11 +7,8 @@ import {
   firestarterRankFromState,
   totalAvatarLevels,
 } from './firestarterAchievement.js';
-import {
-  loadAchievementProgress,
-  saveAchievementProgress,
-} from './achievementPersistence.js';
-import { recordAchievementUnlockedEvent } from '../../services/gameEventService.js';
+import { advanceAchievement } from './achievementAwards.js';
+import { loadAchievementProgress } from './achievementPersistence.js';
 
 export interface FirestarterState {
   avatarCount: number;
@@ -72,40 +68,22 @@ export async function syncFirestarterAchievementProgress(
   const avatars = await loadPlayerAvatars(playerId);
   const liveAvatarCount = avatars.length;
   const liveTotalLevels = totalAvatarLevels(avatars);
-  const existing = await loadAchievementProgress(playerId, FIRESTARTER_ACHIEVEMENT_ID);
-  const previousRank = existing?.rank ?? 0;
-  const merged = mergeFirestarterPeaks(
-    existing?.progress,
-    existing?.rank,
-    liveAvatarCount,
-    liveTotalLevels,
-  );
-
-  const updated: AchievementProgress = {
-    achievementId: FIRESTARTER_ACHIEVEMENT_ID,
+  let state: FirestarterState = { avatarCount: liveAvatarCount, totalLevels: liveTotalLevels, rank: 0 };
+  await advanceAchievement(
     playerId,
-    rank: merged.rank,
-    progress: merged.progress,
-    updatedAt: timestamp,
-    unlockedAt: merged.rank >= 1
-      ? existing?.unlockedAt ?? timestamp
-      : undefined,
-  };
-
-  await saveAchievementProgress(updated);
-
-  if (merged.rank > previousRank) {
-    const rankDefinition = firestarterRankDefinition(merged.rank);
-    await recordAchievementUnlockedEvent(playerId, {
-      achievementId: FIRESTARTER_ACHIEVEMENT_ID,
-      rank: merged.rank,
-      rankTitle: rankDefinition?.title ?? `Rank ${merged.rank}`,
-    });
-  }
-
-  return {
-    avatarCount: merged.peakAvatarCount,
-    totalLevels: merged.peakTotalLevels,
-    rank: merged.rank,
-  };
+    FIRESTARTER_ACHIEVEMENT_ID,
+    timestamp,
+    (existing) => {
+      const merged = mergeFirestarterPeaks(
+        existing?.progress,
+        existing?.rank,
+        liveAvatarCount,
+        liveTotalLevels,
+      );
+      state = { avatarCount: merged.peakAvatarCount, totalLevels: merged.peakTotalLevels, rank: merged.rank };
+      return { progress: merged.progress, rank: merged.rank, previousRank: existing?.rank ?? 0 };
+    },
+    (rank) => firestarterRankDefinition(rank)?.title,
+  );
+  return state;
 }

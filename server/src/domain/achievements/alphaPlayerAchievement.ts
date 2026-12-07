@@ -4,7 +4,10 @@ export const ALPHA_PLAYER_ACHIEVEMENT_ID = 'alpha_player';
 
 export const ALPHA_PLAYER_CHAIN_TITLE = 'Alpha Player';
 export const ALPHA_PLAYER_CHAIN_TEXT =
-  'You were among the first to step into the world of Morkahja.';
+  'The first adventurers of Morkahja help shape a world still finding its form. Through their journeys, discoveries, trials and the souls they guide into these lands, they leave a lasting mark upon its history. Every rank grants 20 additional gems whenever the Hearth Blessing is claimed.';
+/** Shown with the earned rank once the hundredth Legendborn has sealed the achievement (D-090). */
+export const ALPHA_PLAYER_SEALED_TEXT =
+  'Your place among the early adventurers of Morkahja is forever remembered. The Alpha Player achievement has been sealed, and your earned rank and its blessings remain yours.';
 
 export const ALPHA_PLAYER_RANK_THRESHOLDS = [20, 40, 80, 160] as const;
 export const ALPHA_PLAYER_MAX_RANK = 4;
@@ -41,6 +44,7 @@ export const ALPHA_PLAYER_RANKS: AchievementRankDefinition[] = [
   },
 ];
 
+/** The rank the points would allow. Legendborn also needs one of the 100 places: see `alphaPlayerAwardedRank`. */
 export function alphaPlayerRankFromProgress(progress: number): number {
   if (progress >= ALPHA_PLAYER_RANK_THRESHOLDS[3]) {
     return ALPHA_PLAYER_MAX_RANK;
@@ -61,6 +65,18 @@ export function alphaPlayerRankFromProgress(progress: number): number {
   return 0;
 }
 
+/**
+ * The rank an account really has (D-090). Ranks 1 to 3 follow from the points;
+ * Legendborn only counts when it was awarded and stored with its place.
+ */
+export function alphaPlayerAwardedRank(
+  stored: { rank: number; progress: number } | null | undefined,
+): number {
+  return stored
+    ? Math.max(stored.rank, Math.min(ALPHA_PLAYER_MAX_RANK - 1, alphaPlayerRankFromProgress(stored.progress)))
+    : 0;
+}
+
 export function alphaPlayerRankDefinition(rank: number): AchievementRankDefinition | null {
   if (rank <= 0) {
     return null;
@@ -74,13 +90,11 @@ export function alphaPlayerDailyRewardGems(rank: number): number {
   return clamped * ALPHA_PLAYER_DAILY_REWARD_GEMS_PER_RANK;
 }
 
-export function alphaPlayerProgressBand(progress: number): {
+export function alphaPlayerProgressBand(progress: number, rank = alphaPlayerRankFromProgress(progress)): {
   bandStart: number;
   bandEnd: number | null;
   progressInBand: number;
 } {
-  const rank = alphaPlayerRankFromProgress(progress);
-
   if (rank >= ALPHA_PLAYER_MAX_RANK) {
     return {
       bandStart: ALPHA_PLAYER_RANK_THRESHOLDS[3],

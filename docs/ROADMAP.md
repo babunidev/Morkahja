@@ -54,8 +54,8 @@
 - [ ] Babuni's local test, then release.
 
 **Alpha Player (D-090, [brief](DEVELOPER_BRIEF_ALPHA_PLAYER.md)):**
-- [ ] Reliable Legendborn limit, points for achievement ranks, permanent closure and its texts.
-- [ ] Before the release: check the live Alpha Player records and report them to Babuni.
+- [x] Reliable Legendborn limit, points for achievement ranks, permanent closure and its texts. Built 2026-12-07, on main and running locally.
+- [ ] With the release: run the read-only report on the live Alpha Player records and show it to Babuni; then, when Babuni says so, `correct` and `credit` (`server/scripts/alpha-player-records.ts`).
 
 **Achievement frames (D-091, [brief](DEVELOPER_BRIEF_ACHIEVEMENT_FRAMES.md)):**
 - [ ] Frame overview in Avatar creation and Edit avatar, with race and role rules.
@@ -473,7 +473,7 @@ Babuni: the game is sometimes hard to understand, so a new player should get a f
 - [x] The daily message pool (support, Soul Link), dashboard only.
 - [x] Released in 0.9.0-beta.86 (2026-11-26, 11:32 UTC).
 - [ ] Not yet seen: a real phone's share menu, a gift day reached in real play, a homeland or Stripe purchase showing the card.
-- [ ] Known limitation: Alpha Player progress is a read–modify–write without a row lock (as before); a level-up and a soul-link gift at the same moment could lose points.
+- [x] Alpha Player points can no longer get lost when two events happen at the same moment (D-090, 2026-12-07).
 
 ## Server load: change signals instead of polling — 2026-11-27 (D-069)
 

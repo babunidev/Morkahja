@@ -19,7 +19,8 @@ import {
   ALPHA_PLAYER_RANKS,
   alphaPlayerProgressBand,
   alphaPlayerRankDefinition,
-  alphaPlayerRankFromProgress,
+  ALPHA_PLAYER_SEALED_TEXT,
+  alphaPlayerAwardedRank,
 } from '../domain/achievements/alphaPlayerAchievement.js';
 import {
   isAlphaPlayerGloballyLocked,
@@ -49,10 +50,7 @@ import {
   firestarterProgressBand,
   firestarterRankDefinition,
 } from '../domain/achievements/firestarterAchievement.js';
-import {
-  loadFirestarterState,
-  syncFirestarterAchievementProgress,
-} from '../domain/achievements/firestarterProgress.js';
+import { loadFirestarterState } from '../domain/achievements/firestarterProgress.js';
 import {
   CONTRIBUTOR_ACHIEVEMENT_ID,
   CONTRIBUTOR_BASE_ICON,
@@ -125,9 +123,10 @@ function toPublicPath(relativePath: string): string {
 /** Hide achievement chains until the player has started them. */
 function isAchievementVisible(achievement: AchievementProgressView): boolean {
   // Alpha Player shows from the start while its places are open, so new
-  // players learn about it (Babuni, 2026-11-26, D-068).
-  if (achievement.achievementId === ALPHA_PLAYER_ACHIEVEMENT_ID && !achievement.globallyLocked) {
-    return true;
+  // players learn about it (Babuni, 2026-11-26, D-068). Once sealed, only an
+  // earned rank is shown (D-090).
+  if (achievement.achievementId === ALPHA_PLAYER_ACHIEVEMENT_ID) {
+    return !achievement.globallyLocked || achievement.rank > 0;
   }
   return achievement.progress > 0 || achievement.rank > 0;
 }
@@ -355,13 +354,18 @@ function buildSpiritguideView(progress: number): AchievementProgressView {
 }
 
 function buildAlphaPlayerView(
-  progress: number,
+  { progress, rank }: { progress: number; rank: number },
   globallyLocked: boolean,
   legendbornPlacesLeft: number,
 ): AchievementProgressView {
-  const rank = alphaPlayerRankFromProgress(progress);
   const rankDefinition = alphaPlayerRankDefinition(rank);
-  const band = alphaPlayerProgressBand(progress);
+  // Once sealed, the earned rank is the player's highest and counts as completed (D-090).
+  const band = globallyLocked
+    ? { bandStart: 0, bandEnd: null, progressInBand: 1 }
+    : alphaPlayerProgressBand(progress, rank);
+  const ranks = globallyLocked
+    ? ALPHA_PLAYER_RANKS.filter((entry) => entry.rank <= rank)
+    : ALPHA_PLAYER_RANKS;
 
   return {
     achievementId: ALPHA_PLAYER_ACHIEVEMENT_ID,
@@ -378,8 +382,8 @@ function buildAlphaPlayerView(
     globallyLocked,
     legendbornPlacesLeft,
     title: rankDefinition?.title ?? ALPHA_PLAYER_CHAIN_TITLE,
-    text: rankDefinition?.text ?? ALPHA_PLAYER_CHAIN_TEXT,
-    ranks: ALPHA_PLAYER_RANKS.map((entry) => ({
+    text: globallyLocked ? ALPHA_PLAYER_SEALED_TEXT : rankDefinition?.text ?? ALPHA_PLAYER_CHAIN_TEXT,
+    ranks: ranks.map((entry) => ({
       rank: entry.rank,
       title: entry.title,
       text: entry.text,
@@ -412,6 +416,11 @@ async function readAchievementProgressValue(
   return stored?.progress ?? 0;
 }
 
+async function readAlphaPlayer(playerId: string): Promise<{ progress: number; rank: number }> {
+  const stored = await loadAchievementProgress(playerId, ALPHA_PLAYER_ACHIEVEMENT_ID);
+  return { progress: stored?.progress ?? 0, rank: alphaPlayerAwardedRank(stored) };
+}
+
 function buildAchievementsViews(input: {
   adventurerProgress: number;
   firestarterState: Awaited<ReturnType<typeof loadFirestarterState>>;
@@ -423,7 +432,7 @@ function buildAchievementsViews(input: {
   contributorProgress: number;
   spiritguideProgress: number;
   homecoming: HomecomingState;
-  alphaProgress: number;
+  alpha: { progress: number; rank: number };
   alphaLocked: boolean;
   alphaPlacesLeft: number;
 }): AchievementProgressView[] {
@@ -442,7 +451,7 @@ function buildAchievementsViews(input: {
     buildContributorView(input.contributorProgress),
     buildSpiritguideView(input.spiritguideProgress),
     buildHomecomingView(input.homecoming),
-    buildAlphaPlayerView(input.alphaProgress, input.alphaLocked, input.alphaPlacesLeft),
+    buildAlphaPlayerView(input.alpha, input.alphaLocked, input.alphaPlacesLeft),
   ];
 
   return allAchievements.filter(isAchievementVisible);
@@ -463,7 +472,7 @@ export async function getAchievementsSnapshotReadOnly(
     contributorProgress,
     spiritguideProgress,
     homecoming,
-    alphaProgress,
+    alpha,
     alphaGlobal,
   ] = await Promise.all([
     readAchievementProgressValue(playerId, ADVENTURER_ACHIEVEMENT_ID),
@@ -476,7 +485,7 @@ export async function getAchievementsSnapshotReadOnly(
     readAchievementProgressValue(playerId, CONTRIBUTOR_ACHIEVEMENT_ID),
     readAchievementProgressValue(playerId, SPIRITGUIDE_ACHIEVEMENT_ID),
     loadHomecomingState(playerId),
-    readAchievementProgressValue(playerId, ALPHA_PLAYER_ACHIEVEMENT_ID),
+    readAlphaPlayer(playerId),
     loadAlphaPlayerGlobalState(),
   ]);
   const alphaLocked = isAlphaPlayerGloballyLocked(alphaGlobal);
@@ -492,7 +501,7 @@ export async function getAchievementsSnapshotReadOnly(
     contributorProgress,
     spiritguideProgress,
     homecoming,
-    alphaProgress,
+    alpha,
     alphaLocked,
     alphaPlacesLeft: alphaLocked ? 0 : Math.max(0, ALPHA_PLAYER_RANK4_SLOT_CAP - alphaGlobal.rank4Count),
   });
@@ -512,11 +521,11 @@ export async function getAchievementsSnapshot(
     contributorProgress,
     spiritguideProgress,
     homecoming,
-    alphaProgress,
+    alpha,
     alphaGlobal,
   ] = await Promise.all([
     loadSyncedAchievementProgress(playerId, ADVENTURER_ACHIEVEMENT_ID),
-    syncFirestarterAchievementProgress(playerId),
+    loadFirestarterState(playerId),
     loadSyncedAchievementProgress(playerId, BLESSED_ACHIEVEMENT_ID),
     loadSyncedAchievementProgress(playerId, ENCOUNTER_SOLVE_ACHIEVEMENTS[0].achievementId),
     loadSyncedAchievementProgress(playerId, ENCOUNTER_SOLVE_ACHIEVEMENTS[1].achievementId),
@@ -525,7 +534,7 @@ export async function getAchievementsSnapshot(
     loadSyncedAchievementProgress(playerId, CONTRIBUTOR_ACHIEVEMENT_ID),
     loadSyncedAchievementProgress(playerId, SPIRITGUIDE_ACHIEVEMENT_ID),
     loadHomecomingState(playerId),
-    loadSyncedAchievementProgress(playerId, ALPHA_PLAYER_ACHIEVEMENT_ID),
+    readAlphaPlayer(playerId),
     loadAlphaPlayerGlobalState(),
   ]);
   const alphaLocked = isAlphaPlayerGloballyLocked(alphaGlobal);
@@ -542,7 +551,7 @@ export async function getAchievementsSnapshot(
       contributorProgress,
       spiritguideProgress,
       homecoming,
-      alphaProgress,
+      alpha,
       alphaLocked,
       alphaPlacesLeft: alphaLocked ? 0 : Math.max(0, ALPHA_PLAYER_RANK4_SLOT_CAP - alphaGlobal.rank4Count),
     }),
