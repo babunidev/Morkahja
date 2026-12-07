@@ -1,6 +1,8 @@
 # Morkahja — changelog
 
-## Unreleased
+## 2026-12-07 — 0.9.0-beta.102: achievement frames (D-091)
+
+Player-facing patch note in `PatchNotesOverlay.tsx`. Released on Babuni's go-ahead; full `npm run release:check` passed (client 69, server 173). Record in `docs/DEPLOYMENT.md`.
 
 - **Achievement frames, server (D-091).** An achievement's highest rank (Homecoming: rank III) gives the account its frame for good. The check runs after every rank-up and at server start, which also covers ranks already reached; Adventurer counts with today's thresholds, Legendborn only as an awarded place. Frames 102 to 111 with Babuni's artwork; Legendborn's frame follows. Creating an avatar with an owned frame is free. On existing avatars the first equip of each frame is free once, then 42 gems. The server refuses an edit that would cost more than the player saw. Direction and artwork: Babuni; implemented by Claude Code (Claude Opus 5.5), covered by `achievementFrames.test.ts`.
 - **"New Frame Unlocked" (D-091).** Each new achievement frame gets its own screen in the main menu, with the avatar played last inside the frame, "Equip — free" and Continue. It comes back until it is answered, and follows waiting expansion cards one after another. The frame overview lists owned achievement frames with their current price; the others stay hidden. Direction: Babuni; implemented by Claude Code (Claude Opus 5.5), checked in the local browser on desktop and phone sizes.

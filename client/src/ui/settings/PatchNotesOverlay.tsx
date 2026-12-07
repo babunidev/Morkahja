@@ -29,6 +29,24 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-102',
+    version: '0.9.0-beta.102',
+    period: '7 Dec 2026',
+    groups: [
+      {
+        title: 'Achievement frames',
+        notes: [
+          'The highest rank of an achievement now rewards its own avatar frame, also for ranks you have already reached.',
+          'Each new frame is shown in the main menu, where you can equip it at once. The first time is free.',
+        ],
+      },
+      {
+        title: 'Dice',
+        notes: ['Urbronze has a new description.'],
+      },
+    ],
+  },
+  {
     id: 'beta-101',
     version: '0.9.0-beta.101',
     period: '7 Dec 2026',
