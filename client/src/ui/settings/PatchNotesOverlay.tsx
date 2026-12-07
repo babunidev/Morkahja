@@ -29,6 +29,34 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-99',
+    version: '0.9.0-beta.99',
+    period: '7 Dec 2026',
+    groups: [
+      {
+        title: 'Swap a solution',
+        notes: [
+          'Choose which skill or item to spend: tap the small symbol at the top left of a solution, or right-click the solution, and pick another one that fits.',
+          'The game remembers your choice and suggests it next time. Without one, it suggests a random solution that fits instead of always the same.',
+          'An Ambush solution that runs out during an encounter is now replaced by any other Ambush solution you have.',
+        ],
+      },
+      {
+        title: 'Specialization',
+        notes: [
+          'Fixed: the +1 from your specialization now counts in the final result.',
+        ],
+      },
+      {
+        title: 'World map',
+        notes: [
+          'Rotwood, Stormrift and Deepstone Hollow are now lands of their own on the map. They are still closed. Sunstone Oasis lies inside the Desert of Ohgar.',
+          'Four Grimnir encounters moved from the Fyrskar Mountains to Celesterra.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'beta-98',
     version: '0.9.0-beta.98',
     period: '4 Dec 2026',

@@ -1,6 +1,8 @@
 # Morkahja — changelog
 
-## Unreleased
+## 2026-12-07 — 0.9.0-beta.99: solution swap (D-087), specialization fix (D-056), world map refinement (D-076), Grimnir encounters in Celesterra
+
+Player-facing patch note in `PatchNotesOverlay.tsx`. The release itself is recorded in `docs/DEPLOYMENT.md`.
 
 - **Documentation:** decision D-088 (founder package and complete package, not built yet) and the roadmap for it.
 - **Encounters moved to Celesterra:** Weakened Grimnir (20015), Stonefist Ironwill (20018), Venerable Grimnir (20056) and Grimnir Rebels (20128) belong to Celesterra (1009) instead of the Fyrskar Mountains (1010), with new map points. Babuni's decision: the Fyrskar Mountains are the Rokur homeland. Celesterra now has 12 encounters, Fyrskar 3. Claude Code (Claude Opus 5.5).
