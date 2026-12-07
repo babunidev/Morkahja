@@ -1068,3 +1068,17 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 - Rewards and lost essences lay in position while still locked, which felt clumsy. The timer stays for the game's rhythm; the items now leave later and land when it ends.
 - Exactly two timers per encounter: from collecting the result (or Continue) until the next solutions can be used, and from using a solution until the result can be clicked.
 - The golden line frames the whole encounter. It opens at the top behind the region plate and shrinks down both sides to the bottom.
+
+## D-090 — Alpha Player: points for achievement ranks, a reliable Legendborn limit, permanent closure (2026-12-07)
+
+**Decided by:** Babuni. **Brief:** ChatGPT (GPT-6.2), audited by Claude Code (Claude Opus 5.5). Not built yet; [brief](DEVELOPER_BRIEF_ALPHA_PLAYER.md).
+
+- Every newly earned rank in another achievement gives one Alpha Player point. Thresholds, titles and daily gems stay.
+- Only the first 100 accounts become Legendborn; points alone never grant it. With the hundredth, the achievement closes for everyone, and each player's earned rank counts as completed and keeps its daily gems.
+
+## D-091 — Achievement frames and a visual frame overview (2026-12-07)
+
+**Decided by:** Babuni, who makes the artwork. **Brief:** ChatGPT (GPT-6.2), audited by Claude Code (Claude Opus 5.5). Not built yet; [brief](DEVELOPER_BRIEF_ACHIEVEMENT_FRAMES.md).
+
+- The highest rank of each of the 11 achievements unlocks its own frame for the whole account, permanently and also for ranks reached earlier. Equipping it costs gems.
+- Each unlock gets its own screen. Avatar creation and Edit avatar get a scrollable overview of all frames the avatar may use, with the avatar's portrait inside. Every frame gets a name.

@@ -53,6 +53,19 @@
 - [ ] Two timers per encounter, results that land when the timer ends, the golden line around the whole encounter.
 - [ ] Babuni's local test, then release.
 
+**Alpha Player (D-090, [brief](DEVELOPER_BRIEF_ALPHA_PLAYER.md)):**
+- [ ] Reliable Legendborn limit, points for achievement ranks, permanent closure and its texts.
+- [ ] Before the release: check the live Alpha Player records and report them to Babuni.
+
+**Achievement frames (D-091, [brief](DEVELOPER_BRIEF_ACHIEVEMENT_FRAMES.md)):**
+- [ ] Frame overview in Avatar creation and Edit avatar, with race and role rules.
+- [ ] Frame ownership, rewards for ranks already reached, and the unlock screen (after D-090).
+- [ ] Babuni: names for the existing frames, the remaining seven frames, gem costs.
+- [ ] Before the new Adventurer thresholds go live: do players keep ranks they already earned?
+
+**Dice artwork:** Frostchalk is in (2026-12-07).
+- [ ] The other five, all together once Babuni has remade them.
+
 **Week 51 (14–20 December 2026):**
 - [ ] The tutorial (see "Tutorial and first-journey tips" below).
 
