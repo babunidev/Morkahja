@@ -27,6 +27,7 @@ import {
 } from './controllers/expansionController.js';
 import {
   createCheckoutSessionController,
+  getPackageOfferController,
   stripeWebhookController,
 } from './controllers/checkoutController.js';
 import { readPlayerDiceState } from './services/diceService.js';
@@ -78,11 +79,14 @@ import {
   getPlayerUnlockedExpansions,
   loadPlayer,
   AvatarLimitReachedError,
+  AvatarPictureRefusedError,
   savePlayerAvatar,
   selectPlayerAvatar,
   syncAllExpansionOwners,
 } from './services/playerService.js';
 import { listBuyersOfSkus } from './db/commerceStore.js';
+import { getStripeSecretKey } from './config/stripeConfig.js';
+import { settleDueFounderReservations } from './services/founderSaleService.js';
 import { syncHomecomingForAllAvatars } from './domain/achievements/homecomingProgress.js';
 import { ALL_EXPANSIONS_SKUS } from './domain/commerce/catalog.js';
 import { loadAllowedClientOrigins } from './config/corsOrigins.js';
@@ -297,6 +301,7 @@ app.post('/player/expansions/reveals/seen', acknowledgeExpansionRevealController
 app.post('/player/dice/unlock', unlockPlayerDiceController);
 app.post('/player/dice/select', selectPlayerDiceController);
 app.post('/player/checkout/session', createCheckoutSessionController);
+app.get('/player/package-offer', getPackageOfferController);
 app.get('/player/friends', listPlayerFriendsController);
 app.post('/player/friends', addPlayerFriendController);
 app.get('/player/friends/:friendId/achievements', getFriendAchievementsController);
@@ -425,6 +430,10 @@ app.post('/avatar', async (req: Request, res: Response) => {
       res.status(409).json({ error: 'AVATAR_LIMIT_REACHED' });
       return;
     }
+    if (error instanceof AvatarPictureRefusedError) {
+      res.status(403).json({ error: 'AVATAR_PICTURE_REFUSED' });
+      return;
+    }
 
     throw error;
   }
@@ -477,19 +486,27 @@ app.post('/avatar/select', async (req: Request, res: Response) => {
     }
   }
 
-  const avatar = await selectPlayerAvatar(playerId, {
-    id: body.id as string,
-    name: body.name as string,
-    race: body.race as never,
-    role: body.role as never,
-    portrait: body.portrait as string,
-    frame: body.frame as string,
-    createdAt: typeof body.createdAt === 'number' ? body.createdAt : undefined,
-    lastPlayedAt: typeof body.lastPlayedAt === 'number' ? body.lastPlayedAt : undefined,
-  });
+  try {
+    const avatar = await selectPlayerAvatar(playerId, {
+      id: body.id as string,
+      name: body.name as string,
+      race: body.race as never,
+      role: body.role as never,
+      portrait: body.portrait as string,
+      frame: body.frame as string,
+      createdAt: typeof body.createdAt === 'number' ? body.createdAt : undefined,
+      lastPlayedAt: typeof body.lastPlayedAt === 'number' ? body.lastPlayedAt : undefined,
+    });
 
-  const avatarDto = toPersistedAvatarDto(avatar);
-  res.json({ playerId, avatar: avatarDto ?? avatar });
+    const avatarDto = toPersistedAvatarDto(avatar);
+    res.json({ playerId, avatar: avatarDto ?? avatar });
+  } catch (error) {
+    if (error instanceof AvatarPictureRefusedError) {
+      res.status(403).json({ error: 'AVATAR_PICTURE_REFUSED' });
+      return;
+    }
+    throw error;
+  }
 });
 
 app.post('/avatar/:avatarId/sacrifice', async (req: Request, res: Response) => {
@@ -750,6 +767,13 @@ try {
   // After the server is listening, so a long sweep never delays start-up.
   setTimeout(() => void sweepRooms(), 0).unref();
   setInterval(() => void sweepRooms(), 6 * 60 * 60 * 1000).unref();
+
+  // Founder copies held by a checkout whose ending Stripe never reported (D-088).
+  if (getStripeSecretKey()) {
+    setInterval(() => {
+      settleDueFounderReservations().catch((error) => console.error('Founder reservation sweep failed', error));
+    }, 10 * 60 * 1000).unref();
+  }
 
   app.listen(PORT, () => {
     console.log(`Morkahja server running on port ${PORT}`);

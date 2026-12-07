@@ -1,6 +1,6 @@
 # Developer brief — the founder package (D-088)
 
-**Direction:** Babuni, 2026-12-07. **Written by:** Claude Code (Claude Opus 5.5), manager session. **Status:** approved for implementation, not built. Built with placeholder art and kept switched off; the sale starts only when Babuni says so.
+**Direction:** Babuni, 2026-12-07. **Written by:** Claude Code (Claude Opus 5.5), manager session. **Status:** built 2026-12-07, not released. The frame is Babuni's final art, the die a placeholder. Switched off; the sale starts only when Babuni says so.
 
 ## What Babuni decided
 

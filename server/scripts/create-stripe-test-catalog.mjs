@@ -42,6 +42,7 @@ const CATALOG = [
   ['dice_single', 'Morkahja \u2014 Dice Skin', 'Unlock a cosmetic dice skin of your choice.', 149],
   ['bundle_dice_all', 'Morkahja \u2014 All Dice Skins Bundle', 'Unlock all five cosmetic dice skins.', 499],
   ['bundle_complete', 'Morkahja \u2014 Complete Package', 'Every expansion, now and in the future, the homelands and all dice.', 1499],
+  ['bundle_founder', 'Morkahja \u2014 Founder Package', 'Every expansion, now and in the future, the homelands, all dice, and a frame and die only founders get.', 1999],
 ];
 
 async function main() {

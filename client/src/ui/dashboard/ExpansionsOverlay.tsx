@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { revealMenuWhenReady } from '../transitions/menuReadiness.js';
-import { createCheckoutSession, fetchPlayer, unlockExpansion } from '../../api/http.js';
+import type { PackageOfferDto } from '@shared/founder.js';
+import { createCheckoutSession, fetchPackageOffer, fetchPlayer, unlockExpansion } from '../../api/http.js';
 import { formatEurCents } from '../commerce/formatPrice.js';
 import { gameEncounters, gameExpansions } from '../../data/gameContent.js';
 import {
@@ -11,6 +12,7 @@ import {
 import { ClosePanelButton } from '../common/ClosePanelButton.js';
 import { PanelButton } from '../common/PanelButton.js';
 import DiceShopOverlay from './DiceShopOverlay.js';
+import FounderPackageCard from './FounderPackageCard.js';
 import { requestExpansionRevealCheck } from './expansionRevealEvents.js';
 import { DEFAULT_BUTTON_SOUND, playSfx } from '../sfx.js';
 import { assetUrl } from '../../assetUrl.js';
@@ -710,6 +712,18 @@ export function ExpansionsOverlay({
     encounters: EncounterPreviewEntry[];
   } | null>(null);
   const [diceShopOpen, setDiceShopOpen] = useState(false);
+  const [packageOffer, setPackageOffer] = useState<PackageOfferDto | null>(null);
+
+  const refreshPackageOffer = useCallback((): void => {
+    // Without an answer the menu simply has no package entry.
+    fetchPackageOffer().then(setPackageOffer, () => setPackageOffer(null));
+  }, []);
+
+  useEffect(() => {
+    if (open && playerId) {
+      refreshPackageOffer();
+    }
+  }, [open, playerId, refreshPackageOffer]);
 
   useEffect(() => {
     if (open && startWithDiceShop) {
@@ -905,6 +919,7 @@ export function ExpansionsOverlay({
               {statusMessage}
             </p>
           ) : null}
+          {packageOffer ? <FounderPackageCard offer={packageOffer} onChanged={refreshPackageOffer} /> : null}
           <div style={listStyle}>
             {expansions.map((expansion) => (
               <ExpansionCard

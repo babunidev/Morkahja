@@ -10,7 +10,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { gameFrames, gamePortraits } from '../../data/gameContent.js';
-import type { PersistedAvatar } from '../../api/http.js';
+import { fetchPlayer, type PersistedAvatar } from '../../api/http.js';
 import { FADE_DURATION_MS, fadeStyle } from '../transitions/fade.js';
 import {
   useTooltipRevealBinding,
@@ -41,6 +41,7 @@ import {
   PORTRAIT_ROLE_IDS,
   portraitIdFromFile,
 } from '@shared/avatarEdit.js';
+import { mayUseFrame } from '@shared/avatarFrames.js';
 import GemCost from '../common/GemCost.js';
 import { AcceptButton, BackButton } from '../common/WordButton.js';
 
@@ -722,14 +723,38 @@ export function AvatarCreation({
     ),
     [],
   );
-  const frames = useMemo(
-    () => (gameFrames() as Array<FrameRecord | null>).filter(
-      (frame): frame is FrameRecord => frame !== null,
-    ),
-    [],
-  );
   const editing = editAvatar !== null;
   const startAvatar = editAvatar ?? presetAvatar;
+  const [founder, setFounder] = useState(false);
+  useEffect(() => {
+    if (!visible) {
+      return undefined;
+    }
+    let cancelled = false;
+    fetchPlayer(null).then((player) => {
+      if (!cancelled) {
+        setFounder(player.founder === true);
+      }
+    }).catch(() => undefined); // Without an answer the exclusive frames stay hidden.
+    return () => {
+      cancelled = true;
+    };
+  }, [visible]);
+  // The frames open to everyone come first, so the list only grows at its end
+  // when the account turns out to be a founder's (`frameType`, avatarFrames.ts).
+  const { frames, openFrameCount } = useMemo(
+    () => {
+      const all = (gameFrames() as Array<FrameRecord | null>).filter(
+        (frame): frame is FrameRecord => frame !== null,
+      );
+      const open = all.filter((frame) => mayUseFrame(frame.frameType, false));
+      const exclusive = all.filter((frame) => !mayUseFrame(frame.frameType, false) && (
+        mayUseFrame(frame.frameType, founder) || (editAvatar !== null && frame.frameID === frameIdFromFile(editAvatar.frame))
+      ));
+      return { frames: [...open, ...exclusive], openFrameCount: open.length };
+    },
+    [editAvatar, founder],
+  );
   const initialPortraitIndex = useMemo(
     () => {
       const presetPortraitId = Number(startAvatar?.portrait.match(/avatar_(\d+)\.webp$/)?.[1]);
@@ -744,9 +769,9 @@ export function AvatarCreation({
       const presetFrameId = Number(startAvatar?.frame.match(/frame_(\d+)\.webp$/)?.[1]);
       const presetIndex = frames.findIndex((candidate) => candidate.frameID === presetFrameId);
 
-      return presetIndex >= 0 ? presetIndex : randomIndex(frames.length);
+      return presetIndex >= 0 ? presetIndex : randomIndex(openFrameCount);
     },
-    [frames, startAvatar],
+    [frames, openFrameCount, startAvatar],
   );
   // Every combination chosen, for undo and redo (creationHistory.ts).
   const [history, setHistory] = useState(() => startHistory<Combination>({
@@ -920,7 +945,7 @@ export function AvatarCreation({
     const nextIndex = portraits.findIndex((candidate) => candidate.avatarID === selectedPortrait.avatarID);
 
     // Portrait and frame change together: one step.
-    selectPortraitIndex(nextIndex >= 0 ? nextIndex : 0, randomIndex(frames.length));
+    selectPortraitIndex(nextIndex >= 0 ? nextIndex : 0, randomIndex(openFrameCount));
   }
 
   function showOptionTooltip(

@@ -1,3 +1,4 @@
+import type { PackageOfferDto } from '@shared/founder.js';
 import { normalizePersistedAvatar } from '../ui/avatar/avatarDisplayName.js';
 import { ApiRequestError, looksLikeHtml } from './httpErrorMessage.js';
 import type { PlayerChangesResponse } from './playerChangesWatcher.js';
@@ -350,6 +351,11 @@ export async function unlockDice(
     method: 'POST',
     body: JSON.stringify({ diceId }),
   });
+}
+
+/** Which package, if any, the shop offers this account (D-088). */
+export async function fetchPackageOffer(): Promise<PackageOfferDto> {
+  return request<PackageOfferDto>('/player/package-offer');
 }
 
 export async function createCheckoutSession(

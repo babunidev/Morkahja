@@ -2,7 +2,7 @@ import { pool, withDocumentTransaction, type DocumentTransaction } from './postg
 
 let schemaReady: Promise<void> | null = null;
 
-async function ensureCommerceSchema(): Promise<void> {
+export async function ensureCommerceSchema(): Promise<void> {
   schemaReady ??= pool.query(`
     CREATE TABLE IF NOT EXISTS processed_stripe_events (
       id text PRIMARY KEY,
@@ -16,6 +16,14 @@ async function ensureCommerceSchema(): Promise<void> {
       sku text NOT NULL,
       amount_total bigint,
       currency text,
+      created_at bigint NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS founder_reservations (
+      player_id text PRIMARY KEY,
+      token text NOT NULL,
+      session_id text,
+      check_after bigint NOT NULL,
       created_at bigint NOT NULL
     );
   `).then(() => undefined);

@@ -86,6 +86,7 @@ npm run build --prefix client
 | `CLIENT_ORIGINS` | `https://www.babuni.dev` | Origins only, never paths. Same-origin requests do not need CORS; this mainly affects any cross-origin use. |
 | `CLIENT_URL` | `https://www.babuni.dev/Morkahja` | Stripe returns players to `${CLIENT_URL}/?purchase=success…` / `?purchase=cancel`. |
 | `TRUST_PROXY` | unset (`loopback`) | Set to the proxy's address/subnet only if Nginx runs on another host. |
+| `FOUNDER_SALE` | unset | `on` starts the founder and complete package sale (D-088). Only on Babuni's go-ahead. |
 | `DATABASE_URL`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PORT` | unchanged | Keep the existing production values. Do not copy them into the repository or documentation. |
 
 ### Stripe (only if enabled in production)

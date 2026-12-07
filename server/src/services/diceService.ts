@@ -3,6 +3,7 @@ import {
   DICE_UNLOCK_GEM_COST,
   DEFAULT_DICE_ID,
   DEFAULT_UNLOCKED_DICE_IDS,
+  FOUNDER_DICE_ID,
   isDiceId,
   normalizeSelectedDiceId,
   normalizeUnlockedDiceIds,
@@ -78,7 +79,8 @@ export async function unlockPlayerDice(
   diceId: DiceId;
   spent: number;
 }> {
-  if (!isDiceId(diceId)) {
+  // The founder die comes only with the founder package (D-088).
+  if (!isDiceId(diceId) || diceId === FOUNDER_DICE_ID) {
     throw new DiceNotFoundError();
   }
 

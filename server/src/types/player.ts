@@ -40,6 +40,8 @@ export interface PlayerDocument {
   allExpansions?: boolean;
   /** Homeland expansions earned through Homecoming (D-065), each once. */
   homecoming?: number[];
+  /** Bought the founder package (D-088): may use the founder frame. */
+  founder?: boolean;
   /** Cosmetic dice skins unlocked for this account. */
   unlockedDiceIds?: string[];
   /** Active dice skin used in encounters. */

@@ -18,6 +18,7 @@ const EXPECTED: Array<[string, string]> = [
   ['bundle_expansions_all', 'bundle_expansions_all'],
   ['bundle_dice_all', 'bundle_dice_all'],
   ['bundle_complete', 'bundle_complete'],
+  ['bundle_founder', 'bundle_founder'],
 ];
 
 for (const [sku, priceKey] of EXPECTED) {
@@ -37,11 +38,15 @@ for (const priceKey of PRICE_KEYS) {
   assert.ok(priceId && priceId.startsWith('price_'), `price key ${priceKey} should resolve to a price id`);
 }
 
-// The All Expansions Bundle is no longer sold (D-088); the Complete Package is.
+// The founder die is never sold alone.
+assert.equal(getCatalogEntry('dice_founder'), undefined);
+
+// The All Expansions Bundle is no longer sold (D-088); the packages wait for the sale switch
+// (founderSale.test.ts).
 // Without a key nothing here can reach Stripe: a sold SKU stops at the missing key.
 delete process.env.STRIPE_SECRET_KEY;
 await assert.rejects(createCheckoutSession('nobody', 'bundle_expansions_all'), UnknownSkuError);
-await assert.rejects(createCheckoutSession('nobody', 'bundle_complete'), StripeNotConfiguredError);
+await assert.rejects(createCheckoutSession('nobody', 'bundle_dice_all'), StripeNotConfiguredError);
 assert.equal(getCatalogEntry('bundle_complete')?.label, 'Complete Package');
 
 console.log('catalog.test.ts: ok');

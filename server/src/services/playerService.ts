@@ -1,3 +1,5 @@
+import { frameIdFromFile } from '@shared/avatarEdit.js';
+import { mayUseFrame } from '@shared/avatarFrames.js';
 import { PERMANENT_SKILLS_VERSION, restoreDueSkillCharges, skillRestoreDue } from './permanentSkillService.js';
 import type { AvatarDocument, AvatarInventory } from '../types/avatar.js';
 import { avatarHeldSpecializationTypes } from './avatarPresentation.js';
@@ -20,7 +22,7 @@ import {
   withDocumentTransaction,
   type DocumentTransaction,
 } from '../db/postgresDocumentStore.js';
-import { getExpansionById, getExpansions } from './gameData.js';
+import { getExpansionById, getExpansions, getFramesData } from './gameData.js';
 import { readAvatarDisplayTitle } from '../domain/achievements/achievementTitles.js';
 import {
   recordAvatarCreatedEvent,
@@ -538,6 +540,46 @@ function raceRewardType(race: AvatarRace): 40 | 41 | 42 | 43 {
   }
 }
 
+/** A frame this account may not use (`frameType`), or a picture name that is not a plain file name. */
+export class AvatarPictureRefusedError extends Error {
+  constructor() {
+    super('This avatar picture cannot be used');
+    this.name = 'AvatarPictureRefusedError';
+  }
+}
+
+/** A plain file name: no folders or encoded characters that could lead to an exclusive frame. */
+const PLAIN_PICTURE_NAME = /^[A-Za-z0-9_-]+(\.webp)?$/;
+
+async function assertAvatarPicturesAllowed(
+  transaction: DocumentTransaction,
+  playerId: string,
+  payload: PersistedAvatarPayload,
+  existing: AvatarDocument | null,
+): Promise<void> {
+  if (payload.portrait !== existing?.portrait && !PLAIN_PICTURE_NAME.test(payload.portrait)) {
+    throw new AvatarPictureRefusedError();
+  }
+  if (payload.frame === existing?.frame) {
+    return;
+  }
+  if (!PLAIN_PICTURE_NAME.test(payload.frame)) {
+    throw new AvatarPictureRefusedError();
+  }
+  const frameId = frameIdFromFile(payload.frame);
+  if (frameId === null) {
+    return; // Not the name of a frame picture.
+  }
+  const frameType = getFramesData().Frames[frameId]?.frameType;
+  if (mayUseFrame(frameType, false)) {
+    return;
+  }
+  const player = await transaction.getPlayer<Partial<PlayerDocument>>(playerId);
+  if (!mayUseFrame(frameType, player?.founder === true)) {
+    throw new AvatarPictureRefusedError();
+  }
+}
+
 export async function savePlayerAvatar(
   playerId: string,
   payload: PersistedAvatarPayload,
@@ -565,6 +607,7 @@ export async function savePlayerAvatar(
   // read was solely for the avatar cap, not a document snapshot to write back.
   const { avatar, created } = await withDocumentTransaction(async (transaction) => {
     const existing = await transaction.getAvatar<AvatarDocument>(playerId, payload.id);
+    await assertAvatarPicturesAllowed(transaction, playerId, payload, existing);
     const profile: AvatarDocument['profile'] = {
       ...existing?.profile,
       raceRewardType: raceRewardType(payload.race),

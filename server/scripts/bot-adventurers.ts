@@ -45,6 +45,7 @@
  * log back in as the same players. With NODE_ENV=production the bots refuse to
  * start unless BOT_ALLOW_PRODUCTION=1 is set deliberately.
  */
+import { mayUseFrame } from '../../shared/src/avatarFrames.js';
 import { createHmac, generateKeyPairSync, createPrivateKey, sign, type KeyObject } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -281,7 +282,7 @@ class Bot {
         row !== null && row.avatarRace === RACE_IDS[race] && row.avatarRole === ROLE_IDS[role] && (row.avatarType ?? 0) === 0,
     );
     const frames = content.frames.filter(
-      (row): row is Record<string, number> => row !== null && (row.frameType ?? 1) === 1,
+      (row): row is Record<string, number> => row !== null && mayUseFrame(row.frameType, false),
     );
     const now = Date.now();
     this.state.avatarCount += 1;

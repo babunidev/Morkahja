@@ -1,5 +1,8 @@
+import type Stripe from 'stripe';
+import { COMPLETE_SKU, FOUNDER_SKU } from '@shared/founder.js';
 import { getCatalogEntry } from '../domain/commerce/catalog.js';
 import { getClientReturnUrl, getPriceId } from '../config/stripeConfig.js';
+import { assertCompletePackageOffered, startFounderCheckout } from './founderSaleService.js';
 import { getStripeClient } from './stripeClient.js';
 
 export class UnknownSkuError extends Error {
@@ -31,6 +34,10 @@ export async function createCheckoutSession(
     throw new UnknownSkuError(sku);
   }
 
+  if (sku === COMPLETE_SKU) {
+    await assertCompletePackageOffered(playerId);
+  }
+
   const priceId = getPriceId(entry.priceKey);
   if (!priceId) {
     throw new PriceUnavailableError(sku);
@@ -39,14 +46,21 @@ export async function createCheckoutSession(
   const stripe = getStripeClient();
   const returnUrl = getClientReturnUrl();
 
-  const session = await stripe.checkout.sessions.create({
+  const params: Stripe.Checkout.SessionCreateParams = {
     mode: 'payment',
     line_items: [{ price: priceId, quantity: 1 }],
     client_reference_id: playerId,
     metadata: { playerId, sku },
     success_url: `${returnUrl}/?purchase=success&sku=${encodeURIComponent(sku)}`,
     cancel_url: `${returnUrl}/?purchase=cancel`,
-  });
+  };
+
+  // Limited to 100 copies (D-088).
+  if (sku === FOUNDER_SKU) {
+    return startFounderCheckout(playerId, params);
+  }
+
+  const session = await stripe.checkout.sessions.create(params);
 
   if (!session.url) {
     throw new Error('Stripe did not return a Checkout URL');

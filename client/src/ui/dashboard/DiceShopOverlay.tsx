@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { revealMenuWhenReady } from '../transitions/menuReadiness.js';
 import type { DiceId } from '@shared/contracts';
-import { DICE_CATALOG, DEFAULT_DICE_ID } from '@shared/diceCatalog.js';
+import { DICE_CATALOG, DEFAULT_DICE_ID, FOUNDER_DICE_ID } from '@shared/diceCatalog.js';
 import { createCheckoutSession, fetchPlayer, selectDice, unlockDice } from '../../api/http.js';
 import { formatEurCents } from '../commerce/formatPrice.js';
 import { ClosePanelButton } from '../common/ClosePanelButton.js';
@@ -537,7 +537,10 @@ export function DiceShopOverlay({
             </p>
           ) : null}
           <div style={listStyle}>
-            {DICE_CATALOG.map((entry) => (
+            {DICE_CATALOG.filter((entry) => (
+              // Only founders see the founder die (D-088).
+              entry.id !== FOUNDER_DICE_ID || unlockedDiceIds.includes(entry.id)
+            )).map((entry) => (
               <DiceCard
                 assetPath={assetUrl(entry.assetPath)}
                 description={entry.description}

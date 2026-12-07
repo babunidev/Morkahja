@@ -5,7 +5,7 @@ export type EncounterFollowMode = 'follow' | 'random' | 'system';
 export type AvatarRace = 'Rokur' | 'Verdani' | 'Aevis' | 'Grimnir';
 export type AvatarRole = 'Mage' | 'Warrior' | 'Rogue';
 export type AvatarLifeStatus = 'active' | 'failed' | 'deceased';
-export type DiceId = 'a' | 'b' | 'c' | 'd' | 'e' | 'f';
+export type DiceId = 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'founder';
 
 export interface ClientSession {
   playerId: string;
@@ -23,6 +23,8 @@ export interface PlayerResponse {
   unlockedExpansions?: number[];
   unlockedDiceIds?: DiceId[];
   selectedDiceId?: DiceId;
+  /** Bought the founder package (D-088). */
+  founder?: boolean;
 }
 
 export interface WallOfFameEntryDto {

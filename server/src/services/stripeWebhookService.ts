@@ -1,9 +1,7 @@
 import type Stripe from 'stripe';
 import { getStripeWebhookSecret } from '../config/stripeConfig.js';
-import { getCatalogEntry } from '../domain/commerce/catalog.js';
-import { fulfillStripePurchase } from '../db/commerceStore.js';
-import { recordSupportPurchaseEvent } from './gameEventService.js';
-import { recordAccountKeySecurityReminder } from './privateScribeService.js';
+import { releaseFounderSession } from '../db/founderStore.js';
+import { fulfillCheckoutSession } from './checkoutFulfillment.js';
 import { getStripeClient } from './stripeClient.js';
 
 export class WebhookNotConfiguredError extends Error {
@@ -50,73 +48,13 @@ export async function handleStripeWebhook(
   }
 
   if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
-    await handleCheckoutCompleted(event);
+    await fulfillCheckoutSession(event.data.object, event.id);
+  }
+
+  // The session can no longer be paid: a founder copy it held is free again (D-088).
+  if (event.type === 'checkout.session.expired' || event.type === 'checkout.session.async_payment_failed') {
+    await releaseFounderSession(event.data.object.id);
   }
 
   return { received: true };
-}
-
-async function handleCheckoutCompleted(event: Stripe.Event): Promise<void> {
-  const session = event.data.object as Stripe.Checkout.Session;
-
-  // Only fulfill once payment has actually succeeded.
-  if (session.payment_status !== 'paid' && session.payment_status !== 'no_payment_required') {
-    return;
-  }
-
-  const playerId = session.metadata?.playerId ?? session.client_reference_id ?? null;
-  const sku = session.metadata?.sku ?? null;
-
-  if (!playerId || !sku) {
-    console.error('Stripe checkout.session.completed missing playerId/sku metadata', {
-      eventId: event.id,
-      sessionId: session.id,
-    });
-    return;
-  }
-
-  const entry = getCatalogEntry(sku);
-  if (!entry) {
-    console.error('Stripe checkout.session.completed for unknown SKU', {
-      eventId: event.id,
-      sku,
-    });
-    return;
-  }
-
-  if (session.mode !== 'payment') {
-    return;
-  }
-
-  const amountTotal = typeof session.amount_total === 'number' ? session.amount_total : null;
-  const currency = session.currency ?? null;
-  const newlyFulfilled = await fulfillStripePurchase({
-    id: session.id,
-    eventId: event.id,
-    playerId,
-    sku,
-    amountTotal,
-    currency,
-  }, (transaction) => entry.grant(playerId, transaction));
-  if (!newlyFulfilled) {
-    return;
-  }
-
-  // Optional Scribes run after the entitlement transaction commits.
-  // They must not trigger a second payment fulfillment when they fail.
-  try {
-    await recordSupportPurchaseEvent(playerId, {
-      sku,
-      itemLabel: entry.label,
-      amountTotal,
-      currency,
-    });
-    await recordAccountKeySecurityReminder(playerId, { itemLabel: entry.label });
-  } catch (error) {
-    console.error('Failed to record support_purchase scribe', {
-      eventId: event.id,
-      sku,
-      error,
-    });
-  }
 }

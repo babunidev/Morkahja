@@ -10,6 +10,11 @@ export class StripeNotConfiguredError extends Error {
 
 let client: Stripe | null = null;
 
+/** Tests only: a fake in place of Stripe. */
+export function setStripeClientForTests(fake: Stripe | null): void {
+  client = fake;
+}
+
 /**
  * Lazily build a single Stripe client. The API version is intentionally left
  * unset so the SDK uses its pinned default; payment methods are configured

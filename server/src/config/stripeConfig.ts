@@ -31,6 +31,7 @@ export const PRICE_KEYS = [
   'bundle_expansions_all',
   'bundle_dice_all',
   'bundle_complete',
+  'bundle_founder',
 ] as const;
 
 export type PriceKey = (typeof PRICE_KEYS)[number];
@@ -50,6 +51,7 @@ const DEFAULT_LIVE_PRICE_IDS: Record<PriceKey, string> = {
   bundle_expansions_all: 'price_1TdCobDCrMHQh4eQMJfsDVFe', // All expansions — EUR 7.99, no longer sold (D-088)
   bundle_dice_all: 'price_1TdCocDCrMHQh4eQQa0INhVU', // All dice skins — EUR 4.99
   bundle_complete: 'price_1Uk5C6DCrMHQh4eQ04JM2KRG', // Complete package — EUR 14.99, tax included (D-088)
+  bundle_founder: 'price_1Uk571DCrMHQh4eQ498384dD', // Founder package — EUR 19.99, tax included (D-088)
 };
 
 const repoRoot = path.resolve(
@@ -94,6 +96,11 @@ export function getStripeSecretKey(): string | null {
 
 export function getStripeWebhookSecret(): string | null {
   return process.env.STRIPE_WEBHOOK_SECRET?.trim() || null;
+}
+
+/** The founder and complete packages are offered only with FOUNDER_SALE=on (D-088). */
+export function isPackageSaleOn(): boolean {
+  return process.env.FOUNDER_SALE?.trim().toLowerCase() === 'on';
 }
 
 /** Origin the player returns to after Checkout (success/cancel redirects). */

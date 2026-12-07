@@ -5,12 +5,19 @@ import {
   UnknownSkuError,
   createCheckoutSession,
 } from '../services/checkoutService.js';
+import { PackageNotOfferedError, getPackageOffer } from '../services/founderSaleService.js';
 import { StripeNotConfiguredError } from '../services/stripeClient.js';
 import {
   WebhookNotConfiguredError,
   WebhookSignatureError,
   handleStripeWebhook,
 } from '../services/stripeWebhookService.js';
+
+/** Which package, if any, the shop offers this account (D-088). */
+export async function getPackageOfferController(req: Request, res: Response): Promise<void> {
+  const { playerId } = requireAuth(req);
+  res.json(await getPackageOffer(playerId));
+}
 
 export async function createCheckoutSessionController(
   req: Request,
@@ -31,6 +38,11 @@ export async function createCheckoutSessionController(
   } catch (error) {
     if (error instanceof UnknownSkuError) {
       res.status(404).json({ error: 'UNKNOWN_SKU' });
+      return;
+    }
+
+    if (error instanceof PackageNotOfferedError) {
+      res.status(409).json({ error: error.code });
       return;
     }
 

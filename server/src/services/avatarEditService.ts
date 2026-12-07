@@ -6,6 +6,7 @@ import {
   PORTRAIT_ROLE_IDS,
   portraitIdFromFile,
 } from '@shared/avatarEdit.js';
+import { mayUseFrame } from '@shared/avatarFrames.js';
 import type { AvatarDocument } from '../types/avatar.js';
 import type { PlayerDocument } from '../types/player.js';
 import { withDocumentTransaction } from '../db/postgresDocumentStore.js';
@@ -98,6 +99,9 @@ export async function editAvatarLook(
     const player = await transaction.getPlayer<Partial<PlayerDocument>>(playerId);
     if (!player) {
       throw new AvatarEditRequestError('Player not found', 404, 'PLAYER_NOT_FOUND');
+    }
+    if (frameChanged && !mayUseFrame(nextFrame.frameType, player.founder === true)) {
+      throw new AvatarEditRequestError('This frame is not open to this account', 403, 'FRAME_NOT_ALLOWED');
     }
     const currencies = player.currencies ?? {};
     if (!portraitChanged && !frameChanged && !nameChanged) {

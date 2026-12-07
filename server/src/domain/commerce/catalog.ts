@@ -1,8 +1,10 @@
-import { DICE_IDS, type DiceId } from '@shared/diceCatalog.js';
+import { FOUNDER_DICE_ID, SOLD_DICE_IDS, type DiceId } from '@shared/diceCatalog.js';
+import { COMPLETE_SKU, FOUNDER_SKU } from '@shared/founder.js';
 import { grantAllExpansions, grantPlayerExpansion } from '../../services/playerService.js';
 import { grantPlayerDice } from '../../services/diceService.js';
 import type { PriceKey } from '../../config/stripeConfig.js';
-import type { DocumentTransaction } from '../../db/postgresDocumentStore.js';
+import { recordFounderSale } from '../../db/founderStore.js';
+import { withDocumentTransaction, type DocumentTransaction } from '../../db/postgresDocumentStore.js';
 
 /**
  * Commerce catalog: maps each purchasable SKU to the Stripe price it sells at
@@ -19,10 +21,8 @@ export interface CommerceCatalogEntry {
   grant: (playerId: string, transaction?: DocumentTransaction) => Promise<void>;
 }
 
-const PAID_DICE_IDS: DiceId[] = DICE_IDS.filter((id) => id !== 'a');
-
 /** SKUs that gave every expansion, now and later (Babuni, 2026-11-26); retired ones keep counting for their buyers. */
-export const ALL_EXPANSIONS_SKUS = ['bundle_expansions_all', 'bundle_complete'] as const;
+export const ALL_EXPANSIONS_SKUS = ['bundle_expansions_all', COMPLETE_SKU, FOUNDER_SKU] as const;
 
 async function grantExpansions(playerId: string, ids: readonly number[], transaction?: DocumentTransaction): Promise<void> {
   for (const id of ids) {
@@ -63,7 +63,7 @@ const ENTRIES: CommerceCatalogEntry[] = [
     grant: (playerId, transaction) => grantExpansions(playerId, [1004], transaction),
   },
   // Dice skins (single) — all share one price; the SKU decides which is granted.
-  ...PAID_DICE_IDS.map((diceId): CommerceCatalogEntry => ({
+  ...SOLD_DICE_IDS.map((diceId): CommerceCatalogEntry => ({
     sku: `dice_${diceId}`,
     priceKey: 'dice_single',
     label: `Dice skin ${diceId.toUpperCase()}`,
@@ -83,15 +83,30 @@ const ENTRIES: CommerceCatalogEntry[] = [
     sku: 'bundle_dice_all',
     priceKey: 'bundle_dice_all',
     label: 'All Dice Skins Bundle',
-    grant: (playerId, transaction) => grantDice(playerId, PAID_DICE_IDS, transaction),
+    grant: (playerId, transaction) => grantDice(playerId, SOLD_DICE_IDS, transaction),
   },
   {
-    sku: 'bundle_complete',
+    sku: COMPLETE_SKU,
     priceKey: 'bundle_complete',
     label: 'Complete Package',
     grant: async (playerId, transaction) => {
       await grantAllExpansions(playerId, transaction);
-      await grantDice(playerId, PAID_DICE_IDS, transaction);
+      await grantDice(playerId, SOLD_DICE_IDS, transaction);
+    },
+  },
+  {
+    sku: FOUNDER_SKU,
+    priceKey: 'bundle_founder',
+    label: 'Founder Package',
+    grant: async (playerId, transaction) => {
+      const apply = async (current: DocumentTransaction): Promise<void> => {
+        // First, so the founder lock is always taken before the player's row.
+        await recordFounderSale(playerId, current);
+        await grantAllExpansions(playerId, current);
+        await grantDice(playerId, [...SOLD_DICE_IDS, FOUNDER_DICE_ID], current);
+        await current.setPlayer(playerId, { founder: true, updatedAt: Date.now() }, { merge: true });
+      };
+      await (transaction ? apply(transaction) : withDocumentTransaction(apply));
     },
   },
 ];
