@@ -2,7 +2,7 @@
 
 **Creative:** Babuni
 
-My base-game scope remains Ethera's Vale. The 79 currently expansion-0 out-of-Vale encounters are assigned below to named regional destinations for future migration planning. This was written as a **proposal**; on 2026-11-26 the IDs below were applied to the game data except 20009, which is held (D-063, [report](REPORT_REGIONAL_EXPANSIONS_2026-11-26.md)). Babuni's review the same day changed eight rows (D-064): 20010, 20016, 20021, 20024, 20029 → Eldertree Forest 1005; 20033, 20191 → Ethera's Vale 0; 20009 → Celesterra 1009. The ten expansions are inactive, listed as coming soon with gem prices. The existing map label is the working geographic source, not proof of canon; every interpretive placement requires review before migration. No new expansion is activated or priced.
+My base-game scope remains Ethera's Vale. The 79 currently expansion-0 out-of-Vale encounters are assigned below to named regional destinations for future migration planning. This was written as a **proposal**; on 2026-11-26 the IDs below were applied to the game data except 20009, which is held (D-063, [report](REPORT_REGIONAL_EXPANSIONS_2026-11-26.md)). Babuni's review the same day changed eight rows (D-064): 20010, 20016, 20021, 20024, 20029 → Eldertree Forest 1005; 20033, 20191 → Ethera's Vale 0; 20009 → Celesterra 1009. On 2026-12-07 Babuni moved 20015, 20018, 20056 and 20128 from the Fyrskar Mountains to Celesterra. The ten expansions are inactive, listed as coming soon with gem prices. The existing map label is the working geographic source, not proof of canon; every interpretive placement requires review before migration. No new expansion is activated or priced.
 
 Source: [pinned main c16640cd](https://github.com/babunidev/Morkahja/commit/c16640cdcc1fe7aa82fa487100b1b1823f7e04d5), complete encounter catalog joined to generated map labels and placement CSV. Existing expansion IDs 1001 Keldor, 1002 Urcogor Ravage (world event, inactive), 1003 Everwinter Valley and 1004 Aetherion are preserved. IDs 1005–1014 are proposed unused IDs in the pinned expansion and encounter catalogs only, not approved reservations or shop definitions.
 
@@ -12,8 +12,8 @@ Source: [pinned main c16640cd](https://github.com/babunidev/Morkahja/commit/c166
 | Frostwind Mountains | 1006 | 9 |
 | Evergrove | 1007 | 3 |
 | Emberfrost | 1008 | 7 |
-| Celesterra | 1009 | 8 |
-| Fyrskar Mountains | 1010 | 7 |
+| Celesterra | 1009 | 12 |
+| Fyrskar Mountains | 1010 | 3 |
 | Shattered Peaks | 1011 | 5 |
 | Desert of Ohgar | 1012 | 4 |
 | Swamp of Karrhu | 1013 | 6 |
@@ -83,13 +83,13 @@ Source: [pinned main c16640cd](https://github.com/babunidev/Morkahja/commit/c166
 | 20058 | Aevis Lady | Celesterra | 1009 | Region decided by Babuni (2026-11-26). |
 | 20065 | Zeelai Feline | Celesterra | 1009 | Region decided by Babuni (2026-11-26). |
 | 20076 | Aevis Merchant | Celesterra | 1009 | Region decided by Babuni (2026-11-26). |
-| 20015 | Weakened Grimnir | Fyrskar Mountains | 1010 | Region decided by Babuni (2026-11-26). |
-| 20018 | Stonefist Ironwill | Fyrskar Mountains | 1010 | Region decided by Babuni (2026-11-26). |
-| 20056 | Venerable Grimnir | Fyrskar Mountains | 1010 | Region decided by Babuni (2026-11-26). |
+| 20015 | Weakened Grimnir | Celesterra | 1009 | Moved by Babuni (2026-12-07) from the Fyrskar Mountains, the Rokur homeland. |
+| 20018 | Stonefist Ironwill | Celesterra | 1009 | Moved by Babuni (2026-12-07) from the Fyrskar Mountains, the Rokur homeland. |
+| 20056 | Venerable Grimnir | Celesterra | 1009 | Moved by Babuni (2026-12-07) from the Fyrskar Mountains, the Rokur homeland. |
+| 20128 | Grimnir Rebels | Celesterra | 1009 | Moved by Babuni (2026-12-07) from the Fyrskar Mountains, the Rokur homeland. |
 | 20097 | Yowler | Fyrskar Mountains | 1010 | Region decided by Babuni (2026-11-26). |
 | 20099 | Cliffs of Sarga | Fyrskar Mountains | 1010 | Region decided by Babuni (2026-11-26). |
 | 20106 | Sarga Lioness | Fyrskar Mountains | 1010 | Region decided by Babuni (2026-11-26). |
-| 20128 | Grimnir Rebels | Fyrskar Mountains | 1010 | Region decided by Babuni (2026-11-26). |
 | 20022 | Crumblegheist Mage | Shattered Peaks | 1011 | Region decided by Babuni (2026-11-26). |
 | 20025 | Crumblegheist Roughian | Shattered Peaks | 1011 | Region decided by Babuni (2026-11-26). |
 | 20026 | Crumblegheist Barbarian | Shattered Peaks | 1011 | Region decided by Babuni (2026-11-26). |

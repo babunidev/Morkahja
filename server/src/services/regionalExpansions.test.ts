@@ -75,7 +75,7 @@ for (const record of encounters) {
 }
 assert.deepEqual(
   Object.fromEntries([...counts].sort((left, right) => left[0] - right[0])),
-  { 0: 80, 1001: 48, 1003: 20, 1004: 5, 1005: 27, 1006: 9, 1007: 3, 1008: 7, 1009: 8, 1010: 7, 1011: 5, 1012: 4, 1013: 6, 1014: 1, 1999: 4 },
+  { 0: 80, 1001: 48, 1003: 20, 1004: 5, 1005: 27, 1006: 9, 1007: 3, 1008: 7, 1009: 12, 1010: 3, 1011: 5, 1012: 4, 1013: 6, 1014: 1, 1999: 4 },
   '234 records: the Vale and universal 80 (Round 1: six Social encounters, 20218, and 20194, 20195, 20210, 20211, 20225, 20260 added 2026-12-03; Round 2 Batches A and B: 18 more added 2026-12-03), 73 existing, 77 regional, 4 Find encounters set aside (1999)',
 );
 
@@ -144,7 +144,7 @@ for (const destination of [0, 1001, 1003, 1004, 1007, 1009, 1010]) {
 }
 
 // Travel to Celesterra can give the Grimnir Vault once the land opens.
-const celesterra = Array.from({ length: 8 }, (_, index) => selectEncounterInExpansion(1009, [], getEncounters(), () => index)?.mEncounterID);
+const celesterra = Array.from({ length: 12 }, (_, index) => selectEncounterInExpansion(1009, [], getEncounters(), () => index)?.mEncounterID);
 assert.ok(celesterra.includes(20009));
 
 // Travel and unlocking refuse a closed region before anything is read or charged.

@@ -507,7 +507,7 @@
   },
   "20015": {
     "mEncounterDifficulty": 1,
-    "mEncounterExpansion": 1010,
+    "mEncounterExpansion": 1009,
     "mEncounterFollow": 0,
     "mEncounterID": 20015,
     "mEncounterImageName": "weakened_grimnir",
@@ -573,7 +573,7 @@
   },
   "20018": {
     "mEncounterDifficulty": 1,
-    "mEncounterExpansion": 1010,
+    "mEncounterExpansion": 1009,
     "mEncounterFollow": 0,
     "mEncounterID": 20018,
     "mEncounterImageName": "help_heal_wounded_grimnir",
@@ -1409,7 +1409,7 @@
   },
   "20056": {
     "mEncounterDifficulty": 1,
-    "mEncounterExpansion": 1010,
+    "mEncounterExpansion": 1009,
     "mEncounterFollow": 0,
     "mEncounterID": 20056,
     "mEncounterImageName": "venerable_grimnir",
@@ -2993,7 +2993,7 @@
   },
   "20128": {
     "mEncounterDifficulty": 1,
-    "mEncounterExpansion": 1010,
+    "mEncounterExpansion": 1009,
     "mEncounterFollow": 0,
     "mEncounterID": 20128,
     "mEncounterImageName": "grimnir_rebels",

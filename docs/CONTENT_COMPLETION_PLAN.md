@@ -258,8 +258,8 @@ No new encounter production on these lands in this phase. The IDs below are curr
 | Everwinter Valley | 1 | 20009 |
 | Evergrove | 10 | 20010, 20016, 20021, 20024, 20029, 20033, 20053, 20064, 20125, 20191 |
 | Emberfrost | 7 | 20013, 20017, 20019, 20020, 20030, 20059, 20126 |
-| Celesterra | 7 | 20014, 20023, 20028, 20054, 20058, 20065, 20076 |
-| Fyrskar Mountains | 7 | 20015, 20018, 20056, 20097, 20099, 20106, 20128 |
+| Celesterra | 11 | 20014, 20015, 20018, 20023, 20028, 20054, 20056, 20058, 20065, 20076, 20128 |
+| Fyrskar Mountains | 3 | 20097, 20099, 20106 |
 | Shattered Peaks | 5 | 20022, 20025, 20026, 20055, 20105 |
 | Desert of Ohgar | 4 | 20035, 20063, 20066, 20101 |
 | Swamp of Karrhu | 6 | 20037, 20038, 20057, 20077, 20082, 20116 |
