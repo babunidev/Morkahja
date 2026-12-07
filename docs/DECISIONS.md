@@ -1056,3 +1056,11 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 - Single expansion prices stay. All prices include taxes. The All Dice Skins Bundle stays at €4.99. The All Expansions Bundle (€7.99) is no longer offered: together with the dice bundle it cost less than the complete package.
 - **Same price everywhere** for the founder package; Stripe handles the buyer's currency. Babuni makes the founder frame and dice with the art projects.
 - **Grimnir encounters (same day):** 20015, 20018, 20056 and 20128 move from the Fyrskar Mountains to Celesterra and go out with the next release, although the Rokur homeland is open to players who earned it and then has only 3 encounters. Grimnir do not fit there, and players know the game is still being built. The Fyrskar Mountains should get Rokur-themed encounters.
+
+## D-089 — Two timers per encounter; rewards and losses land when the timer ends (2026-12-07)
+
+**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5), manager session. Not built yet; [brief](DEVELOPER_BRIEF_ENCOUNTER_RHYTHM.md). Continues D-013.
+
+- Rewards and lost essences lay in position while still locked, which felt clumsy. The timer stays for the game's rhythm; the items now leave later and land when it ends.
+- Exactly two timers per encounter: from collecting the result (or Continue) until the next solutions can be used, and from using a solution until the result can be clicked.
+- The golden line frames the whole encounter. It opens at the top behind the region plate and shrinks down both sides to the bottom.

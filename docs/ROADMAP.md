@@ -48,6 +48,10 @@
 - [x] Build it: suggestion order, swap symbol and right click, choice screen, remembered choice, Ambush refill fix. Built 2026-12-07, on main and running locally.
 - [x] Released 2026-12-07 (0.9.0-beta.99).
 
+**Encounter rhythm (D-089), started 2026-12-07 ([brief](DEVELOPER_BRIEF_ENCOUNTER_RHYTHM.md)):**
+- [ ] Two timers per encounter, results that land when the timer ends, the golden line around the whole encounter.
+- [ ] Babuni's local test, then release.
+
 **Week 51 (14–20 December 2026):**
 - [ ] The tutorial (see "Tutorial and first-journey tips" below).
 
