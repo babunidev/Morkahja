@@ -1052,7 +1052,7 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 
 ## D-088 — A founder package first, then the complete package; no subscription (2026-12-07)
 
-**Decided by:** Babuni. **Prices proposed and documented by:** Claude Code (Claude Opus 5.5), manager session. Built 2026-12-07, switched off, not released.
+**Decided by:** Babuni. **Prices proposed and documented by:** Claude Code (Claude Opus 5.5), manager session. Built and released 2026-12-07; on sale since 0.9.0-beta.101 (21:07 UTC).
 
 - **No subscription.** Babuni prefers the founder package.
 - **Founder package, €19.99, limited to 100 copies:** every expansion now and later, the homelands and all dice, plus a frame and dice that only founders get.

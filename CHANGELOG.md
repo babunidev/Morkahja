@@ -2,7 +2,7 @@
 
 ## 2026-12-07 — 0.9.0-beta.101: new dice artwork, founder package display and sale (D-088)
 
-Player-facing patch note in `PatchNotesOverlay.tsx`. Released on Babuni's go-ahead; full `npm run release:check` passed (client 69, server 172). Babuni also approved starting the founder sale right after the release. Record in `docs/DEPLOYMENT.md`.
+Player-facing patch note in `PatchNotesOverlay.tsx`. Released on Babuni's go-ahead; full `npm run release:check` passed (client 69, server 172). The founder sale started right after the release (`FOUNDER_SALE=on` in production since 2026-12-07, 21:07 UTC), on Babuni's go-ahead. Record in `docs/DEPLOYMENT.md`.
 
 - **New dice artwork by Babuni.** Frostchalk, Urbronze, Ashmaw, Grimroot, Wellwater, Cloudbone and the founder die Confluence have new or revised pictures, now one matching set.
 - **Founder package display (D-088).** After buying the Founder Package, the player sees a large thank you from Babuni with the founder frame and die, which stays until closed; other purchases keep their notice. If the package is granted while the Expansions menu is open, the lands below show as owned at once. Lands that are not open yet show their owner only "Coming soon", without a gem price. The profile hides the "Add" dice tile once every die sold in the shop is owned. Direction: Babuni; implemented by Claude Code (Claude Opus 5.5), checked in the local browser and with the client type check.

@@ -86,7 +86,7 @@ npm run build --prefix client
 | `CLIENT_ORIGINS` | `https://www.babuni.dev` | Origins only, never paths. Same-origin requests do not need CORS; this mainly affects any cross-origin use. |
 | `CLIENT_URL` | `https://www.babuni.dev/Morkahja` | Stripe returns players to `${CLIENT_URL}/?purchase=success…` / `?purchase=cancel`. |
 | `TRUST_PROXY` | unset (`loopback`) | Set to the proxy's address/subnet only if Nginx runs on another host. |
-| `FOUNDER_SALE` | unset | `on` starts the founder and complete package sale (D-088). Only on Babuni's go-ahead. |
+| `FOUNDER_SALE` | `on` | Since 2026-12-07 (D-088). `off` stops new founder and complete package checkouts; restart the API afterwards. |
 | `DATABASE_URL`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PORT` | unchanged | Keep the existing production values. Do not copy them into the repository or documentation. |
 
 ### Stripe (only if enabled in production)
@@ -176,6 +176,17 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`backup`** writes one dump and its row counts into `~/morkahja-deploy/backup/` for download, replacing any older one, and nothing into `/var/backups`. Download: `scp -i ~/.ssh/id_ed25519_babuni_server -o IdentitiesOnly=yes babuni@www.babuni.dev:morkahja-deploy/backup/morkahja-<stamp>.dump ~/Backups/Morkahja/`.
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
+
+## Production release — 2026-12-07, 21:07 UTC (0.9.0-beta.101: new dice artwork, founder sale started D-088)
+
+Released on Babuni's go-ahead by the dev session (Claude Code, Claude Opus 5.5). `main` at `8780ce68`.
+
+- **Before:** backend `64ee23e1` (beta.100), frontend `20261207-204109`. No uncommitted live files. `release:check` exited 0 (client 69, server 172), before the version and patch note commit; the client type check and build ran after it.
+- **Release:** no database dump and no database conversion. Health gate and content endpoint passed, frontend `20261207-210714`, script `index-D4Yqhbuv.js` (contains `0.9.0-beta.101`). Uploads pruned.
+- **After the release, with Babuni's approval and password:** `.env` limited to `morkahja`, `babuni` and root (`morkahja:babuni`, 640; the admin tool reads its key as `babuni`). `FOUNDER_SALE=on` added, no other value changed, API restarted.
+- **A rollback of this release** restores the earlier `.env`: the sale would be off and the file readable by every login again.
+- **Checked live:** all seven dice are the files from `main`; the running API has `FOUNDER_SALE=on`; health is ok; no Stripe or founder lines in the last 400 lines of the error log, right after the restart. The Stripe key is a standard live key, so it is not limited to certain permissions.
+- **Not checked live:** the founder offer as a signed-in player, a checkout (no real purchase was made), and a save from the admin tool.
 
 ## Production release — 2026-12-07, 20:41 UTC (0.9.0-beta.100: encounter rhythm D-089, frame overview D-091, Alpha Player D-090, founder package switched off D-088)
 
