@@ -466,3 +466,10 @@ Claude Code (Claude Opus 5.5), manager session.
 - **Stage 3 (the picker) can be built first.** Stages 2 and 4 follow the Alpha Player correction.
 - **Open for Babuni:** names for the existing frames, gem costs of the new ones, and whether an achievement frame costs gems at avatar creation (working proposal: yes).
 - **Artwork ready so far:** Trailblazer, Fateforger, Divine Gambler, Warlord Eternal.
+
+## Babuni's answers (2026-12-07), overriding the text above
+
+- **Avatar creation:** every unlocked frame is free, achievement frames included.
+- **Existing avatars:** the first equip of each achievement frame is free, for one avatar. After that, equipping it on an avatar through Edit avatar costs its gems. The unlock screen offers the free equip. It stays available if the player presses Continue, and using the frame on a newly created avatar does not use it up (manager's reading).
+- **Adventurer:** earned ranks are not kept under the new thresholds, so Trailblazer's frame needs 1,600 encounters, also retroactively. A frame once granted stays.
+- **Names:** the manager session proposes names for the existing frames; Babuni approves them.

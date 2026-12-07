@@ -308,3 +308,9 @@ Claude Code (Claude Opus 5.5), manager session. Read from source; no live record
 - **120 gems is right:** 1 base + 36 (nine chains) + 3 (Homecoming) + 80.
 - **Rank loss elsewhere.** Recalculation lowers ranks in other chains after a threshold change (Adventurer, 2026-12-07); Firestarter already keeps earned ranks. Duplicate prevention must therefore not depend on the current rank.
 - **No retroactive points** is the brief's working assumption and is built that way, with the starting baseline stored so that Babuni can still decide otherwise.
+
+## Babuni's answers (2026-12-07), overriding the text above
+
+- **All achievement ranks count, also the ones already earned.** The total of an account's ranks in the other achievements is added to its Alpha Player points: once for existing ranks, then one point per new rank.
+- **Earned Adventurer ranks are not kept** under the new thresholds. An account with 900 encounters loses Trailblazer.
+- *Manager's reading:* the one-time credit uses the ranks after the new Adventurer thresholds. Every rank counts once per account, and points already given are never taken away. The credit goes through the normal Legendborn limit, accounts with the most points before the credit first.

@@ -61,7 +61,7 @@
 - [ ] Frame overview in Avatar creation and Edit avatar, with race and role rules.
 - [ ] Frame ownership, rewards for ranks already reached, and the unlock screen (after D-090).
 - [ ] Babuni: names for the existing frames, the remaining seven frames, gem costs.
-- [ ] Before the new Adventurer thresholds go live: do players keep ranks they already earned?
+- [x] Adventurer ranks below the new thresholds are not kept (Babuni, 2026-12-07).
 
 **Dice artwork:** Frostchalk is in (2026-12-07).
 - [ ] The other five, all together once Babuni has remade them.

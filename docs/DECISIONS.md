@@ -1073,12 +1073,12 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 
 **Decided by:** Babuni. **Brief:** ChatGPT (GPT-6.2), audited by Claude Code (Claude Opus 5.5). Not built yet; [brief](DEVELOPER_BRIEF_ALPHA_PLAYER.md).
 
-- Every newly earned rank in another achievement gives one Alpha Player point. Thresholds, titles and daily gems stay.
+- Every rank in another achievement gives one Alpha Player point, also the ranks already earned. Thresholds, titles and daily gems stay. Adventurer ranks below the new thresholds are not kept.
 - Only the first 100 accounts become Legendborn; points alone never grant it. With the hundredth, the achievement closes for everyone, and each player's earned rank counts as completed and keeps its daily gems.
 
 ## D-091 — Achievement frames and a visual frame overview (2026-12-07)
 
 **Decided by:** Babuni, who makes the artwork. **Brief:** ChatGPT (GPT-6.2), audited by Claude Code (Claude Opus 5.5). Not built yet; [brief](DEVELOPER_BRIEF_ACHIEVEMENT_FRAMES.md).
 
-- The highest rank of each of the 11 achievements unlocks its own frame for the whole account, permanently and also for ranks reached earlier. Equipping it costs gems.
+- The highest rank of each of the 11 achievements unlocks its own frame for the whole account, permanently and also for ranks reached earlier. At avatar creation every unlocked frame is free. On existing avatars the first equip of each achievement frame is free; later ones cost gems.
 - Each unlock gets its own screen. Avatar creation and Edit avatar get a scrollable overview of all frames the avatar may use, with the avatar's portrait inside. Every frame gets a name.
