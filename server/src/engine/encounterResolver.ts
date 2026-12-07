@@ -15,7 +15,10 @@ import {
   allocateSolutionSet,
   combineSolutionSetRolls,
   diceFacesForGaps,
+  alternativeOrder,
+  slotFaces,
   solutionSetSize,
+  type SolutionChoices,
   type SolutionSetPickAllocation,
 } from '@shared/solutionSet.js';
 
@@ -136,7 +139,7 @@ export function createEncounterRollSnapshot(
   });
 }
 
-function buildSlotRequirements(encounter: EncounterData): SlotRequirementMap {
+export function buildSlotRequirements(encounter: EncounterData): SlotRequirementMap {
   return {
     A: {
       primarySolutionId: encounter.mEncounterSolutiuonA,
@@ -189,10 +192,11 @@ function pickUsedSolutionIdsForSecondary(
   solutions: SolutionDataMap,
   requiredType: number,
   requiredUses: number,
+  order: (left: number, right: number) => number,
 ): EntityId[] {
   const matches = inventory
     .filter((solutionId) => sameSolutionCategory(lookupSolution(solutions, solutionId)?.mSolutionType, requiredType))
-    .sort((left, right) => left - right);
+    .sort(order);
 
   if (matches.length < requiredUses) {
     return [];
@@ -267,6 +271,7 @@ function evaluateSecondaryLane(
   roll: number,
   requiredUses: number,
   specialization: number | null,
+  order: (left: number, right: number) => number,
 ): SlotEvaluation {
   const { secondarySolutionType } = requirement;
 
@@ -279,6 +284,7 @@ function evaluateSecondaryLane(
     solutionMap,
     secondarySolutionType,
     requiredUses,
+    order,
   );
   const inventoryValid = usedSolutionIds.length >= requiredUses;
 
@@ -304,7 +310,11 @@ function evaluateSlot(
   rolls: EncounterRollSnapshot,
   requiredUses: number,
   specialization: number | null,
+  choices: SolutionChoices,
+  /** The solution shown in the slot: always used first (D-087). */
+  shown: EntityId | undefined,
 ): SlotEvaluation {
+  const swappedOut = shown !== undefined && shown !== requirement.primarySolutionId;
   const primaryEvaluation = evaluatePrimaryLane(
     requirement,
     inventory,
@@ -314,7 +324,7 @@ function evaluateSlot(
     specialization,
   );
 
-  if (primaryEvaluation.inventoryValid) {
+  if (primaryEvaluation.inventoryValid && !swappedOut) {
     return primaryEvaluation;
   }
 
@@ -325,6 +335,8 @@ function evaluateSlot(
     secondaryRollForSlot(rolls, slot),
     requiredUses,
     specialization,
+    (left, right) => Number(right === shown) - Number(left === shown)
+      || alternativeOrder(slot, requirement.secondarySolutionType, choices)(left, right),
   );
 }
 
@@ -366,7 +378,7 @@ function evaluateSolutionSet(
   solutionMap: SolutionDataMap,
   rolls: EncounterRollSnapshot,
   selectedAction: Extract<SelectedEncounterAction, { mode: 'slot' }>,
-  preferred: readonly number[] = [],
+  choices: SolutionChoices = {},
   specialization: number | null = null,
 ): SolutionSetEvaluation {
   const setSize = solutionSetSize(encounter.mEncounterDifficulty);
@@ -397,7 +409,7 @@ function evaluateSolutionSet(
     requirements,
     inventory,
     (solutionId) => lookupSolution(solutionMap, solutionId)?.mSolutionType,
-    preferred,
+    choices,
   );
   if (!allocation) {
     return invalid;
@@ -433,8 +445,8 @@ export function revealSolutionSetPicks(
   solutionMap: SolutionDataMap,
   rolls: EncounterRollSnapshot,
   picks: EncounterSlotLetter[],
-  /** Equipped items, taken first where a slot accepts several (D-056). */
-  preferred: readonly number[] = [],
+  /** Which solution a slot takes where it accepts several (D-056, D-087). */
+  choices: SolutionChoices = {},
   /** The avatar's specialization: +1 for its skills (D-056). */
   specialization: number | null = null,
 ): Array<{ slot: EncounterSlotLetter; solutionId: EntityId; roll: number }> | null {
@@ -446,7 +458,7 @@ export function revealSolutionSetPicks(
     buildSlotRequirements(encounter),
     inventory,
     (solutionId) => lookupSolution(solutionMap, solutionId)?.mSolutionType,
-    preferred,
+    choices,
   );
   return allocation
     ? allocation.map((pick) => ({ slot: pick.slot, solutionId: pick.solutionId, roll: rollForSetPick(rolls, pick, solutionMap, specialization) }))
@@ -562,8 +574,8 @@ export function resolveEncounter(
   rolls: EncounterRollSnapshot,
   selectedAction: SelectedEncounterAction,
   rewardIds?: EntityId[],
-  /** Equipped items, taken first where a slot accepts several (D-056). */
-  preferred: readonly number[] = [],
+  /** Which solution a slot takes where it accepts several (D-056, D-087). */
+  choices: SolutionChoices = {},
   /** The avatar's specialization: +1 for its skills (D-056). */
   specialization: number | null = null,
 ): EncounterResolution {
@@ -609,6 +621,13 @@ export function resolveEncounter(
   };
   const failedSlots: EncounterSlotLetter[] = [];
 
+  const faces = slotFaces(
+    requirements,
+    inventory,
+    (solutionId) => lookupSolution(solutionMap, solutionId)?.mSolutionType,
+    choices,
+  );
+
   for (const slot of ENCOUNTER_SLOTS) {
     const requirement = requirements[slot];
     const evaluation = evaluateSlot(
@@ -619,6 +638,8 @@ export function resolveEncounter(
       frozenRolls,
       requiredUses,
       specialization,
+      choices,
+      faces[slot]?.solutionId,
     );
 
     slotResults[slot] = evaluation.satisfied;
@@ -637,7 +658,7 @@ export function resolveEncounter(
     solutionMap,
     frozenRolls,
     selectedAction,
-    preferred,
+    choices,
     specialization,
   );
 

@@ -1,11 +1,13 @@
 import type { AvatarInventory } from '../../../api/http.js';
 import { SolutionGridOverlay, type SolutionGridEntry } from './SolutionGridOverlay.js';
 
-/** The inventory opened to choose an item for an equipment slot (D-056). */
+/** The inventory or skillbook opened to choose: an equipment slot (D-056) or a solution to swap in (D-087). */
 export interface InventoryPickMode {
   title: string;
   emptyText: string;
-  pickable: (entry: SolutionGridEntry) => boolean;
+  pickable?: (entry: SolutionGridEntry) => boolean;
+  /** Exactly these solutions, from every container. */
+  pickIds?: readonly number[];
   onPick: (solutionId: number) => void;
 }
 
@@ -32,6 +34,7 @@ export function InventoryBlock({
       visible={visible}
       onClose={onClose}
       pickable={pick?.pickable}
+      pickIds={pick?.pickIds}
       onPick={pick?.onPick}
     />
   );

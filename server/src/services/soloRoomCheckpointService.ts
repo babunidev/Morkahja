@@ -39,6 +39,7 @@ export interface SoloRoomCheckpoint {
     | 'resolutionSummary'
     | 'setPicks'
     | 'setDiceRolls'
+    | 'placedSolutions'
   >;
   lockedChoice?: LockedEncounterChoice;
   createdAt: number;
@@ -105,6 +106,7 @@ export function checkpointFromRoom(room: EncounterRoom): SoloRoomCheckpoint | nu
       // Locked set picks survive leaving and reloading: a reload cannot undo them.
       setPicks: leader.setPicks,
       setDiceRolls: leader.setDiceRolls,
+      placedSolutions: leader.placedSolutions,
     },
     lockedChoice,
     createdAt: room.createdAt,

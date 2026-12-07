@@ -37,7 +37,7 @@
 - [ ] Then its implementation: Stripe SKU, unlock of every expansion and homeland (D-065), and the founder-only frames and dice.
 
 **Solution swap (D-087), started 2026-12-07 ([brief](DEVELOPER_BRIEF_SOLUTION_SWAP.md)):**
-- [ ] Build it: suggestion order, swap symbol and right click, choice screen, remembered choice, Ambush refill fix.
+- [x] Build it: suggestion order, swap symbol and right click, choice screen, remembered choice, Ambush refill fix. Built 2026-12-07, on main and running locally.
 - [ ] Babuni's local test, then release.
 
 **Week 51 (14–20 December 2026):**

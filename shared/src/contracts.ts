@@ -146,6 +146,8 @@ export interface EncounterSnapshotDto {
   secondarySolutionTypeB?: number;
   secondarySolutionTypeC?: number;
   secondarySolutionTypeD?: number;
+  /** The viewer's own swaps in this encounter: the solution in each slot (D-087). */
+  placedSolutions?: Partial<Record<'A' | 'B' | 'C' | 'D', number>>;
   rollA?: number;
   rollB?: number;
   rollC?: number;
@@ -186,6 +188,8 @@ export interface AvatarInventoryDto {
   equipped?: (number | null)[];
   /** Per slot, the item that becomes active at the next encounter, or null (D-085). */
   pendingEquipped?: (number | null)[];
+  /** The player's last chosen alternative per solution category (D-087). */
+  rememberedSolutions?: Record<string, number>;
   /** Restoration day the permanent skills were last filled for (D-081). */
   skillsRestoredOn?: string;
 }

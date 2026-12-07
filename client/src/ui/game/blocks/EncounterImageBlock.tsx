@@ -232,6 +232,8 @@ export function EncounterImageBlock({
   onItemCollected,
   inventoryOpen,
   inventoryPick = null,
+  skillbookPick = null,
+  onSwapSolution,
   avatarOverview = null,
   localContinuePressed = false,
   loreOpen,
@@ -281,6 +283,9 @@ export function EncounterImageBlock({
   inventoryOpen: boolean;
   /** The inventory opened to choose an equipment item (D-056). */
   inventoryPick?: InventoryPickMode | null;
+  skillbookPick?: InventoryPickMode | null;
+  /** Opens the choice of another solution for a slot (D-087). */
+  onSwapSolution?: (slot: 'A' | 'B' | 'C' | 'D') => void;
   /** The local avatar's overview over the picture (D-057); null when closed. */
   avatarOverview?: { title: string; content: ReactNode; footer: ReactNode; onClose: () => void } | null;
   localContinuePressed?: boolean;
@@ -769,6 +774,7 @@ export function EncounterImageBlock({
         inventory,
         action: outcomeAction,
         picks: committedSolutionSetFor(encounter.snapshotId)?.picks,
+        locked: lockedSetPicks,
       })
       : [];
 
@@ -1067,6 +1073,7 @@ export function EncounterImageBlock({
         inventory={inventory}
         specialization={specialization}
         onActionReveal={handleActionReveal}
+        onSwapSolution={onSwapSolution}
         setRolls={serverResolution
           ? {
             pickRolls: serverResolution.pickRolls,
@@ -1100,7 +1107,7 @@ export function EncounterImageBlock({
         title={title}
         visible={loreOpen}
       />
-      <SkillbookBlock inventory={displayInventory ?? inventory} onClose={onClosePanels} visible={skillbookOpen} />
+      <SkillbookBlock inventory={displayInventory ?? inventory} onClose={onClosePanels} pick={skillbookPick} visible={skillbookOpen} />
       <InventoryBlock
         inventory={displayInventory ?? inventory}
         onClose={onClosePanels}

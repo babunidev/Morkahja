@@ -376,7 +376,10 @@ export async function toEncounterRoomSnapshotDto(
     roomState: room.roomState,
     slotStates: room.slotStates,
     participants: safeParticipants,
-    activeEncounter: toEncounterSnapshotDto(localEncounterSnapshot, revealFate),
+    activeEncounter: {
+      ...toEncounterSnapshotDto(localEncounterSnapshot, revealFate),
+      ...(localParticipant?.placedSolutions ? { placedSolutions: localParticipant.placedSolutions } : {}),
+    },
     helpCalledForEncounter:
       room.helpCalledSnapshotId === room.activeEncounterSnapshot.snapshotId,
     systemEvent: toSystemEventDto(room, localPlayerId),

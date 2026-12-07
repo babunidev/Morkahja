@@ -39,7 +39,7 @@ const rolls = createEncounterRollSnapshot({
 // A primary skill of the specialized type: 11 + 1.
 {
   const plain = resolveEncounter(encounter(1, 10, 0), [10], solutionMap, rolls, { mode: 'slot', slot: 'A' });
-  const special = resolveEncounter(encounter(1, 10, 0), [10], solutionMap, rolls, { mode: 'slot', slot: 'A' }, [], [], FIND);
+  const special = resolveEncounter(encounter(1, 10, 0), [10], solutionMap, rolls, { mode: 'slot', slot: 'A' }, [], {}, FIND);
   assert.equal(plain.selectedRoll, 11);
   assert.equal(special.selectedRoll, 12);
   assert.deepEqual(special.usedSolutionRolls, [12]);
@@ -47,13 +47,13 @@ const rolls = createEncounterRollSnapshot({
 
 // A secondary skill of the type gets it too: 8 + 1.
 {
-  const special = resolveEncounter(encounter(1, 0, FIND), [11], solutionMap, rolls, { mode: 'slot', slot: 'A' }, [], [], FIND);
+  const special = resolveEncounter(encounter(1, 0, FIND), [11], solutionMap, rolls, { mode: 'slot', slot: 'A' }, [], {}, FIND);
   assert.equal(special.selectedRoll, 9);
 }
 
 // Another specialization, or none, adds nothing.
 {
-  const other = resolveEncounter(encounter(1, 10, 0), [10], solutionMap, rolls, { mode: 'slot', slot: 'A' }, [], [], 9);
+  const other = resolveEncounter(encounter(1, 10, 0), [10], solutionMap, rolls, { mode: 'slot', slot: 'A' }, [], {}, 9);
   assert.equal(other.selectedRoll, 11);
 }
 
@@ -72,15 +72,15 @@ const rolls = createEncounterRollSnapshot({
 // In a set each pick gets its own +1, and the revealed rolls match the resolution.
 {
   const set = encounter(2, 10, 0);
-  const revealed = revealSolutionSetPicks(set, [10, 10], solutionMap, rolls, ['A', 'A'], [], FIND);
+  const revealed = revealSolutionSetPicks(set, [10, 10], solutionMap, rolls, ['A', 'A'], {}, FIND);
   assert.deepEqual(revealed?.map((pick) => pick.roll), [12, 14]);
-  const resolved = resolveEncounter(set, [10, 10], solutionMap, rolls, { mode: 'slot', slot: 'A', picks: ['A', 'A'] }, [], [], FIND);
+  const resolved = resolveEncounter(set, [10, 10], solutionMap, rolls, { mode: 'slot', slot: 'A', picks: ['A', 'A'] }, [], {}, FIND);
   assert.deepEqual(resolved.pickRolls, [12, 14]);
 }
 
 // The dice get nothing.
 {
-  const dice = resolveEncounter(encounter(1, 10, 0), [10], solutionMap, rolls, { mode: 'dice' }, [], [], FIND);
+  const dice = resolveEncounter(encounter(1, 10, 0), [10], solutionMap, rolls, { mode: 'dice' }, [], {}, FIND);
   assert.equal(dice.selectedRoll, 5);
 }
 

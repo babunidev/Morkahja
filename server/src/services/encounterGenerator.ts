@@ -12,7 +12,7 @@ import type { PlayerDocument } from '../types/player.js';
 import { essenceRewardCount, failureLossKind } from '@shared/diceInterpreter.js';
 import { generateEncounterRollSnapshot } from '../engine/encounterRollGenerator.js';
 import { resolveEncounter as runDeterministicResolver } from '../engine/encounterResolver.js';
-import { equippedSolutionIds } from '@shared/equipment.js';
+import type { SolutionChoices } from '@shared/solutionSet.js';
 import { readAvatarSpecialization } from '@shared/specialization.js';
 import type { EncounterResolution } from '../engine/encounterResolver.js';
 import { interpretRoll, isD20Face, type RollOutcome } from '../engine/diceInterpreter.js';
@@ -82,6 +82,7 @@ import {
   initializeAvatarInventory,
   inventoryExists,
   scaledUses,
+  solutionChoicesFor,
 } from './inventoryService.js';
 import {
   migrateAvatarUnlockedExpansionsToPlayer,
@@ -1115,7 +1116,7 @@ export async function continueEncounter(
         snapshotToRolls(encounterSnapshot),
         toSelectedEncounterAction(actionForResolution),
         encounterSnapshot.rewardIds,
-        equippedSolutionIds(inventory.equipped),
+        solutionChoicesFor(inventory, encounterSnapshot.snapshotId),
         readAvatarSpecialization(avatar),
       );
       const selectedRollOutcome = interpretRoll(baseResolution.selectedRoll);
@@ -1492,6 +1493,9 @@ export function buildSlotEncounterSnapshots(
   return slotSnapshots as SlotEncounterSnapshots;
 }
 
+/** A participant's swaps and locked picks in the open encounter (D-025, D-087). */
+export type ParticipantSlots = Pick<SolutionChoices, 'placed' | 'locked'>;
+
 function computeParticipantOutcome(
   playerId: string,
   avatarId: string,
@@ -1500,7 +1504,7 @@ function computeParticipantOutcome(
   progression: ReturnType<typeof createInitialProgression>,
   encounterSnapshot: EncounterSnapshot,
   action: PlayerEncounterAction,
-  options: { levelUpChoiceId?: number; frozen?: boolean } = {},
+  options: { levelUpChoiceId?: number; frozen?: boolean; slots?: ParticipantSlots } = {},
 ): PrepareParticipantOutcomeResult {
   const snapshot = withPrecomputedSnapshotRewards(
     replaceLegacyPercentRolls(encounterSnapshot),
@@ -1516,7 +1520,7 @@ function computeParticipantOutcome(
     rollsForResolution,
     toSelectedEncounterAction(actionForResolution),
     snapshot.rewardIds,
-    equippedSolutionIds(inventory.equipped),
+    solutionChoicesFor(inventory, snapshot.snapshotId, options.slots),
     readAvatarSpecialization(avatar),
   );
   const selectedRollOutcome = interpretRoll(baseResolution.selectedRoll);
@@ -1725,7 +1729,7 @@ export async function prepareParticipantOutcome(
   avatarId: string,
   encounterSnapshot: EncounterSnapshot,
   action: PlayerEncounterAction,
-  options: { levelUpChoiceId?: number } = {},
+  options: { levelUpChoiceId?: number; slots?: ParticipantSlots } = {},
 ): Promise<PrepareParticipantOutcomeResult> {
   // The transaction's row-locked reads share a single client.
   const avatar = await transaction.getAvatar<AvatarDocument>(playerId, avatarId);
@@ -1833,6 +1837,7 @@ export async function resolveParticipantInRoom(
   avatarId: string,
   encounterSnapshot: EncounterSnapshot,
   action: PlayerEncounterAction,
+  slots: ParticipantSlots = {},
 ): Promise<ResolveParticipantInRoomResult> {
   const prepared = await prepareParticipantOutcome(
     transaction,
@@ -1840,6 +1845,7 @@ export async function resolveParticipantInRoom(
     avatarId,
     encounterSnapshot,
     action,
+    { slots },
   );
   return commitPreparedOutcome(
     transaction,

@@ -573,6 +573,19 @@ export async function submitRoomSetPick(
   });
 }
 
+/** Puts another solution in a slot (D-087). */
+export async function swapRoomSolution(
+  avatarId: string,
+  slot: 'A' | 'B' | 'C' | 'D',
+  solutionId: number,
+): Promise<EncounterRoomSnapshotDto> {
+  const result = await request<{ room: EncounterRoomSnapshotDto }>('/room/swap-solution', {
+    method: 'POST',
+    body: JSON.stringify({ avatarId, slot, solutionId }),
+  });
+  return result.room;
+}
+
 /** Reveals the next die of a set. The faces are the ones the result will use. */
 export async function submitRoomSetDice(
   avatarId: string,

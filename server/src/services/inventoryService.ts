@@ -1,3 +1,4 @@
+import type { SolutionChoices } from '@shared/solutionSet.js';
 import { failureLossKind } from '@shared/diceInterpreter.js';
 import { randomInt as cryptoRandomInt } from 'node:crypto';
 import type {
@@ -73,6 +74,8 @@ function normalizeInventory(value: Partial<AvatarInventory> | undefined): Avatar
     ...(value?.equipped !== undefined ? { equipped: normalizeEquipmentSlots(value.equipped) } : {}),
     // A change waiting for the next encounter and the slots' extra charges travel with the inventory (D-085).
     ...(hasPendingEquipment(value?.pendingEquipped) ? { pendingEquipped: normalizePendingEquipment(value?.pendingEquipped) } : {}),
+    // The remembered choice per solution category (D-087).
+    ...(value?.rememberedSolutions !== undefined ? { rememberedSolutions: { ...value.rememberedSolutions } } : {}),
     // The restoration day must travel with the charges, or they would be restored again (D-081).
     ...(typeof value?.skillsRestoredOn === 'string' ? { skillsRestoredOn: value.skillsRestoredOn } : {}),
   };
@@ -681,6 +684,20 @@ export function createInitialAvatarInventory(
     ),
     createEmptyInventory(),
   );
+}
+
+/** What decides between several solutions that fit a slot (D-087), for one avatar in one encounter. */
+export function solutionChoicesFor(
+  inventory: AvatarInventory,
+  snapshotId: string,
+  participant: Pick<SolutionChoices, 'placed' | 'locked'> = {},
+): SolutionChoices {
+  return {
+    equipped: equippedSolutionIds(inventory.equipped),
+    remembered: inventory.rememberedSolutions,
+    seed: snapshotId,
+    ...participant,
+  };
 }
 
 export function flattenInventorySolutionIds(inventory: AvatarInventory): number[] {

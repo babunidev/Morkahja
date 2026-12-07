@@ -281,6 +281,7 @@ export function SolutionGridOverlay({
   visible,
   onClose,
   pickable,
+  pickIds,
   onPick,
 }: {
   ariaLabel: string;
@@ -295,6 +296,8 @@ export function SolutionGridOverlay({
   onClose?: () => void;
   /** Pick mode (equipment, D-056): only these entries are shown. */
   pickable?: (entry: SolutionGridEntry) => boolean;
+  /** Pick mode (solution swap, D-087): exactly these solutions, from every container. */
+  pickIds?: readonly number[];
   /** Pick mode: tapping an item whose tooltip is showing picks it. */
   onPick?: (solutionId: number) => void;
 }) {
@@ -318,10 +321,17 @@ export function SolutionGridOverlay({
   const { pulse, isPressed, pressAnimation } = useNavButtonPress();
   const items = useMemo(
     () => {
+      if (pickIds) {
+        const uses = new Map([...(inventory?.spellbook ?? []), ...(inventory?.items ?? []), ...(inventory?.essences ?? [])]
+          .map((item) => [item.solutionId, item.uses]));
+        return pickIds
+          .flatMap((id) => solutionGridEntryFor(id, uses.get(id) ?? 0) ?? [])
+          .sort((left, right) => left.name.localeCompare(right.name));
+      }
       const entries = inventoryEntries(inventory, sourceContainer, inventoryType);
       return pickable ? entries.filter(pickable) : entries;
     },
-    [inventory, inventoryType, sourceContainer, pickable],
+    [inventory, inventoryType, sourceContainer, pickable, pickIds],
   );
   const itemSignature = useMemo(
     () => items.map((item) => `${item.solutionId}:${item.uses}`).join(','),

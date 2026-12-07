@@ -191,9 +191,9 @@ expectEquipError(
     D: { primarySolutionId: 0, secondarySolutionType: 0 },
   };
   assert.equal(slotFaces(requirements, [CHART, KEY], typeOf).A?.solutionId, CHART);
-  assert.equal(slotFaces(requirements, [CHART, KEY], typeOf, [KEY]).A?.solutionId, KEY);
+  assert.equal(slotFaces(requirements, [CHART, KEY], typeOf, { equipped: [KEY] }).A?.solutionId, KEY);
   // The refill after the equipped item is spent also prefers it, then the lowest id.
-  const allocation = allocateSolutionSet(['A', 'A'], requirements, [CHART, KEY], typeOf, [KEY]);
+  const allocation = allocateSolutionSet(['A', 'A'], requirements, [CHART, KEY], typeOf, { equipped: [KEY] });
   assert.deepEqual(allocation?.map((pick) => pick.solutionId), [KEY, CHART]);
 }
 

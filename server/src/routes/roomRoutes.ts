@@ -18,6 +18,7 @@ import {
   submitRoomSelectionController,
   submitRoomSetDiceController,
   submitRoomSetPickController,
+  swapRoomSolutionController,
   activateRoomLoreGemController,
   kickRoomParticipantController,
   travelController,
@@ -38,6 +39,7 @@ roomRoutes.post('/slot', setSlotStateController);
 roomRoutes.post('/choice', submitRoomChoiceController);
 roomRoutes.post('/selection', submitRoomSelectionController);
 roomRoutes.post('/set-pick', submitRoomSetPickController);
+roomRoutes.post('/swap-solution', swapRoomSolutionController);
 roomRoutes.post('/set-dice', submitRoomSetDiceController);
 roomRoutes.post('/focus', submitRoomFocusController);
 roomRoutes.post('/continue', submitRoomContinueController);

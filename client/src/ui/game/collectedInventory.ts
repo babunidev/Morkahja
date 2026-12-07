@@ -46,6 +46,7 @@ function copyInventory(inventory: AvatarInventory | undefined): AvatarInventory 
     ...(inventory?.equipped !== undefined ? { equipped: [...inventory.equipped] } : {}),
     // A change waiting for the next encounter stays too (D-085).
     ...(inventory?.pendingEquipped !== undefined ? { pendingEquipped: [...inventory.pendingEquipped] } : {}),
+    ...(inventory?.rememberedSolutions !== undefined ? { rememberedSolutions: inventory.rememberedSolutions } : {}),
   };
 }
 

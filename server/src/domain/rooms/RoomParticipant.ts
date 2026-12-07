@@ -86,6 +86,8 @@ export interface RoomParticipant {
   focusState: ParticipantFocusState;
   /** Solution set picks locked so far in this encounter, revealed one at a time (D-025). */
   setPicks?: SolutionSetPickRecord[];
+  /** The solution in each slot since the player's first swap in this encounter (D-087). */
+  placedSolutions?: Partial<Record<'A' | 'B' | 'C' | 'D', number>>;
   /** Dice faces revealed so far in this set, in the order rolled (D-040). */
   setDiceRolls?: number[];
   selectedAction?: PlayerEncounterAction;

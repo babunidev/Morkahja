@@ -5,6 +5,8 @@ export { interpretRoll, isRollFavorable, type RollOutcome } from '@shared/diceIn
 import {
   allocateSolutionSet,
   slotFaces,
+  swapOptionsForSlot,
+  type SolutionChoices,
   solutionSetSize,
   type SolutionSetPickAllocation,
   type SolutionSetRequirements,
@@ -110,6 +112,9 @@ function secondaryRequirementForSlot(
 }
 
 type SlotRequirementFields = {
+  snapshotId?: string;
+  /** The viewer's own swaps in this encounter (D-087). */
+  placedSolutions?: Partial<Record<SolutionSetSlot, number>>;
   encounterDifficulty?: number;
   primarySolutionA?: number;
   primarySolutionB?: number;
@@ -127,6 +132,42 @@ function solutionSetRequirements(encounter: SlotRequirementFields): SolutionSetR
     secondarySolutionType: secondaryRequirementForSlot(encounter, slot),
   });
   return { A: requirement('A'), B: requirement('B'), C: requirement('C'), D: requirement('D') };
+}
+
+/** The same choices the server uses (`solutionChoicesFor`), so the icon shows what is spent. */
+function solutionChoices(
+  encounter: SlotRequirementFields,
+  inventory: AvatarInventory | undefined,
+  locked?: SolutionChoices['locked'],
+): SolutionChoices {
+  return {
+    equipped: equippedSolutionIds(inventory?.equipped),
+    remembered: inventory?.rememberedSolutions,
+    seed: encounter.snapshotId,
+    placed: encounter.placedSolutions,
+    locked,
+  };
+}
+
+/** What can replace the solution in a slot (D-087), as the server will allow it. */
+export function swapOptions({
+  encounter,
+  inventory,
+  slot,
+  locked,
+}: {
+  encounter: SlotRequirementFields;
+  inventory: AvatarInventory | undefined;
+  slot: SolutionSetSlot;
+  locked?: SolutionChoices['locked'];
+}): number[] {
+  return swapOptionsForSlot(
+    slot,
+    solutionSetRequirements(encounter),
+    flattenSolutionUses(inventoryItems(inventory)),
+    catalogSolutionType,
+    solutionChoices(encounter, inventory, locked),
+  );
 }
 
 function catalogSolutionType(solutionId: number): number | undefined {
@@ -150,7 +191,7 @@ export function faceForSlot({
     solutionSetRequirements(encounter),
     flattenSolutionUses(inventoryItems(inventory)),
     catalogSolutionType,
-    equippedSolutionIds(inventory?.equipped),
+    solutionChoices(encounter, inventory),
   )[slot] ?? null;
 }
 
@@ -159,17 +200,20 @@ export function allocateSolutionSetPicks({
   encounter,
   inventory,
   picks,
+  locked,
 }: {
   encounter: SlotRequirementFields;
   inventory: AvatarInventory | undefined;
   picks: readonly SolutionSetSlot[];
+  /** Picks the server already locked: they keep their item. */
+  locked?: SolutionChoices['locked'];
 }): SolutionSetPickAllocation[] | null {
   return allocateSolutionSet(
     picks,
     solutionSetRequirements(encounter),
     flattenSolutionUses(inventoryItems(inventory)),
     (solutionId) => solutionsById()[String(solutionId)]?.mSolutionType,
-    equippedSolutionIds(inventory?.equipped),
+    solutionChoices(encounter, inventory, locked),
   );
 }
 
@@ -178,17 +222,7 @@ export function slotHasEnoughSolutionCharges({
   inventory,
   slot,
 }: {
-  encounter: {
-    encounterDifficulty?: number;
-    primarySolutionA?: number;
-    primarySolutionB?: number;
-    primarySolutionC?: number;
-    primarySolutionD?: number;
-    secondarySolutionTypeA?: number;
-    secondarySolutionTypeB?: number;
-    secondarySolutionTypeC?: number;
-    secondarySolutionTypeD?: number;
-  };
+  encounter: SlotRequirementFields;
   inventory: AvatarInventory | undefined;
   slot: EncounterAction;
 }): {
@@ -236,12 +270,14 @@ export function predictUsedSolutionIds({
   inventory,
   action,
   picks,
+  locked,
 }: {
   encounter: SlotRequirementFields;
   inventory: AvatarInventory | undefined;
   action: EncounterAction | null;
   /** The committed solution set; without it, the action's slot as many times as needed. */
   picks?: readonly SolutionSetSlot[] | null;
+  locked?: SolutionChoices['locked'];
 }): number[] {
   if (!inventory || !action || action === 'dice') {
     return [];
@@ -251,7 +287,7 @@ export function predictUsedSolutionIds({
     { length: solutionSetSize(encounter.encounterDifficulty) },
     () => action,
   );
-  const allocation = allocateSolutionSetPicks({ encounter, inventory, picks: setPicks });
+  const allocation = allocateSolutionSetPicks({ encounter, inventory, picks: setPicks, locked });
   return allocation ? allocation.map((pick) => pick.solutionId) : [];
 }
 

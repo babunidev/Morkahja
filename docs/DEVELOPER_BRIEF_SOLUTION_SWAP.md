@@ -1,6 +1,6 @@
 # Developer brief — swap the solution in a slot (D-087)
 
-**Direction:** Babuni, 2026-12-07. **Written by:** Claude Code (Claude Opus 5.5), manager session. **Status:** approved for implementation, not built. Babuni tests locally before any release.
+**Direction:** Babuni, 2026-12-07. **Written by:** Claude Code (Claude Opus 5.5), manager session. **Status:** built 2026-12-07, not released. Babuni tests locally before any release.
 
 ## Why
 

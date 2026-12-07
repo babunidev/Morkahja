@@ -10,6 +10,7 @@ import {
   SOLUTION_SET_PICKS_SANITY_LIMIT,
   isSolutionSetSlot,
   nextSetDieFace,
+  placeSolutionInSlot,
   solutionSetSize,
   type SolutionSetSlot,
 } from '../../../shared/src/solutionSet.js';
@@ -49,10 +50,10 @@ import type { EncounterData } from '../engine/types.js';
 import type { PlayerEncounterAction } from '../types/encounterSnapshot.js';
 import type { EncounterSnapshot } from '../types/encounterSnapshot.js';
 import type { AvatarDocument, AvatarInventory } from '../types/avatar.js';
-import { revealSolutionSetPicks } from '../engine/encounterResolver.js';
+import { buildSlotRequirements, revealSolutionSetPicks } from '../engine/encounterResolver.js';
 import { snapshotToEncounterData, snapshotToRolls } from '../types/encounter.js';
-import { activatePendingEquipmentState, flattenInventorySolutionIds } from './inventoryService.js';
-import { equippedSolutionIds } from '@shared/equipment.js';
+import { activatePendingEquipmentState, flattenInventorySolutionIds, solutionChoicesFor } from './inventoryService.js';
+import { solutionCategory } from '@shared/solutionCategory.js';
 import { readAvatarSpecialization } from '@shared/specialization.js';
 import { getSolutionMap } from './gameData.js';
 import type { SolutionSetPickRecord } from '../domain/rooms/RoomParticipant.js';
@@ -80,6 +81,7 @@ import {
   selectEncounterInExpansion,
   selectNextEncounter,
   shouldUseEncounterFollow,
+  type ParticipantSlots,
   type ResolveParticipantInRoomResult,
 } from './encounterGenerator.js';
 import { loadAvatarProgression } from './avatarProgressionService.js';
@@ -655,6 +657,7 @@ function resetParticipantsForNewEncounter(participants: RoomParticipant[]): Room
     loreGemCollected: undefined,
     setPicks: undefined,
     setDiceRolls: undefined,
+    placedSolutions: undefined,
     lastInteractionAt: now,
   }));
 }
@@ -874,6 +877,7 @@ export function participantsAtSystemEventStart(
       // encounter. Atranor and a level-up start clean.
       setPicks: undefined,
       setDiceRolls: undefined,
+      placedSolutions: undefined,
     };
 
     if (participant.playerId === actorPlayerId) {
@@ -1781,6 +1785,7 @@ async function tryResolveSystemEventIfReady(roomId: string): Promise<EncounterRo
         actor.avatarId,
         resolutionSnapshot,
         actor.selectedAction,
+        participantSlots(actor),
       );
 
     const actorSummary = participantSummaryFromResolve(result);
@@ -1933,7 +1938,7 @@ async function applyParticipantPrepare(
     participant.avatarId,
     resolutionSnapshot,
     playerAction,
-    options,
+    { ...options, slots: participantSlots(participant) },
   );
 
   let nextParticipants = room.participants.map((entry) =>
@@ -2771,7 +2776,7 @@ export async function submitSetPick(
       getSolutionMap(),
       snapshotToRolls(snapshot),
       slots,
-      equippedSolutionIds(inventory.equipped),
+      solutionChoicesFor(inventory, snapshot.snapshotId, participantSlots(participant)),
       readAvatarSpecialization(avatar),
     );
     if (!picks || encounter.mEncounterDifficulty <= 1) {
@@ -2797,6 +2802,92 @@ export async function submitSetPick(
     };
     await transaction.setEncounterRoom(roomId, updated);
     return { room: updated, picks };
+  });
+}
+
+/** A participant's swaps and locked picks, as the allocation needs them. */
+function participantSlots(participant: RoomParticipant): ParticipantSlots {
+  return { placed: participant.placedSolutions, locked: participant.setPicks };
+}
+
+/**
+ * Puts another solution in a slot (D-087). It never rerolls: the slot's stored
+ * rolls stay. An alternative is remembered for its category; going back to the
+ * named solution leaves the memory as it is. Room, avatar and inventory are
+ * read under their row locks.
+ */
+export async function swapSlotSolution(
+  playerId: string,
+  avatarId: string,
+  slot: SolutionSetSlot,
+  solutionId: number,
+): Promise<EncounterRoom> {
+  const roomId = await findActiveRoomIdForPlayerAvatar(playerId, avatarId);
+  if (!roomId) {
+    throw new RoomError('No active room', 404, 'NO_ROOM');
+  }
+
+  return withDocumentTransaction(async (transaction) => {
+    const room = await loadEncounterRoomFromTransaction(transaction, roomId);
+    if (!room) {
+      throw new RoomError('Room not found', 404, 'ROOM_NOT_FOUND');
+    }
+    if (room.roomState === 'system_event') {
+      requireCurrentSystemEventActor(room, playerId);
+    } else if (room.roomState !== 'active_encounter') {
+      throw new RoomError('Room is not accepting choices', 409, 'INVALID_ROOM_STATE');
+    }
+    const participant = findParticipant(room, playerId);
+    if (!participant || participant.choiceState === 'disengaged') {
+      throw new RoomError('Not an active participant', 403, 'NOT_PARTICIPANT');
+    }
+    // A set being put together is 'ready' too; its unused slots can still be swapped.
+    const choosing = participant.choiceState === 'choosing'
+      || (participant.choiceState === 'ready' && (participant.setPicks?.length ?? 0) > 0);
+    if (!choosing) {
+      throw new RoomError('Selection is locked', 409, 'SELECTION_LOCKED');
+    }
+
+    const snapshot = snapshotForParticipant(room, participant);
+    const requirements = buildSlotRequirements(snapshotToEncounterData(snapshot));
+    const avatar = await transaction.getAvatar<AvatarDocument>(playerId, avatarId);
+    const inventory = await transaction.getInventory<AvatarInventory>(playerId, avatarId) ?? avatar?.inventory;
+    const solutions = getSolutionMap();
+    const placedSolutions = inventory
+      ? placeSolutionInSlot(
+        slot,
+        solutionId,
+        requirements,
+        flattenInventorySolutionIds(inventory),
+        (id) => solutions[String(id)]?.mSolutionType,
+        solutionChoicesFor(inventory, snapshot.snapshotId, participantSlots(participant)),
+      )
+      : null;
+    if (!inventory || !placedSolutions) {
+      throw new RoomError('This solution cannot go in that slot', 409, 'INVALID_SOLUTION_SWAP');
+    }
+
+    if (solutionId !== requirements[slot].primarySolutionId) {
+      const next: AvatarInventory = {
+        ...inventory,
+        rememberedSolutions: {
+          ...inventory.rememberedSolutions,
+          [String(solutionCategory(requirements[slot].secondarySolutionType))]: solutionId,
+        },
+      };
+      await transaction.setInventory(playerId, avatarId, next as never);
+      await transaction.setAvatar(playerId, avatarId, { inventory: next } as never, { merge: true });
+    }
+
+    const now = nowMs();
+    const updated: EncounterRoom = {
+      ...room,
+      participants: room.participants.map((entry) =>
+        entry.playerId === playerId ? { ...entry, placedSolutions, lastInteractionAt: now } : entry),
+      updatedAt: now,
+    };
+    await transaction.setEncounterRoom(roomId, updated);
+    return updated;
   });
 }
 
@@ -3100,7 +3191,7 @@ export async function chooseLevelUpReward(
       participant.avatarId,
       snapshotForParticipant(room, participant),
       participant.selectedAction,
-      { levelUpChoiceId: rewardId },
+      { levelUpChoiceId: rewardId, slots: participantSlots(participant) },
     );
     const updated: EncounterRoom = {
       ...room,

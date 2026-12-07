@@ -12,6 +12,7 @@ import { WordButton } from '../common/WordButton.js';
 import { AVATAR_OVERVIEW_PANEL_SELECTOR } from './blocks/AvatarOverviewBlock.js';
 import { ChoiceDetailSections, participantChoiceDetails } from './blocks/partyParticipantChoiceBadge.js';
 import { GAME_SCREEN_SELECTOR } from './GameTooltip.js';
+import { faceForSlot, swapOptions } from './encounterInventoryPreview.js';
 import type { InventoryPickMode } from './blocks/InventoryBlock.js';
 import {
   equipAvatarItem,
@@ -23,6 +24,7 @@ import {
   submitRoomChoice,
   submitRoomContinue,
   submitRoomFocus,
+  swapRoomSolution,
   submitRoomSlotState,
   kickRoomParticipant,
   leaveAllEncounterRooms,
@@ -227,6 +229,15 @@ export function GameEnvironment({
   const [inventoryOpen, setInventoryOpen] = useState(false);
   /** Equipment (D-056): the empty slot an item is being chosen for, and reopening the avatar card after. */
   const [equipPickSlot, setEquipPickSlot] = useState<number | null>(null);
+  /**
+   * The Skillbook or Inventory opened to swap a slot's solution (D-087). Kept
+   * while the panel fades out, so it does not flash its whole content.
+   */
+  const [swapPick, setSwapPick] = useState<{
+    slot: 'A' | 'B' | 'C' | 'D';
+    panel: 'inventory' | 'skillbook';
+    pickIds: number[];
+  } | null>(null);
   /** The local avatar's overview over the picture (D-057). */
   const [overviewOpen, setOverviewOpen] = useState(false);
   const [equipError, setEquipError] = useState<string | null>(null);
@@ -1013,7 +1024,43 @@ export function GameEnvironment({
     setOverviewOpen((open) => !open);
   }
 
+  /** Another solution for a slot (D-087): a panel with only what can replace it. */
+  function openSolutionSwap(slot: 'A' | 'B' | 'C' | 'D'): void {
+    const pickIds = swapOptions({ encounter, inventory: avatar.inventory, slot, locked: localParticipant?.setPicks });
+    const named = encounter[`primarySolution${slot}`];
+    const shown = faceForSlot({ encounter, inventory: avatar.inventory, slot })?.solutionId;
+    // The alternatives decide the panel; the named solution can be of the other kind.
+    const kindId = [...pickIds, shown].find((id) => id !== undefined && id !== named);
+    const solutions = gameSolutions() as Record<string, { mSolutionInventoryType: number } | undefined>;
+    const panel = solutions[String(kindId)]?.mSolutionInventoryType === 1 ? 'skillbook' : 'inventory';
+    setEquipPickSlot(null);
+    setSwapPick({ slot, panel, pickIds });
+    toggleGamePanel(panel);
+  }
+
+  async function swapIntoSlot(slot: 'A' | 'B' | 'C' | 'D', solutionId: number): Promise<void> {
+    setInventoryOpen(false);
+    setSkillbookOpen(false);
+    try {
+      applySnapshotOnly(await swapRoomSolution(avatar.id, slot, solutionId));
+    } catch (error) {
+      setHelpToastMessage(userFacingApiErrorMessage(error, 'Could not swap the solution.'));
+    }
+  }
+
+  const solutionPick: InventoryPickMode | null = swapPick === null
+    ? null
+    : {
+        title: swapPick.panel === 'skillbook' ? 'Choose a skill' : 'Choose an item',
+        emptyText: 'Nothing to swap.',
+        pickIds: swapPick.pickIds,
+        onPick: (solutionId) => {
+          void swapIntoSlot(swapPick.slot, solutionId);
+        },
+      };
+
   function openEquipmentPicker(slot: number): void {
+    setSwapPick(null);
     setEquipError(null);
     setOverviewOpen(false);
     setEquipPickSlot(slot);
@@ -1076,7 +1123,7 @@ export function GameEnvironment({
     room?.systemEvent?.actorPlayerId,
   );
   const inventoryPick: InventoryPickMode | null = equipPickSlot === null
-    ? null
+    ? (swapPick?.panel === 'inventory' ? solutionPick : null)
     : {
         title: 'Choose an item',
         emptyText: 'No item to equip.',
@@ -1130,6 +1177,8 @@ export function GameEnvironment({
               onItemCollected={handleItemCollected}
               inventoryOpen={inventoryOpen}
               inventoryPick={inventoryPick}
+              skillbookPick={swapPick?.panel === 'skillbook' ? solutionPick : null}
+              onSwapSolution={openSolutionSwap}
               avatarOverview={overviewOpen ? {
                 title: AVATAR_CARD_PLATE,
                 onClose: () => setOverviewOpen(false),
@@ -1247,11 +1296,13 @@ export function GameEnvironment({
             <ActionMenuZone
               onInventoryToggle={() => {
                 setEquipPickSlot(null);
+                setSwapPick(null);
                 setOverviewOpen(false);
                 toggleGamePanel('inventory');
               }}
               onSkillbookToggle={() => {
                 setEquipPickSlot(null);
+                setSwapPick(null);
                 setOverviewOpen(false);
                 toggleGamePanel('skillbook');
               }}

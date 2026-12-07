@@ -16,6 +16,8 @@ export interface AvatarInventory {
   equipped?: (number | null)[];
   /** Per slot, the item that becomes active at the next encounter, or null (D-085). */
   pendingEquipped?: (number | null)[];
+  /** The player's last chosen alternative per solution category (D-087). */
+  rememberedSolutions?: Record<string, number>;
   /** The restoration day (`skillRestoreDay`) the permanent skills were last filled for (D-081). */
   skillsRestoredOn?: string;
 }

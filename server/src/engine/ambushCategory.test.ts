@@ -42,7 +42,7 @@ const rolls = createEncounterRollSnapshot({
   rollE: 5,
 });
 const resolveWith = (slotType: number, inventory: number[], specialization: number | null = null) =>
-  resolveEncounter(encounter(slotType), inventory, solutionMap, rolls, { mode: 'slot', slot: 'A' }, [], [], specialization);
+  resolveEncounter(encounter(slotType), inventory, solutionMap, rolls, { mode: 'slot', slot: 'A' }, [], {}, specialization);
 
 // The category itself.
 assert.equal(solutionCategory(35), 29);
@@ -68,7 +68,7 @@ const requirements = {
   C: { primarySolutionId: 0, secondarySolutionType: 0 },
   D: { primarySolutionId: 0, secondarySolutionType: 0 },
 };
-const faces = slotFaces(requirements, [1], (id) => solutionMap[String(id)]?.mSolutionType, []);
+const faces = slotFaces(requirements, [1], (id) => solutionMap[String(id)]?.mSolutionType);
 assert.equal(faces.A?.solutionId, 1, 'a hunting skill shows in a stealth slot');
 
 // One Ambush specialization for both.

@@ -25,6 +25,7 @@ import {
   submitChoice,
   submitSetDice,
   submitSetPick,
+  swapSlotSolution,
   submitContinue,
   travelToExpansion,
   travelStatus,
@@ -306,6 +307,25 @@ export async function submitRoomSetPickController(
       room: await toEncounterRoomSnapshotDto(room, playerId),
       picks,
     });
+  } catch (error) {
+    handleRoomError(error, res, next);
+  }
+}
+
+export async function swapRoomSolutionController(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    const { playerId } = requireAuth(req);
+    const body = req.body as Record<string, unknown>;
+    const avatarId = requireAvatarId(req);
+    if (!isSolutionSetSlot(body.slot) || !Number.isInteger(body.solutionId)) {
+      throw new RoomError('Invalid solution swap', 400, 'INVALID_SOLUTION_SWAP');
+    }
+    const room = await swapSlotSolution(playerId, avatarId, body.slot, body.solutionId as number);
+    res.json({ room: await toEncounterRoomSnapshotDto(room, playerId) });
   } catch (error) {
     handleRoomError(error, res, next);
   }

@@ -29,7 +29,7 @@ import {
   encounterTooltipDetailStyle,
   encounterTooltipTitleStyle,
 } from '../encounterTooltip.js';
-import { allocateSolutionSetPicks, slotHasEnoughSolutionCharges } from '../encounterInventoryPreview.js';
+import { allocateSolutionSetPicks, slotHasEnoughSolutionCharges, swapOptions } from '../encounterInventoryPreview.js';
 import { nextSetDiceRoll, solutionSetSize } from '@shared/solutionSet';
 
 /** A locked pick of a solution set, as the server reveals it (D-025). */
@@ -472,6 +472,36 @@ const solutionSlotCellStyle: CSSProperties = {
   placeItems: 'center',
 };
 
+/**
+ * The swap symbol (D-087): top left, away from the thumb (Babuni, 2026-12-07).
+ * The tap area is a little larger than the symbol.
+ */
+const swapButtonStyle: CSSProperties = {
+  position: 'absolute',
+  left: -5,
+  top: -5,
+  zIndex: 3,
+  display: 'grid',
+  placeItems: 'center',
+  width: 28,
+  height: 28,
+  padding: 0,
+  border: 0,
+  background: 'transparent',
+  touchAction: 'manipulation',
+};
+
+/** Two arrows in opposite directions, straight lines and triangles as on the map. */
+function SwapSymbol() {
+  return (
+    <svg aria-hidden="true" height={20} style={{ display: 'block' }} viewBox="0 0 20 20" width={20}>
+      <path d="M 6 1 L 14 1 L 19 6 L 19 14 L 14 19 L 6 19 L 1 14 L 1 6 Z" fill="#330000" stroke="#ffcc66" strokeWidth={1.2} />
+      <path d="M 4.5 7.5 L 11 7.5 M 15.5 12.5 L 9 12.5" stroke="#ffcc66" strokeWidth={1.6} />
+      <path d="M 11 4.5 L 15.5 7.5 L 11 10 Z M 9 10 L 4.5 12.5 L 9 15.5 Z" fill="#ffcc66" />
+    </svg>
+  );
+}
+
 const lockpickAnimationStyle: CSSProperties = {
   animation: `morkahja-solution-lockpick ${SOLUTION_ROLL_REVEAL_MS}ms cubic-bezier(0.2, 0.8, 0.2, 1)`,
   transformOrigin: '50% 50%',
@@ -757,6 +787,7 @@ export function SolutionBlock({
   setRolls = null,
   onSetPick,
   onSetDice,
+  onSwapSolution,
   lockedSetPicks,
   lockedDiceRolls,
   restoreLockedHover = true,
@@ -787,6 +818,8 @@ export function SolutionBlock({
   onSetPick?: (slot: SlotLetter) => Promise<SolutionSetPickRecordView[]>;
   /** Reveals the next die of a set; resolves with every die face shown so far. */
   onSetDice?: () => Promise<number[]>;
+  /** Opens the choice of another solution for a slot (D-087). */
+  onSwapSolution?: (slot: SlotLetter) => void;
   /** Picks the server already locked in this encounter (after a reload). */
   lockedSetPicks?: SolutionSetPickRecordView[];
   /** Dice faces already revealed in this set (after a reload). */
@@ -828,6 +861,8 @@ export function SolutionBlock({
   /** How many of them show their roll (a roll appears when its solution arrives). */
   const [revealedCount, setRevealedCount] = useState(0);
   const pickBusyRef = useRef(false);
+  /** Not every browser's context menu event says what pressed. */
+  const lastPointerTypeRef = useRef<string>('');
   const pickRecordsRef = useRef<SolutionSetPickRecordView[]>([]);
   const encounterKeyRef = useRef(encounter.snapshotId);
   /** The choice being played: everything else fades out meanwhile. */
@@ -1260,7 +1295,27 @@ export function SolutionBlock({
   }
 
   function setAllocation(picks: readonly SlotLetter[]) {
-    return allocateSolutionSetPicks({ encounter, inventory, picks });
+    return allocateSolutionSetPicks({ encounter, inventory, picks, locked: pickRecordsRef.current });
+  }
+
+  /** Whether another solution can be put in the slot now (D-087). */
+  function canSwap(slot: SlotLetter): boolean {
+    return onSwapSolution !== undefined
+      && actionsReady
+      && !setCommitted
+      && !choiceFade
+      && activeSolutionSlot === null
+      && setPicks.length + hoveredDice < setSize
+      && inboundFlownSlots.has(slot)
+      && swapOptions({ encounter, inventory, slot, locked: pickRecords }).length > 0;
+  }
+
+  function openSwap(slot: SlotLetter): void {
+    if (!canSwap(slot) || pickBusyRef.current || setCommittedRef.current || rollRevealTimer.current !== null) {
+      return;
+    }
+    hideSolutionTooltip();
+    onSwapSolution?.(slot);
   }
 
   /**
@@ -1393,6 +1448,9 @@ export function SolutionBlock({
   return (
     <div
       inert={hidden ? true : undefined}
+      onPointerDownCapture={(event) => {
+        lastPointerTypeRef.current = event.pointerType;
+      }}
       ref={blockRef}
       {...{ [PROTECTED_SURFACE_ATTR]: '' }}
       style={{
@@ -1641,6 +1699,13 @@ export function SolutionBlock({
                 data-solution-slot={slot}
                 disabled={!actionsReady}
                 {...solutionTips.bindTooltip(() => solutionTooltipFor(visibleSlot))}
+                onContextMenu={(event) => {
+                  event.preventDefault();
+                  // A long press on a touch screen sends this too; there it shows the tooltip.
+                  if (lastPointerTypeRef.current !== 'touch' && lastPointerTypeRef.current !== 'pen') {
+                    openSwap(slot);
+                  }
+                }}
                 onClick={() => {
                   handleSolutionButtonClick(visibleSlot);
                 }}
@@ -1686,6 +1751,20 @@ export function SolutionBlock({
                   />
                 </span>
               </button>
+              {canSwap(slot) ? (
+                <button
+                  aria-label={`Swap ${slotItemName} in slot ${slot}`}
+                  className="morkahja-footer-button"
+                  data-solution-swap={slot}
+                  onClick={() => openSwap(slot)}
+                  style={swapButtonStyle}
+                  type="button"
+                >
+                  <span className="morkahja-footer-button-visual" style={{ display: 'grid', placeItems: 'center' }}>
+                    <SwapSymbol />
+                  </span>
+                </button>
+              ) : null}
             </div>
             );
         })}
