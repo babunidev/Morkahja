@@ -43,7 +43,7 @@ Defaults: change them if the code gives a good reason, and say so in the report.
 
 **The founder frame.** A new frame ID. Only founders see it in avatar creation and Edit avatar, where it costs no gems. The server refuses it for everyone else. Random frame choices, presets and bots never use it. Everyone can see it on a founder's avatar.
 
-**The shop.** One entry at the top of the Expansions menu: name, price, what is included, how many of the 100 are left, and a buy button. Say clearly that several lands are still being made and come later at no extra cost. Keep the text short. A founder sees a short thank-you there instead.
+**The shop.** One entry at the top of the Expansions menu: name, price, what is included and a buy button. Short text: "Every expansion, now and later", "All dice" and the founder extras. Players never see how many copies there are or are left, and the API does not send it (Babuni, 2026-12-07). A founder sees a short thank-you there instead.
 
 **Working names:** "Frame of the First Accord" and "Confluence" (die). Babuni has not confirmed them.
 

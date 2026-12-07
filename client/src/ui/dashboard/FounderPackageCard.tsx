@@ -37,9 +37,7 @@ const nameStyle: CSSProperties = {
   lineHeight: 1.25,
 };
 
-const leftStyle: CSSProperties = { margin: '4px 0 0', color: '#ffcc66', fontSize: '0.9rem', fontWeight: 700 };
 const textStyle: CSSProperties = { margin: 0, color: 'rgba(247, 239, 224, 0.94)', fontSize: '0.92rem', lineHeight: 1.45 };
-const noteStyle: CSSProperties = { ...textStyle, color: 'rgba(247, 239, 224, 0.78)', fontSize: '0.84rem' };
 const errorStyle: CSSProperties = { ...textStyle, color: '#ffb0a8' };
 const listStyle: CSSProperties = { ...textStyle, paddingLeft: 18 };
 
@@ -73,8 +71,8 @@ function FounderPictures() {
 
 function checkoutErrorMessage(error: unknown): string {
   const message = error instanceof Error ? error.message : '';
-  if (message.includes('FOUNDER_SOLD_OUT')) return 'The last Founder Package has just been sold.';
-  if (message.includes('FOUNDER_ALL_HELD')) return 'Every remaining copy is in an open checkout. Please try again later.';
+  if (message.includes('FOUNDER_SOLD_OUT')) return 'The Founder Package is sold out.';
+  if (message.includes('FOUNDER_ALL_HELD')) return 'Being bought right now. Please look again later.';
   if (message.includes('ALREADY_FOUNDER')) return 'You already have the Founder Package.';
   if (message.includes('PAYMENT_PROCESSING')) return 'Your payment is still being processed.';
   if (message.includes('CHECKOUT_STARTING')) return 'Your checkout is still opening. Please try again in a moment.';
@@ -99,7 +97,7 @@ export function FounderPackageCard({ offer, onChanged }: { offer: PackageOfferDt
           <FounderPictures />
           <div>
             <h3 style={nameStyle}>Thank you, founder!</h3>
-            <p style={textStyle}>Every land is yours, now and later. Your frame and die are ready to use.</p>
+            <p style={textStyle}>Your frame and die are ready to use.</p>
           </div>
         </div>
       </article>
@@ -127,20 +125,16 @@ export function FounderPackageCard({ offer, onChanged }: { offer: PackageOfferDt
     <article data-package-card={offer.state} style={cardStyle}>
       <div style={headStyle}>
         {founder ? <FounderPictures /> : null}
-        <div>
-          <h3 style={nameStyle}>{name}</h3>
-          {founder ? <p style={leftStyle}>{offer.left} of {offer.limit} left</p> : null}
-        </div>
+        <h3 style={nameStyle}>{name}</h3>
       </div>
       <ul style={listStyle}>
-        <li>Every expansion, now and later, and the homelands</li>
+        <li>Every expansion, now and later</li>
         <li>All dice</li>
         {founder ? <li>Only for founders: the {FOUNDER_FRAME_NAME} and the {diceDisplayName(FOUNDER_DICE_ID)} die</li> : null}
       </ul>
-      <p style={noteStyle}>Several lands are still being made. They come later at no extra cost.</p>
       {error ? <p role="alert" style={errorStyle}>{error}</p> : null}
       {offer.state === 'held' ? (
-        <p style={textStyle}>Every remaining copy is in an open checkout. One may become free within half an hour.</p>
+        <p style={textStyle}>Being bought right now. Please look again later.</p>
       ) : (
         <PanelButton
           aria-label={`Buy the ${name} for ${price}`}

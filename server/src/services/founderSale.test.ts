@@ -4,9 +4,9 @@ import { after, before, beforeEach, test } from 'node:test';
 import Stripe from 'stripe';
 import { mayUseFrame } from '@shared/avatarFrames.js';
 import { FOUNDER_DICE_ID, SOLD_DICE_IDS } from '@shared/diceCatalog.js';
-import { FOUNDER_FRAME_FILE, FOUNDER_PACKAGE_LIMIT, FOUNDER_SKU } from '@shared/founder.js';
+import { FOUNDER_FRAME_FILE, FOUNDER_SKU } from '@shared/founder.js';
 import { ensureCommerceSchema } from '../db/commerceStore.js';
-import { founderCounts } from '../db/founderStore.js';
+import { FOUNDER_PACKAGE_LIMIT, founderCounts } from '../db/founderStore.js';
 import { getPlayer, pool, setPlayer } from '../db/postgresDocumentStore.js';
 import type { PlayerDocument } from '../types/player.js';
 import { editAvatarLook } from './avatarEditService.js';
@@ -151,7 +151,7 @@ test('many players racing for the last copy: one checkout starts', async () => {
   }
   assert.deepEqual(await founderCounts(), { sold: 99, reserved: 1 });
   const winner = players[results.findIndex((result) => result.status === 'fulfilled')]!;
-  assert.deepEqual(await getPackageOffer(winner), { state: 'founder', left: 1, limit: 100 });
+  assert.deepEqual(await getPackageOffer(winner), { state: 'founder' });
   assert.equal((await getPackageOffer(players.find((id) => id !== winner)!)).state, 'held');
 });
 
@@ -269,7 +269,7 @@ test('sold out: the complete package follows, without the founder extras', async
   const playerId = await newPlayer();
   await assert.rejects(buy(playerId, 'bundle_complete'), refused('PACKAGE_NOT_OFFERED'));
   await sell(FOUNDER_PACKAGE_LIMIT);
-  assert.deepEqual(await getPackageOffer(playerId), { state: 'complete', left: 0, limit: 100 });
+  assert.deepEqual(await getPackageOffer(playerId), { state: 'complete' });
   await assert.rejects(buy(playerId), refused('FOUNDER_SOLD_OUT'));
   await pay(sessionOf((await buy(playerId, 'bundle_complete')).url));
   const player = await getPlayer<PlayerDocument>(playerId);

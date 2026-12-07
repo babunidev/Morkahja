@@ -1,9 +1,8 @@
 /**
- * The founder package (D-088): the limit, the two package prices and the
+ * The founder package (D-088): the two package prices and the
  * offer. The founder frame is marked in `frames.json` (avatarFrames.ts), the
  * founder die in diceCatalog.ts.
  */
-export const FOUNDER_PACKAGE_LIMIT = 100;
 export const FOUNDER_PACKAGE_EUR_CENTS = 1999;
 export const COMPLETE_PACKAGE_EUR_CENTS = 1499;
 
@@ -25,8 +24,6 @@ export const FOUNDER_FRAME_NAME = 'Frame of the First Accord';
 export type PackageOfferState = 'off' | 'founder' | 'held' | 'complete' | 'thanks';
 
 export interface PackageOfferDto {
+  /** Deliberately without numbers: players don't see how many copies there are (Babuni). */
   state: PackageOfferState;
-  /** Founder copies not sold yet. */
-  left: number;
-  limit: number;
 }

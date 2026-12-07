@@ -1,4 +1,4 @@
-import { FOUNDER_PACKAGE_LIMIT, FOUNDER_SKU } from '@shared/founder.js';
+import { FOUNDER_SKU } from '@shared/founder.js';
 import { ensureCommerceSchema } from './commerceStore.js';
 import { getPlayer, pool, withDocumentTransaction, type DocumentTransaction } from './postgresDocumentStore.js';
 import type { PlayerDocument } from '../types/player.js';
@@ -8,6 +8,7 @@ import type { PlayerDocument } from '../types/player.js';
  * a reservation, one per account. Reserving and selling happen under one
  * advisory lock, so two players can never both get the last copy.
  */
+export const FOUNDER_PACKAGE_LIMIT = 100;
 const FOUNDER_LOCK = 'SELECT pg_advisory_xact_lock(88, 100)';
 
 /** A reservation whose Stripe session was never stored: its link reached nobody. */

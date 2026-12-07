@@ -1,8 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import type Stripe from 'stripe';
-import { COMPLETE_SKU, FOUNDER_PACKAGE_LIMIT, type PackageOfferDto } from '@shared/founder.js';
+import { COMPLETE_SKU, type PackageOfferDto } from '@shared/founder.js';
 import { isPackageSaleOn } from '../config/stripeConfig.js';
 import {
+  FOUNDER_PACKAGE_LIMIT,
   attachFounderSession,
   founderCounts,
   getFounderReservation,
@@ -115,23 +116,18 @@ export async function settleDueFounderReservations(): Promise<void> {
 
 export async function getPackageOffer(playerId: string): Promise<PackageOfferDto> {
   const { sold, reserved } = await founderCounts();
-  const offer = (state: PackageOfferDto['state']): PackageOfferDto => ({
-    state,
-    left: Math.max(0, FOUNDER_PACKAGE_LIMIT - sold),
-    limit: FOUNDER_PACKAGE_LIMIT,
-  });
   if (await isFounder(playerId)) {
-    return offer('thanks');
+    return { state: 'thanks' };
   }
   if (!isPackageSaleOn()) {
-    return offer('off');
+    return { state: 'off' };
   }
   if (sold >= FOUNDER_PACKAGE_LIMIT) {
-    return offer(await hasPurchased(playerId, COMPLETE_SKU) ? 'off' : 'complete');
+    return { state: await hasPurchased(playerId, COMPLETE_SKU) ? 'off' : 'complete' };
   }
   // A player whose own checkout holds a copy can go back to it.
   const free = sold + reserved < FOUNDER_PACKAGE_LIMIT || await getFounderReservation(playerId) !== null;
-  return offer(free ? 'founder' : 'held');
+  return { state: free ? 'founder' : 'held' };
 }
 
 export async function assertCompletePackageOffered(playerId: string): Promise<void> {
