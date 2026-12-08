@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Three new items, artwork by Babuni.** Meadowlock Pick (10360, Open Lock) is now the named item of Lovely Meadows (20001), Runewake Disc (10361, Open Lock) of Enchanted Glades (20002) and Stonegrip Gloves (10362, Climb) of Mystic Grass (20004). Sage Key, Arboreal Cipher Ring and Climbing Gear stay in the game. Added by Claude Code (Claude Opus 5.5).
 - **Social content (2026-12-08):** recorded approved 20255 The Weight of Nothing and dedicated item 10460 Player's Sash; Social creative allocation complete at 27/27 working coverage. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Social content (2026-12-08):** recorded approved 20248 The Art of Possibility and dedicated item 10459 Inventor's Links. Inspiration creative allocation complete; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).

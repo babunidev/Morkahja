@@ -3023,5 +3023,38 @@
     "mSolutionType": 8,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10360": {
+    "mSolutionID": 10360,
+    "mSolutionIconName": "10360_meadowlock_pick",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Meadowlock Pick",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A slender bronze lockpick with an offset tip and a handle carved from polished ashwood. Its gently curved shaft is shaped to reach recessed mechanisms hidden within stonework.",
+    "mSolutionType": 8,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10361": {
+    "mSolutionID": 10361,
+    "mSolutionIconName": "10361_runewake_disc",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Runewake Disc",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A small disc of polished moonstone encircled by a finely engraved bronze rim. Its surface gathers the faint radiance of enchanted runes, lending its light to dormant markings within magical locks.",
+    "mSolutionType": 8,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10362": {
+    "mSolutionID": 10362,
+    "mSolutionIconName": "10362_stonegrip_gloves",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Stonegrip Gloves",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A pair of soft leather climbing gloves reinforced with coarse woven fibers along the palms and fingertips. Their textured surfaces provide a firm grip upon weathered stone, even where moss and lichen conceal its roughness.",
+    "mSolutionType": 14,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
