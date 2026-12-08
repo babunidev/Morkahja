@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Fey Greens individual item
+
+For my retrospective item review, the Verdani sanctuary receives its own [Bloomwoven Sling](encounter-item-drafts/20068.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed specifications and artwork paths at a1ae7657. Creative approval received; exhaustive draft inspection limited by the connector. Artwork and integration pending. No runtime tests, local inbox access or deployment.
+
 ## 2026-12-08 — Seraphic Plains individual item
 
 For my retrospective item review, the weathered pillar receives its own [Pillar Wedge](encounter-item-drafts/20005.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed drafts and artwork paths at 88b6bf16. Creative approval received; exhaustive draft check limited by connector, artwork and integration pending. No runtime tests, local inbox access or deployment.

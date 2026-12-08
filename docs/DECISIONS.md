@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Fey Greens individual item
+
+For my individual-item correction queue, the [Bloomwoven Sling](encounter-item-drafts/20068.md) (10364) is approved for Fey Greens. Preserve the sanctuary, narrative and shared ladder catalog entry; developer integration follows artwork approval.
+
 ## 2026-12-08 — Seraphic Plains individual item
 
 For my individual-item correction queue, the [Pillar Wedge](encounter-item-drafts/20005.md) (10363) is approved for Seraphic Plains. Preserve the existing narrative and shared Grapnel catalog entry; developer integration follows artwork approval.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Encounter items (2026-12-08):** recorded approved 10364 Bloomwoven Sling for 20068 Fey Greens; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **Encounter items (2026-12-08):** recorded approved 10363 Pillar Wedge for 20005 Seraphic Plains; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Combat content:** approved 20199 The Silver Cocoon and dedicated item 10256 Silverbane Shears; existing Purge skills reused. Specification and artwork handoff only. ChatGPT (GPT-6.2); no runtime tests or deployment.

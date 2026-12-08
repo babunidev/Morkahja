@@ -1,5 +1,7 @@
 # Ethera's Vale — content production ledger
 
+**Retrospective item allocation (2026-12-08):** 20068 Fey Greens — [10364 Bloomwoven Sling](encounter-item-drafts/20068.md), Climb item type 14, creatively approved, documentation only. Replace B 10167 only after developer validation; preserve Faewoven Ladder and other associations. Icon, integration and verification pending. ID 10364 reserved; do not reuse.
+
 **Retrospective item allocation (2026-12-08):** 20005 Seraphic Plains — [10363 Pillar Wedge](encounter-item-drafts/20005.md), Climb item type 14, creatively approved, documentation only. Replace B 10211 only after developer validation; preserve Seeker's Grapnel and other associations. Icon, integration and verification pending. ID 10363 reserved; do not reuse.
 
 **Retrospective item allocation (2026-12-08):** 20004 Mystic Grass — [10362 Stonegrip Gloves](encounter-item-drafts/20004.md), Climb item type 14, creatively approved, documentation only. Replace B 10071 only after developer validation; preserve Climbing Gear and other associations. Icon, integration and verification pending. ID 10362 reserved; do not reuse.
