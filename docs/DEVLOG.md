@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Letters to Distant Homes
+
+For my Vale, the next Aid scene follows an Aevis messenger gathering scattered correspondence. ChatGPT (GPT-6.2) drafted the encounter and individual item and checked published catalogs, ledger, audit and artwork paths at 0855bdb1. The [approved specification](encounter-drafts/20223.md) records the handoff. Unpublished work and local inbox inaccessible; artwork, map integration and activation pending. No runtime tests or deployment.
+
 ## 2026-12-08 — Beyond the Familiar individual item
 
 For my retrospective item review, the scholar's encounter receives its own [Cloudshaper Prism](encounter-item-drafts/20244.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed specifications and artwork paths at 43780bfb. Creative approval received; exhaustive draft inspection limited by the connector. Artwork and integration pending. No runtime tests, local inbox access or deployment.

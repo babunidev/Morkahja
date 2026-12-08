@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Aid content (2026-12-08):** recorded approved 20223 Letters to Distant Homes and dedicated item 10390 Courier's Folio. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **Encounter items (2026-12-08):** recorded approved 10490 Cloudshaper Prism for 20244 Beyond the Familiar; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
 
 
