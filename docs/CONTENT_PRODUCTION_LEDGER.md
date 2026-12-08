@@ -26,7 +26,7 @@ Round 1: 12/13 integrated; 20210 held for missing approved icon 10376. Current g
 
 | ID | Family | Subtype task | Concept / reserved solution IDs | Drafted | Approved | Committed | Verified | Artwork |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20266 | Trick | Open Lock | Batch C OPEN for creative drafting; no concept or solution allocated | — | — | — | — | — |
+| 20266 | Trick | Open Lock | [The Sleeping Waterwheel](encounter-drafts/20266.md); 10312 Millkeeper's Key (new individual item), 10004 existing category skill; southern Vale, Water | 2026-12-08 | 2026-12-08 (continuation) | Specification only | Source IDs, types, assets and proposed Vale point checked; no runtime tests | Painting and icon pending |
 
 **Creative:** Babuni · **Coordinator:** 00 Management · **Baseline:** 2026-11-25, [e8f09155](https://github.com/babunidev/Morkahja/commit/e8f091557463a505b63490003f359563c8922b92). See [completion plan](CONTENT_COMPLETION_PLAN.md).
 

@@ -1,5 +1,11 @@
 # Morkahja — evidence-based roadmap
 
+## Trick content — 2026-12-08
+
+- [x] Record [20266 The Sleeping Waterwheel](encounter-drafts/20266.md) and dedicated item 10312 Millkeeper's Key; Round 2 creative assignments recorded.
+- [ ] Approve and upload both artworks, validate map placement and integrate through developer handoff.
+- [ ] Await Management clearance for Round 3; retain separate legacy classification and Chat 07 item correction scope.
+
 ## 2026-12-08 — Hidden Market retrospective item
 
 - [x] Record approved [10572 Lanterncut Amber](encounter-item-drafts/20012.md) for Hidden Market in the Chat 07 tracker.

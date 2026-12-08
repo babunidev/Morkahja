@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — The Sleeping Waterwheel specification
+
+For my Round 2 Trick production, the [The Sleeping Waterwheel specification](encounter-drafts/20266.md) pairs a locked mill sluice with its own Millkeeper's Key (10312) and existing Open Lock skills. My instruction to continue is interpreted as creative approval of the previously presented encounter and item texts, not activation. ChatGPT (GPT-6.2) prepared and recorded the specification after reviewing both repositories. Artwork, exact placement integration and developer verification remain separate.
+
 ## 2026-12-08 — Magic Source narrative and individual item
 
 For my Learn encounter Magic Source (20011), the approved [reconciled narrative](encounter-drafts/20011.md) preserves the immense vortex and makes observation of magical currents central. The [Vortex Lens](encounter-item-drafts/20011.md) name and description are also approved. ChatGPT (GPT-6.2) recorded both approvals and handed the item to Chat 07's retrospective tracker; candidate 10508 awaits final allocation. Preserve the existing painting, location and game record until developer integration.
