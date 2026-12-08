@@ -5,12 +5,13 @@ import { GameTooltipFrame, gameTooltipFrameStyle } from '../game/GameTooltip.js'
 import { SKILLBOOK_TOOLTIP_TEXT_SIZE, SKILLBOOK_TOOLTIP_WIDTH } from '../common/tooltipSize.js';
 import TipsToggle from '../settings/TipsToggle.js';
 import { DEFAULT_BUTTON_SOUND, playSfx } from '../sfx.js';
+import { FADE_DURATION_MS, fadeTransition } from '../transitions/fade.js';
 import { markTutorialSeen, useCurrentTip } from './tutorialState.js';
 import { TUTORIAL_TIPS, type TutorialCard, type TutorialLabel, type TutorialTipId } from './tutorialTexts.js';
 
 /**
  * Shows the tutorial's tips one at a time (D-092): a small card, or short
- * labels over the whole screen. One tap anywhere closes it.
+ * labels over the whole screen. One tap anywhere closes it. It fades in and out.
  */
 
 /** Lets the screen settle, and an unlock card come first. */
@@ -26,8 +27,7 @@ const layerStyle: CSSProperties = {
   background: 'rgba(8, 4, 2, 0.45)',
   cursor: 'pointer',
   outline: 'none',
-  pointerEvents: 'auto',
-  animation: 'morkahja-tutorial-in 200ms ease-out both',
+  transition: fadeTransition,
 };
 
 const boxStyle: CSSProperties = {
@@ -73,8 +73,9 @@ function TipSetting() {
   );
 }
 
-function TutorialTip({ id, onClose }: { id: TutorialTipId; onClose: () => void }) {
+function TutorialTip({ id, leaving, onClose }: { id: TutorialTipId; leaving: boolean; onClose: () => void }) {
   const layerRef = useRef<HTMLDivElement | null>(null);
+  const [entered, setEntered] = useState(false);
   const mouse = usesMouse();
   const tip: TutorialCard | { labels: TutorialLabel[] } = TUTORIAL_TIPS[id];
 
@@ -105,6 +106,14 @@ function TutorialTip({ id, onClose }: { id: TutorialTipId; onClose: () => void }
     return () => window.removeEventListener('resize', place);
   }, [id]);
 
+  useEffect(() => {
+    // One painted frame at zero, so the fade has a start.
+    let frame = window.requestAnimationFrame(() => {
+      frame = window.requestAnimationFrame(() => setEntered(true));
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <div
       aria-label="Tutorial"
@@ -121,10 +130,10 @@ function TutorialTip({ id, onClose }: { id: TutorialTipId; onClose: () => void }
       }}
       ref={layerRef}
       role="dialog"
-      style={layerStyle}
+      // While it fades out, taps already reach the screen below.
+      style={{ ...layerStyle, opacity: entered && !leaving ? 1 : 0, pointerEvents: leaving ? 'none' : 'auto' }}
       tabIndex={-1}
     >
-      <style>{'@keyframes morkahja-tutorial-in { from { opacity: 0; } to { opacity: 1; } }'}</style>
       {'labels' in tip ? tip.labels.map((label) => (
         <div
           data-tutorial-at={label.at}
@@ -158,12 +167,19 @@ export default function TutorialHost() {
   const [shown, setShown] = useState<TutorialTipId | null>(null);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setShown(wanted), wanted ? APPEAR_DELAY_MS : 0);
+    if (shown === wanted) {
+      return undefined;
+    }
+    // The old tip fades out before the next one comes.
+    const timer = window.setTimeout(() => setShown(shown ? null : wanted), shown ? FADE_DURATION_MS : APPEAR_DELAY_MS);
     return () => window.clearTimeout(timer);
-  }, [wanted]);
+  }, [shown, wanted]);
 
-  if (!wanted || shown !== wanted) {
+  if (!shown) {
     return null;
   }
-  return createPortal(<TutorialTip id={wanted} key={wanted} onClose={() => markTutorialSeen(wanted)} />, document.body);
+  return createPortal(
+    <TutorialTip id={shown} key={shown} leaving={shown !== wanted} onClose={() => markTutorialSeen(shown)} />,
+    document.body,
+  );
 }
