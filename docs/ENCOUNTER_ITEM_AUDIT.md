@@ -51,7 +51,7 @@ Babuni also authorizes correction of the eight flagged nonzero Slot B category m
 | 20250 — Rhythm in Stone | Social | Not drafted / no ID allocated | Pending | Pending | Pending |
 | 20011 — Magic Source | Learn | Not drafted / no ID allocated | Pending | Pending | Pending |
 | 20074 — Mysterious Cube | Learn | Not drafted / no ID allocated | Pending | Pending | Pending |
-| 20012 — Hidden Market | Trade | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20012 — Hidden Market | Trade | [10572 — Lanterncut Amber](encounter-item-drafts/20012.md) | Approved 2026-12-08; specification recorded | Pending icon | Pending; source slot and ID checks only |
 
 Update the existing tracker row after every approval or handoff. Store new item specifications in `docs/encounter-item-drafts/<encounterID>.md` (separate from historical encounter drafts); check worldwide IDs, all current reservations, approved specifications and artwork prefixes before allocation. Reserve within the relevant family range with Management coordination; 10248 remains held and 10249 is already assigned to 20198. Use an existing suitable skill category, normally C with primary ID 0, and a named dedicated item normally B. Preserve other meaningful slots and verify any migration before approval. Never allocate a retired ID or overwrite concurrent work.
 

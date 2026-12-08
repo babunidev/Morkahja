@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Hidden Market individual item
+
+For the Hidden Market, my approved item is Lanterncut Amber (10572), a faceted trade good reflecting the existing market's gemstones and lamplight. ChatGPT (GPT-6.2) checked the catalog and relevant reservations and recorded the [individual item specification](encounter-item-drafts/20012.md) in the separate retrospective tracker for Chat 07. The existing encounter narrative, painting, map and Haggling remain unchanged. Documentation only; icon, integration, static-data/runtime tests and deployment pending. Unpublished local work not checked.
+
 ## 2026-12-08 — The Rules of Play: Social Batch C handoff
 
 For the next Social encounter, my direction is to let peaceful, playful moments stand alongside more serious interactions, and give every new scene its own primary item. ChatGPT (GPT-6.2) drafted the encounter and Fairplay Marker, consulted both repositories and checked source IDs and skill compatibility at main c0115bbe. The [approved specification](encounter-drafts/20236.md) records the narrative, item and artwork direction; unpublished work and unindexed asset prefixes remain unverified. No game-data change, map integration, artwork, runtime tests or deployment.

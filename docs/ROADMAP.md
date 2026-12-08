@@ -1,5 +1,10 @@
 # Morkahja — evidence-based roadmap
 
+## 2026-12-08 — Hidden Market retrospective item
+
+- [x] Record approved [10572 Lanterncut Amber](encounter-item-drafts/20012.md) for Hidden Market in the Chat 07 tracker.
+- [ ] Approve and upload the new icon; integrate the dedicated B item and verify references without changing the existing encounter's narrative, map, art or skill lane.
+
 ## Social content — 2026-12-08
 
 - [x] Record [20236 The Rules of Play](encounter-drafts/20236.md) and dedicated item 10449 Fairplay Marker.

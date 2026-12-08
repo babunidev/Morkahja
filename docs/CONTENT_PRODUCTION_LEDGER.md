@@ -127,7 +127,7 @@ All rows have legacy prose and artwork references in source; artwork quality/fil
 | 20011 | Magic Source | Learn / Learn | B:—/2; C:—/1 | 1 / — / 1×2 | Magical fount; learning not guaranteed awakening; location interpretive. Round 1 review accepted 2026-12-03; earlier small-fount revision approved in principle but superseded by newer vortex canon; preserve current source and reconcile Learn-focused ending separately. |
 | 20074 | Mysterious Cube | Learn / Learn | B:—/2; C:—/1 | 1 / — / 1×2 | Cube origin/purpose and exact location unresolved in lore. Round 1 preservation review approved 2026-12-03; retain narrative and existing gameplay metadata. Replacement painting creatively approved 2026-12-03; local WebP verified; binary upload pending. |
 
-| 20012 | Hidden Market | Trade / Trade | B:—/4; C:—/3 | 1 / — / 2×1 | Approved base-game eligibility; no primary item, existing Trade lanes fit. Preserve underground market narrative; western Vale map pin approved and committed. Reviewed and preservation creatively approved 2026-12-03; retain current canon-aligned text and map. |
+| 20012 | Hidden Market | Trade / Trade | B:—/4; C:—/3 | 1 / — / 2×1 | Approved base-game eligibility; no primary item, existing Trade lanes fit. Preserve underground market narrative; western Vale map pin approved and committed. Reviewed and preservation creatively approved 2026-12-03; retain current canon-aligned text and map. Individual primary item [10572 Lanterncut Amber](encounter-item-drafts/20012.md) approved 2026-12-08; [retrospective tracker](ENCOUNTER_ITEM_AUDIT.md) governs artwork and integration. |
 
 ### Cross-record findings
 

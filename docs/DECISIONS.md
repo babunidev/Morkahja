@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Hidden Market individual item approval
+
+My approved [Lanterncut Amber specification](encounter-item-drafts/20012.md) supplies the missing dedicated primary item for 20012 Hidden Market, preserving its existing Trade category alternatives, narrative and location. ChatGPT (GPT-6.2) recorded the design and handoff in the retrospective tracker. No new encounter, skill, mechanic or activation authorized.
+
 ## 2026-12-08 — The Embersmith's Rest creative approval
 
 For my Aid Batch C production, the approved [specification](encounter-drafts/20214.md) records a Rokur smith suffering weakened flame containment, the dedicated Stillfire Compress (10383), existing Heal skills, Fire classification and southeastern Vale setting. ChatGPT (GPT-6.2) prepared and recorded the creative handoff under the individual-item rule. Approval covers the specification, not finished artwork, activation or new mechanics.
