@@ -2,9 +2,9 @@
 
 ## Active Round 3 — final creative production (approved 2026-12-08)
 
-**Management gate: Round 2 CLOSED (28/28 creative assignments). Round 3 Batch A OPEN (1/11 approved; 10 remaining); B and C held until Management confirms the previous batch's creative completion.** This section supersedes all historical gates and allocation tables. Source has 79 geographic encounters; Round 2 target is 86; four early Round 3 approvals (20207, 20208, 20258, 20259) bring the prior creative baseline to 90. Batch A includes already approved 20209 The Hanging Hollow; do not repeat it. At this snapshot 91/120 creatively approved, 12 specification-only, 29 remaining. The final 30-assignment schedule has milestones 101, 111 and 120; 1 of those 30 already approved. Learn is creatively complete (6/6).
+**Management gate: Round 2 CLOSED (28/28 creative assignments). Round 3 Batch A CLOSED (11/11); Batch B OPEN (0/10); Batch C held until Management confirms Batch B creative completion.** All eleven Batch A approvals are recorded, including 20202 Between the Antlers. At this snapshot 101/120 creatively approved (79 source records; 22 specification-only). Batch B milestone 111, Batch C milestone 120. Four early Round 3 approvals (20207, 20208, 20258, 20259) remain counted once. Learn creatively complete (6/6). This gate supersedes historical gate wording below.
 
-| Family / chat | Batch A — OPEN | Batch B — HELD | Batch C — HELD |
+| Family / chat | Batch A — CLOSED | Batch B — OPEN | Batch C — HELD |
 | --- | --- | --- | --- |
 | Combat / 01 | 20199 Purge; 20202 Ambush | 20200 Purge; 20203 Ambush | 20201 Purge; 20206 Combat |
 | Trick / 02 | 20209 Climb (already approved); 20204 Open Lock | 20205 Open Lock | 20267 Open Lock |

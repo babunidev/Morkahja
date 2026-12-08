@@ -1,5 +1,11 @@
 # Morkahja — evidence-based roadmap
 
+## Round 3 Batch B gate — 2026-12-08
+
+- [x] Batch A creatively complete: 11/11, cumulative milestone 101.
+- [ ] Batch B OPEN: 10 remaining of 10; [assignments](CONTENT_PRODUCTION_ROUNDS.md#active-round-3--final-creative-production-approved-2026-12-08).
+- [ ] Batch C held until Batch B approval records are complete. Artwork, integration and retrospective items continue separately.
+
 ## Social Round 3 Batch A completion — 2026-12-08
 
 - [x] Record [20253 The Song Between the Stones](encounter-drafts/20253.md) and dedicated item 10454 Embervoice Horn; all three Social Batch A specifications approved.

@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Round 3 Batch B
+
+With all eleven Batch A encounter specifications approved, the next batch of my final encounter production round can begin. ChatGPT (GPT-6.2) verified every Batch A approval row on published main and checked the source catalog: 101 creative approvals, 79 integrated records and 22 unintegrated specifications. Batch B opens for its ten previously reserved encounters, with Batch C held. No runtime tests, source data, artwork or deployment changes.
+
 ## 2026-12-08 — Between the Antlers
 
 The second encounter in my final Combat round opens a quiet route past two rival stags, with the dedicated Meadowveil Balm. ChatGPT (GPT-6.2) checked both repositories, the catalog, ledger, audit and artwork paths and recorded the [specification](encounter-drafts/20202.md). Existing Ambush-compatible skills remain reusable; legacy 29/30 types require integration reconciliation. Both Combat Batch A assignments are recorded. No game-data change, asset creation, runtime tests or deployment; local unpublished work inaccessible.
