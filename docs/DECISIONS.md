@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Mysterious Cube individual item
+
+For my individual-item correction queue, the [Glyphweaver's Folio](encounter-item-drafts/20074.md) (10509) is approved for Mysterious Cube. Preserve the narrative, mystery, category fallbacks and encounter rewards; developer integration follows artwork approval. All 25 retrospective creative approvals are recorded.
+
 ## 2026-12-08 — A Place in the Story creative approval
 
 For my Social production, the [approved specification](encounter-drafts/20239.md) records a memorial inscription discussion, individual item 10458 Legacy Inscription, existing Speechcraft category, Earth element and Seraphic Plains setting. ChatGPT (GPT-6.2) drafted and recorded the handoff. No new mechanics or activation authorized.

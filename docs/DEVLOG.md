@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Mysterious Cube individual item
+
+For my retrospective item review, the cube receives its own [Glyphweaver's Folio](encounter-item-drafts/20074.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed specifications and artwork paths at 712b68b7. Historical encounter draft unavailable; current source and world lore reviewed. Creative approval received; all 25 retrospective designs approved. Exhaustive draft inspection limited by the connector. Artwork and integration pending. No runtime tests, local inbox access or deployment.
+
 ## 2026-12-08 — A Place in the Story
 
 Recognition of overlooked contributions becomes the final Speechcraft scene in my Vale. ChatGPT (GPT-6.2) drafted the encounter and Legacy Inscription, consulted both repositories and rechecked published catalogs and reservations at main 5809a893. An earlier branch update failed while main changed; the specification was rebuilt against the current head. The [approved specification](encounter-drafts/20239.md) records the creative handoff. Local unpublished work and art remain unverified. No runtime tests, game-data changes or deployment.
