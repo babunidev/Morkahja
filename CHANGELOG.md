@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Social content (2026-12-08):** recorded approved 20239 A Place in the Story and dedicated item 10458 Legacy Inscription, existing Speechcraft skill and artwork direction. Speechcraft creative coverage complete. Documentation only; no catalog, assets, runtime tests or deployment. ChatGPT (GPT-6.2).
+
 - **Encounter items (2026-12-08):** recorded approved 10491 Thunderstones for 20250 Rhythm in Stone; all four Social retrospective designs approved, documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Aid content (2026-12-08):** recorded approved 20230 A Taste of Home and dedicated item 10391 Oasiswater Essence; Aid Round 3 Batch B creative assignments complete. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).

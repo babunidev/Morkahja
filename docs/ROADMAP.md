@@ -1,5 +1,10 @@
 # Morkahja — evidence-based roadmap
 
+## Social Round 3 Batch C — Speechcraft complete (2026-12-08)
+
+- [x] Record 20239 and dedicated item 10458; Speechcraft creative coverage 9/9.
+- [ ] Complete 20248 and 20255. Artwork and integration separate.
+
 ## Social Round 3 Batch B completion — 2026-12-08
 
 - [x] Record 20254 and dedicated item 10457; Social Batch B complete.

@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — A Place in the Story creative approval
+
+For my Social production, the [approved specification](encounter-drafts/20239.md) records a memorial inscription discussion, individual item 10458 Legacy Inscription, existing Speechcraft category, Earth element and Seraphic Plains setting. ChatGPT (GPT-6.2) drafted and recorded the handoff. No new mechanics or activation authorized.
+
 ## 2026-12-08 — Rhythm in Stone individual item
 
 For my individual-item correction queue, the [Thunderstones](encounter-item-drafts/20250.md) (10491) are approved for Rhythm in Stone. Preserve the narrative and Meadow Drum's dedicated association with The Meadow Orchestra; developer integration follows artwork approval.
