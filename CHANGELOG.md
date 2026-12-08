@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New encounter, painting by Babuni.** Where the Roads Meet (20222, Aid, Earth), Tranquil Wilds, with Stonewright's Plumb (10387) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **20222 — Where the Roads Meet:** recorded revised painting approval and verified local WebP; binary upload pending. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
 
 - **New item, artwork by Babuni.** Accordweaver's Cord (10455, Speechcraft) is in the catalog; its encounter The Keeper of the Crossing (20238) follows with its painting. Added by Claude Code (Claude Opus 5.5).

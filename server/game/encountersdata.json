@@ -5059,6 +5059,28 @@
     "mEncounterElement": "Water",
     "mEncounterSubtype": "Protect"
   },
+  "20222": {
+    "mEncounterDifficulty": 1,
+    "mEncounterExpansion": 0,
+    "mEncounterFollow": 0,
+    "mEncounterID": 20222,
+    "mEncounterImageName": "where_the_roads_meet",
+    "mEncounterRewardAmount": 1,
+    "mEncounterRewardType": 2,
+    "mEncounterSolutiuonA": 0,
+    "mEncounterSolutiuonB": 10387,
+    "mEncounterSolutiuonC": 0,
+    "mEncounterSolutiuonD": 0,
+    "mEncounterSolutiuonTypeA": 0,
+    "mEncounterSolutiuonTypeB": 26,
+    "mEncounterSolutiuonTypeC": 25,
+    "mEncounterSolutiuonTypeD": 0,
+    "mEncounterText": "At a crossroads in the Tranquil Wilds, a Grimnir stoneworker brushes the last traces of dust from a newly carved waystone.\n\nFour paths wind away through the golden grass. Their destinations are engraved upon the stone, accompanied by delicate carvings of mountains, trees and flowing rivers.\n\nAn assortment of wooden wedges lies beside a shallow opening in the earth.\n\nThe stoneworker takes hold of the waystone and slowly raises it. As it approaches its upright position, he glances towards a small weight suspended from a cord.\n\nThe stone leans slightly to the east.\n\n“Closer,” he murmurs.\n\nA handful of yellow leaves settles inside the empty foundation. The Grimnir shifts his grip, holding the stone steady while the little suspended weight swings gently between the engraved rivers.",
+    "mEncounterTitle": "Where the Roads Meet",
+    "mEncounterType": 3,
+    "mEncounterElement": "Earth",
+    "mEncounterSubtype": "Protect"
+  },
   "20225": {
     "mEncounterDifficulty": 1,
     "mEncounterExpansion": 0,
