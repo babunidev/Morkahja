@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — The Hundredth Crossing creative approval
+
+For my Social Batch C production, the [approved specification](encounter-drafts/20245.md) records an Aevis guide's hundredth crossing, individual item 10450 Milestone Clasp, existing Inspiration category, Air element and Mystical Vale setting. ChatGPT (GPT-6.2) drafted and recorded the creative handoff. Approval does not cover completed artwork, activation or mechanics.
+
 ## 2026-12-08 — The Echoing Pillar individual item
 
 For my retrospective review, the approved [Hushfork](encounter-item-drafts/20195.md) gives The Echoing Pillar (20195) its own Purge item (10253), keeping the original scene and skill category. Stormqueller Amulet and other associations remain intact. ChatGPT (GPT-6.2) recorded the design and ID reservation. No source activation or new mechanic authorized.

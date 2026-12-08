@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Social content (2026-12-08):** recorded approved 20245 The Hundredth Crossing and dedicated primary item 10450 Milestone Clasp, existing Inspiration skill category and artwork direction. Documentation only; no catalog, assets, runtime tests or deployment. ChatGPT (GPT-6.2).
+
 - **Combat item correction (2026-12-08):** recorded approved 10253 Hushfork for 20195 The Echoing Pillar, preserving Stormqueller Amulet and all other associations. Updated retrospective tracker and ledger. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **New items, artwork by Babuni.** Thicket Rattle (10250, Ambush) is now the named item of Wild Bloodfang (20033). Wardbreaker Chisel (10249, Purge) is in the catalog; its encounter 20198 follows with its painting. Added by Claude Code (Claude Opus 5.5).

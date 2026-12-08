@@ -1,5 +1,10 @@
 # Morkahja — evidence-based roadmap
 
+## Social content — 2026-12-08 (Inspiration)
+
+- [x] Record [20245 The Hundredth Crossing](encounter-drafts/20245.md) and dedicated item 10450 Milestone Clasp.
+- [ ] Complete 20252, then stop at Round 2 boundary. Artwork and integration separate.
+
 ## Trick content — 2026-12-08
 
 - [x] Record [20266 The Sleeping Waterwheel](encounter-drafts/20266.md) and dedicated item 10312 Millkeeper's Key; Round 2 creative assignments recorded.
