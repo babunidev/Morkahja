@@ -1,5 +1,11 @@
 # Morkahja — changelog
 
+## 2026-12-08 — Individual encounter item policy (documentation only)
+
+- Recorded the approved requirement for one newly designed named primary item per new geographic encounter, with existing skills reused; normal category matching remains unchanged.
+- Applied the rule to unfinished Batch C and later rounds; tracked retrospective review of existing content without altering records or inventories.
+- Documentation synchronization by ChatGPT (GPT-6.2); no runtime tests or deployment.
+
 ## 2026-12-07 — 0.9.0-beta.103: Legendborn frame (D-091)
 
 Player-facing patch note in `PatchNotesOverlay.tsx`. Released on Babuni's go-ahead; full `npm run release:check` passed (client 69, server 173). Record in `docs/DEPLOYMENT.md`.
