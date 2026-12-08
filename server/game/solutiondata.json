@@ -3474,5 +3474,16 @@
     "mSolutionType": 22,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10425": {
+    "mSolutionID": 10425,
+    "mSolutionIconName": "10425_tideweave_compress",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Tideweave Compress",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A finely woven cloth infused with root-filtered waters from Evergrove. Thin threads of translucent fiber guide moisture across its surface, following the gentle currents that Verdani healers seek to restore within wounded flesh.",
+    "mSolutionType": 22,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
