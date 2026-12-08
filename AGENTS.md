@@ -1,5 +1,9 @@
 # Morkahja — contributor and AI rules
 
+## Encounter content production
+
+For Ethera's Vale, follow the [approved individual-item rule](docs/CONTENT_COMPLETION_PLAN.md#2026-12-08--one-individual-item-per-encounter-approved) and the shared [production ledger](docs/CONTENT_PRODUCTION_LEDGER.md). Each new geographic encounter must be designed with one new named primary item; reuse existing skills, not existing named primary items. Preserve ordinary category-based matching and existing approved content pending individual review.
+
 **Human creative:** Babuni
 
 Respect original game design, existing player data and the source-backed development journal. Distinguish author's creative direction from AI-generated prototypes and implementations. Document changes in README, CHANGELOG and docs/DEVLOG with evidence; keep dated original DEVLOG intact. Do not claim tests without execution, do not place credentials in Git, and never erase contributor credits such as the named composer.
