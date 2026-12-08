@@ -3342,5 +3342,16 @@
     "mSolutionType": 26,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10394": {
+    "mSolutionID": 10394,
+    "mSolutionIconName": "10394_fourfold_seasoning",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Fourfold Seasoning",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A carefully balanced mixture of aromatic herbs, roasted spices, mineral salts and dried oasis blossoms. Inspired by the culinary traditions of the four peoples, the blend brings their distinct flavors together in a shared meal.",
+    "mSolutionType": 34,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
