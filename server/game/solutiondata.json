@@ -3397,5 +3397,16 @@
     "mSolutionType": 18,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10453": {
+    "mSolutionID": 10453,
+    "mSolutionIconName": "10453_hearthlight_garland",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Hearthlight Garland",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A garland of amber glass beads threaded upon fine copper wire, each bead resembling a small, glowing ember. Its gentle radiance recalls the warmth of gatherings that endure even when circumstances turn against them.",
+    "mSolutionType": 40,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
