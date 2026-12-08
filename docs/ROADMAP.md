@@ -26,7 +26,8 @@
 - [x] Record [20258 The Patient Flame](encounter-drafts/20258.md) and [20259 Between the Winds](encounter-drafts/20259.md); both with dedicated items, specification only.
 - [ ] Verify artwork and integrate approved specifications after separate developer handoff.
 - [x] Record approved [20011 Magic Source narrative reconciliation](encounter-drafts/20011.md) and [Vortex Lens item design](encounter-item-drafts/20011.md).
-- [ ] Chat 07: confirm Vortex Lens ID, approve icon and coordinate safe integration; develop 20074 dedicated item separately. Existing records remain intact.
+- [x] Record approved [20074 Sixfold Folio design](encounter-item-drafts/20074.md); Learn creative scope complete (six of six).
+- [ ] Chat 07: confirm Vortex Lens and Sixfold Folio IDs, approve icons and coordinate safe integration. Existing records remain intact.
 
 ## Encounter item audit — 2026-12-08
 

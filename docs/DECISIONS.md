@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Mysterious Cube individual item
+
+For my existing Mysterious Cube encounter (20074), the approved [Sixfold Folio](encounter-item-drafts/20074.md) records the inscriptions across its six faces without revealing their meaning. ChatGPT (GPT-6.2) recorded the design and candidate 10509 in the retrospective tracker for Chat 07. The existing narrative, painting, map and general Learn skill remain unchanged. All six Learn encounter and item designs are creatively approved; allocation and integration remain separate.
+
 ## 2026-12-08 — The Borrowed Shadow individual item
 
 For my retrospective review, the approved [Dawnwick Snuffer](encounter-item-drafts/20196.md) gives The Borrowed Shadow (20196) its own Purge item (10254), keeping the original scene and skill category. Heartstone Torch and other associations remain intact. ChatGPT (GPT-6.2) recorded the design and ID reservation. No source activation or new mechanic authorized.
