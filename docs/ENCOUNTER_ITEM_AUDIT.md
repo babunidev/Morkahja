@@ -1,6 +1,59 @@
 # Encounter-specific item audit — 2026-12-08
 
-**Creative:** Babuni · **Management:** ChatGPT (GPT-6.2) · **Status:** Catalog audit complete; corrections proposed, not approved or implemented.
+**Creative:** Babuni · **Management:** ChatGPT (GPT-6.2) · **Status:** Catalog audit complete; 25 correction assignments and category correction scope approved; individual designs and integration pending.
+
+## Management authorization — 2026-12-08
+
+Babuni approves the full retrospective 25-item correction queue and the five original shared-item associations to retain. The dedicated **Chat 07 — Encounter Items** may develop these 25 new items across all six families, one at a time, independently of the geographic production rounds. The queue is authorized; the specific new item designs, names, descriptions, reserved IDs and icon requirements still need individual creative approval before integration. No new encounters, new skills, changes to other expansions or narrative rewrites are authorized by this queue. Existing source records and player ownership remain intact until safe developer integration.
+
+Babuni also authorizes correction of the eight flagged nonzero Slot B category mismatches. Straightforward source-backed category corrections no longer require a separate management approval; verify the meaning of the complete solution slots and compatible existing skills before making developer-ready correction specifications. Do not blindly match an obsolete type or collapse distinct alternatives. Category authorization does not authorize a global taxonomy migration, catalog-wide item retyping or unrelated mechanical changes. The single Slot A exception (20052) remains a placement review, not a mandatory move, because Slot B is normally preferred rather than universally required. Key-only fallback type 0 on 20032, 20098 and 20119 remains untouched. Source data is not changed by this approval note.
+
+### Authorized category corrections (developer handoff pending)
+
+| Encounter | Current B fallback | Current named item type | Required review |
+| --- | ---: | ---: | --- |
+| 20084 Mystical Vale | 6 | 20 | Preserve the K clue and intended Find lane; resolve legacy Travel item coherently rather than restoring retired Travel as a target category. Preserve the existing catalog item until a safe correction is specified. |
+| 20091 Nagar Berserk | 30 | 10 | Verify Combat vs legacy Hunt alternatives in all four slots; align the named Combat item and compatible fallback without silently removing distinct alternatives. |
+| 20092 Nagar Boar | 30 | 10 | Same Combat/Hunt review. |
+| 20093 Bonecrusher | 30 | 10 | Same Combat/Hunt review. |
+| 20094 Nagar Humpback | 30 | 10 | Same Combat/Hunt review. |
+| 20095 Nagar Razorback | 30 | 10 | Same Combat/Hunt review. |
+| 20096 Thunderhoof | 30 | 10 | Same Combat/Hunt review. |
+| 20107 Silver Wolf | 30 | 26 | Reconcile the Help/Aid item and existing hunting/combat alternatives with the approved scene and legacy classification. |
+
+20070 remains a separate unresolved Find/Purge classification review. The existing original items in 20119, 20189, 20232, 20241 and 20249 must be retained; do not make replacement items for those five under this queue.
+
+### Retrospective production tracker — 25 approved assignments
+
+| Encounter | Family | Item specification | Creative approval | Artwork | Integration / verification |
+| --- | --- | --- | --- | --- | --- |
+| 20033 — Wild Bloodfang | Combat | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20034 — Menacing Goldhorn | Combat | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20194 — The Upward Stream | Combat | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20195 — The Echoing Pillar | Combat | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20196 — The Borrowed Shadow | Combat | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20197 — The Unquenched Iron | Combat | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20001 — Lovely Meadows | Trick | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20002 — Enchanted Glades | Trick | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20004 — Mystic Grass | Trick | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20005 — Seraphic Plains | Trick | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20068 — Fey Greens | Trick | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20071 — Arcane Meadows | Trick | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20080 — Dreamy Valley | Trick | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20088 — Mesmerizing Hillsides | Trick | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20211 — A Fox Among the Reeds | Aid | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20212 — The Fading Current | Aid | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20220 — Against the Wind | Aid | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20225 — Bread Beneath the Open Sky | Aid | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20235 — A Promise in Passing | Social | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20243 — The Empty Place | Social | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20244 — Beyond the Familiar | Social | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20250 — Rhythm in Stone | Social | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20011 — Magic Source | Learn | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20074 — Mysterious Cube | Learn | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20012 — Hidden Market | Trade | Not drafted / no ID allocated | Pending | Pending | Pending |
+
+Update the existing tracker row after every approval or handoff. Store new item specifications in `docs/encounter-item-drafts/<encounterID>.md` (separate from historical encounter drafts); check worldwide IDs, all current reservations, approved specifications and artwork prefixes before allocation. Reserve within the relevant family range with Management coordination; 10248 remains held and 10249 is already assigned to 20198. Use an existing suitable skill category, normally C with primary ID 0, and a named dedicated item normally B. Preserve other meaningful slots and verify any migration before approval. Never allocate a retired ID or overwrite concurrent work.
 
 The [approved item rule](CONTENT_COMPLETION_PLAN.md#2026-12-08--one-individual-item-per-encounter-approved) requires an individually designed named primary item for each geographic encounter, normally in slot B, and shared existing skills. This is not an exclusive-use mechanic. This audit checks all 234 encounter records and 267 solution records in the source snapshot; universal Atranor (1) and Level up! (2) excluded from the geographic counts. Production corrections are scoped to Expansion 0; all other expansions, including inactive records, are read-only reference evidence.
 
@@ -16,7 +69,7 @@ Source: main commit [85a86e2e](https://github.com/babunidev/Morkahja/commit/85a8
 
 Findings overlap. No geographic record has more than one named inventory-type-2 item. In the Vale 72 have a named B item, one A item, five none. Of 25 shared-item Vale encounters, propose keeping five original associations (20119 Sage Key, 20189 Windward Bulwark, 20232 Wordkeeper's Stone, 20241 Storyspark Tiles, 20249 Meadow Drum), replacing the other twenty and creating five missing items. The proposed 25 new items require 25 individual icons; no IDs allocated yet. Keep items shared with other expansions in their other existing associations; do not edit expansion data. Any remaining ambiguity about original ownership is resolved individually before approval.
 
-## Proposed correction queue — Ethera's Vale
+## Approved correction queue — Ethera's Vale
 
 | Chat | New items | Encounter IDs |
 | --- | ---: | --- |
@@ -35,29 +88,29 @@ Continue the eight unfinished Batch C encounter/item pairs under the new rule. R
 | --- | --- | ---: | --- | --- | --- | --- | --- |
 | 19001 | Nerevals Sanctuary | 0 | Aid/Heal | B: 10245 Healing Dewdrop Pendant (22; fallback 22) | — | Unique B item | Retain; origin not independently proven |
 | 19444 | Hearthguard Sanctuary | 0 | Aid/Nurture | B: 10239 Hearthguard Stew (34; fallback 34) | — | Unique B item | Retain; origin not independently proven |
-| 20001 | Lovely Meadows | 0 | Trick/OpenLock | B: 10136 Sage Key (8; fallback 8) | 20119 (0/B) | Shared | New individual item — proposed |
-| 20002 | Enchanted Glades | 0 | Trick/OpenLock | B: 10228 Arboreal Cipher Ring (8; fallback 8) | 20178 (1001/B) | Shared | New individual item — proposed |
-| 20004 | Mystic Grass | 0 | Trick/Climb | B: 10071 Climbing Gear (14; fallback 14) | 20044 (1001/B), 20088 (0/B) | Shared | New individual item — proposed |
-| 20005 | Seraphic Plains | 0 | Trick/Climb | B: 10211 Seeker's Grapnel (14; fallback 14) | 20071 (0/B), 20161 (1001/B) | Shared | New individual item — proposed |
-| 20011 | Magic Source | 0 | Learn/Learn | — | — | No item | New individual item — proposed |
-| 20012 | Hidden Market | 0 | Trade/Trade | — | — | No item | New individual item — proposed |
+| 20001 | Lovely Meadows | 0 | Trick/OpenLock | B: 10136 Sage Key (8; fallback 8) | 20119 (0/B) | Shared | New individual item — approved assignment |
+| 20002 | Enchanted Glades | 0 | Trick/OpenLock | B: 10228 Arboreal Cipher Ring (8; fallback 8) | 20178 (1001/B) | Shared | New individual item — approved assignment |
+| 20004 | Mystic Grass | 0 | Trick/Climb | B: 10071 Climbing Gear (14; fallback 14) | 20044 (1001/B), 20088 (0/B) | Shared | New individual item — approved assignment |
+| 20005 | Seraphic Plains | 0 | Trick/Climb | B: 10211 Seeker's Grapnel (14; fallback 14) | 20071 (0/B), 20161 (1001/B) | Shared | New individual item — approved assignment |
+| 20011 | Magic Source | 0 | Learn/Learn | — | — | No item | New individual item — approved assignment |
+| 20012 | Hidden Market | 0 | Trade/Trade | — | — | No item | New individual item — approved assignment |
 | 20032 | Rare Treasurechest | 0 | Trick/OpenLock | B: 10069 Mystical Key (8; fallback 0) | — | No category fallback | Review intentional key-only slot; preserve until approved |
-| 20033 | Wild Bloodfang | 0 | Combat/Hunt | — | — | No item | New individual item — proposed |
-| 20034 | Menacing Goldhorn | 0 | Combat/Combat | — | — | No item | New individual item — proposed |
+| 20033 | Wild Bloodfang | 0 | Combat/Hunt | — | — | No item | New individual item — approved assignment |
+| 20034 | Menacing Goldhorn | 0 | Combat/Combat | — | — | No item | New individual item — approved assignment |
 | 20051 | Nagar Charger | 0 | Combat/Hunt | B: 10105 Sturdy Net (30; fallback 30) | — | Unique B item | Retain; origin not independently proven |
 | 20052 | Nagar Elder | 0 | Combat/Combat | A: 10106 Rokur Crossbow (10; fallback 10) | — | Outside B | Review slot placement |
-| 20068 | Fey Greens | 0 | Trick/Climb | B: 10167 Faewoven Ladder (14; fallback 14) | 20042 (1005/B), 20080 (0/B) | Shared | New individual item — proposed |
+| 20068 | Fey Greens | 0 | Trick/Climb | B: 10167 Faewoven Ladder (14; fallback 14) | 20042 (1005/B), 20080 (0/B) | Shared | New individual item — approved assignment |
 | 20070 | Enigmatic Prairies | 0 | Trick/Purge | B: 10082 Rosethorn Locket (28; fallback 28) | — | Unique B item | Retain; origin not independently proven |
-| 20071 | Arcane Meadows | 0 | Trick/Climb | B: 10211 Seeker's Grapnel (14; fallback 14) | 20005 (0/B), 20161 (1001/B) | Shared | New individual item — proposed |
-| 20074 | Mysterious Cube | 0 | Learn/Learn | — | — | No item | New individual item — proposed |
-| 20080 | Dreamy Valley | 0 | Trick/Climb | B: 10167 Faewoven Ladder (14; fallback 14) | 20042 (1005/B), 20068 (0/B) | Shared | New individual item — proposed |
+| 20071 | Arcane Meadows | 0 | Trick/Climb | B: 10211 Seeker's Grapnel (14; fallback 14) | 20005 (0/B), 20161 (1001/B) | Shared | New individual item — approved assignment |
+| 20074 | Mysterious Cube | 0 | Learn/Learn | — | — | No item | New individual item — approved assignment |
+| 20080 | Dreamy Valley | 0 | Trick/Climb | B: 10167 Faewoven Ladder (14; fallback 14) | 20042 (1005/B), 20068 (0/B) | Shared | New individual item — approved assignment |
 | 20081 | Arcadian Hills | 0 | Trick/Find | B: 10090 Arcadian Keyflower (6; fallback 6) | — | Unique B item | Retain; origin not independently proven |
 | 20083 | Enchanted Gardens | 0 | Trick/Find | B: 10093 Enchanted Sunstone (6; fallback 6) | — | Unique B item | Retain; origin not independently proven |
 | 20084 | Mystical Vale | 0 | Trick/Travel | B: 10094 Wisperwind Flute (20; fallback 6) | — | Nonzero type difference | Review fallback compatibility |
 | 20085 | Bucolic Dale | 0 | Trick/Find | B: 10095 Blue Runestone (6; fallback 6) | — | Unique B item | Retain; origin not independently proven |
 | 20086 | Captivating Downs | 0 | Trick/Find | B: 10096 Fairyseer Compass (6; fallback 6) | — | Unique B item | Retain; origin not independently proven |
 | 20087 | Radiant Heath | 0 | Trick/Find | B: 10097 Radiant Quill (6; fallback 6) | — | Unique B item | Retain; origin not independently proven |
-| 20088 | Mesmerizing Hillsides | 0 | Trick/Climb | B: 10071 Climbing Gear (14; fallback 14) | 20004 (0/B), 20044 (1001/B) | Shared | New individual item — proposed |
+| 20088 | Mesmerizing Hillsides | 0 | Trick/Climb | B: 10071 Climbing Gear (14; fallback 14) | 20004 (0/B), 20044 (1001/B) | Shared | New individual item — approved assignment |
 | 20089 | Magical Glens | 0 | Trick/Find | B: 10099 Echohorn (6; fallback 6) | — | Unique B item | Retain; origin not independently proven |
 | 20090 | Ethereal Glades | 0 | Trick/Find | B: 10100 Glademyst Geode (6; fallback 6) | — | Unique B item | Retain; origin not independently proven |
 | 20091 | Nagar Berserk | 0 | Combat/Combat | B: 10102 Grimnir Boltcaster (10; fallback 30) | — | Nonzero type difference | Review fallback compatibility |
@@ -70,41 +123,41 @@ Continue the eight unfinished Batch C encounter/item pairs under the new rule. R
 | 20107 | Silver Wolf | 0 | Combat/Protect | B: 10119 Wolfsbane Elixir (26; fallback 30) | — | Nonzero type difference | Review fallback compatibility |
 | 20108 | Shena Alpha | 0 | Combat/Stealth | B: 10120 Forest Cloak (36; fallback 36) | — | Unique B item | Retain; origin not independently proven |
 | 20110 | Mother Wolf | 0 | Combat/Stealth | B: 10124 Whisper Cloak (36; fallback 36) | — | Unique B item | Retain; origin not independently proven |
-| 20119 | Simple Treasure | 0 | Trick/OpenLock | B: 10136 Sage Key (8; fallback 0) | 20001 (0/B) | Shared; No category fallback | Retain here — proposed; remove duplicate elsewhere |
+| 20119 | Simple Treasure | 0 | Trick/OpenLock | B: 10136 Sage Key (8; fallback 0) | 20001 (0/B) | Shared; No category fallback | Retain here — approved; remove duplicate elsewhere |
 | 20185 | Earthsinger's Challenge | 0 | Social/Performance | B: 10235 Melody of Stonara (42; fallback 42) | — | Unique B item | Retain; origin not independently proven |
 | 20186 | Melody's Bloomwalker | 0 | Social/Performance | B: 10236 Nereval's Cascades (42; fallback 42) | — | Unique B item | Retain; origin not independently proven |
 | 20187 | Ember's Journeykindler | 0 | Aid/Inspiration | B: 10237 Flameheart Amulet (40; fallback 40) | — | Unique B item | Retain; origin not independently proven |
 | 20188 | Mystic Hearth's Seal | 0 | Combat/Purge | B: 10238 Arcanist's Lodestone (28; fallback 28) | — | Unique B item | Retain; origin not independently proven |
-| 20189 | Zephyr's Embrace | 0 | Aid/Protect | B: 10240 Windward Bulwark (26; fallback 26) | 20220 (0/B) | Shared | Retain here — proposed; remove duplicate elsewhere |
+| 20189 | Zephyr's Embrace | 0 | Aid/Protect | B: 10240 Windward Bulwark (26; fallback 26) | 20220 (0/B) | Shared | Retain here — approved; remove duplicate elsewhere |
 | 20190 | Veilwalker | 0 | Trick/Stealth | B: 10241 Whisperstep Boots (36; fallback 36) | — | Unique B item | Retain; origin not independently proven |
 | 20191 | Slumbering Ogru | 0 | Trick/Stealth | B: 10242 Shadowstep Boots (36; fallback 36) | — | Unique B item | Retain; origin not independently proven |
 | 20192 | Nereval Elite | 0 | Social/Speech | B: 10243 Aquatic Emblem (18; fallback 18) | — | Unique B item | Retain; origin not independently proven |
 | 20193 | Joyful Riverkeeper | 0 | Aid/Nurture | B: 10247 Evergrove Berries (34; fallback 34) | — | Unique B item | Retain; origin not independently proven |
-| 20194 | The Upward Stream | 0 | Combat/Purge | B: 10087 Verdani Whip (28; fallback 28) | 20078 (1001/B) | Shared | New individual item — proposed |
-| 20195 | The Echoing Pillar | 0 | Combat/Purge | B: 10200 Stormqueller Amulet (28; fallback 28) | 20149 (1001/B) | Shared | New individual item — proposed |
-| 20196 | The Borrowed Shadow | 0 | Combat/Purge | B: 10159 Heartstone Torch (28; fallback 28) | 20141 (1003/B) | Shared | New individual item — proposed |
-| 20197 | The Unquenched Iron | 0 | Combat/Purge | B: 10214 Chillshard Gauntlet (28; fallback 28) | 20164 (1001/B) | Shared | New individual item — proposed |
+| 20194 | The Upward Stream | 0 | Combat/Purge | B: 10087 Verdani Whip (28; fallback 28) | 20078 (1001/B) | Shared | New individual item — approved assignment |
+| 20195 | The Echoing Pillar | 0 | Combat/Purge | B: 10200 Stormqueller Amulet (28; fallback 28) | 20149 (1001/B) | Shared | New individual item — approved assignment |
+| 20196 | The Borrowed Shadow | 0 | Combat/Purge | B: 10159 Heartstone Torch (28; fallback 28) | 20141 (1003/B) | Shared | New individual item — approved assignment |
+| 20197 | The Unquenched Iron | 0 | Combat/Purge | B: 10214 Chillshard Gauntlet (28; fallback 28) | 20164 (1001/B) | Shared | New individual item — approved assignment |
 | 20210 | The Fractured Hand | 0 | Aid/Heal | B: 10376 Mender's Mineral Paste (22; fallback 22) | — | Unique B item | Retain; origin not independently proven |
-| 20211 | A Fox Among the Reeds | 0 | Aid/Heal | B: 10014 Soothing Wrap (22; fallback 22) | 20015 (1009/B), 20016 (1005/B), 20018 (1009/B) | Shared | New individual item — proposed |
-| 20212 | The Fading Current | 0 | Aid/Heal | B: 10013 Healing Elixir (22; fallback 22) | 20014 (1009/B) | Shared | New individual item — proposed |
+| 20211 | A Fox Among the Reeds | 0 | Aid/Heal | B: 10014 Soothing Wrap (22; fallback 22) | 20015 (1009/B), 20016 (1005/B), 20018 (1009/B) | Shared | New individual item — approved assignment |
+| 20212 | The Fading Current | 0 | Aid/Heal | B: 10013 Healing Elixir (22; fallback 22) | 20014 (1009/B) | Shared | New individual item — approved assignment |
 | 20213 | Breath of Glass | 0 | Aid/Heal | B: 10381 Harmonic Mending Crystal (22; fallback 22) | — | Unique B item | Retain; origin not independently proven |
 | 20218 | The Wayward Wheel | 0 | Aid/Protect | B: 10377 Roadkeeper's Lever (26; fallback 26) | — | Unique B item | Retain; origin not independently proven |
 | 20219 | Across the Shallows | 0 | Aid/Protect | B: 10379 Wayfarer's Lifeline (26; fallback 26) | — | Unique B item | Retain; origin not independently proven |
-| 20220 | Against the Wind | 0 | Aid/Protect | B: 10240 Windward Bulwark (26; fallback 26) | 20189 (0/B) | Shared | New individual item — proposed |
-| 20225 | Bread Beneath the Open Sky | 0 | Aid/Nurture | B: 10075 Verdani Sourdough (34; fallback 34) | 20056 (1009/B), 20123 (1003/B) | Shared | New individual item — proposed |
+| 20220 | Against the Wind | 0 | Aid/Protect | B: 10240 Windward Bulwark (26; fallback 26) | 20189 (0/B) | Shared | New individual item — approved assignment |
+| 20225 | Bread Beneath the Open Sky | 0 | Aid/Nurture | B: 10075 Verdani Sourdough (34; fallback 34) | 20056 (1009/B), 20123 (1003/B) | Shared | New individual item — approved assignment |
 | 20226 | The First Shoots | 0 | Aid/Nurture | B: 10380 Springwater Flask (34; fallback 34) | — | Unique B item | Retain; origin not independently proven |
 | 20227 | A Bowl of Earth | 0 | Aid/Nurture | B: 10382 Stonegrain Blend (34; fallback 34) | — | Unique B item | Retain; origin not independently proven |
-| 20232 | Where Two Roads Meet | 0 | Social/Speech | B: 10440 Wordkeeper's Stone (18; fallback 18) | 20235 (0/B) | Shared | Retain here — proposed; remove duplicate elsewhere |
+| 20232 | Where Two Roads Meet | 0 | Social/Speech | B: 10440 Wordkeeper's Stone (18; fallback 18) | 20235 (0/B) | Shared | Retain here — approved; remove duplicate elsewhere |
 | 20233 | A Name Upon the Wind | 0 | Social/Speech | B: 10441 Resonance Pendant (18; fallback 18) | — | Unique B item | Retain; origin not independently proven |
 | 20234 | A Bend in the Road | 0 | Social/Speech | B: 10447 Deliberation Slate (18; fallback 18) | — | Unique B item | Retain; origin not independently proven |
-| 20235 | A Promise in Passing | 0 | Social/Speech | B: 10440 Wordkeeper's Stone (18; fallback 18) | 20232 (0/B) | Shared | New individual item — proposed |
+| 20235 | A Promise in Passing | 0 | Social/Speech | B: 10440 Wordkeeper's Stone (18; fallback 18) | 20232 (0/B) | Shared | New individual item — approved assignment |
 | 20240 | The Unfinished Carving | 0 | Social/Inspiration | B: 10442 Firstwork Token (40; fallback 40) | — | Unique B item | Retain; origin not independently proven |
-| 20241 | A Tale Without an Ending | 0 | Social/Inspiration | B: 10443 Storyspark Tiles (40; fallback 40) | 20244 (0/B) | Shared | Retain here — proposed; remove duplicate elsewhere |
+| 20241 | A Tale Without an Ending | 0 | Social/Inspiration | B: 10443 Storyspark Tiles (40; fallback 40) | 20244 (0/B) | Shared | Retain here — approved; remove duplicate elsewhere |
 | 20242 | The First Journey | 0 | Social/Inspiration | B: 10444 Farshore Ribbon (40; fallback 40) | — | Unique B item | Retain; origin not independently proven |
-| 20243 | The Empty Place | 0 | Social/Inspiration | B: 10217 Spiritkindle Amulet (40; fallback 40) | 20167 (1001/B) | Shared | New individual item — proposed |
-| 20244 | Beyond the Familiar | 0 | Social/Inspiration | B: 10443 Storyspark Tiles (40; fallback 40) | 20241 (0/B) | Shared | New individual item — proposed |
-| 20249 | The Meadow Orchestra | 0 | Social/Performance | B: 10445 Meadow Drum (42; fallback 42) | 20250 (0/B) | Shared | Retain here — proposed; remove duplicate elsewhere |
-| 20250 | Rhythm in Stone | 0 | Social/Performance | B: 10445 Meadow Drum (42; fallback 42) | 20249 (0/B) | Shared | New individual item — proposed |
+| 20243 | The Empty Place | 0 | Social/Inspiration | B: 10217 Spiritkindle Amulet (40; fallback 40) | 20167 (1001/B) | Shared | New individual item — approved assignment |
+| 20244 | Beyond the Familiar | 0 | Social/Inspiration | B: 10443 Storyspark Tiles (40; fallback 40) | 20241 (0/B) | Shared | New individual item — approved assignment |
+| 20249 | The Meadow Orchestra | 0 | Social/Performance | B: 10445 Meadow Drum (42; fallback 42) | 20250 (0/B) | Shared | Retain here — approved; remove duplicate elsewhere |
+| 20250 | Rhythm in Stone | 0 | Social/Performance | B: 10445 Meadow Drum (42; fallback 42) | 20249 (0/B) | Shared | New individual item — approved assignment |
 | 20251 | The Fox and the Moon | 0 | Social/Performance | B: 10448 Wayfarer's Fox (42; fallback 42) | — | Unique B item | Retain; origin not independently proven |
 | 20256 | The Grain of Stone | 0 | Learn/Learn | B: 10504 Stone Listener (2; fallback 2) | — | Unique B item | Retain; origin not independently proven |
 | 20257 | A Memory in Water | 0 | Learn/Learn | B: 10505 Memoryglass (2; fallback 2) | — | Unique B item | Retain; origin not independently proven |

@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Dedicated item correction handoff
+
+The 25-item correction list has my approval, and the category mismatches can be corrected after the existing solution meanings are checked. ChatGPT (GPT-6.2) recorded the authorized scope and created an individual assignment tracker in the audit for a dedicated item-production chat. The item designs and safe developer integration still need their own checks. No catalog edits, artwork generation, runtime tests or deployment.
+
 ## 2026-12-08 — Learn writing reconciliation
 
 With my individual-item rule in place, the four newly developed Learn encounters each have their own named item. ChatGPT (GPT-6.2) rechecked both repositories, the full source catalogs, ledger and tree at 46149b6d, recovered the previously approved 20258 specification from its branch and recorded 20259 following my direction to continue. The two earlier new Learn encounters are already integrated; 20258 and 20259 remain specification-only. The Magic Source ending and the missing primary items for 20011 and 20074 still need individual approval. Local art and unpublished work were not accessible; no runtime tests, asset generation, integration or deployment.

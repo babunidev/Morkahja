@@ -9,7 +9,8 @@
 ## Encounter item audit — 2026-12-08
 
 - [x] Audit all source encounter records and all four named primary slots against the solution catalog; see [full audit](ENCOUNTER_ITEM_AUDIT.md).
-- [ ] Review and approve the proposed 25 Vale individual item corrections; allocate IDs, create icons and integrate safely. Review slot/fallback exceptions separately.
+- [x] Babuni approved the 25 Vale correction assignments and category correction scope; [Chat 07 tracker](ENCOUNTER_ITEM_AUDIT.md#management-authorization--2026-12-08).
+- [ ] Draft and approve the 25 individual items, allocate IDs, create icons and integrate safely; prepare the eight authorized category corrections after semantic review. Preserve key-only fallback and review the Slot A exception separately.
 - [ ] Complete the eight unfinished Batch C encounter/item pairs and verify the final dedicated primary assignments. No changes to future expansions or player ownership.
 
 ## Encounter-specific item production — 2026-12-08

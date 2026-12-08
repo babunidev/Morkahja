@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Retrospective dedicated item corrections approved
+
+The full list of 25 missing or reused primary-item corrections now has my approval, including retention of the five original shared associations. The nonzero category mismatches can be corrected after their actual slot meanings are checked. My new dedicated item chat will handle the retrospective assignments separately from new encounter production. Approval covers the correction scope, not unreviewed item designs or an automatic change to inventory or gameplay. ChatGPT (GPT-6.2) recorded the authorization in the [audit and tracker](ENCOUNTER_ITEM_AUDIT.md#management-authorization--2026-12-08). No game data changed.
+
 ## 2026-12-08 — Remaining Learn specifications
 
 For my Learn production, The Patient Flame (20258) was approved earlier, and my instruction to continue is taken as approval to record Between the Winds (20259). Both have their own new items, Ember Gauge (10506) and Currentweaver Kite (10507), with the existing Learn skill category. ChatGPT (GPT-6.2) reconciled the earlier branch-only specification and recorded both on main without advancing other families. The two legacy missing-item assignments (20011 and 20074) remain subject to individual creative review; approval does not authorize activation.
