@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Pillar Wedge (10363):** Babuni's newer version of the picture replaces the first one. Added by Claude Code (Claude Opus 5.5).
 - **New item, artwork by Babuni.** Bloomwoven Sling (10364, Climb) is now the named item of Fey Greens (20068), in place of Faewoven Ladder, which stays in the game. Added by Claude Code (Claude Opus 5.5).
 - **The Silent Bell (20204):** Babuni's corrected painting replaces the first one. Added by Claude Code (Claude Opus 5.5).
 
