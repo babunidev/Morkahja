@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+
+- **Encounter production (2026-12-08):** opened final Round 3 Batch C; Batch B open at 7/10. Documentation only; no data or deployment. ChatGPT (GPT-6.2).
+
 - **Encounter items (2026-12-08):** recorded approved 10489 Remembrance Vessel for 20243 The Empty Place; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Encounter items (2026-12-08):** recorded approved 10488 Wayfarer's Almanac for 20235 A Promise in Passing; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).

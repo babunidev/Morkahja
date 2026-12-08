@@ -1,5 +1,7 @@
 # Ethera's Vale — content production ledger
 
+**Current Management gate — Round 3 Batch C (2026-12-08):** Batch A CLOSED (11/11), Batch B OPEN (7/10), Batch C OPEN (9 final assignments), explicitly authorized by Babuni. Batch B remains open; 20223, 20230, 20254 must be completed first within their respective families. Other families may proceed immediately. Final assignments: 20201/20206 Combat, 20267 Trick, 20217/20224/20231 Aid, 20239/20248/20255 Social. Learn/Trade creatively complete. Follow [active plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-3--final-creative-production-approved-2026-12-08); skip approved rows; no further encounters beyond 120. Earlier gates historical. Artwork, retrospective corrections and integration remain separate.
+
 **Retrospective item allocation (2026-12-08):** 20243 The Empty Place — [10489 Remembrance Vessel](encounter-item-drafts/20243.md), Inspiration item type 40, creatively approved, documentation only. Replace B 10217 only after developer validation; preserve Spiritkindle Amulet and other associations. Icon, integration and verification pending. ID 10489 reserved; do not reuse.
 
 **Retrospective item allocation (2026-12-08):** 20235 A Promise in Passing — [10488 Wayfarer's Almanac](encounter-item-drafts/20235.md), Speechcraft item type 18, creatively approved, documentation only. Replace B 10440 only after developer validation; preserve Wordkeeper's Stone and its dedicated association with 20232. Icon, integration and verification pending. ID 10488 reserved; do not reuse.
@@ -77,7 +79,7 @@ Round 1: 12/13 integrated; 20210 held for missing approved icon 10376. Current g
 | ID | Family | Subtype task | Concept / reserved solution IDs | Drafted | Approved | Committed | Verified | Artwork |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 20266 | Trick | Open Lock | [The Sleeping Waterwheel](encounter-drafts/20266.md); 10312 Millkeeper's Key (new individual item), 10004 existing category skill; southern Vale, Water | 2026-12-08 | 2026-12-08 (continuation) | Item 10312 in the catalog 2026-12-08; encounter specification only | Source IDs, types, assets and proposed Vale point checked; `verify:static-data` and `gameData.test.ts` passed with the item 2026-12-08 | Item icon by Babuni, added 2026-12-08; painting pending |
-| 20267 | Trick | Open Lock | Round 3 Batch C held; new exclusive reservation | — | — | — | — | — |
+| 20267 | Trick | Open Lock | Round 3 Batch C OPEN; new exclusive reservation | — | — | — | — | — |
 
 **Creative:** Babuni · **Coordinator:** 00 Management · **Baseline:** 2026-11-25, [e8f09155](https://github.com/babunidev/Morkahja/commit/e8f091557463a505b63490003f359563c8922b92). See [completion plan](CONTENT_COMPLETION_PLAN.md).
 

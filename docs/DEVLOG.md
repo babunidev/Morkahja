@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Final batch authorization
+
+The last creative batch can begin at my direction. ChatGPT (GPT-6.2) verified the published approval ledger: Batch B 7/10. Batch B remains open; 20223, 20230, 20254 must be completed first within their respective families. Other families may proceed immediately. The nine final reservations are unchanged; no runtime tests, source data, artwork or deployment changes.
+
 ## 2026-12-08 — The Empty Place individual item
 
 For my retrospective item review, the moment of remembrance receives its own [Remembrance Vessel](encounter-item-drafts/20243.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed specifications and artwork paths at 185336e9. Creative approval received; exhaustive draft inspection limited by the connector. Artwork and integration pending. No runtime tests, local inbox access or deployment.

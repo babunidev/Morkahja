@@ -2,9 +2,9 @@
 
 ## Active Round 3 — final creative production (approved 2026-12-08)
 
-**Management gate: Round 2 CLOSED (28/28 creative assignments). Round 3 Batch A CLOSED (11/11); Batch B OPEN (0/10); Batch C held until Management confirms Batch B creative completion.** All eleven Batch A approvals are recorded, including 20202 Between the Antlers. At this snapshot 101/120 creatively approved (79 source records; 22 specification-only). Batch B milestone 111, Batch C milestone 120. Four early Round 3 approvals (20207, 20208, 20258, 20259) remain counted once. Learn creatively complete (6/6). This gate supersedes historical gate wording below.
+**Management gate: Round 2 CLOSED (28/28). Round 3 Batch A CLOSED (11/11); Batch B OPEN (7/10); Batch C OPEN.** Batch B remains open; 20223, 20230, 20254 must be completed first within their respective families. Other families may proceed immediately. The final target remains 120; four earlier Round 3 approvals counted once. This gate supersedes previous holds.
 
-| Family / chat | Batch A — CLOSED | Batch B — OPEN | Batch C — HELD |
+| Family / chat | Batch A — CLOSED | Batch B — OPEN | Batch C — OPEN |
 | --- | --- | --- | --- |
 | Combat / 01 | 20199 Purge; 20202 Ambush | 20200 Purge; 20203 Ambush | 20201 Purge; 20206 Combat |
 | Trick / 02 | 20209 Climb (already approved); 20204 Open Lock | 20205 Open Lock | 20267 Open Lock |
@@ -15,7 +15,7 @@
 | Assignments | 11 | 10 | 9 |
 | Cumulative creative target | 101 | 111 | 120 |
 
-Work one encounter at a time in the listed order within each family, skipping completed assignments. Stop at batch boundary until Management opens next gate. Every new encounter requires an original named primary item, normally B, and existing compatible skills. No additional skills without separate approval. All new authored D1, Expansion 0; dynamic rarity. Keep other expansions and universal events unchanged. Artwork/integration proceed independently.
+Work one encounter at a time in the listed order within each family, skipping completed assignments. Complete any outstanding Batch B assignments within the same family first, then proceed through Batch C. Stop at final allocation. Every new encounter requires an original named primary item, normally B, and existing compatible skills. No additional skills without separate approval. All new authored D1, Expansion 0; dynamic rarity. Keep other expansions and universal events unchanged. Artwork/integration proceed independently.
 
 ### Reservation reconciliation and working balance
 
