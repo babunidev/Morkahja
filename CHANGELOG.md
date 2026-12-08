@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Social content (2026-12-08):** recorded approved 20253 The Song Between the Stones and dedicated primary item 10454 Embervoice Horn, existing Performance skill category and artwork direction. Social Round 3 Batch A creative assignments complete. Documentation only; no catalog, assets, runtime tests or deployment. ChatGPT (GPT-6.2).
+
 - **Aid content (2026-12-08):** recorded approved 20229 A Little More Honey and dedicated item 10388 Emberblossom Honey; Aid Round 3 Batch A creative assignments complete. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Encounter items (2026-12-08):** recorded approved 10364 Bloomwoven Sling for 20068 Fey Greens; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).

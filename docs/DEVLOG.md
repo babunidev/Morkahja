@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Song Between the Stones: Social Batch A completion
+
+A twilight Rokur duet brings the traditions of resonant singing into my Vale. ChatGPT (GPT-6.2) drafted the encounter and Embervoice Horn, consulted both repositories and rechecked source IDs and skill compatibility at main 614ee400. The [approved specification](encounter-drafts/20253.md) completes the three Social Batch A assignments. Artwork, exact placement, integration and Management clearance for Batch B remain separate. Local art and unpublished work remain unverified. No game-data change, map integration, artwork, runtime tests or deployment.
+
 ## 2026-12-08 — A Little More Honey and Aid Batch A completion
 
 For my Vale, the final Batch A Aid scene brings a Rokur woman and youngster together over cakes and an empty honey jar. ChatGPT (GPT-6.2) drafted the encounter and individual item and checked published catalogs, ledger, audit and artwork paths at 6849c499. The [approved specification](encounter-drafts/20229.md) completes the batch's Aid creative assignments. Unpublished work and local inbox inaccessible; artwork, map integration and activation pending. No runtime tests or deployment.

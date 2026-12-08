@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Round 3 Social Batch A complete (2026-12-08):** [20253 — The Song Between the Stones](encounter-drafts/20253.md) and its dedicated primary item 10454 Embervoice Horn creatively approved and recorded; existing Performance skill category reused. Social creative coverage 21/27 (seven per subtype). All three Batch A Social assignments recorded; 20238, 20247 and 20254 await Management opening Batch B. Artwork and integration pending. No catalog or quota change.
+
 **Round 3 Aid Batch A creative completion (2026-12-08):** [20229 — A Little More Honey](encounter-drafts/20229.md) and dedicated item 10388 Emberblossom Honey creatively approved and recorded; existing Nurture skills reused. All three Aid Batch A specifications recorded; working creative coverage 21/27 (7/7/7). Artwork, exact map placement and integration pending. Further assignments follow the current Management gate. No catalog activation or quota change.
 
 **Combat Round 3 Batch A progress (2026-12-08):** [20199 — The Silver Cocoon](encounter-drafts/20199.md) and 10256 Silverbane Shears creatively approved. One of two Combat Batch A assignments recorded; 20202 Ambush remains open. Working Combat coverage 22/27 (8 Combat, 7 Purge, 7 Ambush), conditional on legacy reconciliation. No catalog activation.

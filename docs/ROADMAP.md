@@ -1,5 +1,11 @@
 # Morkahja — evidence-based roadmap
 
+## Social Round 3 Batch A completion — 2026-12-08
+
+- [x] Record [20253 The Song Between the Stones](encounter-drafts/20253.md) and dedicated item 10454 Embervoice Horn; all three Social Batch A specifications approved.
+- [ ] Approve and upload artwork, validate map placement and integrate through developer handoff.
+- [ ] Await Management clearance for Batch B: 20238, 20247, 20254.
+
 ## Combat Round 3 Batch A — 2026-12-08
 
 - [x] Record approved [20199 — The Silver Cocoon](encounter-drafts/20199.md) and 10256 Silverbane Shears; artwork and integration pending.
