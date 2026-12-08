@@ -3001,5 +3001,16 @@
     "mSolutionType": 28,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10255": {
+    "mSolutionID": 10255,
+    "mSolutionIconName": "10255_emberdraw_tongs",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Emberdraw Tongs",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A pair of blackened steel tongs with pale ceramic grips and copper channels running along their arms. Forged to draw restless enchantments from heated metal, the channels glow softly as they gather the unruly magic within.",
+    "mSolutionType": 28,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }

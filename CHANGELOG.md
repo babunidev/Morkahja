@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New item, artwork by Babuni.** Emberdraw Tongs (10255, Purge) is now the named item of The Unquenched Iron (20197), in place of Chillshard Gauntlet, which stays in the game. Added by Claude Code (Claude Opus 5.5).
 
 - **Final encounter production (2026-12-08):** closed Round 2 creative gate, opened Round 3 Batch A, recorded final 11/10/9 batches, reconciled encounter and candidate item reservations, and documented final quality/integration phase. ChatGPT (GPT-6.2); documentation only, no game data or deployment.
 

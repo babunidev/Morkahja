@@ -32,7 +32,7 @@ Babuni also authorizes correction of the eight flagged nonzero Slot B category m
 | 20194 — The Upward Stream | Combat / Purge | [10252 Stillwater Comb](encounter-item-drafts/20194.md) — specification committed | Approved 2026-12-08 | Final, by Babuni 2026-12-08 | On `main` 2026-12-08; not released |
 | 20195 — The Echoing Pillar | Combat / Purge | [10253 Hushfork](encounter-item-drafts/20195.md) — specification committed | Approved 2026-12-08 | Final, by Babuni 2026-12-08 | On `main` 2026-12-08; not released |
 | 20196 — The Borrowed Shadow | Combat / Purge | [10254 Dawnwick Snuffer](encounter-item-drafts/20196.md) — specification committed | Approved 2026-12-08 | Final, by Babuni 2026-12-08 | On `main` 2026-12-08; not released |
-| 20197 — The Unquenched Iron | Combat / Purge | [10255 Emberdraw Tongs](encounter-item-drafts/20197.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
+| 20197 — The Unquenched Iron | Combat / Purge | [10255 Emberdraw Tongs](encounter-item-drafts/20197.md) — specification committed | Approved 2026-12-08 | Final, by Babuni 2026-12-08 | On `main` 2026-12-08; not released |
 | 20001 — Lovely Meadows | Trick / Open Lock | [10360 Meadowlock Pick](encounter-item-drafts/20001.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20002 — Enchanted Glades | Trick / Open Lock | [10361 Runewake Disc](encounter-item-drafts/20002.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20004 — Mystic Grass | Trick | Not drafted / no ID allocated | Pending | Pending | Pending |
