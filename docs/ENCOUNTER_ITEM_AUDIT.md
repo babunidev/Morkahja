@@ -39,7 +39,7 @@ Babuni also authorizes correction of the eight flagged nonzero Slot B category m
 | 20005 — Seraphic Plains | Trick / Climb | [10363 Pillar Wedge](encounter-item-drafts/20005.md) — specification committed | Approved 2026-12-08 | Final, by Babuni 2026-12-08 | On `main` 2026-12-08; not released |
 | 20068 — Fey Greens | Trick / Climb | [10364 Bloomwoven Sling](encounter-item-drafts/20068.md) — specification committed | Approved 2026-12-08 | Final, by Babuni 2026-12-08 | On `main` 2026-12-08; not released |
 | 20071 — Arcane Meadows | Trick / Climb | [10365 Boughcatcher](encounter-item-drafts/20071.md) — specification committed | Approved 2026-12-08 | Final, by Babuni 2026-12-08 | On `main` 2026-12-08; not released |
-| 20080 — Dreamy Valley | Trick / Climb | [10366 Petalstep Staff](encounter-item-drafts/20080.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
+| 20080 — Dreamy Valley | Trick / Climb | [10366 Petalstep Staff](encounter-item-drafts/20080.md) — specification committed | Approved 2026-12-08 | Final, by Babuni 2026-12-08 | On `main` 2026-12-08; not released |
 | 20088 — Mesmerizing Hillsides | Trick / Climb | [10367 Windstead Harness](encounter-item-drafts/20088.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20211 — A Fox Among the Reeds | Aid / Heal | [10424 Reedmender Balm](encounter-item-drafts/20211.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20212 — The Fading Current | Aid / Heal | [10425 Tideweave Compress](encounter-item-drafts/20212.md) — specification committed | Approved 2026-12-08 | Pending | Pending |

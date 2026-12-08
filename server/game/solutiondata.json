@@ -3199,5 +3199,16 @@
     "mSolutionType": 14,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10366": {
+    "mSolutionID": 10366,
+    "mSolutionIconName": "10366_petalstep_staff",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Petalstep Staff",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A slender climbing staff carved from pale wood, with rose-colored leather wrapped around its grip and a forked bronze foot. Its shape offers support when ascending uneven stone and crossing narrow rocky passages.",
+    "mSolutionType": 14,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
