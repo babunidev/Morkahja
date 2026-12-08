@@ -1,4 +1,4 @@
-import { frameIdFromFile } from '@shared/avatarEdit.js';
+import { PORTRAIT_RACE_IDS, PORTRAIT_ROLE_IDS, frameIdFromFile, portraitIdFromFile } from '@shared/avatarEdit.js';
 import { ANY_ACCOUNT, mayUseFrame } from '@shared/avatarFrames.js';
 import { PERMANENT_SKILLS_VERSION, restoreDueSkillCharges, skillRestoreDue } from './permanentSkillService.js';
 import type { AvatarDocument, AvatarInventory } from '../types/avatar.js';
@@ -22,7 +22,7 @@ import {
   withDocumentTransaction,
   type DocumentTransaction,
 } from '../db/postgresDocumentStore.js';
-import { getExpansionById, getExpansions, getFramesData } from './gameData.js';
+import { getExpansionById, getExpansions, getFramesData, getPortraitsData } from './gameData.js';
 import { readAvatarDisplayTitle } from '../domain/achievements/achievementTitles.js';
 import {
   recordAvatarCreatedEvent,
@@ -80,6 +80,14 @@ export class AvatarLimitReachedError extends Error {
   constructor() {
     super(`Players may have at most ${MAX_PLAYER_AVATARS} avatars`);
     this.name = 'AvatarLimitReachedError';
+  }
+}
+
+/** Selecting an avatar this player does not have. */
+export class AvatarNotFoundError extends Error {
+  constructor() {
+    super('Avatar not found');
+    this.name = 'AvatarNotFoundError';
   }
 }
 
@@ -555,7 +563,7 @@ function raceRewardType(race: AvatarRace): 40 | 41 | 42 | 43 {
   }
 }
 
-/** A frame this account or avatar may not use (avatarFrames.ts), or a picture name that is not a plain file name. */
+/** A frame this account or avatar may not use (avatarFrames.ts), or a portrait that does not exist or fit the race and role. */
 export class AvatarPictureRefusedError extends Error {
   constructor() {
     super('This avatar picture cannot be used');
@@ -568,10 +576,10 @@ const PLAIN_PICTURE_NAME = /^[A-Za-z0-9_-]+(\.webp)?$/;
 
 /**
  * Same soul, same avatar (Babuni, D-091): a fallen avatar that returns keeps
- * its frame, whatever the frame rules say. Only the player's own fallen avatar
- * with exactly this look counts, and each one returns in its frame once.
+ * its portrait and frame, whatever the rules say. Only the player's own fallen avatar
+ * with exactly this look counts, and each one returns like this once.
  */
-async function claimSameSoulFrame(
+async function claimSameSoulLook(
   transaction: DocumentTransaction,
   playerId: string,
   payload: PersistedAvatarPayload,
@@ -593,20 +601,53 @@ async function claimSameSoulFrame(
   return true;
 }
 
+function portraitFits({ portrait, race, role }: PersistedAvatarPayload): boolean {
+  const id = portraitIdFromFile(portrait);
+  const entry = id === null ? undefined : getPortraitsData().Avatar.find((candidate) => candidate?.avatarID === id);
+  return Boolean(entry)
+    && entry!.avatarRace === PORTRAIT_RACE_IDS[race]
+    && entry!.avatarRole === PORTRAIT_ROLE_IDS[role];
+}
+
+interface SaveAvatarOptions {
+  /** The creation screen's path: the look must be real, and the new avatar chooses its skills before it plays (D-081). */
+  viaCreation?: boolean;
+  /** The fallen avatar that returns as this new one. */
+  sameSoulOf?: string;
+  /** Never create one. */
+  mustExist?: boolean;
+}
+
+/** The caller holds the player's lock. */
+async function assertAvatarSlotFree(transaction: DocumentTransaction, playerId: string): Promise<void> {
+  const avatars = await transaction.query<{ data: AvatarDocument }>('SELECT data FROM avatars WHERE player_id = $1', [playerId]);
+  const living = avatars.rows.filter(({ data }) => {
+    const status = readAvatarLifeStatus(data);
+    return status !== 'deceased' && status !== 'failed';
+  });
+  if (living.length >= MAX_PLAYER_AVATARS) {
+    throw new AvatarLimitReachedError();
+  }
+}
+
 async function assertAvatarPicturesAllowed(
   transaction: DocumentTransaction,
   playerId: string,
   payload: PersistedAvatarPayload,
   existing: AvatarDocument | null,
-  sameSoulOf?: string,
+  { viaCreation = false, sameSoulOf }: SaveAvatarOptions,
 ): Promise<void> {
+  if (!existing && sameSoulOf && await claimSameSoulLook(transaction, playerId, payload, sameSoulOf)) {
+    return;
+  }
+  // A real portrait of this race and role, which also means a real race and role.
+  if (!existing && viaCreation && !portraitFits(payload)) {
+    throw new AvatarPictureRefusedError();
+  }
   if (payload.portrait !== existing?.portrait && !PLAIN_PICTURE_NAME.test(payload.portrait)) {
     throw new AvatarPictureRefusedError();
   }
   if (payload.frame === existing?.frame) {
-    return;
-  }
-  if (!existing && sameSoulOf && await claimSameSoulFrame(transaction, playerId, payload, sameSoulOf)) {
     return;
   }
   if (!PLAIN_PICTURE_NAME.test(payload.frame)) {
@@ -629,33 +670,26 @@ async function assertAvatarPicturesAllowed(
 export async function savePlayerAvatar(
   playerId: string,
   payload: PersistedAvatarPayload,
-  /**
-   * `chooseSkills`: a new avatar must choose its skills before it plays (D-081; the creation screen's path).
-   * `sameSoulOf`: the fallen avatar that returns as this new one.
-   */
-  options: { chooseSkills?: boolean; sameSoulOf?: string } = {},
+  options: SaveAvatarOptions = {},
 ): Promise<AvatarDocument> {
   const now = Date.now();
-  const priorAvatar = await loadAvatar(playerId, payload.id);
-
-  if (!priorAvatar) {
-    const avatarCount = (await listAvatars<AvatarDocument>(playerId))
-      .filter((entry) => {
-        const status = readAvatarLifeStatus(entry.data);
-        return status !== 'deceased' && status !== 'failed';
-      })
-      .length;
-    if (avatarCount >= MAX_PLAYER_AVATARS) {
-      throw new AvatarLimitReachedError();
-    }
-  }
 
   await ensurePlayerUnlockedExpansions(playerId);
 
-  // Construct the full avatar only after locking its latest row. The previous
-  // read was solely for the avatar cap, not a document snapshot to write back.
+  // Construct the full avatar only after locking its latest row.
   const { avatar, created } = await withDocumentTransaction(async (transaction) => {
-    const existing = await transaction.getAvatar<AvatarDocument>(playerId, payload.id);
+    let existing = await transaction.getAvatar<AvatarDocument>(playerId, payload.id);
+    if (!existing) {
+      if (options.mustExist) {
+        throw new AvatarNotFoundError();
+      }
+      // Avatars created at the same time are counted one after another, under the player's lock.
+      await transaction.getPlayer(playerId);
+      existing = await transaction.getAvatar<AvatarDocument>(playerId, payload.id);
+      if (!existing) {
+        await assertAvatarSlotFree(transaction, playerId);
+      }
+    }
     // The request describes a new avatar. An existing one keeps what is stored: race and
     // role never change, and only Edit avatar changes name, portrait and frame (D-091).
     const identity: PersistedAvatarPayload = {
@@ -667,7 +701,7 @@ export async function savePlayerAvatar(
       frame: existing?.frame || payload.frame,
       createdAt: existing?.createdAt ?? payload.createdAt ?? now,
     };
-    await assertAvatarPicturesAllowed(transaction, playerId, identity, existing, options.sameSoulOf);
+    await assertAvatarPicturesAllowed(transaction, playerId, identity, existing, options);
     const profile: AvatarDocument['profile'] = {
       ...existing?.profile,
       raceRewardType: raceRewardType(identity.race),
@@ -705,7 +739,7 @@ export async function savePlayerAvatar(
       // A new avatar chooses two racial and one role skill before it plays (D-081).
       ...(existing ? {} : {
         skillsVersion: PERMANENT_SKILLS_VERSION,
-        ...(options.chooseSkills ? { skillSelection: { kind: 'creation' as const } } : {}),
+        ...(options.viaCreation ? { skillSelection: { kind: 'creation' as const } } : {}),
       }),
     };
     await transaction.setAvatar(playerId, payload.id, avatar, { merge: true });
@@ -736,7 +770,7 @@ export async function selectPlayerAvatar(
     }
   }
 
-  const avatar = await savePlayerAvatar(playerId, payload);
+  const avatar = await savePlayerAvatar(playerId, payload, { mustExist: true });
 
   await setPlayer(
     playerId,

@@ -80,6 +80,7 @@ import {
   getPlayerUnlockedExpansions,
   loadPlayer,
   AvatarLimitReachedError,
+  AvatarNotFoundError,
   AvatarPictureRefusedError,
   savePlayerAvatar,
   selectPlayerAvatar,
@@ -425,7 +426,7 @@ app.post('/avatar', async (req: Request, res: Response) => {
       createdAt: typeof body.createdAt === 'number' ? body.createdAt : undefined,
       lastPlayedAt: typeof body.lastPlayedAt === 'number' ? body.lastPlayedAt : undefined,
     }, {
-      chooseSkills: true,
+      viaCreation: true,
       sameSoulOf: typeof body.sameSoulOf === 'string' ? body.sameSoulOf : undefined,
     });
 
@@ -507,6 +508,10 @@ app.post('/avatar/select', async (req: Request, res: Response) => {
     const avatarDto = toPersistedAvatarDto(avatar);
     res.json({ playerId, avatar: avatarDto ?? avatar });
   } catch (error) {
+    if (error instanceof AvatarNotFoundError) {
+      res.status(404).json({ error: 'AVATAR_NOT_FOUND' });
+      return;
+    }
     if (error instanceof AvatarPictureRefusedError) {
       res.status(403).json({ error: 'AVATAR_PICTURE_REFUSED' });
       return;

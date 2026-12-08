@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Avatar creation checked on the server.** A new avatar needs a real race and role and a portrait that fits them; a fallen avatar returning as the same soul keeps its look. The limit of three living avatars also holds for requests at the same time. Selecting an avatar that does not exist answers 404. Existing avatars stay as they are. Approved by Babuni; implemented by Claude Code (Claude Opus 5.5), covered by `avatarCreation.test.ts`, one avatar created in the local game.
 - **Level-up like a used solution (D-089).** The picked skill rolls, rises with its number, flies into the level-up picture and comes out again together with the essences when the timer ends, with the same movement and timing as a used solution. It no longer lies there locked. Direction: Babuni; implemented by Claude Code (Claude Opus 5.5), checked in the local browser on desktop and phone sizes and with a reload in between.
 - **Combat item correction (2026-12-08):** recorded approved 10250 Thicket Rattle for 20033 Wild Bloodfang and updated the retrospective tracker and ledger. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
 

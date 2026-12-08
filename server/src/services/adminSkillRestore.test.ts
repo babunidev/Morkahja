@@ -33,7 +33,7 @@ async function avatarWithSkills(level: number, chooseSkills: boolean): Promise<{
   const identity = generateKeyPairSync('ec', { namedCurve: 'P-256' });
   const session = await bootstrapTestSession(identity, JSON.stringify(identity.publicKey.export({ format: 'jwk' })), `admin-restore-${Date.now()}`);
   const avatarId = `avatar-admin-restore-${Math.random().toString(36).slice(2, 8)}`;
-  await savePlayerAvatar(session.playerId, { id: avatarId, name: 'Restore', race: 'Verdani', role: 'Mage', portrait: 'p', frame: 'f' }, { chooseSkills: true });
+  await savePlayerAvatar(session.playerId, { id: avatarId, name: 'Restore', race: 'Verdani', role: 'Mage', portrait: 'avatar_12.webp', frame: 'f' }, { viaCreation: true });
   await setAvatar(session.playerId, avatarId, { level, skillSelection: { kind: 'reset' } } as never, { merge: true });
   if (chooseSkills) {
     await chooseAvatarSkills(session.playerId, avatarId, pool.racial.slice(0, Math.min(16, level + 2)));
