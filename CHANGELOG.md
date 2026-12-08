@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **20201 — The Nameless Letter:** recorded approved Aevis messenger painting, verified WebP export and pending binary upload. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
+
 - **New encounter, painting by Babuni.** The Weight of Silk (20200, Purge, Earth) on the Mesmerizing Hillsides, with Stoneweave Powder (10258) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** A Place for the Rain (20221, Aid, Water) in the central Vale, with the new item Thatchbinder's Needle (10384), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).
 - **20200 — The Weight of Silk:** recorded approved Grimnir painting with engraved mineral scalp, verified WebP export and pending binary upload. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
