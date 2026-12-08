@@ -2935,5 +2935,27 @@
     "mSolutionType": 22,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10249": {
+    "mSolutionID": 10249,
+    "mSolutionIconName": "10249_wardbreaker_chisel",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Wardbreaker Chisel",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A slender silver chisel with a spiral of dark copper winding around its handle. Its enchanted edge interrupts the flow of magic through engraved runes without damaging the surface beneath.",
+    "mSolutionType": 28,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10250": {
+    "mSolutionID": 10250,
+    "mSolutionIconName": "10250_thicket_rattle",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Thicket Rattle",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A hollow wooden sphere bound in woven willow and filled with loose seed husks. When cast into the undergrowth, its sharp rattling sound mimics the sudden movement of a startled woodland creature.",
+    "mSolutionType": 30,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }

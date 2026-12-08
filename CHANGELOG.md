@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## Unreleased
+
+- **New items, artwork by Babuni.** Thicket Rattle (10250, Ambush) is now the named item of Wild Bloodfang (20033). Wardbreaker Chisel (10249, Purge) is in the catalog; its encounter 20198 follows with its painting. Added by Claude Code (Claude Opus 5.5).
+
 ## 2026-12-08 — 0.9.0-beta.104: level-up like a used solution (D-089), 24 revised Ethera's Vale stories, server fixes
 
 Player-facing patch note in `PatchNotesOverlay.tsx`. Released on Babuni's go-ahead; full `npm run release:check` passed (client 69, server 175). Record in `docs/DEPLOYMENT.md`.
