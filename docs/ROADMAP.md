@@ -1,5 +1,10 @@
 # Morkahja — evidence-based roadmap
 
+## Social Round 3 Batch A — Inspiration (2026-12-08)
+
+- [x] Record [20246 A Feast Beneath the Rain](encounter-drafts/20246.md) and dedicated item 10453 Hearthlight Garland.
+- [ ] Complete 20253; stop at Batch A boundary. Artwork and integration separate.
+
 ## Trick content — 2026-12-08 (Round 3 Batch A)
 
 - [x] Record [20204 The Silent Bell](encounter-drafts/20204.md) with Bellkeeper's Crescent (10316). Both Trick Batch A creative assignments recorded.

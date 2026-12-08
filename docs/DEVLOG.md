@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — A Feast Beneath the Rain: Social Round 3
+
+A gathering interrupted by rain brings a different kind of encouragement into my Vale. ChatGPT (GPT-6.2) drafted the encounter and Hearthlight Garland, consulted both repositories and rechecked source IDs and skill compatibility at main 249730d5. The [approved specification](encounter-drafts/20246.md) records the narrative, dedicated item and artwork direction. Local art and unpublished work remain unverified. No game-data change, map integration, artwork, runtime tests or deployment.
+
 ## 2026-12-08 — Where the Roads Meet
 
 For my Vale, the next Aid scene follows a Grimnir stoneworker setting a waystone for passing travelers. ChatGPT (GPT-6.2) drafted the encounter and individual item and checked published catalogs, ledger, audit and artwork paths at ce34d718. The [approved specification](encounter-drafts/20222.md) records the handoff. Unpublished work and local inbox inaccessible; artwork, map integration and activation pending. No runtime tests or deployment.

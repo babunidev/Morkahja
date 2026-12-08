@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — A Feast Beneath the Rain creative approval
+
+For my Social Round 3 Batch A production, the [approved specification](encounter-drafts/20246.md) records a rain-interrupted gathering, individual item 10453 Hearthlight Garland, existing Inspiration category, Fire element and Celestial Fields setting. ChatGPT (GPT-6.2) drafted and recorded the creative handoff. Approval does not cover completed artwork, activation or mechanics.
+
 ## 2026-12-08 — The Silent Bell creative approval
 
 For my Trick production, the [approved specification](encounter-drafts/20204.md) pairs a secured roadside bell with its own Bellkeeper's Crescent (10316) and existing Open Lock skills. ChatGPT (GPT-6.2) prepared and recorded the specification under the approved Round 3 Batch A allocation. No activation or new mechanics.

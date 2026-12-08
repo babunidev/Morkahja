@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Social content (2026-12-08):** recorded approved 20246 A Feast Beneath the Rain and dedicated primary item 10453 Hearthlight Garland, existing Inspiration skill category and artwork direction. Documentation only; no catalog, assets, runtime tests or deployment. ChatGPT (GPT-6.2).
+
 - **Aid content (2026-12-08):** recorded approved 20222 Where the Roads Meet and dedicated item 10387 Stonewright's Plumb. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Trick content (2026-12-08):** recorded approved 20204 The Silent Bell and dedicated item 10316 Bellkeeper's Crescent, existing Open Lock skills and artwork direction. Documentation only; no data, art, runtime tests or deployment. ChatGPT (GPT-6.2).
