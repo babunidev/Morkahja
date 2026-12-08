@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Final encounter production round
+
+With the second creative round complete, the remaining work has a clear end: three batches leading to 120 encounters, then quality and integration. ChatGPT (GPT-6.2) checked the published catalogs, ledger, item audit, map CSV and relevant world landmarks; 79 records are integrated and 91 creatively approved. The approved Ambush item for Wild Bloodfang changes the planned mix, not the family total. Two unused Combat reservations move to Trick, a new Open Lock reservation is recorded, and existing item candidates become exclusive reservations. The published plan opens Batch A only; legacy type reconciliation and local collision checks remain pending. No runtime tests, source data, artwork or deployment changes.
+
 ## 2026-12-08 — Enchanted Glades individual item
 
 For my encounter-item review, the enchanted footbridge lock receives the Runewake Disc. ChatGPT (GPT-6.2) reviewed both repositories, checked ID 10361 against the catalog, published ledger, specifications and artwork paths, and recorded the [approved specification](encounter-item-drafts/20002.md). Artwork and developer integration remain pending; no source changes, tests or deployment. Local unpublished work and inbox inaccessible.

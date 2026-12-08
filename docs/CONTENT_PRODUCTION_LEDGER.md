@@ -1,5 +1,7 @@
 # Ethera's Vale — content production ledger
 
+**Current Management gate — Round 3 (2026-12-08):** Round 2 CLOSED (28/28); Round 3 Batch A OPEN (10 remaining of 11; 20209 already approved), B/C held. Follow [active Round 3 assignments](CONTENT_PRODUCTION_ROUNDS.md#active-round-3--final-creative-production-approved-2026-12-08). 91/120 creatively approved (79 in source; 12 specification-only). Final 29 new encounters remain; cumulative batch targets 101/111/120. Reconciled Combat allocation 1 Combat/3 Purge/2 Ambush because 20033's approved item is Ambush; 20204/20205 transferred to Trick/Open Lock, 20267 new Trick/Open Lock, 20265 still held. Confirmed exclusive item reservations 10313/20207, 10314/20208, 10315/20209 and 10508/20011. Legacy working classifications remain subject to semantic integration review; no source changes. Chat 07 retrospective work continues separately. All earlier gate wording historical.
+
 **Retrospective item allocation (2026-12-08):** 20002 Enchanted Glades — [10361 Runewake Disc](encounter-item-drafts/20002.md), Open Lock item type 8, creatively approved, documentation only. Replace B 10228 only after developer validation; preserve Arboreal Cipher Ring and other associations. Icon, integration and verification pending. ID 10361 reserved; do not reuse.
 
 **Retrospective item allocation (2026-12-08):** 20001 Lovely Meadows — [10360 Meadowlock Pick](encounter-item-drafts/20001.md), Open Lock item type 8, creatively approved, documentation only. Earlier candidates 10313 and 10314 are held for 20207 and 20208; preserve those holds and 10312 Millkeeper's Key. Use the upper end of the existing Trick range for retrospective proposals to reduce concurrent allocation conflicts; check each ID individually. Replace B 10136 only after developer validation; preserve Sage Key and 20119 key-only fallback. Icon, integration and verification pending. ID 10360 reserved; do not reuse.
@@ -45,6 +47,7 @@ Round 1: 12/13 integrated; 20210 held for missing approved icon 10376. Current g
 | ID | Family | Subtype task | Concept / reserved solution IDs | Drafted | Approved | Committed | Verified | Artwork |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 20266 | Trick | Open Lock | [The Sleeping Waterwheel](encounter-drafts/20266.md); 10312 Millkeeper's Key (new individual item), 10004 existing category skill; southern Vale, Water | 2026-12-08 | 2026-12-08 (continuation) | Specification only | Source IDs, types, assets and proposed Vale point checked; no runtime tests | Painting and icon pending |
+| 20267 | Trick | Open Lock | Round 3 Batch C held; new exclusive reservation | — | — | — | — | — |
 
 **Creative:** Babuni · **Coordinator:** 00 Management · **Baseline:** 2026-11-25, [e8f09155](https://github.com/babunidev/Morkahja/commit/e8f091557463a505b63490003f359563c8922b92). See [completion plan](CONTENT_COMPLETION_PLAN.md).
 
@@ -60,8 +63,8 @@ Reservations are not game records or creative approval. Existing records are com
 
 | Chat | Encounter IDs inclusive | Solution IDs inclusive |
 | --- | --- | --- |
-| 01 Combat | 20194–20206 | 10248–10311 |
-| 02 Trick | 20207–20209 | 10312–10375 |
+| 01 Combat | 20194–20203, 20206 (20204–20205 transferred to Trick) | 10248–10311 |
+| 02 Trick | 20204–20205, 20207–20209, 20266–20267 | 10312–10375 |
 | 03 Aid | 20210–20231 | 10376–10439 |
 | 04 Social | 20232–20255 | 10440–10503 |
 | 05 Learn | 20256–20259 | 10504–10567 |
@@ -173,12 +176,12 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20201 | Combat | Purge | — | — | — | — | — | — |
 | 20202 | Combat | Ambush | — | — | — | — | — | — |
 | 20203 | Combat | Ambush | — | — | — | — | — | — |
-| 20204 | Combat | Ambush | — | — | — | — | — | — |
-| 20205 | Combat | Ambush | — | — | — | — | — | — |
+| 20204 | Trick | Open Lock | Round 3 Batch A OPEN; transferred from unused Combat reservation | — | — | — | — | — |
+| 20205 | Trick | Open Lock | Round 3 Batch B held; transferred from unused Combat reservation | — | — | — | — | — |
 | 20206 | Combat | Combat | — | — | — | — | — | — |
-| 20207 | Trick | Climb | [Where the Road Ends](encounter-drafts/20207.md); 10313 Bankwalker's Treads (candidate held for Management), existing 10070 category | 2026-12-08 | 2026-12-08 | Specification only | Remote IDs, category, artwork paths and proposed map point checked | Painting and icon pending |
-| 20208 | Trick | Climb | [The Wayfarer's Perch](encounter-drafts/20208.md); 10314 Rungwright's Loop (candidate held for Management), existing 10070 category | 2026-12-08 | 2026-12-08 | Specification only | Remote IDs, category, artwork paths and proposed map point checked | Painting and icon pending |
-| 20209 | Trick | Climb | [The Hanging Hollow](encounter-drafts/20209.md); 10315 Hollowgrip Gauntlets (candidate held for Management), existing 10070 category | 2026-12-08 | 2026-12-08 | Specification only | Remote IDs, category, artwork paths and proposed map point checked | Painting and icon pending |
+| 20207 | Trick | Climb | [Where the Road Ends](encounter-drafts/20207.md); 10313 Bankwalker's Treads (Management confirmed reservation 2026-12-08), existing 10070 category | 2026-12-08 | 2026-12-08 | Specification only | Remote IDs, category, artwork paths and proposed map point checked | Painting and icon pending |
+| 20208 | Trick | Climb | [The Wayfarer's Perch](encounter-drafts/20208.md); 10314 Rungwright's Loop (Management confirmed reservation 2026-12-08), existing 10070 category | 2026-12-08 | 2026-12-08 | Specification only | Remote IDs, category, artwork paths and proposed map point checked | Painting and icon pending |
+| 20209 | Trick | Climb | [The Hanging Hollow](encounter-drafts/20209.md); 10315 Hollowgrip Gauntlets (Management confirmed reservation 2026-12-08), existing 10070 category | 2026-12-08 | 2026-12-08 | Specification only | Remote IDs, category, artwork paths and proposed map point checked | Painting and icon pending |
 | 20210 | Aid | Heal | [The Fractured Hand](encounter-drafts/20210.md); 10376 new item, 10033 / 10059 / 10179 existing skills; western trade road near Lovely Meadows, Earth | 2026-11-26 | 2026-12-03 | Game data integrated 2026-12-03 (as specified; Expansion 0, difficulty 1, random) | `npm run release:check` passed locally 2026-12-03; not tried in the browser | Painting `the_fractured_hand.webp` and icon `10376_menders_mineral_paste.webp` uploaded; SHA-256 match the specification |
 | 20211 | Aid | Heal | [A Fox Among the Reeds](encounter-drafts/20211.md); 10014 existing item, 10033 / 10055 / 10059 existing skills; southern Vale riverbank, Nature | 2026-12-03 | 2026-12-03 | Game data integrated 2026-12-03 (as specified; Expansion 0, difficulty 1, random) | `npm run release:check` passed locally 2026-12-03; not tried in the browser; released in 0.9.0-beta.92 | Painting `a_fox_among_the_reeds.webp` uploaded, SHA-256 matches the specification; existing solution icons reused |
 | 20212 | Aid | Heal | [The Fading Current](encounter-drafts/20212.md); 10013 existing item, 10033 / 10055 / 10059 existing skills; northern streambank, Water | 2026-12-03 | 2026-12-03 | Game data integrated 2026-12-03 (as specified; Expansion 0, difficulty 1, random) | `npm run release:check` passed locally 2026-12-03; not tried in the browser; released in 0.9.0-beta.95 | Approved painting uploaded, SHA-256 matches the specification; existing solution icons reused |

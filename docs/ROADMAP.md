@@ -1,5 +1,11 @@
 # Morkahja — evidence-based roadmap
 
+## Ethera's Vale — final Round 3 (2026-12-08)
+
+- [x] Round 2 creative gate closed (28/28); 91/120 creative approvals at handoff.
+- [ ] Batch A (11, open; 10 remaining), Batch B (10, held), Batch C (9, held): [active final assignments](CONTENT_PRODUCTION_ROUNDS.md#active-round-3--final-creative-production-approved-2026-12-08).
+- [ ] Final quality and integration after 120 approvals: narratives, artwork, 25 retrospective item corrections, map, legacy classifications, dedicated item coverage, balance, static and release verification. No additional encounters or future-expansion changes.
+
 ## Trick content — 2026-12-08 (Climb specifications complete)
 
 - [x] Record [20209 The Hanging Hollow](encounter-drafts/20209.md) with Hollowgrip Gauntlets. All three reserved Climb specifications recorded.

@@ -1,5 +1,55 @@
 # Ethera's Vale — staged content production
 
+## Active Round 3 — final creative production (approved 2026-12-08)
+
+**Management gate: Round 2 CLOSED (28/28 creative assignments). Round 3 Batch A OPEN (1/11 approved; 10 remaining); B and C held until Management confirms the previous batch's creative completion.** This section supersedes all historical gates and allocation tables. Source has 79 geographic encounters; Round 2 target is 86; four early Round 3 approvals (20207, 20208, 20258, 20259) bring the prior creative baseline to 90. Batch A includes already approved 20209 The Hanging Hollow; do not repeat it. At this snapshot 91/120 creatively approved, 12 specification-only, 29 remaining. The final 30-assignment schedule has milestones 101, 111 and 120; 1 of those 30 already approved. Learn is creatively complete (6/6).
+
+| Family / chat | Batch A — OPEN | Batch B — HELD | Batch C — HELD |
+| --- | --- | --- | --- |
+| Combat / 01 | 20199 Purge; 20202 Ambush | 20200 Purge; 20203 Ambush | 20201 Purge; 20206 Combat |
+| Trick / 02 | 20209 Climb (already approved); 20204 Open Lock | 20205 Open Lock | 20267 Open Lock |
+| Aid / 003 | 20215 Heal; 20222 Aid; 20229 Nurture | 20216 Heal; 20223 Aid; 20230 Nurture | 20217 Heal; 20224 Aid; 20231 Nurture |
+| Social / 004 | 20237 Speechcraft; 20246 Inspiration; 20253 Performance | 20238 Speechcraft; 20247 Inspiration; 20254 Performance | 20239 Speechcraft; 20248 Inspiration; 20255 Performance |
+| Trade / 06 | 20263 Trade | 20264 Trade | — |
+| Learn / 05 | — | — | — |
+| Assignments | 11 | 10 | 9 |
+| Cumulative creative target | 101 | 111 | 120 |
+
+Work one encounter at a time in the listed order within each family, skipping completed assignments. Stop at batch boundary until Management opens next gate. Every new encounter requires an original named primary item, normally B, and existing compatible skills. No additional skills without separate approval. All new authored D1, Expansion 0; dynamic rarity. Keep other expansions and universal events unchanged. Artwork/integration proceed independently.
+
+### Reservation reconciliation and working balance
+
+The approved Thicket Rattle (10250) makes Wild Bloodfang (20033) an Ambush-led encounter for working counts, rather than the earlier provisional Combat lane. The final Combat-family allocation is consequently one Combat, three Purge and two Ambush (instead of three Purge and three Ambush), six total. 20206 retains Combat; 20202–20203 Ambush. Transfer unused 20204–20205 from Combat to Trick/Open Lock, and reserve 20267 for Trick/Open Lock. Preserve 20265 as held management reserve. No existing records or approved specifications renumbered. New items use the destination family's solution range. All still-unapproved encounter IDs are absent from the source catalog and placement CSV; no approved row occupies them. The 20267 indexed search found no claim. Local/unpublished work and complete artwork tree cannot be inspected here; recheck all IDs and paths before allocating or integrating.
+
+| Family | Working creative baseline at 90 | Final additions (including approved 20209) | Target |
+| --- | --- | --- | --- |
+| Combat | Combat 8 / Purge 6 / Ambush 7 | 1 / 3 / 2 | 9 / 9 / 9 |
+| Trick | Find 9 / Open Lock 6 / Climb 8 | 0 / 3 / 1 | 9 / 9 / 9 |
+| Aid | Heal 6 / Aid 6 / Nurture 6 | 3 / 3 / 3 | 9 / 9 / 9 |
+| Social | Speechcraft 6 / Inspiration 6 / Performance 6 | 3 / 3 / 3 | 9 / 9 / 9 |
+| Learn | 6 | 0 | 6 |
+| Trade | 4 | 2 | 6 |
+| Total | 90 | 30 | 120 |
+
+Working classifications only, not runtime changes: 20190/20191 Combat/Ambush (concealment/evasion), 20107 provisional Ambush pending category review, 20187 Aid/Aid, 20070/20084 Trick/Find. 20070's discovery narrative and artifact lore support Find as working lane, but Rosethorn Locket has established Purge properties; preserve identity and require a coherent item/slot proposal, not blind retagging. 20084 retains K and intended Find; resolve legacy Travel item in authorized review. Reconcile all legacy cases before final acceptance; adjust allocation if creative decisions change. No automatic taxonomy migration.
+
+### Confirmed exclusive solution reservations
+
+| Encounter | ID | Item |
+| --- | ---: | --- |
+| 20207 | 10313 | Bankwalker's Treads |
+| 20208 | 10314 | Rungwright's Loop |
+| 20209 | 10315 | Hollowgrip Gauntlets |
+| 20011 | 10508 | Vortex Lens |
+
+Confirmed against published solution catalog, known ledger/audit claims and prior specification checks. Local/unpublished conflicts and artwork prefixes must still be checked before asset creation/integration. No activation. Keep 10248 held and 10378/10569 retired/withdrawn. Chat 07 retains its retrospective queue including Vortex Lens; Trick retrospective allocations continue from upper end of range, new encounter items from lower available range, coordinated through ledger.
+
+### Final quality and integration phase
+
+No additional geographic encounters planned after 120 creative approvals. Review all narrative moments for original voice, agency, lore and variation; preserve approved texts unless revised with creative approval. Complete paintings, individual item icons, exact map points, and the 25 retrospective assignments (separate Chat 07 queue). Reconcile legacy family/subtype and category mismatches; verify 9 per principal subtype, 6 Learn and 6 Trade, 118 random plus two scripted, excluding system events. Verify each geographic encounter has one dedicated item, usually B; existing item ownership, compatible skills, map/element distribution, difficulty including legacy sanctuary review, follow-ups and dynamic rarity. Developer integrates approved content and runs applicable static checks and full release gate; record playtest and deployment separately. No forced migration, new gameplay or future-expansion changes.
+
+Approved by Babuni 2026-12-08. ChatGPT (GPT-6.2) coordinated source counts, reservations and staging. Documentation only; no runtime tests or deployment.
+
 ## Active Round 2 production — 2026-12-03
 
 **Encounter-specific item rule (approved 2026-12-08):** Develop one original primary item alongside each new geographic encounter, with its own name, description, ID and artwork. Do not select an existing item as the new encounter's primary item. Reuse existing compatible skills and their category slots; the approved skill limits remain in force. This is a content-authorship rule, not a restriction on using an item in another compatible encounter. Universal system events remain outside geographic content production. For existing approved or integrated encounters, audit reused/missing primary items and propose individual replacements for creative approval; preserve existing solution IDs, descriptions, ownership, artwork and other references until separately authorized safe integration. No retroactive data changes or new mechanics are authorized by this decision. Management coordinates reservations and cross-family review.
