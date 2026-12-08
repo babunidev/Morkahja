@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Aid content (2026-12-08):** recorded approved 20216 When the Blossoms Close and dedicated item 10389 Bloomrest Tincture. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **Encounter items (2026-12-08):** recorded approved 10367 Windstead Harness for 20088 Mesmerizing Hillsides; all eight Trick retrospective designs approved, documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Encounter items (2026-12-08):** recorded approved 10366 Petalstep Staff for 20080 Dreamy Valley; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).

@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — When the Blossoms Close
+
+For my Vale, the next Heal scene follows a Verdani whose living blossoms close during illness. ChatGPT (GPT-6.2) drafted the encounter and individual item and checked published catalogs, ledger, audit and artwork paths at 643ba6f6. The [approved specification](encounter-drafts/20216.md) records the handoff. Unpublished work and local inbox inaccessible; artwork, map integration and activation pending. No runtime tests or deployment.
+
 ## 2026-12-08 — Mesmerizing Hillsides individual item
 
 For my retrospective item review, the exposed rock receives its own [Windstead Harness](encounter-item-drafts/20088.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed specifications and artwork paths at f9f13fba. Creative approval received; all eight Trick designs approved. Exhaustive draft inspection limited by the connector. Artwork and integration pending. No runtime tests, local inbox access or deployment.
