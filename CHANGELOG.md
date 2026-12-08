@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **20207 — Where the Road Ends:** recorded painting approval and verified local WebP; binary upload pending. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
+
 - **20206 — The Broken Enclosure:** recorded painting approval and verified local WebP; binary upload pending. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
 
 - **New item, artwork by Babuni.** Fourfold Seasoning (10394, Nurture) is in the catalog; its encounter The Table of Four (20231) follows with its painting. Added by Claude Code (Claude Opus 5.5).
