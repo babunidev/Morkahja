@@ -29,6 +29,23 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-104',
+    version: '0.9.0-beta.104',
+    period: '8 Dec 2026',
+    groups: [
+      {
+        title: 'Level-up',
+        notes: [
+          'The skill you choose now flies into the encounter like a used solution and comes out again with your other rewards.',
+        ],
+      },
+      {
+        title: "Ethera's Vale",
+        notes: ['24 encounters have newly written stories.'],
+      },
+    ],
+  },
+  {
     id: 'beta-103',
     version: '0.9.0-beta.103',
     period: '7 Dec 2026',

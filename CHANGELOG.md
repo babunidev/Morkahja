@@ -1,6 +1,8 @@
 # Morkahja — changelog
 
-## Unreleased
+## 2026-12-08 — 0.9.0-beta.104: level-up like a used solution (D-089), 24 revised Ethera's Vale stories, server fixes
+
+Player-facing patch note in `PatchNotesOverlay.tsx`. Released on Babuni's go-ahead; full `npm run release:check` passed (client 69, server 175). Record in `docs/DEPLOYMENT.md`.
 
 - **Ethera’s Vale (2026-12-08)** — Revised the English stories for 24 existing encounters. Updated three additional story specifications pending assets and integration. ChatGPT and Codex contributed the writing and checks (exact models unrecorded).
 
