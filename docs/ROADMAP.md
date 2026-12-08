@@ -4,7 +4,7 @@
 
 - [x] All 120 geographic encounter concepts approved (27 Combat, Trick, Aid, Social each; 6 Learn and 6 Trade each, working classifications).
 - [x] All 25 retrospective item designs approved.
-- [ ] Final quality and integration: 36 approved new records awaiting source integration; remaining artwork and retrospective replacements, legacy classification reconciliation, narrative/element/map review and developer release verification. See [production plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-3--final-creative-production-approved-2026-12-08). No additional creation round.
+- [ ] Final quality and integration: 31 approved new encounters awaiting artwork and integration, and 11 of the 25 retrospective items awaiting their icon (after 0.9.0-beta.105); remaining artwork and retrospective replacements, legacy classification reconciliation, narrative/element/map review and developer release verification. See [production plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-3--final-creative-production-approved-2026-12-08). No additional creation round.
 
 ## Trick content — 2026-12-08 (creative production complete)
 
@@ -216,6 +216,7 @@
 **Encounter rhythm (D-089), started 2026-12-07 ([brief](DEVELOPER_BRIEF_ENCOUNTER_RHYTHM.md)):**
 - [x] Two timers per encounter, results that land when the timer ends, the golden line around the whole encounter. Built 2026-12-07, on main and running locally.
 - [x] Released 2026-12-07 (0.9.0-beta.100).
+- [x] Solution shuffle while waiting for the result, Babuni's idea. Released 2026-12-08 (0.9.0-beta.105).
 
 **Alpha Player (D-090, [brief](DEVELOPER_BRIEF_ALPHA_PLAYER.md)):**
 - [x] Reliable Legendborn limit, points for achievement ranks, permanent closure and its texts. Built 2026-12-07, on main and running locally.
@@ -233,7 +234,7 @@
 - [x] All seven dice, remade by Babuni as one set (2026-12-07).
 
 **Week 51 (14–20 December 2026):**
-- [ ] The tutorial (see "Tutorial and first-journey tips" below).
+- [x] The tutorial (see "Tutorial and first-journey tips" below), a week early.
 
 **Map refinement (D-076), no week set ([brief](DEVELOPER_BRIEF_MAP_REFINEMENT.md), 2026-12-04):**
 - [x] Sunstone Oasis: move it into the Desert of Ohgar, at its south end; today it sits outside the desert.
@@ -605,7 +606,7 @@ Babuni: the game is sometimes hard to understand, so a new player should get a f
 
 - [x] A first in-game help: the "?" next to Equipment in the avatar card (D-057).
 - [x] Moments and draft texts written (D-092, 2026-12-08, [brief](DEVELOPER_BRIEF_TUTORIAL.md)).
-- [ ] Babuni reads the texts; build it, try it locally, release.
+- [x] Texts read and tutorial tried by Babuni; tips fade in and out at Babuni's request. Released 2026-12-08 (0.9.0-beta.105).
 - [x] A "Tips and tutorial" check mark in the settings turns every "?" help off (D-059, 2026-11-23); new tips should use `HelpTip` or read the same setting.
 - [x] Each tip once, for everyone until they opt out; the settings can show them again (D-092).
 

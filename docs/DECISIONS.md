@@ -1290,6 +1290,7 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 - Exactly two timers per encounter: from collecting the result (or Continue) until the next solutions can be used, and from using a solution until the result can be clicked.
 - The golden line frames the whole encounter. It opens at the top behind the region plate and shrinks down both sides to the bottom.
 - **Level-up (2026-12-08):** the picked skill behaves like a used solution. It rolls, flies into the level-up encounter and comes out again with the rewards when the timer ends, so timing and movement feel the same everywhere.
+- **Solution shuffle (2026-12-08):** while waiting for the result, random solutions grow out of the middle of the encounter one after another, drift a little to one side and fade again, as if the encounter searched through them. It ends before the reward or the lost essence moves. Only an effect; the timers stay. Released in 0.9.0-beta.105.
 
 ## D-090 — Alpha Player: points for achievement ranks, a reliable Legendborn limit, permanent closure (2026-12-07)
 

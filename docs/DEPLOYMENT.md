@@ -177,6 +177,15 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
 
+## Production release — 2026-12-08, 20:15 UTC (0.9.0-beta.105: tutorial D-092, solution shuffle D-089, eleven new Ethera's Vale encounters, 29 new items)
+
+Released on Babuni's go-ahead by the manager session (Claude Code, Claude Opus 5.5). `main` at `de8f8b87`.
+
+- **Before:** backend `44e77ca1` (beta.104), frontend `20261208-162917`. No uncommitted live files. `release:check` exited 0 with the version and patch note in place (client 72, server 176). None of the 40 new pictures is overridden by an admin upload.
+- **Release:** no database dump and no database conversion. Uploads verified by `sha256sum -c`. Health gate and content endpoint passed, frontend `20261208-201529`, script `index-ASf0y-d7.js` (contains `0.9.0-beta.105`). API and bots online; uploads pruned.
+- **Checked live:** the encounter and solution files are the ones from `main`; two of the new pictures load; `.env` is still `morkahja:babuni` 640 with `FOUNDER_SALE=on`; all three bots signed in.
+- **Not checked live:** the tutorial and the solution shuffle as a signed-in player; the shuffle on phone size and in a party.
+
 ## Production release — 2026-12-08, 16:29 UTC (0.9.0-beta.104: level-up D-089, 24 revised Ethera's Vale stories, server fixes)
 
 Released on Babuni's go-ahead by the dev session (Claude Code, Claude Opus 5.5). `main` at `44e77ca1`.
