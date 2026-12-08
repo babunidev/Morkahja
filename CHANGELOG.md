@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **20205 — A Season Behind Glass:** recorded approved glass garden pavilion painting, verified WebP export and pending binary upload. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
+
 - **New item, artwork by Babuni.** Bloomrest Tincture (10389, Heal) is in the catalog; its encounter When the Blossoms Close (20216) follows with its painting. Added by Claude Code (Claude Opus 5.5).
 - **New item, artwork by Babuni.** Emberblossom Honey (10388, Nurture) is in the catalog; its encounter A Little More Honey (20229) follows with its painting. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** Among the Golden Grasses (20203, Ambush, Nature), Tranquil Wilds, with Fieldcall Whistle (10259) as its named item. Added by Claude Code (Claude Opus 5.5).

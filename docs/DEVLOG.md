@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — A Season Behind Glass painting
+
+The earlier oversized mechanism and unrelated shrine images did not fit my intended scene. The approved painting instead shows an ivy-covered glass pavilion with flowers and an unobtrusive architectural treatment. The lock and roof mechanism remain in the encounter text. For future paintings, my direction is to translate the approved encounter into a coherent composition with believable scale and physical logic rather than mechanically illustrating every detail. ChatGPT (GPT-6.2) consulted both repositories, the relevant lore and three game paintings; ChatGPT image generation (model version not recorded) produced the artwork. Pillow verified the local opaque RGB WebP at 1024 × 1024, with valid RIFF/WEBP signature and 250804 bytes. Binary upload remains pending; export hashes are recorded in the specification. No narrative, gameplay, runtime tests or deployment changes.
+
 ## 2026-12-08 — Among the Golden Grasses painting
 
 For this encounter, my approved painting keeps the quails in the golden woodland but removes the visible footprints and loose feather. The tracking clues remain in the encounter text. ChatGPT (GPT-6.2) consulted both repositories, the relevant lore and three game paintings; ChatGPT image generation (model version not recorded) produced the artwork. Pillow verified the local opaque RGB WebP at 1024 × 1024, with valid RIFF/WEBP signature and 253010 bytes. Binary upload remains pending; export hashes are recorded in the specification. No narrative, gameplay, runtime tests or deployment changes.
