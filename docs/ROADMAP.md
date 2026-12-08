@@ -119,6 +119,8 @@
 
 ## Round 2 content production — 2026-12-03
 
+- [x] Record approved Aid Batch C encounter [20214 — The Embersmith's Rest](encounter-drafts/20214.md) and individual item 10383 Stillfire Compress (2026-12-08). Existing skills reused. Artwork, exact map point and integration pending; 20221 and 20228 remain queued.
+
 - [x] Integrate and release Round 2 Batches A and B: 18 new encounters, ten new items, the 20001/20002 Open Lock revisions, approved artwork and map points (0.9.0-beta.95, 2026-12-03).
 - [x] Record approved Aid Batch B encounter [20227 — A Bowl of Earth](encounter-drafts/20227.md) and item 10382; all three Aid Batch B encounter specifications recorded. Artwork, exact map points and integration pending. Batch C subject to Management authorization.
 

@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Embersmith's Rest: Aid Batch C handoff
+
+The next encounter in my Aid production explores thermal overload in a Rokur smith. Following my new individual-item rule, ChatGPT (GPT-6.2) drafted the encounter and Stillfire Compress (10383), reviewed both repositories and checked the IDs, reservations, artwork prefixes and existing Heal skill types against main 4ef98372. The [approved specification](encounter-drafts/20214.md) is recorded; no new skill, game data, artwork, map integration or deployment changes. Runtime tests not run. The separate retrospective correction queue remains with Chat 07.
+
 ## 2026-12-08 — Dedicated item correction handoff
 
 The 25-item correction list has my approval, and the category mismatches can be corrected after the existing solution meanings are checked. ChatGPT (GPT-6.2) recorded the authorized scope and created an individual assignment tracker in the audit for a dedicated item-production chat. The item designs and safe developer integration still need their own checks. No catalog edits, artwork generation, runtime tests or deployment.

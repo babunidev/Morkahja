@@ -41,6 +41,8 @@ The [active Round 2 plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-2-production
 
 ## Scope and design direction
 
+**Round 2 Aid Batch C progress (2026-12-08):** [20214 — The Embersmith's Rest](encounter-drafts/20214.md) and new individual primary item 10383 Stillfire Compress creatively approved and recorded; existing Heal skills reused. One of three Batch C Aid specifications recorded; 20221 and 20228 remain queued. Separate retrospective item corrections belong to Chat 07. No catalog activation or quota change.
+
 **Round 2 Trade Batch B progress (2026-12-03):** [20262 — Threads of the Wind](encounter-drafts/20262.md) creatively approved and recorded for artwork handoff with Meadowspun Thread (10571) and existing Haggling (10002). Both Round 2 Trade writing assignments complete; creative coverage 4/6, integrated coverage 2/6. No Trade assignment in Batch C. Round 3 remains held pending Management authorization; no catalog activation or quota change.
 
 **Round 2 Aid Batch B progress (2026-12-03):** [20213 — Breath of Glass](encounter-drafts/20213.md), [20220 — Against the Wind](encounter-drafts/20220.md) and [20227 — A Bowl of Earth](encounter-drafts/20227.md) creatively approved and recorded for artwork handoff. New items 10381 Harmonic Mending Crystal and 10382 Stonegrain Blend; existing skills reused. Three of three Batch B Aid specifications recorded; planned creative coverage five per subtype, conditional on legacy classifications. 20226 Nurture skill/map review remains separate. Artwork and integration pending. Batch C subject to Management authorization. No catalog activation or quota change.

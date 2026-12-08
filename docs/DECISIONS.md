@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — The Embersmith's Rest creative approval
+
+For my Aid Batch C production, the approved [specification](encounter-drafts/20214.md) records a Rokur smith suffering weakened flame containment, the dedicated Stillfire Compress (10383), existing Heal skills, Fire classification and southeastern Vale setting. ChatGPT (GPT-6.2) prepared and recorded the creative handoff under the individual-item rule. Approval covers the specification, not finished artwork, activation or new mechanics.
+
 ## 2026-12-08 — Retrospective dedicated item corrections approved
 
 The full list of 25 missing or reused primary-item corrections now has my approval, including retention of the five original shared associations. The nonzero category mismatches can be corrected after their actual slot meanings are checked. My new dedicated item chat will handle the retrospective assignments separately from new encounter production. Approval covers the correction scope, not unreviewed item designs or an automatic change to inventory or gameplay. ChatGPT (GPT-6.2) recorded the authorization in the [audit and tracker](ENCOUNTER_ITEM_AUDIT.md#management-authorization--2026-12-08). No game data changed.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Aid content (2026-12-08):** recorded approved 20214 The Embersmith's Rest and new individual primary item 10383 Stillfire Compress, existing Heal skills and artwork direction. Updated production records; no game data, assets, mechanics, runtime tests or deployment changes. ChatGPT (GPT-6.2).
+
 
 - **Encounter item corrections (2026-12-08):** recorded Babuni's approval of the 25 retrospective assignments and authorization of the eight category corrections in the [audit](docs/ENCOUNTER_ITEM_AUDIT.md); added the dedicated Chat 07 tracker. No item designs, game data, assets, runtime tests or deployment changed. ChatGPT (GPT-6.2).
 - **Learn content (2026-12-08):** reconciled approved 20258 The Patient Flame from its branch and recorded 20259 Between the Winds, with original primary items 10506 Ember Gauge and 10507 Currentweaver Kite and existing Learn skill category. Updated production records; no game data, assets, mechanics or deployment changes. ChatGPT (GPT-6.2).
