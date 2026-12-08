@@ -3287,5 +3287,16 @@
     "mSolutionType": 34,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10389": {
+    "mSolutionID": 10389,
+    "mSolutionIconName": "10389_bloomrest_tincture",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Bloomrest Tincture",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A restorative preparation of flower extracts and mineral-rich springwater, preserved in a slender glass vessel. Verdani healers use the tincture to support weakened elemental currents during periods of illness.",
+    "mSolutionType": 22,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
