@@ -1,5 +1,7 @@
 # Ethera's Vale — content production ledger
 
+**Retrospective item allocation (2026-12-08):** 20194 The Upward Stream — [10252 Stillwater Comb](encounter-item-drafts/20194.md), Purge item type 28, creatively approved, documentation only. Replace B 10087 only after developer validation; preserve Verdani Whip and other associations. Icon, integration and verification pending. ID 10252 reserved; do not reuse.
+
 **Retrospective item allocation (2026-12-08):** 20034 Menacing Goldhorn — [10251 Horncatcher](encounter-item-drafts/20034.md), Combat item type 10, creatively approved, documentation only. Approved B/C Combat and A/D Ambush arrangement retains all existing alternatives. Icon, integration and verification pending. ID 10251 reserved; do not reuse.
 
 **Retrospective item allocation (2026-12-08):** 20033 Wild Bloodfang — [10250 Thicket Rattle](encounter-item-drafts/20033.md), Ambush item type 30, creatively approved, documentation only. Retain legacy Hunt and existing alternatives. Icon, integration and verification pending. ID 10250 reserved; do not reuse.

@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — The Upward Stream individual item
+
+For my retrospective review, the approved [Stillwater Comb](encounter-item-drafts/20194.md) gives The Upward Stream (20194) its own Purge item (10252), keeping the original scene and skill category. Verdani Whip and other associations remain intact. ChatGPT (GPT-6.2) recorded the design and ID reservation. No source activation or new mechanic authorized.
+
 ## 2026-12-08 — Menacing Goldhorn individual item
 
 For my retrospective review, the approved [Horncatcher](encounter-item-drafts/20034.md) gives Menacing Goldhorn (20034) a dedicated Combat item (10251). Combat becomes the main B/C approach, with both existing Ambush alternatives retained in A/D. ChatGPT (GPT-6.2) recorded the design and ID reservation. No source activation or new mechanic authorized.

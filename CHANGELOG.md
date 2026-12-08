@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## Unreleased
+
+- **Combat item correction (2026-12-08):** recorded approved 10252 Stillwater Comb for 20194 The Upward Stream, preserving Verdani Whip and all other associations. Updated retrospective tracker and ledger. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
+
 ## 2026-12-08 — 0.9.0-beta.104: level-up like a used solution (D-089), 24 revised Ethera's Vale stories, server fixes
 
 Player-facing patch note in `PatchNotesOverlay.tsx`. Released on Babuni's go-ahead; full `npm run release:check` passed (client 69, server 175). Record in `docs/DEPLOYMENT.md`.
