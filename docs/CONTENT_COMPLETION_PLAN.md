@@ -4,7 +4,7 @@
 
 **Round 3 Aid Batch A creative completion (2026-12-08):** [20229 — A Little More Honey](encounter-drafts/20229.md) and dedicated item 10388 Emberblossom Honey creatively approved and recorded; existing Nurture skills reused. All three Aid Batch A specifications recorded; working creative coverage 21/27 (7/7/7). Artwork, exact map placement and integration pending. Further assignments follow the current Management gate. No catalog activation or quota change.
 
-**Combat Round 3 Batch A progress (2026-12-08):** [20199 — The Silver Cocoon](encounter-drafts/20199.md) and 10256 Silverbane Shears creatively approved. One of two Combat Batch A assignments recorded; 20202 Ambush remains open. Working Combat coverage 22/27 (8 Combat, 7 Purge, 7 Ambush), conditional on legacy reconciliation. No catalog activation.
+**Combat Round 3 Batch A progress (2026-12-08):** [20199 — The Silver Cocoon](encounter-drafts/20199.md) with 10256 Silverbane Shears and [20202 — Between the Antlers](encounter-drafts/20202.md) with 10257 Meadowveil Balm creatively approved. Both Combat Batch A assignments recorded. Working Combat coverage 23/27 (8 Combat, 7 Purge, 8 Ambush), conditional on legacy reconciliation. Artwork and integration pending; Batch B subject to Management authorization.
 
 **Round 3 Social Batch A progress (2026-12-08):** [20246 — A Feast Beneath the Rain](encounter-drafts/20246.md) and its dedicated primary item 10453 Hearthlight Garland creatively approved and recorded; existing Inspiration skill category reused. Social creative coverage 20/27 (Speechcraft 7, Inspiration 7, Performance 6); 20253 remains in Batch A. Artwork and integration pending. No catalog or quota change.
 
