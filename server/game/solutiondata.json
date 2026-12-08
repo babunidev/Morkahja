@@ -3089,5 +3089,82 @@
     "mSolutionType": 8,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10257": {
+    "mSolutionID": 10257,
+    "mSolutionIconName": "10257_meadowveil_balm",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Meadowveil Balm",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A small earthenware jar containing a fragrant blend of meadow herbs and softened beeswax. Its subtle enchantment masks unfamiliar scents beneath the natural fragrance of the surrounding vegetation.",
+    "mSolutionType": 30,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10258": {
+    "mSolutionID": 10258,
+    "mSolutionIconName": "10258_stoneweave_powder",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Stoneweave Powder",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A fine, pearlescent powder of enchanted minerals kept within a slender copper flask. Its magic loosens unnatural bonds of rigidity, allowing materials affected by petrifying enchantments to recover their original suppleness.",
+    "mSolutionType": 28,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10259": {
+    "mSolutionID": 10259,
+    "mSolutionIconName": "10259_fieldcall_whistle",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Fieldcall Whistle",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "Carved from a small piece of polished bone and fitted with a slender wooden mouthpiece, this hunting whistle imitates the gentle calls of ground-dwelling birds, helping hunters locate and approach their quarry.",
+    "mSolutionType": 30,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10260": {
+    "mSolutionID": 10260,
+    "mSolutionIconName": "10260_clearwake_beads",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Clearwake Beads",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A string of milky quartz beads threaded upon a fine silver cord. Each bead carries a gentle purifying enchantment intended to dispel magical influences that cloud memory and consciousness.",
+    "mSolutionType": 28,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10313": {
+    "mSolutionID": 10313,
+    "mSolutionIconName": "10313_bankwalkers_treads",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Bankwalker's Treads",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "Supple leather climbing shoes fitted with curved iron cleats and woven ankle straps. Their broad soles provide additional grip upon damp earth and weathered stone.",
+    "mSolutionType": 14,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10314": {
+    "mSolutionID": 10314,
+    "mSolutionIconName": "10314_rungwrights_loop",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Rungwright's Loop",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A reinforced leather loop with a broad wooden foothold and an adjustable bronze clasp. Designed to fasten around wooden supports, it provides a temporary step where ladders and footholds are missing.",
+    "mSolutionType": 14,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10317": {
+    "mSolutionID": 10317,
+    "mSolutionIconName": "10317_bloomglass_key",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Bloomglass Key",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "An elegant copper key with a handle shaped like an unfolding leaf, inset with pale green glass. Its slender shaft ends in two delicately fashioned teeth.",
+    "mSolutionType": 8,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
