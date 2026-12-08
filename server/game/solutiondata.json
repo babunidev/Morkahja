@@ -3331,5 +3331,16 @@
     "mSolutionType": 22,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10393": {
+    "mSolutionID": 10393,
+    "mSolutionIconName": "10393_hearthkeepers_tinder",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Hearthkeeper's Tinder",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A compact bundle of resin-rich wood shavings and finely woven fibers, wrapped in waxed cloth. Prepared by Rokur travelers, it helps establish a dependable flame even in damp surroundings.",
+    "mSolutionType": 26,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }

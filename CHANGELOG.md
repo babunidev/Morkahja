@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New item, artwork by Babuni.** Hearthkeeper's Tinder (10393, Aid) is in the catalog; its encounter A Hearth Against the Cold (20224) follows with its painting. Added by Claude Code (Claude Opus 5.5).
 - **New item, artwork by Babuni.** Quartzbind Poultice (10392, Heal) is in the catalog; its encounter The Weight of Years (20217) follows with its painting. Added by Claude Code (Claude Opus 5.5).
 - **New item, artwork by Babuni.** Oasiswater Essence (10391, Nurture) is in the catalog; its encounter A Taste of Home (20230) follows with its painting. Added by Claude Code (Claude Opus 5.5).
 - **New item, artwork by Babuni.** Courier's Folio (10390, Aid) is in the catalog; its encounter Letters to Distant Homes (20223) follows with its painting. Added by Claude Code (Claude Opus 5.5).
