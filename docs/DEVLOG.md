@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Enchanted Glades individual item
+
+For my encounter-item review, the enchanted footbridge lock receives the Runewake Disc. ChatGPT (GPT-6.2) reviewed both repositories, checked ID 10361 against the catalog, published ledger, specifications and artwork paths, and recorded the [approved specification](encounter-item-drafts/20002.md). Artwork and developer integration remain pending; no source changes, tests or deployment. Local unpublished work and inbox inaccessible.
+
 ## 2026-12-08 — The Hanging Hollow
 
 A sheltered pool beneath a stone arch completes the three reserved Climb scenes in my Vale. ChatGPT (GPT-6.2) reviewed both repositories, checked the remote catalog, ledger, item audit and artwork paths at 7649bcfd, and recorded the [approved encounter and item texts](encounter-drafts/20209.md). Local unpublished work and inbox inaccessible; final ID allocation, artwork and integration pending. The three remaining Open Lock assignments need Management allocation. No runtime tests or deployment.

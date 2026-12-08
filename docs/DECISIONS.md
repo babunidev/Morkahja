@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Enchanted Glades individual item
+
+For my retrospective review, the approved [Runewake Disc](encounter-item-drafts/20002.md) gives Enchanted Glades (20002) its own Open Lock item (10361), keeping the original scene and skill category. Arboreal Cipher Ring and other associations remain intact. ChatGPT (GPT-6.2) recorded the design and ID reservation. No source activation or new mechanic authorized.
+
 ## 2026-12-08 — The Hanging Hollow creative approval
 
 For my Trick production, the [approved specification](encounter-drafts/20209.md) pairs a sheltered rocky hollow with the dedicated Hollowgrip Gauntlets and existing Climb skills. My direction covers this individual assignment, not a general Round 3 opening. ChatGPT (GPT-6.2) prepared and recorded the specification; candidate ID 10315 remains held for Management confirmation. No activation or new mechanics.

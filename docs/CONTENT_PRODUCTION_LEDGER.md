@@ -1,5 +1,7 @@
 # Ethera's Vale — content production ledger
 
+**Retrospective item allocation (2026-12-08):** 20002 Enchanted Glades — [10361 Runewake Disc](encounter-item-drafts/20002.md), Open Lock item type 8, creatively approved, documentation only. Replace B 10228 only after developer validation; preserve Arboreal Cipher Ring and other associations. Icon, integration and verification pending. ID 10361 reserved; do not reuse.
+
 **Retrospective item allocation (2026-12-08):** 20001 Lovely Meadows — [10360 Meadowlock Pick](encounter-item-drafts/20001.md), Open Lock item type 8, creatively approved, documentation only. Earlier candidates 10313 and 10314 are held for 20207 and 20208; preserve those holds and 10312 Millkeeper's Key. Use the upper end of the existing Trick range for retrospective proposals to reduce concurrent allocation conflicts; check each ID individually. Replace B 10136 only after developer validation; preserve Sage Key and 20119 key-only fallback. Icon, integration and verification pending. ID 10360 reserved; do not reuse.
 
 **Retrospective item allocation (2026-12-08):** 20197 The Unquenched Iron — [10255 Emberdraw Tongs](encounter-item-drafts/20197.md), Purge item type 28, creatively approved, documentation only. Replace B 10214 only after developer validation; preserve Chillshard Gauntlet and other associations. Icon, integration and verification pending. ID 10255 reserved; do not reuse. All six Combat retrospective item specifications are creatively approved; artwork/integration remain separate.

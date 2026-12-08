@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Trick item correction (2026-12-08):** recorded approved 10361 Runewake Disc for 20002 Enchanted Glades, preserving Arboreal Cipher Ring and other associations. Updated retrospective tracker and ledger. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **Trick content (2026-12-08):** recorded approved 20209 The Hanging Hollow and dedicated Hollowgrip Gauntlets, candidate 10315 held for Management confirmation; existing Climb skills. Documentation only; no data, art, runtime tests or deployment. ChatGPT (GPT-6.2).
 
 - **New encounter, painting by Babuni.** The Unraveling Ward (20198, Combat/Purge, Arcana) near Captivating Downs, with Wardbreaker Chisel as its named item; it is drawn at random in Ethera's Vale. Added by Claude Code (Claude Opus 5.5).
