@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Individual items developed with encounters
+
+For each new encounter, my preference is to create an individual item in combination with its narrative instead of borrowing an existing item. Each gets its own identity, description and artwork; existing skills remain reusable. This concerns the item's creative origin and primary assignment, not a new restriction on compatible use. Existing content that reused items needs a separate review before changes, with player-owned items and stable IDs preserved. ChatGPT (GPT-6.2) recorded this decision and updated the production policy. The proposed replacement item for 20198 still requires creative approval; no game data changed.
+
 ## 2026-12-08 — One individual item per encounter
 
 For each encounter in my game, the item should be created together with the scene, with an identity of its own. Existing skills can serve many encounters, but a new encounter should not borrow an existing item as its named primary solution. An item's association with its original encounter does not prevent normal category-based use elsewhere. This replaces the earlier optional-item/reuse approach for Ethera's Vale; existing approved skill limits remain. ChatGPT (GPT-6.2) recorded the direction in the shared production rules. The rule starts with the remaining Batch C encounters; previously approved content is preserved pending an individual review, not automatically replaced. No engine, inventory, artwork or deployment changes. See [Approved individual-item rule](CONTENT_COMPLETION_PLAN.md#2026-12-08--one-individual-item-per-encounter-approved).

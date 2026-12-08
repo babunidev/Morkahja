@@ -1,5 +1,12 @@
 # Morkahja — evidence-based roadmap
 
+## Encounter-specific item production — 2026-12-08
+
+- [x] Record the approved one-original-item-per-new-encounter rule and existing-skill reuse in the active production plan and ledger.
+- [ ] Management: coordinate review of reused or missing primary items across all six families, including Combat 20194–20197; verify reserved IDs, propose individual replacements and track artwork and safe integration independently.
+- [ ] Combat 20198: approve the revised item specification before committing content; existing Purge skills remain reusable.
+- [ ] Developer: integrate only approved replacement specifications and artwork; preserve existing item IDs, references and player holdings. No new item-use restriction.
+
 ## Individual encounter items — 2026-12-08
 
 - [x] Record the approved one-new-primary-item rule across all six encounter families; apply immediately to Batch C and later rounds.

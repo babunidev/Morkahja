@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — An item of its own for each encounter
+
+For my encounter production, each new encounter should have an individual item created alongside its story, rather than reuse an item designed for another encounter. Existing skills can serve many situations. ChatGPT (GPT-6.2) reviewed the current production rules, both repositories and the live catalogs, recorded this change in the decision record and synchronized the production documents. The revised 20198 item remains a creative proposal. Existing approved content and player holdings are untouched; Management will coordinate the review of reused or missing primary items. Documentation only; no runtime tests, asset generation or deployment. Local unpublished work and the local-only inbox were not accessible to this cloud session.
+
 ## 2026-12-08 — An item created with each encounter
 
 Every new encounter should have an item of its own, designed alongside its story, rather than borrowing a familiar item from another scene. My intention is not to restrict where an item can be used; the usual solution categories still apply. Existing skills remain shared. ChatGPT (GPT-6.2) recorded this direction in the decision record and synchronized the production rules and roadmap. The remaining Batch C drafts follow the new rule; earlier approved encounters will be reviewed separately rather than changed without approval. Documentation only; no game data, assets, runtime tests or deployment.

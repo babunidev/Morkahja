@@ -1976,6 +1976,8 @@ Recorded Babuni.dev’s direction to publish the actual project after review and
 
 ## Unreleased — 2026-11-04 — Achievement milestones
 
+- **Encounter content policy (2026-12-08):** recorded Babuni's approved direction to develop an original item with each new geographic encounter and reuse existing skills. Updated production rules, review scope and decision record; no game data, assets, mechanics or deployment changes. ChatGPT (GPT-6.2).
+
 ### Changed — human–AI collaboration record (2026-11-19)
 - Added a rule to `AGENTS.md` and `docs/DOCUMENTATION.md`: `docs/AI_COLLABORATION.md` takes no dated entries; contributions are recorded in the journal and changelog. Claude Code (Claude Opus 5.5).
 - Rewrote `docs/AI_COLLABORATION.md` to the shared text used in all of Babuni's repositories: how Babuni works with AI, who did what (the tools and recorded models named in this project's records) and where the details are. The earlier, longer version stays in the Git history. Claude Code (Claude Opus 5.5).
