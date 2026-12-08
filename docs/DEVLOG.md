@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Arcane Meadows individual item
+
+For my retrospective item review, the old tree receives its own [Boughcatcher](encounter-item-drafts/20071.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed specifications and artwork paths at c96e58e7. Creative approval received; exhaustive draft inspection limited by the connector. Artwork and integration pending. No runtime tests, local inbox access or deployment.
+
 ## 2026-12-08 — The Song Between the Stones: Social Batch A completion
 
 A twilight Rokur duet brings the traditions of resonant singing into my Vale. ChatGPT (GPT-6.2) drafted the encounter and Embervoice Horn, consulted both repositories and rechecked source IDs and skill compatibility at main 614ee400. The [approved specification](encounter-drafts/20253.md) completes the three Social Batch A assignments. Artwork, exact placement, integration and Management clearance for Batch B remain separate. Local art and unpublished work remain unverified. No game-data change, map integration, artwork, runtime tests or deployment.

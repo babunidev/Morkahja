@@ -1,5 +1,7 @@
 # Ethera's Vale — content production ledger
 
+**Retrospective item allocation (2026-12-08):** 20071 Arcane Meadows — [10365 Boughcatcher](encounter-item-drafts/20071.md), Climb item type 14, creatively approved, documentation only. Replace B 10211 only after developer validation; preserve Seeker's Grapnel and other associations. Icon, integration and verification pending. ID 10365 reserved; do not reuse.
+
 **Aid Round 3 Batch A creative completion (2026-12-08):** 20215, 20222 and 20229 approved and recorded; working coverage 21/27 (7/7/7), conditional on established legacy classifications. Artwork, map placement and integration pending. Further assignments follow the current Management gate; retrospective corrections remain with Chat 07.
 
 **Retrospective item allocation (2026-12-08):** 20068 Fey Greens — [10364 Bloomwoven Sling](encounter-item-drafts/20068.md), Climb item type 14, creatively approved, documentation only. Replace B 10167 only after developer validation; preserve Faewoven Ladder and other associations. Icon, integration and verification pending. ID 10364 reserved; do not reuse.

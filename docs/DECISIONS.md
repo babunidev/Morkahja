@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Arcane Meadows individual item
+
+For my individual-item correction queue, the [Boughcatcher](encounter-item-drafts/20071.md) (10365) is approved for Arcane Meadows. Preserve the existing narrative and shared grapnel catalog entry; developer integration follows artwork approval.
+
 ## 2026-12-08 — The Song Between the Stones creative approval
 
 For my Social Round 3 Batch A production, the [approved specification](encounter-drafts/20253.md) records a Rokur duet, individual item 10454 Embervoice Horn, existing Performance category, Fire element and Enchanted Gardens setting. ChatGPT (GPT-6.2) drafted and recorded the creative handoff. Approval does not cover completed artwork, activation or mechanics.
