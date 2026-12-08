@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New encounter, painting by Babuni.** A Little More Honey (20229, Nurture, Fire), Mesmerizing Hillsides, with Emberblossom Honey (10388) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **20229 — A Little More Honey:** recorded painting approval and verified local WebP; binary upload pending. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
 
 - **New item, artwork by Babuni.** Tideweave Compress (10425, Heal) is now the named item of The Fading Current (20212), in place of Healing Elixir, which stays in the game. Added by Claude Code (Claude Opus 5.5).
