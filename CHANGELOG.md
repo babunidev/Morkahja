@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Combat content (2026-12-08):** recorded approved 20198 The Unraveling Ward and new primary item 10249 Wardbreaker Chisel, existing Purge skill category and artwork specifications. ID 10248 held due to existing shield artwork. Combat Round 2 writing complete; no game data, assets, mechanics or deployment changes. ChatGPT (GPT-6.2).
+
 - Audited all 234 encounter records (232 geographic) and 267 solution records; documented all named item references, proposed 25 Vale item corrections and recorded slot/fallback review needs in [ENCOUNTER_ITEM_AUDIT](docs/ENCOUNTER_ITEM_AUDIT.md). ChatGPT (GPT-6.2); documentation only, no runtime tests or deployment.
 
 ## 2026-12-08 — Individual encounter item policy (documentation only)

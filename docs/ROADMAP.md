@@ -10,7 +10,8 @@
 
 - [x] Record the approved one-original-item-per-new-encounter rule and existing-skill reuse in the active production plan and ledger.
 - [ ] Management: coordinate review of reused or missing primary items across all six families, including Combat 20194–20197; verify reserved IDs, propose individual replacements and track artwork and safe integration independently.
-- [ ] Combat 20198: approve the revised item specification before committing content; existing Purge skills remain reusable.
+- [x] Combat 20198: approved [The Unraveling Ward](encounter-drafts/20198.md) with new item 10249 Wardbreaker Chisel and existing Purge skills. All Round 2 Combat writing complete.
+- [ ] 20198 encounter painting and item icon; map and catalog integration after artwork approval. Hold 10248 for Management review of existing shield artwork.
 - [ ] Developer: integrate only approved replacement specifications and artwork; preserve existing item IDs, references and player holdings. No new item-use restriction.
 
 ## Individual encounter items — 2026-12-08

@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Combat Batch C encounter and individual item
+
+For my Round 2 Combat production, the approved [The Unraveling Ward](encounter-drafts/20198.md) has its own Wardbreaker Chisel rather than the Rosethorn Locket. Existing Purge skills remain reusable. ChatGPT (GPT-6.2) recorded the approved texts and selected reserved ID 10249 to avoid an existing shield artwork at 10248. Approval covers the specification and artwork handoff, not activation or new mechanics. Earlier integrated encounters remain unchanged.
+
 ## 2026-12-08 — Individual items developed with encounters
 
 For each new encounter, my preference is to create an individual item in combination with its narrative instead of borrowing an existing item. Each gets its own identity, description and artwork; existing skills remain reusable. This concerns the item's creative origin and primary assignment, not a new restriction on compatible use. Existing content that reused items needs a separate review before changes, with player-owned items and stable IDs preserved. ChatGPT (GPT-6.2) recorded this decision and updated the production policy. The proposed replacement item for 20198 still requires creative approval; no game data changed.

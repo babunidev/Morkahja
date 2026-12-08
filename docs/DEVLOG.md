@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Unraveling Ward: Combat Round 2 handoff
+
+The last encounter in my Round 2 Combat allocation has its own Wardbreaker Chisel, following my individual-item direction. ChatGPT (GPT-6.2) preserved the approved narrative and item description, checked both repositories and the catalogs at main bfd6a062, and allocated 10249 instead of 10248 to preserve existing shield artwork. The [specification](encounter-drafts/20198.md) records the existing Purge skill category and both artwork requirements. All three Combat writing assignments are recorded; no runtime tests, asset generation, integration or deployment. Local unpublished work was not accessible.
+
 ## 2026-12-08 — Reviewing encounter items
 
 To give each encounter its own item, my next step is to review the existing catalog. ChatGPT (GPT-6.2) checked every named solution reference in all four slots of 234 source encounter records against 267 solution records. Of 78 geographic encounters in Ethera's Vale, 48 have unique items, 25 share a named item and five lack one. The proposed queue creates 25 items while preserving original associations and existing inventories; individual choices still need approval. The [full audit](ENCOUNTER_ITEM_AUDIT.md) records the source snapshot, every encounter and the limitations. No runtime tests, data changes or deployment.
