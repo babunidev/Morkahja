@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Encounter items (2026-12-08):** recorded approved 10366 Petalstep Staff for 20080 Dreamy Valley; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
+
 
 - **Encounter production (2026-12-08):** verified all eleven Round 3 Batch A creative approvals and opened Batch B for its ten reserved encounters; Batch C remains held. ChatGPT (GPT-6.2); documentation only, no game data or deployment.
 
