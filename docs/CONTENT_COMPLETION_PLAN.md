@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Round 3 Social Batch C progress (2026-12-08):** [20248 — The Art of Possibility](encounter-drafts/20248.md) and dedicated item 10459 Inventor's Links creatively approved and recorded; existing Inspiration skill reused. Working Social creative coverage 26/27 (9/9/8). Inspiration allocation complete; only 20255 Performance remains. Artwork and integration pending. No catalog activation.
+
 **Aid creative allocation complete (2026-12-08):** [20231 — The Table of Four](encounter-drafts/20231.md) and dedicated item 10394 Fourfold Seasoning creatively approved and recorded; existing Nurture skills reused. Round 3 Batch C Aid complete. Working creative coverage 27/27 (9/9/9), conditional on established legacy classifications. No additional Aid encounter assignments. Artwork, exact map placement, integration and separate retrospective corrections remain pending as applicable; final acceptance requires semantic classification and static-data verification. No catalog activation or quota change.
 
 **Round 3 Aid Batch C progress (2026-12-08):** [20224 — A Hearth Against the Cold](encounter-drafts/20224.md) and dedicated item 10393 Hearthkeeper's Tinder creatively approved and recorded; existing Aid skills reused. Working creative coverage 26/27 (Heal 9, Aid 9, Nurture 8); 20231 remains queued. Artwork, exact map placement and integration pending. No catalog activation or quota change.
