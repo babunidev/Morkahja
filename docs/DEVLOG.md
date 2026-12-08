@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Where the Roads Meet painting
+
+The initial waystone looked too much like a children's book illustration for my intended style. After a more grounded treatment and a correction to the Grimnir's mineral hair, the revised painting received my creative approval. ChatGPT (GPT-6.2) consulted both repositories, the relevant lore and three game paintings; ChatGPT image generation (model version not recorded) produced the revisions. Pillow reopened and verified the opaque RGB WebP at 1024 × 1024, with valid RIFF/WEBP signature and 249298 bytes. The binary upload remains pending; the export hash is recorded in the specification. No narrative, gameplay, runtime tests or deployment changes.
+
 ## 2026-12-08 — The Weight of Years painting
 
 For this encounter, my approved painting shows an elderly Grimnir resting amid wildflowers, with a fractured mineral knee, walking stick and flower basket. ChatGPT (GPT-6.2) consulted both repositories, the relevant lore and three game paintings; ChatGPT image generation (model version not recorded) produced the image. Pillow reopened and verified the opaque RGB WebP at 1024 × 1024, with valid RIFF/WEBP signature and 254704 bytes. The binary upload remains pending; the export hash is recorded in the specification. No narrative, gameplay, runtime tests or deployment changes.
