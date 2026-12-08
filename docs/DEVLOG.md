@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Where the Road Ends painting
+
+For this encounter, my approved painting shows the collapsed road from below, with exposed roots, paving stones, flowering hedges and a leaning signpost. ChatGPT (GPT-6.2) consulted both repositories, the relevant lore and three game paintings; ChatGPT image generation (model version not recorded) produced the image. Pillow reopened and verified the opaque RGB WebP at 1024 × 1024, with valid RIFF/WEBP signature and 254836 bytes. The binary upload remains pending; the export hash is recorded in the specification. No narrative, gameplay, runtime tests or deployment changes.
+
 ## 2026-12-08 — The Broken Enclosure painting
 
 For this encounter, my approved painting shows a grey-brown wolf approaching a lamb among broken rails, with the flock and rolling hills behind. ChatGPT (GPT-6.2) consulted both repositories, the relevant lore and three game paintings; ChatGPT image generation (model version not recorded) produced the image. Pillow reopened and verified the opaque RGB WebP at 1024 × 1024, with valid RIFF/WEBP signature and 243388 bytes. The binary upload remains pending; the export hash is recorded in the specification. No narrative, gameplay, runtime tests or deployment changes.
