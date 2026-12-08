@@ -1,5 +1,7 @@
 # Ethera's Vale — content production ledger
 
+**Retrospective item allocation (2026-12-08):** 20250 Rhythm in Stone — [10491 Thunderstones](encounter-item-drafts/20250.md), Performance item type 42, creatively approved, documentation only. Replace B 10445 only after developer validation; preserve Meadow Drum and its dedicated association with 20249. Icon, integration and verification pending. ID 10491 reserved; do not reuse. All four Social retrospective designs approved; artwork/integration remain separate.
+
 **Aid Round 3 Batch B creative completion (2026-12-08):** 20216, 20223 and 20230 approved and recorded; working coverage 24/27 (8/8/8), conditional on established legacy classifications. Artwork, map placement and integration pending. Remaining Batch C assignments 20217, 20224 and 20231 follow current Management authorization. Retrospective corrections remain with Chat 07.
 
 **Combat Round 3 Batch C progress (2026-12-08):** [20201 — The Nameless Letter](encounter-drafts/20201.md) with 10260 Clearwake Beads approved and recorded. Working coverage 26/27 (8 Combat, 9 Purge, 9 Ambush), conditional on legacy reconciliation. Final assignment 20206 authorized; artwork, exact map point and integration pending.

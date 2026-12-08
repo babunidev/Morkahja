@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Rhythm in Stone individual item
+
+For my individual-item correction queue, the [Thunderstones](encounter-item-drafts/20250.md) (10491) are approved for Rhythm in Stone. Preserve the narrative and Meadow Drum's dedicated association with The Meadow Orchestra; developer integration follows artwork approval.
+
 ## 2026-12-08 — The Nameless Letter
 
 For my final Purge encounter, the [approved specification](encounter-drafts/20201.md) pairs an Aevis messenger affected by a memory-clouding enchantment with the dedicated Clearwake Beads (10260) and existing Purge skills. ChatGPT (GPT-6.2) recorded the approved texts and artwork direction. Approval covers the specification, not activation or new mechanics.
