@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Aid content (2026-12-08):** recorded approved 20217 The Weight of Years and dedicated item 10392 Quartzbind Poultice. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **Encounter items (2026-12-08):** recorded approved 10509 Glyphweaver's Folio for 20074 Mysterious Cube; all 25 retrospective designs creatively approved, documentation only for this item, artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Social content (2026-12-08):** recorded approved 20239 A Place in the Story and dedicated item 10458 Legacy Inscription, existing Speechcraft skill and artwork direction. Speechcraft creative coverage complete. Documentation only; no catalog, assets, runtime tests or deployment. ChatGPT (GPT-6.2).
