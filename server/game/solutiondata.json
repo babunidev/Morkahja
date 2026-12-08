@@ -2990,5 +2990,16 @@
     "mSolutionType": 28,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10254": {
+    "mSolutionID": 10254,
+    "mSolutionIconName": "10254_dawnwick_snuffer",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Dawnwick Snuffer",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A small silver candle snuffer lined with finely polished sunstone. Within its bell-shaped crown rests a glimmer of enchanted daylight, intended to dissolve the dark magic that clings to bewitched flames.",
+    "mSolutionType": 28,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
