@@ -3320,5 +3320,16 @@
     "mSolutionType": 34,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10392": {
+    "mSolutionID": 10392,
+    "mSolutionIconName": "10392_quartzbind_poultice",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Quartzbind Poultice",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A soft mineral poultice containing finely ground quartz and restorative springwater, folded within a woven cloth. Grimnir healers apply it around weakened mineral joints to support their natural restoration.",
+    "mSolutionType": 22,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
