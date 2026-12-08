@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Among the Golden Grasses painting
+
+For this encounter, my approved painting keeps the quails in the golden woodland but removes the visible footprints and loose feather. The tracking clues remain in the encounter text. ChatGPT (GPT-6.2) consulted both repositories, the relevant lore and three game paintings; ChatGPT image generation (model version not recorded) produced the artwork. Pillow verified the local opaque RGB WebP at 1024 × 1024, with valid RIFF/WEBP signature and 253010 bytes. Binary upload remains pending; export hashes are recorded in the specification. No narrative, gameplay, runtime tests or deployment changes.
+
 ## 2026-12-08 — The Nameless Letter painting
 
 For this encounter, my approved painting shows the Aevis messenger studying a sealed letter amid scattered correspondence. ChatGPT (GPT-6.2) consulted both repositories, the relevant canon and three existing paintings; ChatGPT image generation (model version not recorded) produced the image. Pillow verified the local opaque RGB WebP at 1024 × 1024, with a valid RIFF/WEBP signature and 254100 bytes. The binary upload remains pending; export hashes are recorded in the specification. No narrative, gameplay, runtime tests or deployment changes.
