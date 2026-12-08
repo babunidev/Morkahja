@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **20203 — Among the Golden Grasses:** recorded approved quail painting without visible footprints or loose feather, verified WebP export and pending binary upload. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
+
 - **New encounter, painting by Babuni.** The Thornbound Wings (20215, Heal, Nature), Arcadian Hills, with the new item Featherweave Dressing (10386), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).
 - **Content records:** the specifications, ledger, item audit and roadmap now say that the content of 8 December is released in 0.9.0-beta.105. Claude Code (Claude Opus 5.5).
 
