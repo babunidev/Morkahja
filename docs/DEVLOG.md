@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-09 — A Taste of Home painting
+
+The Verdani traveler's skin needed a correction before the painting received my creative approval. ChatGPT (GPT-6.2) researched the relevant canon and game art, and ChatGPT image generation (model version not recorded) revised the complexion to olive-green. Pillow verified the RGB WebP at 1024 × 1024 and 247554 bytes. Binary upload remains pending; the export hash is recorded in the encounter specification. No narrative or gameplay changes.
+
 ## 2026-12-08 — A Little More Honey painting
 
 The painting of a Rokur woman preparing spiced cakes beside a young Rokur in the Mesmerizing Hillsides received my creative approval. ChatGPT (GPT-6.2) consulted both repositories, the relevant lore and three existing game paintings; ChatGPT image generation (model version not recorded) produced the painting. Pillow reopened and verified the opaque RGB WebP at 1024 × 1024, with valid RIFF/WEBP signature and 250604 bytes. The binary upload remains pending; the export hash is recorded in the specification. No narrative, gameplay, runtime tests or deployment changes.
