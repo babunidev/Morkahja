@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **20200 — The Weight of Silk:** recorded approved Grimnir painting with engraved mineral scalp, verified WebP export and pending binary upload. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
+
 - **New encounter, painting by Babuni.** The Embersmith's Rest (20214, Heal, Fire) in the southeastern Vale, with the new item Stillfire Compress (10383), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).
 - **20215 — The Thornbound Wings:** approved distant Arcadian Hills landscape with no visible birds; recorded verified WebP export and pending binary upload. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
 
