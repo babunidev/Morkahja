@@ -403,8 +403,8 @@ export const ResultBlock = forwardRef(function ResultBlock(
     levelUpChoiceIds?: number[];
     onChooseLevelUpReward?: (rewardId: number) => Promise<void>;
     /**
-     * Level-up picked before the roll (D-049): the pick already stands in the
-     * middle of the bar, so it shows there at once; the rolled rewards grow out around it.
+     * The skill just picked at a level-up: it flies into the encounter like a
+     * used solution (D-089) and comes out again as the first reward.
      */
     levelUpPickedFirstId?: number;
   },
@@ -899,7 +899,8 @@ export const ResultBlock = forwardRef(function ResultBlock(
     const singleDieFlew = resolutionAction === 'dice'
       && !committedSolutionSetFor(encounterSnapshotId)
       && committedActionFor(encounterSnapshotId) === 'dice';
-    const spentFlew = (resolutionAction !== 'dice' && usedSolutions.length > 0)
+    const pickFlew = levelUpPickedFirstId !== undefined;
+    const spentFlew = pickFlew || (resolutionAction !== 'dice' && usedSolutions.length > 0)
       || committedSolutionSetFor(encounterSnapshotId)?.diceFill === true
       || singleDieFlew;
     if (!spentFlew) {
@@ -909,7 +910,7 @@ export const ResultBlock = forwardRef(function ResultBlock(
     const set = committedSolutionSetFor(encounterSnapshotId);
     const flyingIcons = set ? set.picks.length + (set.diceFill ? 1 : 0) : 1;
     // A single die or solution first rises and hovers with its roll.
-    const hovers = !set && (singleDieFlew || (resolutionAction !== 'dice' && usedSolutions.length > 0));
+    const hovers = !set && (pickFlew || singleDieFlew || (resolutionAction !== 'dice' && usedSolutions.length > 0));
     return setRollsPauseMs(encounterSnapshotId)
       + (hovers ? SINGLE_HOVER_RISE_MS + SINGLE_HOVER_READ_MS : 0)
       + USED_SOLUTION_FLIGHT_MS
@@ -1165,6 +1166,23 @@ export const ResultBlock = forwardRef(function ResultBlock(
       }
     }
 
+    // The skill picked at a level-up is used like a solution (D-089).
+    if (levelUpPickedFirstId !== undefined) {
+      if (!takeCommittedSolutionSpend(encounterSnapshotId, 'level-up-choice')) {
+        return;
+      }
+      const pick = document.querySelector<HTMLElement>(`[data-level-up-choice="${levelUpPickedFirstId}"]`);
+      const rect = pick?.getBoundingClientRect();
+      const solution = solutionsById()[String(levelUpPickedFirstId)] as SolutionRecord | undefined;
+      if (!pick || !rect || rect.width <= 0 || rect.height <= 0 || !solution) {
+        releaseAvatarRoll(encounterSnapshotId);
+        return;
+      }
+      pick.style.visibility = 'hidden';
+      void flyAfterHover(rect, solutionImagePath(solution), String(displayRollAsD20(roll)), true);
+      return;
+    }
+
     // A single roll of the dice (Babuni, 2026-11-17): the die shows its number
     // for a moment where it was rolled, then flies into the encounter like a
     // solution. The dice button fades with the other choices meanwhile.
@@ -1223,7 +1241,7 @@ export const ResultBlock = forwardRef(function ResultBlock(
           slotVisual.style.visibility = '';
         }
       });
-  }, [encounterSnapshotId, equipmentRegain, readOnlyWitness, resolutionAction, resultStarted, roll, usedSolutions]);
+  }, [encounterSnapshotId, equipmentRegain, levelUpPickedFirstId, readOnlyWitness, resolutionAction, resultStarted, roll, usedSolutions]);
 
   // The result's one sequence (D-089): after the used solution or the die is
   // gone, the rewards grow out of the encounter and the losses leave their
@@ -1233,7 +1251,6 @@ export const ResultBlock = forwardRef(function ResultBlock(
   // become visible or clickable.
   const resultItems = [
     ...rewards
-      .filter((reward) => reward.solution.mSolutionID !== levelUpPickedFirstId)
       .map((reward) => ({ kind: 'reward' as const, key: `r:${reward.solution.mSolutionID}`, change: reward })),
     ...losses.map((loss) => ({ kind: 'loss' as const, key: `l:${loss.solution.mSolutionID}`, change: loss })),
   ];
@@ -1599,15 +1616,14 @@ export const ResultBlock = forwardRef(function ResultBlock(
         const showRewards = !rewardsFlyingAway && !rewardDismissInProgress;
         const showLosses = losses.length > 0 && !lossesFlyingAway;
         const rewardShown = (key: string): CSSProperties => {
-          const arrived = landed || key === `r:${levelUpPickedFirstId}`;
           return {
-            opacity: arrived ? 1 : 0,
+            opacity: landed ? 1 : 0,
             // In place at once when it lands; collected, it fades under its flyer.
             transition: collected.has(key) ? 'opacity 130ms ease-out' : 'none',
             // Babuni (2026-11-21): no tooltip and no tap before the reward has
             // arrived in its place, so a mouse resting where the die was rolled
             // does not open it while the roll hovers and the reward flies in.
-            ...(arrived ? {} : { pointerEvents: 'none' as const }),
+            ...(landed ? {} : { pointerEvents: 'none' as const }),
           };
         };
         const entries: Array<(placement: CSSProperties) => ReactNode> = [

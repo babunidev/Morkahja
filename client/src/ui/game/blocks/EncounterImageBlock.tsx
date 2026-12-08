@@ -603,7 +603,7 @@ export function EncounterImageBlock({
     && encounter.encounterId === LEVEL_UP_ENCOUNTER_ID
     && levelUpChoiceIds.length > 0
     && (serverResolution === undefined || levelUpRollHeld || levelUpBarLingers);
-  // The pick made before the roll stays as the first reward (ResultBlock).
+  // The skill picked here flies into the encounter and comes out as the first reward (ResultBlock).
   const levelUpPickedFirst = committedActionFor(encounter.snapshotId) === 'level-up-choice'
     ? serverResolution?.levelUpChosenId
     : undefined;
@@ -1068,7 +1068,7 @@ export function EncounterImageBlock({
               throw error;
             }
           }}
-          onRollShown={() => {
+          onRolled={() => {
             setLevelUpRollHeld(false);
             setLevelUpBarLingers(true);
             window.setTimeout(() => setLevelUpBarLingers(false), 600);

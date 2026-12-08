@@ -1,14 +1,11 @@
 import { createPortal } from 'react-dom';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
-import { displayRollAsD20 } from '@shared/diceInterpreter.js';
 import { gameSolutions } from '../../../data/gameContent.js';
 import { assetUrl } from '../../../assetUrl.js';
 import { isApiErrorCode } from '../../../api/httpErrorMessage.js';
 import { protectedImageProps, preventImageContextMenu, PROTECTED_SURFACE_ATTR } from '../../protectedImage.js';
 import { DEFAULT_BUTTON_SOUND, pickSolutionSound, playSfx, SOLUTION_PLAYBACK_SCALE } from '../../sfx.js';
-import { ROLL_TO_AVATAR_MS, flyRollNumbersToAvatar, hoverRollNumbers } from '../rewardFlyAnimation.js';
-import { releaseAvatarRoll } from '../avatarRollHold.js';
 import {
   ENCOUNTER_ACTIONS_FADE_DURATION_MS,
   ENCOUNTER_ACTIONS_REVEAL_DELAY_MS,
@@ -16,8 +13,7 @@ import {
 import { TooltipDivider, useGameTooltip, type GameTooltipContent } from '../GameTooltip.js';
 import { LEVEL_UP_ENCOUNTER_ID, rewardQuantityForVisibleEntry } from '../visibleEncounterRewards.js';
 import { BOTTOM_EDGE_ANCHOR_STYLE } from './decorativeFrameShared.js';
-import { NEXT_PHASE, actPhaseKey, cancelFramePhase, endFramePhase, planFramePhase } from '../frameTimer.js';
-import { resultReadyDelayMs } from '../resultTiming.js';
+import { NEXT_PHASE, RESULT_READY_ESTIMATE_MS, actPhaseKey, cancelFramePhase, endFramePhase, planFramePhase } from '../frameTimer.js';
 import ChoiceBanner from './ChoiceBanner.js';
 import SkillSelectionGrid from '../../avatar/SkillSelectionGrid.js';
 import { chooseSkillsTitle } from '../../avatar/skillSelection.js';
@@ -30,8 +26,9 @@ import { PANEL_SIDE_PADDING } from './decorativeFrameShared.js';
 /**
  * Level-up choice (D-049, Babuni 2026-11-18): the three rewards wait in the
  * solution bar instead of the die. The one the player picks moves to the
- * middle and bounces while it rolls, shows the roll, and then stays as the
- * first reward while the rolled ones grow out of the encounter around it.
+ * middle and bounces while it rolls. From there it is a used solution like any
+ * other (D-089): the result lets it rise with its roll and fly into the
+ * encounter, and it comes out again with the other rewards.
  */
 
 // The size of a solution in the Inventory (Babuni, 2026-11-26; it was 64 px).
@@ -39,10 +36,6 @@ const SLOT_SIZE = SOLUTION_SIZE;
 const CHOICE_COLUMNS = [2, 3, 4] as const;
 /** The solution's use animation (SolutionBlock), here mirrored, plays this long. */
 const USE_ANIMATION_MS = 1730;
-/** How long the roll shows on the pick before its number flies into the avatar (a set's read time). */
-const ROLL_SHOW_MS = 700;
-/** From the result taking over until its rewards can be clicked (no die flies first). */
-const LEVEL_UP_RESULT_MS = resultReadyDelayMs(0, 1, 0);
 const MOVE_TO_MIDDLE_MS = 380;
 
 interface SolutionRecord {
@@ -86,19 +79,6 @@ const imageStyle: CSSProperties = {
   borderRadius: '50%',
   objectFit: 'cover',
   boxShadow: '0 0 14px rgba(255, 204, 102, 0.38), 0 6px 12px rgba(0, 0, 0, 0.46)',
-};
-
-const rollStyle: CSSProperties = {
-  position: 'absolute',
-  inset: 0,
-  display: 'grid',
-  placeItems: 'center',
-  fontSize: 30,
-  lineHeight: 1,
-  background: 'radial-gradient(circle, rgba(12, 8, 6, 0.6) 0%, rgba(12, 8, 6, 0) 72%)',
-  borderRadius: '50%',
-  pointerEvents: 'none',
-  animation: 'morkahja-level-up-roll-pop 320ms ease-out both',
 };
 
 /** The skill choice (D-081): the creation screen's panel, over the game. */
@@ -152,7 +132,7 @@ const tooltipTitleStyle: CSSProperties = { margin: 0, color: '#ffcc66', fontWeig
 const tooltipMetaStyle: CSSProperties = { margin: 0, color: '#ffcc66' };
 const tooltipTextStyle: CSSProperties = { margin: 0, color: '#f7efe0' };
 
-type Phase = 'choose' | 'rolling' | 'showing' | 'flying' | 'done';
+type Phase = 'choose' | 'rolling' | 'done';
 
 export function LevelUpChoiceBar({
   choiceIds,
@@ -161,7 +141,7 @@ export function LevelUpChoiceBar({
   hidden = false,
   roll,
   onChoose,
-  onRollShown,
+  onRolled,
   learnedSkillIds = [],
 }: {
   /** Learned skills (D-081): shown in the grid, never chosen again. */
@@ -175,8 +155,8 @@ export function LevelUpChoiceBar({
   /** The server's roll once the pick is in. */
   roll?: number;
   onChoose: (rewardId: number) => Promise<void>;
-  /** The roll has been shown on the pick: the result may take over. */
-  onRollShown: () => void;
+  /** The pick has rolled: the result takes over. */
+  onRolled: () => void;
 }) {
   const tips = useGameTooltip();
   const [revealed, setRevealed] = useState(false);
@@ -187,16 +167,8 @@ export function LevelUpChoiceBar({
   const rollingSinceRef = useRef(0);
   const barRef = useRef<HTMLDivElement | null>(null);
   const buttonRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
-  const onRollShownRef = useRef(onRollShown);
-  onRollShownRef.current = onRollShown;
-  const mountedRef = useRef(true);
-  useEffect(() => {
-    // Set again on every mount: development mounts twice.
-    mountedRef.current = true;
-    return () => {
-      mountedRef.current = false;
-    };
-  }, []);
+  const onRolledRef = useRef(onRolled);
+  onRolledRef.current = onRolled;
 
   const solutions = gameSolutions() as Record<string, SolutionRecord>;
   const choices = choiceIds.flatMap((id) => {
@@ -257,36 +229,18 @@ export function LevelUpChoiceBar({
     setShift((middle - (buttonRect.left + buttonRect.width / 2)) / scale);
   }, [chosen]);
 
-  // Once the roll is back and the pick has bounced a while: show the roll, then hand over.
+  // Once the roll is back and the pick has bounced a while: hand over.
   useEffect(() => {
     if (phase !== 'rolling' || roll === undefined) {
       return undefined;
     }
     const wait = Math.max(0, rollingSinceRef.current + USE_ANIMATION_MS - Date.now());
-    const show = window.setTimeout(() => setPhase('showing'), wait);
-    return () => window.clearTimeout(show);
-  }, [phase, roll]);
-
-  useEffect(() => {
-    if (phase !== 'showing') {
-      return undefined;
-    }
     const done = window.setTimeout(() => {
-      // The roll's number flies down into the avatar, where the total then grows.
-      const pick = chosen === null ? undefined : buttonRefs.current.get(chosen);
-      const numbers = pick ? hoverRollNumbers([pick]) : [];
-      // 'flying' re-runs this effect; the hand-over must not depend on it.
-      setPhase('flying');
-      void flyRollNumbersToAvatar(numbers).finally(() => {
-        releaseAvatarRoll(encounterKey);
-        if (mountedRef.current) {
-          setPhase('done');
-          onRollShownRef.current();
-        }
-      });
-    }, ROLL_SHOW_MS);
+      setPhase('done');
+      onRolledRef.current();
+    }, wait);
     return () => window.clearTimeout(done);
-  }, [phase]);
+  }, [phase, roll]);
 
   async function choose(rewardId: number): Promise<void> {
     if (tips.consumeLongPressActivation() || !interactive || chosen !== null) {
@@ -300,7 +254,7 @@ export function LevelUpChoiceBar({
     // Timer 2: from the choice until the level-up's rewards can be clicked.
     planFramePhase(
       actPhaseKey(encounterKey),
-      USE_ANIMATION_MS + ROLL_SHOW_MS + ROLL_TO_AVATAR_MS + LEVEL_UP_RESULT_MS,
+      USE_ANIMATION_MS + RESULT_READY_ESTIMATE_MS,
       { estimate: true },
     );
     playSfx(pickSolutionSound(), { scale: SOLUTION_PLAYBACK_SCALE });
@@ -345,7 +299,7 @@ export function LevelUpChoiceBar({
     };
   }
 
-  // After 'done' the pick stays until the bar goes, over the result taking its place.
+  // After 'done' the pick stays until its flight takes over (ResultBlock).
   const shown = revealed && !hidden;
 
   return (
@@ -413,10 +367,6 @@ export function LevelUpChoiceBar({
   72% { transform: rotate(-3deg) scale(1.02); }
   84% { transform: rotate(0deg) scale(1.1); filter: brightness(1.55); }
   100% { transform: rotate(0deg) scale(1); filter: brightness(1); }
-}
-@keyframes morkahja-level-up-roll-pop {
-  0% { opacity: 0; transform: scale(1.5); }
-  100% { opacity: 1; transform: scale(1); }
 }`}
       </style>
       <span aria-live="polite" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
@@ -466,11 +416,6 @@ export function LevelUpChoiceBar({
               }}
             >
               <SolutionImage alt="" aria-hidden="true" {...protectedImageProps} src={`${SOLUTION_IMAGE_ROOT}/${solution.mSolutionIconName}.webp`} style={imageStyle} />
-              {isChosen && phase === 'showing' && roll !== undefined ? (
-                <span aria-hidden="true" className="morkahja-result-outcome" style={rollStyle}>
-                  {displayRollAsD20(roll)}
-                </span>
-              ) : null}
             </span>
           </button>
         );

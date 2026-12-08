@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Level-up like a used solution (D-089).** The picked skill rolls, rises with its number, flies into the level-up picture and comes out again together with the essences when the timer ends, with the same movement and timing as a used solution. It no longer lies there locked. Direction: Babuni; implemented by Claude Code (Claude Opus 5.5), checked in the local browser on desktop and phone sizes and with a reload in between.
 - **Combat item correction (2026-12-08):** recorded approved 10250 Thicket Rattle for 20033 Wild Bloodfang and updated the retrospective tracker and ledger. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Trick content (2026-12-08):** recorded 20266 The Sleeping Waterwheel and dedicated item 10312 Millkeeper's Key, existing Open Lock category and artwork direction. Documentation only; no catalog, assets, runtime tests or deployment. ChatGPT (GPT-6.2).

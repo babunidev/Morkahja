@@ -71,7 +71,7 @@ const ROUNDS: Array<[string, number, number, number]> = [
   ['empty result', 3930, 1730, resultReadyDelayMs(1900, 0, 0)],
   ['solution set', 4930, 2730, resultReadyDelayMs(1020, 1, 1)],
   ['Atranor', 3930, 1730, resultReadyDelayMs(1900, 0, 5)],
-  ['level-up', 3280, 3130, resultReadyDelayMs(0, 3, 0)],
+  ['level-up', 3280, 1730, resultReadyDelayMs(1900, 3, 0)],
 ];
 
 for (const [name, revealMs, actionMs, readyMs] of ROUNDS) {
