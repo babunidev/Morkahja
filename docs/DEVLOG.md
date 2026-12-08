@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Upward Stream individual item
+
+For my encounter-item review, the suspended stream receives the Stillwater Comb. ChatGPT (GPT-6.2) reviewed both repositories, checked ID 10252 against the catalog, published ledger, Combat specifications and artwork paths, and recorded the [approved specification](encounter-item-drafts/20194.md). Artwork and developer integration remain pending; no source changes, tests or deployment. Local unpublished work and inbox inaccessible.
+
 ## 2026-12-08 — English encounter stories for the next release
 
 After reviewing the Vale stories, I approved the English revisions for the next release. The details I wanted to keep are the ones that let a scene unfold, like the instructions on a letter in The First Journey.
