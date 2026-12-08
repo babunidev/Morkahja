@@ -1,5 +1,7 @@
 # Ethera's Vale — content production ledger
 
+**Retrospective item allocation (2026-12-08):** 20211 A Fox Among the Reeds — [10424 Reedmender Balm](encounter-item-drafts/20211.md), Heal item type 22, creatively approved, documentation only. Replace B 10014 only after developer validation; preserve Soothing Wrap and other associations. Icon, integration and verification pending. ID 10424 reserved; do not reuse.
+
 **Retrospective item allocation (2026-12-08):** 20088 Mesmerizing Hillsides — [10367 Windstead Harness](encounter-item-drafts/20088.md), Climb item type 14, creatively approved, documentation only. Replace B 10071 only after developer validation; preserve Climbing Gear and other associations. Icon, integration and verification pending. ID 10367 reserved; do not reuse. All eight Trick retrospective designs now approved; artwork/integration remain separate.
 
 **Retrospective item allocation (2026-12-08):** 20080 Dreamy Valley — [10366 Petalstep Staff](encounter-item-drafts/20080.md), Climb item type 14, creatively approved, documentation only. Replace B 10167 only after developer validation; preserve Faewoven Ladder and other associations. Icon, integration and verification pending. ID 10366 reserved; do not reuse.

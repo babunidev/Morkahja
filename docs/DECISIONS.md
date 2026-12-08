@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — A Fox Among the Reeds individual item
+
+For my individual-item correction queue, the [Reedmender Balm](encounter-item-drafts/20211.md) (10424) is approved for A Fox Among the Reeds. Preserve the existing narrative and shared wrap catalog entry; developer integration follows artwork approval.
+
 ## 2026-12-08 — Mesmerizing Hillsides individual item
 
 For my individual-item correction queue, the [Windstead Harness](encounter-item-drafts/20088.md) (10367) is approved for Mesmerizing Hillsides. Preserve the existing narrative and shared climbing gear catalog entry; developer integration follows artwork approval.
