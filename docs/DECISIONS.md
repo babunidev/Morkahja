@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — The Water's Melody creative approval
+
+For my Social production, the [approved specification](encounter-drafts/20254.md) records a Verdani water-music performance, individual item 10457 Ripplechime Bowl, existing Performance category, Water element and Fae Pastures setting. ChatGPT (GPT-6.2) drafted and recorded the handoff. No new mechanics or activation authorized.
+
 ## 2026-12-08 — Beyond the Familiar individual item
 
 For my individual-item correction queue, the [Cloudshaper Prism](encounter-item-drafts/20244.md) (10490) is approved for Beyond the Familiar. Preserve the narrative and Storyspark Tiles' dedicated association with A Tale Without an Ending; developer integration follows artwork approval.

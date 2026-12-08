@@ -1,5 +1,10 @@
 # Morkahja — evidence-based roadmap
 
+## Social Round 3 Batch B completion — 2026-12-08
+
+- [x] Record 20254 and dedicated item 10457; Social Batch B complete.
+- [ ] Complete authorized Batch C: 20239, 20248, 20255. Artwork and integration separate.
+
 ## Final Batch C — 2026-12-08
 
 - [ ] Batch C OPEN: nine final assignments. Batch B remains open; 20223, 20230, 20254 must be completed first within their respective families. Other families may proceed immediately. [Active plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-3--final-creative-production-approved-2026-12-08).
