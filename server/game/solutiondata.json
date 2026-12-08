@@ -2979,5 +2979,16 @@
     "mSolutionType": 28,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10253": {
+    "mSolutionID": 10253,
+    "mSolutionIconName": "10253_hushfork",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Hushfork",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A slender tuning fork forged from silver, with a small windstone nestled between its curved prongs. When struck, it releases a deep, gentle tone that quiets unstable magical resonances.",
+    "mSolutionType": 28,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
