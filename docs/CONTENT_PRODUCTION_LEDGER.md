@@ -1,5 +1,7 @@
 # Ethera's Vale — content production ledger
 
+**Retrospective item allocation (2026-12-08):** 20225 Bread Beneath the Open Sky — [10427 Fellowship Loaf](encounter-item-drafts/20225.md), Nurture item type 34, creatively approved, documentation only. Replace B 10075 only after developer validation; preserve Verdani Sourdough and other associations. Icon, integration and verification pending. ID 10427 reserved; do not reuse. All four Aid retrospective designs approved; artwork/integration remain separate.
+
 **Combat Round 3 Batch B creative completion (2026-12-08):** [20200 — The Weight of Silk](encounter-drafts/20200.md) with 10258 Stoneweave Powder and [20203 — Among the Golden Grasses](encounter-drafts/20203.md) with 10259 Fieldcall Whistle approved and recorded. Working coverage 25/27 (8 Combat, 8 Purge, 9 Ambush), conditional on legacy reconciliation. Artwork, exact map points and integration pending. Batch C held until Management opens it.
 
 **Retrospective item allocation (2026-12-08):** 20220 Against the Wind — [10426 Galehold Anchor](encounter-item-drafts/20220.md), Aid item type 26, creatively approved, documentation only. Replace B 10240 only after developer validation; preserve Windward Bulwark and its dedicated association with 20189. Icon, integration and verification pending. ID 10426 reserved; do not reuse.

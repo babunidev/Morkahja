@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Encounter items (2026-12-08):** recorded approved 10427 Fellowship Loaf for 20225 Bread Beneath the Open Sky; all four Aid retrospective designs approved, documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **Combat content (2026-12-08):** recorded approved 20203 Among the Golden Grasses and dedicated item 10259 Fieldcall Whistle; existing Ambush skills reused via legacy 29/30 types pending reconciliation. Combat Batch B writing complete. Specification only; artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Combat content (2026-12-08):** recorded approved 20200 The Weight of Silk and dedicated item 10258 Stoneweave Powder; existing Purge skills reused. Specification only; artwork and integration pending. ChatGPT (GPT-6.2).

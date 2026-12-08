@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Bread Beneath the Open Sky individual item
+
+For my individual-item correction queue, the [Fellowship Loaf](encounter-item-drafts/20225.md) (10427) is approved for Bread Beneath the Open Sky. Preserve the existing narrative and shared sourdough catalog entry; developer integration follows artwork approval.
+
 ## 2026-12-08 — Among the Golden Grasses
 
 For my final Combat round, the [approved specification](encounter-drafts/20203.md) pairs tracking quails in the Tranquil Wilds with the dedicated Fieldcall Whistle (10259) and existing Ambush-compatible skills. ChatGPT (GPT-6.2) recorded the approved texts and artwork direction. Approval covers the specification, not activation or taxonomy migration.

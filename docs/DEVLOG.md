@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Bread Beneath the Open Sky individual item
+
+For my retrospective item review, the roadside meal receives its own [Fellowship Loaf](encounter-item-drafts/20225.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed specifications and artwork paths at 901f3a93. Creative approval received; all four Aid designs approved. Exhaustive draft inspection limited by the connector. Artwork and integration pending. No runtime tests, local inbox access or deployment.
+
 ## 2026-12-08 — Among the Golden Grasses
 
 For the final Ambush encounter in my Vale allocation, the quiet movement of quails offers a hunting and observation moment. ChatGPT (GPT-6.2) drafted the encounter and dedicated item, reviewed both repositories and checked published catalogs, ledger, audit and artwork paths at 416ea3f1. Both Batch B Combat approvals are recorded together to preserve the earlier Weight of Silk approval amid concurrent updates. The [specification](encounter-drafts/20203.md) remains documentation only; artwork, exact map point, integration and legacy subtype reconciliation pending. Local inbox and exhaustive draft-content inspection unavailable; no runtime tests or deployment.
