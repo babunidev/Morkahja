@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Hanging Hollow
+
+A sheltered pool beneath a stone arch completes the three reserved Climb scenes in my Vale. ChatGPT (GPT-6.2) reviewed both repositories, checked the remote catalog, ledger, item audit and artwork paths at 7649bcfd, and recorded the [approved encounter and item texts](encounter-drafts/20209.md). Local unpublished work and inbox inaccessible; final ID allocation, artwork and integration pending. The three remaining Open Lock assignments need Management allocation. No runtime tests or deployment.
+
 ## 2026-12-08 — Lovely Meadows individual item
 
 For my encounter-item review, the meadow's bronze compartment receives the Meadowlock Pick. ChatGPT (GPT-6.2) reviewed both repositories, found the concurrent 10313 and 10314 holds in the Trick ledger and specifications, checked 10360 against published catalogs, reservations and artwork paths, and recorded the [approved specification](encounter-item-drafts/20001.md). Artwork and developer integration remain pending; no source changes, tests or deployment. Local unpublished work and inbox inaccessible.

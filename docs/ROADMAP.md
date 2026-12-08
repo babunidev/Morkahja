@@ -1,5 +1,11 @@
 # Morkahja — evidence-based roadmap
 
+## Trick content — 2026-12-08 (Climb specifications complete)
+
+- [x] Record [20209 The Hanging Hollow](encounter-drafts/20209.md) with Hollowgrip Gauntlets. All three reserved Climb specifications recorded.
+- [ ] Confirm candidate item IDs, approve artworks and validate developer integration.
+- [ ] Management: reconcile remaining Trick classifications and allocate the three remaining Open Lock encounters before drafting.
+
 ## Trick content — 2026-12-08 (individual continuation)
 
 - [x] Record [20208 The Wayfarer's Perch](encounter-drafts/20208.md) with Rungwright's Loop.

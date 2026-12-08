@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — The Hanging Hollow creative approval
+
+For my Trick production, the [approved specification](encounter-drafts/20209.md) pairs a sheltered rocky hollow with the dedicated Hollowgrip Gauntlets and existing Climb skills. My direction covers this individual assignment, not a general Round 3 opening. ChatGPT (GPT-6.2) prepared and recorded the specification; candidate ID 10315 remains held for Management confirmation. No activation or new mechanics.
+
 ## 2026-12-08 — Lovely Meadows individual item
 
 For my retrospective review, the approved [Meadowlock Pick](encounter-item-drafts/20001.md) gives Lovely Meadows (20001) its own Open Lock item. ChatGPT (GPT-6.2) records ID 10360 rather than earlier candidates 10313 and 10314, now held for 20207 and 20208. The higher ID within the allocated Trick range reduces concurrent production conflicts. Sage Key and Simple Treasure's key-only association remain intact. No source activation or new mechanic authorized.

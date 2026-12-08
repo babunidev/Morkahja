@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Trick individual continuation (2026-12-08):** [20209 — The Hanging Hollow](encounter-drafts/20209.md) creatively approved with Hollowgrip Gauntlets (candidate 10315) and existing Climb skills. Working creative coverage 24/27 (Find 9, Open Lock 6, Climb 9), including provisional legacy classifications. All three reserved Climb specifications recorded. Remaining Open Lock assignments and final item allocation subject to Management; no source activation.
+
 **Trick individual continuation (2026-12-08):** [20208 — The Wayfarer's Perch](encounter-drafts/20208.md) creatively approved with Rungwright's Loop (candidate 10314) and existing Climb skills. Working creative coverage 23/27 (Find 9, Open Lock 6, Climb 8), including provisional legacy classifications. General Round 3 gate and final item allocation remain subject to Management; no source activation.
 
 **Trick individual continuation (2026-12-08):** [20207 — Where the Road Ends](encounter-drafts/20207.md) creatively approved with Bankwalker's Treads (candidate 10313) and existing Climb skills. Working creative coverage 22/27 (Find 9, Open Lock 6, Climb 7), including provisional legacy classifications. General Round 3 gate and final item allocation remain subject to Management; no source activation.

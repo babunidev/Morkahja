@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Trick content (2026-12-08):** recorded approved 20209 The Hanging Hollow and dedicated Hollowgrip Gauntlets, candidate 10315 held for Management confirmation; existing Climb skills. Documentation only; no data, art, runtime tests or deployment. ChatGPT (GPT-6.2).
+
 - **New encounter, painting by Babuni.** The Unraveling Ward (20198, Combat/Purge, Arcana) near Captivating Downs, with Wardbreaker Chisel as its named item; it is drawn at random in Ethera's Vale. Added by Claude Code (Claude Opus 5.5).
 - **New item, artwork by Babuni.** Dawnwick Snuffer (10254, Purge) is now the named item of The Borrowed Shadow (20196), in place of Heartstone Torch, which stays in the game. Added by Claude Code (Claude Opus 5.5).
 - **Tips and tutorial (D-092).** Small pop-up tips lead a player from the welcome to the first encounter, which gets a transparent overlay with labels; later ones explain the first result, lost essence, Atranor, level-up, gems and the recovery file. Each shows once, closes with one tap and has the "Tips and tutorial" check mark; the settings have "Show the tutorial again". No tips in a party or over an unlock card. A new avatar already has a fitting specialization and two equipped items after its skill choice; the first own choice of specialization stays free. All texts are in `client/src/ui/tutorial/tutorialTexts.ts`. Implemented by Claude Code (Claude Opus 5.5); covered by `tutorialState.test.ts` and `newAvatarReady.test.ts`, and played locally on desktop and phone size. Not released.
