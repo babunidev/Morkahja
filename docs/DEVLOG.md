@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Where the Road Ends
+
+A washed-away road brings a natural climbing obstacle into my western Vale. ChatGPT (GPT-6.2) reviewed both repositories, checked the remote catalog, ledger, item audit and artwork paths at 270194d3, and recorded the [approved encounter and item texts](encounter-drafts/20207.md). Local unpublished work and inbox inaccessible; final ID allocation, artwork and integration pending. No runtime tests or deployment.
+
 ## 2026-12-08 — The Unquenched Iron individual item
 
 For my encounter-item review, the enchanted ironwork receives the Emberdraw Tongs. ChatGPT (GPT-6.2) reviewed both repositories, checked ID 10255 against the catalog, published ledger, Combat specifications and artwork paths, and recorded the [approved specification](encounter-item-drafts/20197.md). All six Combat item designs are approved; this item's artwork and developer integration remain pending. No source changes, tests or deployment. Local unpublished work and inbox inaccessible.

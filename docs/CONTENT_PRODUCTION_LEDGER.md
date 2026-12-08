@@ -172,7 +172,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20204 | Combat | Ambush | — | — | — | — | — | — |
 | 20205 | Combat | Ambush | — | — | — | — | — | — |
 | 20206 | Combat | Combat | — | — | — | — | — | — |
-| 20207 | Trick | Climb | — | — | — | — | — | — |
+| 20207 | Trick | Climb | [Where the Road Ends](encounter-drafts/20207.md); 10313 Bankwalker's Treads (candidate held for Management), existing 10070 category | 2026-12-08 | 2026-12-08 | Specification only | Remote IDs, category, artwork paths and proposed map point checked | Painting and icon pending |
 | 20208 | Trick | Climb | — | — | — | — | — | — |
 | 20209 | Trick | Climb | — | — | — | — | — | — |
 | 20210 | Aid | Heal | [The Fractured Hand](encounter-drafts/20210.md); 10376 new item, 10033 / 10059 / 10179 existing skills; western trade road near Lovely Meadows, Earth | 2026-11-26 | 2026-12-03 | Game data integrated 2026-12-03 (as specified; Expansion 0, difficulty 1, random) | `npm run release:check` passed locally 2026-12-03; not tried in the browser | Painting `the_fractured_hand.webp` and icon `10376_menders_mineral_paste.webp` uploaded; SHA-256 match the specification |

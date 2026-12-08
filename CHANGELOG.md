@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Trick content (2026-12-08):** recorded approved 20207 Where the Road Ends and dedicated Bankwalker's Treads, candidate 10313 held for Management confirmation; existing Climb skills. Documentation only; no data, art, runtime tests or deployment. ChatGPT (GPT-6.2).
+
 - **Combat item correction (2026-12-08):** recorded approved 10255 Emberdraw Tongs for 20197 The Unquenched Iron, preserving Chillshard Gauntlet and all other associations. Updated retrospective tracker and ledger; six Combat item designs now approved. Documentation only; artwork and integration pending for this item. ChatGPT (GPT-6.2).
 
 - **Aid content (2026-12-08):** recorded approved 20228 The Fragrance of Morning and dedicated item 10385 Morningbloom Infusion; Aid Round 2 creative assignments complete. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).

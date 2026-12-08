@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Where the Road Ends creative approval
+
+For my Trick production, the [approved specification](encounter-drafts/20207.md) pairs a rain-damaged road with the dedicated Bankwalker's Treads and existing Climb skills. My direction to continue applies to the individual assignment, not a general Round 3 opening. ChatGPT (GPT-6.2) prepared and recorded the specification; candidate ID 10313 remains held for Management confirmation. No activation or new mechanics.
+
 ## 2026-12-08 — The Unquenched Iron individual item
 
 For my retrospective review, the approved [Emberdraw Tongs](encounter-item-drafts/20197.md) gives The Unquenched Iron (20197) its own Purge item (10255), keeping the original scene and skill category. Chillshard Gauntlet and other associations remain intact. ChatGPT (GPT-6.2) recorded the design and ID reservation. No source activation or new mechanic authorized.

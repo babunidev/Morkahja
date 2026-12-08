@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Trick individual continuation (2026-12-08):** [20207 — Where the Road Ends](encounter-drafts/20207.md) creatively approved with Bankwalker's Treads (candidate 10313) and existing Climb skills. Working creative coverage 22/27 (Find 9, Open Lock 6, Climb 7), including provisional legacy classifications. General Round 3 gate and final item allocation remain subject to Management; no source activation.
+
 **Round 2 Aid creative completion (2026-12-08):** [20228 — The Fragrance of Morning](encounter-drafts/20228.md) and dedicated item 10385 Morningbloom Infusion creatively approved and recorded; existing Nurture skills reused. All three Batch C Aid specifications recorded; working creative coverage 18/27 (6/6/6), conditional on legacy classifications. Artwork, exact map placement and integration pending. Round 3 awaits Management authorization; retrospective corrections remain separate. No catalog activation or quota change.
 
 **Round 2 Social Batch C complete (2026-12-08):** [20252 — A Canvas of Air](encounter-drafts/20252.md) and its dedicated primary item 10451 Silkdancer's Fan creatively approved and recorded; existing Performance skill category reused. Social creative coverage 18/27 (six per subtype), integrated coverage 15/27. All Social Round 2 creative assignments recorded. Batch C artwork and integration pending; Round 3 requires Management clearance. No catalog or quota change.

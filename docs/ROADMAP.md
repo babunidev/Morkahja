@@ -1,5 +1,10 @@
 # Morkahja — evidence-based roadmap
 
+## Trick content — 2026-12-08 (individual continuation)
+
+- [x] Record [20207 Where the Road Ends](encounter-drafts/20207.md) with Bankwalker's Treads.
+- [ ] Confirm candidate 10313, approve artworks and validate developer integration. General Round 3 gate remains unchanged.
+
 ## Social Round 2 completion — 2026-12-08
 
 - [x] Record [20252 A Canvas of Air](encounter-drafts/20252.md) and dedicated item 10451 Silkdancer's Fan; all three Batch C specifications approved.
