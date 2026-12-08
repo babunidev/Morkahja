@@ -152,7 +152,7 @@
 - [ ] Management: coordinate review of reused or missing primary items across all six families, including Combat 20194–20197; verify reserved IDs, propose individual replacements and track artwork and safe integration independently.
 - [x] Combat 20198: approved [The Unraveling Ward](encounter-drafts/20198.md) with new item 10249 Wardbreaker Chisel and existing Purge skills. All Round 2 Combat writing complete.
 - [x] Items 10249 Wardbreaker Chisel and 10250 Thicket Rattle (in 20033 Wild Bloodfang) added with Babuni's artwork (2026-12-08).
-- [x] 20198 encounter with Babuni's painting and map point on `main` (2026-12-08); not released.
+- [x] 20198 encounter with Babuni's painting and map point on `main` (2026-12-08); released in 0.9.0-beta.105.
 - [ ] Hold 10248 for Management review of existing shield artwork.
 - [ ] Developer: integrate only approved replacement specifications and artwork; preserve existing item IDs, references and player holdings. No new item-use restriction.
 
