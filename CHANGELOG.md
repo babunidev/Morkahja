@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New item, artwork by Babuni.** Bloomwoven Sling (10364, Climb) is now the named item of Fey Greens (20068), in place of Faewoven Ladder, which stays in the game. Added by Claude Code (Claude Opus 5.5).
 - **The Silent Bell (20204):** Babuni's corrected painting replaces the first one. Added by Claude Code (Claude Opus 5.5).
 
 - **Encounter production (2026-12-08):** approved 20206 The Broken Enclosure and dedicated item 10261 Flockwarden's Crook; all 120 geographic encounter concepts and 25 retrospective item designs creatively complete. Closed Round 3 and recorded final quality/integration handoff. Documentation only; no source activation, artwork, runtime tests or deployment. ChatGPT (GPT-6.2).

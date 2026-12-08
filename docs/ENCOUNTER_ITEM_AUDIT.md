@@ -37,7 +37,7 @@ Babuni also authorizes correction of the eight flagged nonzero Slot B category m
 | 20002 — Enchanted Glades | Trick / Open Lock | [10361 Runewake Disc](encounter-item-drafts/20002.md) — specification committed | Approved 2026-12-08 | Final, by Babuni 2026-12-08 | On `main` 2026-12-08; not released |
 | 20004 — Mystic Grass | Trick / Climb | [10362 Stonegrip Gloves](encounter-item-drafts/20004.md) — specification committed | Approved 2026-12-08 | Final, by Babuni 2026-12-08 | On `main` 2026-12-08; not released |
 | 20005 — Seraphic Plains | Trick / Climb | [10363 Pillar Wedge](encounter-item-drafts/20005.md) — specification committed | Approved 2026-12-08 | Final, by Babuni 2026-12-08 | On `main` 2026-12-08; not released |
-| 20068 — Fey Greens | Trick / Climb | [10364 Bloomwoven Sling](encounter-item-drafts/20068.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
+| 20068 — Fey Greens | Trick / Climb | [10364 Bloomwoven Sling](encounter-item-drafts/20068.md) — specification committed | Approved 2026-12-08 | Final, by Babuni 2026-12-08 | On `main` 2026-12-08; not released |
 | 20071 — Arcane Meadows | Trick / Climb | [10365 Boughcatcher](encounter-item-drafts/20071.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20080 — Dreamy Valley | Trick / Climb | [10366 Petalstep Staff](encounter-item-drafts/20080.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20088 — Mesmerizing Hillsides | Trick / Climb | [10367 Windstead Harness](encounter-item-drafts/20088.md) — specification committed | Approved 2026-12-08 | Pending | Pending |

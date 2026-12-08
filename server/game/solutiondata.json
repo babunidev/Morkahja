@@ -3177,5 +3177,16 @@
     "mSolutionType": 14,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10364": {
+    "mSolutionID": 10364,
+    "mSolutionIconName": "10364_bloomwoven_sling",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Bloomwoven Sling",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "Woven from supple plant fibers, this Verdani climbing sling features broad loops reinforced with soft bark. Its flowing weave distributes weight gently across roots and natural stone holds without cutting into their surfaces.",
+    "mSolutionType": 14,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
