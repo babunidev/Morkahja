@@ -49,7 +49,7 @@ Babuni also authorizes correction of the eight flagged nonzero Slot B category m
 | 20243 — The Empty Place | Social | Not drafted / no ID allocated | Pending | Pending | Pending |
 | 20244 — Beyond the Familiar | Social | Not drafted / no ID allocated | Pending | Pending | Pending |
 | 20250 — Rhythm in Stone | Social | Not drafted / no ID allocated | Pending | Pending | Pending |
-| 20011 — Magic Source | Learn | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20011 — Magic Source | Learn | [Vortex Lens](encounter-item-drafts/20011.md); candidate 10508, allocation pending | Approved 2026-12-08; design recorded by Chat 05 | Pending icon | Pending; Chat 07 allocation and developer handoff |
 | 20074 — Mysterious Cube | Learn | Not drafted / no ID allocated | Pending | Pending | Pending |
 | 20012 — Hidden Market | Trade | [10572 — Lanterncut Amber](encounter-item-drafts/20012.md) | Approved 2026-12-08; specification recorded | Pending icon | Pending; source slot and ID checks only |
 

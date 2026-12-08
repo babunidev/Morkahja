@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Learn content (2026-12-08):** recorded approved 20011 Magic Source vortex narrative reconciliation and Vortex Lens item design; handed candidate ID 10508 to Chat 07 for final allocation in the retrospective tracker. No game data, artwork, mechanics or deployment changes. ChatGPT (GPT-6.2).
+
 - **Trade item correction (2026-12-08):** recorded approved 10572 Lanterncut Amber for 20012 Hidden Market in the retrospective specification and tracker. Existing encounter, map, painting and Haggling unchanged; icon and developer integration pending. ChatGPT (GPT-6.2); documentation only, no runtime tests or deployment.
 
 - **Social content (2026-12-08):** recorded approved 20236 The Rules of Play and dedicated primary item 10449 Fairplay Marker, existing Speechcraft skill category and artwork direction. Documentation only; no catalog, assets, runtime tests or deployment. ChatGPT (GPT-6.2).

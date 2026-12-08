@@ -14,7 +14,8 @@
 
 - [x] Record [20258 The Patient Flame](encounter-drafts/20258.md) and [20259 Between the Winds](encounter-drafts/20259.md); both with dedicated items, specification only.
 - [ ] Verify artwork and integrate approved specifications after separate developer handoff.
-- [ ] Review dedicated item additions for 20011 and 20074 and reconcile Magic Source ending; retain existing records until approved.
+- [x] Record approved [20011 Magic Source narrative reconciliation](encounter-drafts/20011.md) and [Vortex Lens item design](encounter-item-drafts/20011.md).
+- [ ] Chat 07: confirm Vortex Lens ID, approve icon and coordinate safe integration; develop 20074 dedicated item separately. Existing records remain intact.
 
 ## Encounter item audit — 2026-12-08
 

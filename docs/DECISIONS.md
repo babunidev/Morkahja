@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Magic Source narrative and individual item
+
+For my Learn encounter Magic Source (20011), the approved [reconciled narrative](encounter-drafts/20011.md) preserves the immense vortex and makes observation of magical currents central. The [Vortex Lens](encounter-item-drafts/20011.md) name and description are also approved. ChatGPT (GPT-6.2) recorded both approvals and handed the item to Chat 07's retrospective tracker; candidate 10508 awaits final allocation. Preserve the existing painting, location and game record until developer integration.
+
 ## 2026-12-08 — Hidden Market individual item approval
 
 My approved [Lanterncut Amber specification](encounter-item-drafts/20012.md) supplies the missing dedicated primary item for 20012 Hidden Market, preserving its existing Trade category alternatives, narrative and location. ChatGPT (GPT-6.2) recorded the design and handoff in the retrospective tracker. No new encounter, skill, mechanic or activation authorized.

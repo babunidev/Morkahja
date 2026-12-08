@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Magic Source reconciliation
+
+The immense vortex remains the heart of Magic Source, with the new text focusing on repeating magical currents rather than a guaranteed awakening. ChatGPT (GPT-6.2) reviewed both repositories, checked the current record and candidate ID at 4fd99386, recorded my approved [narrative](encounter-drafts/20011.md) and [Vortex Lens design](encounter-item-drafts/20011.md), and updated the retrospective tracker for Chat 07. Final ID allocation, icon and developer integration are pending. No runtime tests, data changes, art generation or deployment; local inbox and unpublished work inaccessible.
+
 ## 2026-12-08 — Hidden Market individual item
 
 For the Hidden Market, my approved item is Lanterncut Amber (10572), a faceted trade good reflecting the existing market's gemstones and lamplight. ChatGPT (GPT-6.2) checked the catalog and relevant reservations and recorded the [individual item specification](encounter-item-drafts/20012.md) in the separate retrospective tracker for Chat 07. The existing encounter narrative, painting, map and Haggling remain unchanged. Documentation only; icon, integration, static-data/runtime tests and deployment pending. Unpublished local work not checked.
