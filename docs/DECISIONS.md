@@ -1109,6 +1109,7 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 - Rewards and lost essences lay in position while still locked, which felt clumsy. The timer stays for the game's rhythm; the items now leave later and land when it ends.
 - Exactly two timers per encounter: from collecting the result (or Continue) until the next solutions can be used, and from using a solution until the result can be clicked.
 - The golden line frames the whole encounter. It opens at the top behind the region plate and shrinks down both sides to the bottom.
+- **Level-up (2026-12-08):** the picked skill behaves like a used solution. It rolls, flies into the level-up encounter and comes out again with the rewards when the timer ends, so timing and movement feel the same everywhere.
 
 ## D-090 — Alpha Player: points for achievement ranks, a reliable Legendborn limit, permanent closure (2026-12-07)
 
