@@ -3232,5 +3232,16 @@
     "mSolutionType": 22,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10384": {
+    "mSolutionID": 10384,
+    "mSolutionIconName": "10384_thatchbinders_needle",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Thatchbinder's Needle",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A slender needle fashioned from polished bone, with a broad eye for threading coarse cord between layers of thatch. Its gently curved tip makes it particularly useful for binding reeds and repairing woven structures.",
+    "mSolutionType": 26,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
