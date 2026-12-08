@@ -1,5 +1,11 @@
 # Morkahja — evidence-based roadmap
 
+## Social Round 2 completion — 2026-12-08
+
+- [x] Record [20252 A Canvas of Air](encounter-drafts/20252.md) and dedicated item 10451 Silkdancer's Fan; all three Batch C specifications approved.
+- [ ] Approve and upload Batch C artwork, validate map placement and integrate through developer handoff.
+- [ ] Await Management clearance for Round 3; retrospective item corrections remain with Chat 07.
+
 ## Social content — 2026-12-08 (Inspiration)
 
 - [x] Record [20245 The Hundredth Crossing](encounter-drafts/20245.md) and dedicated item 10450 Milestone Clasp.

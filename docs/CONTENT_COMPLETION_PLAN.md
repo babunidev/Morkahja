@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Round 2 Social Batch C complete (2026-12-08):** [20252 — A Canvas of Air](encounter-drafts/20252.md) and its dedicated primary item 10451 Silkdancer's Fan creatively approved and recorded; existing Performance skill category reused. Social creative coverage 18/27 (six per subtype), integrated coverage 15/27. All Social Round 2 creative assignments recorded. Batch C artwork and integration pending; Round 3 requires Management clearance. No catalog or quota change.
+
 **Round 2 Aid Batch C progress (2026-12-08):** [20221 — A Place for the Rain](encounter-drafts/20221.md) and dedicated item 10384 Thatchbinder's Needle creatively approved and recorded; 20228 remains queued. Art and integration pending. No catalog change.
 
 **Round 2 Social Batch C progress (2026-12-08):** [20245 — The Hundredth Crossing](encounter-drafts/20245.md) and its dedicated primary item 10450 Milestone Clasp creatively approved and recorded; existing Inspiration skill category reused. Social creative coverage 17/27 (Speechcraft 6, Inspiration 6, Performance 5); 20252 remains queued. Artwork and integration pending. No catalog or quota change.

@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — A Canvas of Air creative approval
+
+For my Social Batch C production, the [approved specification](encounter-drafts/20252.md) records an Aevis silk performance, individual item 10451 Silkdancer's Fan, existing Performance category, Air element and Ethereal Glades setting. ChatGPT (GPT-6.2) drafted and recorded the creative handoff. Approval does not cover completed artwork, activation or mechanics, or establish broader silverwood lore.
+
 ## 2026-12-08 — The Borrowed Shadow individual item
 
 For my retrospective review, the approved [Dawnwick Snuffer](encounter-item-drafts/20196.md) gives The Borrowed Shadow (20196) its own Purge item (10254), keeping the original scene and skill category. Heartstone Torch and other associations remain intact. ChatGPT (GPT-6.2) recorded the design and ID reservation. No source activation or new mechanic authorized.

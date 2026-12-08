@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Social content (2026-12-08):** recorded approved 20252 A Canvas of Air and dedicated primary item 10451 Silkdancer's Fan, existing Performance skill category and artwork direction. Social Round 2 creative assignments complete. Documentation only; no catalog, assets, runtime tests or deployment. ChatGPT (GPT-6.2).
+
 - **Aid content (2026-12-08):** recorded approved 20221 A Place for the Rain and dedicated item 10384 Thatchbinder's Needle. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Combat item correction (2026-12-08):** recorded approved 10254 Dawnwick Snuffer for 20196 The Borrowed Shadow, preserving Heartstone Torch and all other associations. Updated retrospective tracker and ledger. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
