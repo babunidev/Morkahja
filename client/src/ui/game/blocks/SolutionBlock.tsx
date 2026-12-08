@@ -1,3 +1,5 @@
+import { ATRANOR_ENCOUNTER_ID } from '../regionName.js';
+import { useTutorialTip } from '../../tutorial/tutorialState.js';
 import { sameSolutionCategory } from '@shared/solutionCategory';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { gameSolutions } from '../../../data/gameContent.js';
@@ -943,6 +945,14 @@ export function SolutionBlock({
     window.addEventListener(HOVER_SET_SPENT_EVENT, onSpent);
     return () => window.removeEventListener(HOVER_SET_SPENT_EVENT, onSpent);
   }, []);
+
+  // The tutorial's first encounter and Atranor (D-092): before anything is used.
+  const untouched = drivesTimer && actionsInteractive && !hidden && !panelOpen && choiceFade === null
+    && activeSolutionSlot === null && diceRollCount === 0 && setPicks.length === 0 && diceRolls.length === 0
+    && !lockedSetPicks?.length && !lockedDiceRolls?.length;
+  const inAtranor = encounter.encounterId === ATRANOR_ENCOUNTER_ID;
+  useTutorialTip('encounter', untouched && !inAtranor);
+  useTutorialTip('atranor', untouched && inAtranor);
 
   useEffect(() => {
     setActionsVisible(false);

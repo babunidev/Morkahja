@@ -75,6 +75,8 @@ export interface AvatarDocument {
   progression: AvatarDocumentProgression;
   /** The skill type the avatar is good at: +1 to its skills' rolls (D-056). */
   specialization?: number | null;
+  /** The game chose the specialization (D-092); the player's first choice is still open and free. */
+  specializationPreselected?: boolean;
   /** Specialization types the avatar has held a skill of (Babuni, 2026-11-26). */
   specializationTypesSeen?: number[];
   /** Free specialization changes earned by new skill types, not used yet. */

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 /**
  * Tips and tutorial (Babuni, 2026-11-23): one setting turns every "?" help in
- * the game on or off, and later the tutorial's tips too. Kept in the browser
+ * the game and the tutorial's tips (D-092) on or off. Kept in the browser
  * like the sound settings; on unless turned off.
  */
 export const TIPS_ENABLED_STORAGE_KEY = 'morkahja.tips.enabled';

@@ -7,7 +7,7 @@ import { setTipsEnabled, useTipsEnabled } from '../tips.js';
 
 /**
  * Tips and tutorial (Babuni, 2026-11-23): a check mark that turns every "?"
- * help in the game on or off, and later the tutorial's tips.
+ * help in the game and the tutorial's tips (D-092) on or off.
  */
 
 const rowStyle: CSSProperties = {
@@ -33,10 +33,11 @@ const boxStyle: CSSProperties = {
   lineHeight: 1,
 };
 
-export default function TipsToggle() {
+/** `compact`: in a tutorial tip, at the tip's text size (D-092). */
+export default function TipsToggle({ compact = false }: { compact?: boolean }) {
   const enabled = useTipsEnabled();
   return (
-    <div style={rowStyle}>
+    <div style={compact ? { ...rowStyle, justifyContent: 'center', gap: 8, fontSize: 'inherit' } : rowStyle}>
       <span id="tips-toggle-label">Tips and tutorial</span>
       <PanelButton
         aria-checked={enabled}
@@ -47,7 +48,7 @@ export default function TipsToggle() {
         }}
         pressKey="settings-tips"
         role="checkbox"
-        visualStyle={boxStyle}
+        visualStyle={compact ? { ...boxStyle, width: 24, height: 24, fontSize: '1rem' } : boxStyle}
       >
         <span aria-hidden="true">{enabled ? '✓' : ''}</span>
       </PanelButton>

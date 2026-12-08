@@ -1,3 +1,4 @@
+import { useTutorialSeen, useTutorialTip } from '../tutorial/tutorialState.js';
 import {
   useEffect,
   useLayoutEffect,
@@ -20,6 +21,8 @@ import {
   editAvatarLook,
   equipAvatarItem,
   fetchAvatars,
+  fetchPlayer,
+  loadStoredSession,
   type EncounterRoomSnapshotDto,
   type PersistedAvatar,
 } from '../../api/http.js';
@@ -65,7 +68,7 @@ import {
   OverviewEnterButton,
   OverviewEquipment,
 } from './AvatarOverview.js';
-import { canPickForSlot, nextEmptyEquipSlot } from './equipmentSlots.js';
+import { canPickForSlot, nextEmptyEquipSlot, shownEquipmentSlots } from './equipmentSlots.js';
 import { readAvatarSpecialization } from '@shared/specialization.js';
 
 const CREATE_AVATAR_ASSET = assetUrl('/UI/03_DASHBOARD/CreateAvatar.webp');
@@ -335,6 +338,29 @@ function AvatarSlot({
   );
 }
 
+/** Whether the player owns a gem, asked while the main menu shows and the gem tip is still to come. */
+function useHasGems(inMenu: boolean): boolean {
+  const [hasGems, setHasGems] = useState(false);
+  const asking = !useTutorialSeen('gem') && inMenu;
+  useEffect(() => {
+    if (!asking) {
+      return undefined;
+    }
+    let cancelled = false;
+    fetchPlayer(loadStoredSession())
+      .then((player) => {
+        if (!cancelled) {
+          setHasGems((player.currencies?.yellow_red_gem ?? 0) > 0);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [asking]);
+  return hasGems;
+}
+
 export function AvatarSelectionPanel({
   avatars,
   creationPreset = null,
@@ -427,6 +453,25 @@ export function AvatarSelectionPanel({
     ? resolvedAvatars.find((avatar) => avatar.id === activeAvatarId) ?? null
     : null;
 
+  // The tutorial's tips up to the first encounter, and in the main menu (D-092).
+  const inMenu = visible && clickable && !enteringGame && creatingSlotIndex === null && !overviewOpen;
+  const hasAvatar = resolvedAvatars.length > 0;
+  const welcomed = useTutorialSeen('welcome-new');
+  const played = useTutorialSeen('played');
+  const hasGems = useHasGems(inMenu);
+  useTutorialTip('welcome-new', inMenu && !hasAvatar);
+  useTutorialTip('welcome', inMenu && hasAvatar && !welcomed);
+  useTutorialTip('recovery', inMenu && played);
+  useTutorialTip('gem', inMenu && hasGems);
+  useTutorialTip('creation', creatingSlotIndex !== null && creationVisible);
+  const choosingSkills = cardAvatar !== null && skillChoiceOpen;
+  useTutorialTip('skills', choosingSkills && cardAvatar.skillSelection?.kind === 'creation');
+  useTutorialTip('specialization', cardAvatar?.specializationPreselected === true && specializationPickerOpen && !skillChoiceOpen);
+  useTutorialTip('equipment', cardAvatar !== null && startEquipOpen && !specializationPickerOpen && !skillChoiceOpen
+    && equipPickSlot === null && !equipPending && shownEquipmentSlots(cardAvatar.inventory).every((id) => id !== null));
+  useTutorialTip('ready', cardAvatar !== null && !cardAvatar.skillSelection && !skillChoiceOpen && !specializationPickerOpen
+    && !startEquipOpen && !editOpen && equipPickSlot === null && overviewClosingInto === null);
+
   function closeCard(): void {
     setOverviewOpen(false);
     setOverviewClosingInto(null);
@@ -498,8 +543,11 @@ export function AvatarSelectionPanel({
     return gameSolutions() as Record<string, { mSolutionInventoryType: number; mSolutionType: number } | undefined>;
   }
 
-  function promptStartEquipment(inventory: PersistedAvatar['inventory']): void {
-    setStartEquipOpen(nextEmptyEquipSlot(inventory, equipSolutions()) !== null);
+  /** A new avatar sees its two ready items (D-092), any other only a free slot. */
+  function promptStartEquipment(avatar: PersistedAvatar): void {
+    setStartEquipOpen(
+      avatar.specializationPreselected === true || nextEmptyEquipSlot(avatar.inventory, equipSolutions()) !== null,
+    );
   }
 
   async function chooseSpecialization(avatar: PersistedAvatar, specialization: number): Promise<void> {
@@ -508,10 +556,15 @@ export function AvatarSelectionPanel({
     try {
       const result = await chooseAvatarSpecialization(avatar.id, specialization);
       onAvatarsChanged?.(resolvedAvatars.map((entry) => (
-        entry.id === avatar.id ? { ...entry, specialization: result.specialization, specializationFreeChanges: result.freeChanges } : entry
+        entry.id === avatar.id ? {
+          ...entry,
+          specialization: result.specialization,
+          specializationFreeChanges: result.freeChanges,
+          specializationPreselected: false,
+        } : entry
       )));
       setSpecializationPickerOpen(false);
-      promptStartEquipment(avatar.inventory);
+      promptStartEquipment(avatar);
     } catch (error) {
       setSpecializationError(userFacingApiErrorMessage(error, 'Could not choose the specialization.'));
     } finally {
@@ -685,11 +738,11 @@ export function AvatarSelectionPanel({
     if (candidate.skillSelection) {
       setSkillChoiceError(null);
       setSkillChoiceOpen(true);
-    } else if (readAvatarSpecialization(candidate) === null) {
+    } else if (candidate.specializationPreselected || readAvatarSpecialization(candidate) === null) {
       setSpecializationError(null);
       setSpecializationPickerOpen(true);
     } else {
-      promptStartEquipment(candidate.inventory);
+      promptStartEquipment(candidate);
     }
   }
 
@@ -944,7 +997,7 @@ export function AvatarSelectionPanel({
           error={specializationError}
           onBack={() => {
             setSpecializationPickerOpen(false);
-            promptStartEquipment(cardAvatar.inventory);
+            promptStartEquipment(cardAvatar);
           }}
           onConfirm={(specialization) => {
             void chooseSpecialization(cardAvatar, specialization);

@@ -227,6 +227,8 @@ export interface PersistedAvatarDto {
   encountersPlayed?: number;
   /** The skill type the avatar is good at: +1 to its skills' rolls (D-056). Null or absent: none chosen. */
   specialization?: number | null;
+  /** The game chose it for a new avatar (D-092): the player's own first choice is still open and free. */
+  specializationPreselected?: boolean;
   /** Free specialization changes the avatar has (one per new skill type, Babuni 2026-11-26). */
   specializationFreeChanges?: number;
   /** Present while the avatar must choose its skills before it plays (D-081). */

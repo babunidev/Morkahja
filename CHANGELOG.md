@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Tips and tutorial (D-092).** Small pop-up tips lead a player from the welcome to the first encounter, which gets a transparent overlay with labels; later ones explain the first result, lost essence, Atranor, level-up, gems and the recovery file. Each shows once, closes with one tap and has the "Tips and tutorial" check mark; the settings have "Show the tutorial again". No tips in a party or over an unlock card. A new avatar already has a fitting specialization and two equipped items after its skill choice; the first own choice of specialization stays free. All texts are in `client/src/ui/tutorial/tutorialTexts.ts`. Implemented by Claude Code (Claude Opus 5.5); covered by `tutorialState.test.ts` and `newAvatarReady.test.ts`, and played locally on desktop and phone size. Not released.
 - **New item, artwork by Babuni.** Hushfork (10253, Purge) is now the named item of The Echoing Pillar (20195), in place of Stormqueller Amulet, which stays in the game. Added by Claude Code (Claude Opus 5.5).
 - **Trick item correction (2026-12-08):** recorded approved 10360 Meadowlock Pick for 20001 Lovely Meadows, preserving Sage Key and its original association. Reallocated earlier candidates 10313/10314 to avoid concurrent 20207/20208 holds. Updated retrospective tracker and ledger. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
 

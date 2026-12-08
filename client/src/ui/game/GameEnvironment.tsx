@@ -1,3 +1,4 @@
+import { markTutorialSeen, useTutorialHold } from '../tutorial/tutorialState.js';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { gameEncounters, gameSolutions } from '../../data/gameContent.js';
 import {
@@ -895,6 +896,10 @@ export function GameEnvironment({
     () => (displayInventory === avatar.inventory ? avatar : { ...avatar, inventory: displayInventory }),
     [avatar, displayInventory],
   );
+
+  // Tips only while playing alone, so reading never holds up a party (D-092).
+  useTutorialHold((room?.participants.filter((participant) => participant.choiceState !== 'disengaged').length ?? 0) > 1);
+  useEffect(() => markTutorialSeen('played'), []);
 
   const helpCalled = room?.helpCalledForEncounter ?? false;
   const partyFull = (room?.participants.filter(

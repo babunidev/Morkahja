@@ -18,10 +18,13 @@ import {
   type SkillSelectionKind,
   type SkillSelectionRule,
 } from '@shared/permanentSkills.js';
+import { isEquippableSolution, normalizeEquipmentSlots } from '@shared/equipment.js';
+import { solutionCategory } from '@shared/solutionCategory.js';
 import { pool, withDocumentTransaction, getPlayer, type DocumentTransaction } from '../db/postgresDocumentStore.js';
 import type { AvatarDocument, AvatarInventory, InventoryItem } from '../types/avatar.js';
 import { getSolutionMap } from './gameData.js';
 import { avatarHeldSpecializationTypes } from './avatarPresentation.js';
+import { equipItemInInventoryState } from './inventoryService.js';
 
 /**
  * Permanent skills (D-081, Babuni 2026-12-04): learning, daily restoration,
@@ -204,6 +207,37 @@ export class SkillSelectionRequestError extends Error {
  * on the locked rows; afterwards no choice is pending. A specialization no
  * longer held is cleared, so the avatar chooses again (D-067).
  */
+/** The type most of the picked skills have, or the first pick's (D-092). */
+function fittingSpecialization(picks: readonly number[], held: readonly number[]): number | null {
+  const types = picks
+    .map((id) => solutionCategory(solutionRecord(id)?.mSolutionType ?? 0))
+    .filter((type) => held.includes(type));
+  const count = (type: number): number => types.filter((entry) => entry === type).length;
+  return types.reduce<number | null>((best, type) => (best === null || count(type) > count(best) ? type : best), null);
+}
+
+/** Fills the empty equipment slots with different starting items (D-092). */
+function equipStartingItems(inventory: AvatarInventory): AvatarInventory {
+  let next = inventory;
+  normalizeEquipmentSlots(inventory.equipped).forEach((equipped, slot) => {
+    const item = equipped === null
+      ? next.items.find((entry) => entry.uses > 0
+        && !entry.permanent
+        && !normalizeEquipmentSlots(next.equipped).includes(entry.solutionId)
+        && isEquippableSolution(solutionRecord(entry.solutionId)))
+      : undefined;
+    if (item) {
+      next = equipItemInInventoryState(next, slot, item.solutionId);
+    }
+  });
+  return next;
+}
+
+/**
+ * A new avatar also gets a fitting specialization and two equipped items, so
+ * the player only has to accept them (D-092). Bots choose as a reset and are
+ * not affected.
+ */
 export async function chooseAvatarSkillsInTransaction(
   transaction: DocumentTransaction,
   playerId: string,
@@ -225,22 +259,30 @@ export async function chooseAvatarSkillsInTransaction(
   if (error) {
     throw new SkillSelectionRequestError(error);
   }
-  const nextInventory = learnSelectedSkillsState(inventory, picks, avatarLevel(avatar));
+  const isNew = avatar.skillSelection?.kind === 'creation';
+  const learned = learnSelectedSkillsState(inventory, picks, avatarLevel(avatar));
+  const nextInventory = isNew ? equipStartingItems(learned) : learned;
   const held = avatarHeldSpecializationTypes(nextInventory);
-  const specialization = typeof avatar.specialization === 'number' && !held.includes(avatar.specialization)
+  const kept = typeof avatar.specialization === 'number' && !held.includes(avatar.specialization)
     ? null
     : avatar.specialization ?? null;
+  const preselected = isNew && kept === null ? fittingSpecialization(picks, held) : null;
+  const specialization = kept ?? preselected;
+  const specializationPreselected = preselected !== null
+    || (kept !== null && avatar.specializationPreselected === true);
   const updated: AvatarDocument = {
     ...avatar,
     inventory: nextInventory,
     skillSelection: null,
     specialization,
+    specializationPreselected,
   };
   await transaction.setInventory(playerId, avatarId, nextInventory as never);
   await transaction.setAvatar(playerId, avatarId, {
     inventory: nextInventory,
     skillSelection: null,
     specialization,
+    specializationPreselected,
   } as never, { merge: true });
   return updated;
 }

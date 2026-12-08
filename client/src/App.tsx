@@ -1,3 +1,5 @@
+import TutorialHost from './ui/tutorial/TutorialHost.js';
+import { useTutorialHold } from './ui/tutorial/tutorialState.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   AchievementProgressDto,
@@ -800,9 +802,12 @@ export default function App() {
       });
   }, [deathOverlayAvatar, session?.accessToken]);
 
+  useTutorialHold(deathOverlayAvatar !== null || roomFullPrompt !== null);
+
   return (
     <BackgroundProvider>
       <PersistentBackground />
+      <TutorialHost />
         {avatarEnterHandoff ? (
           <SolutionStarfield fadingOut={avatarEnterHandoff.fading === true} />
         ) : null}

@@ -18,6 +18,7 @@ import AmbianceVolumeSlider from './AmbianceVolumeSlider.js';
 import MusicVolumeSlider from './MusicVolumeSlider.js';
 import SfxVolumeSlider from './SfxVolumeSlider.js';
 import TipsToggle from './TipsToggle.js';
+import { restartTutorial } from '../tutorial/tutorialState.js';
 import PatchNotesOverlay from './PatchNotesOverlay.js';
 import { LineFrame, framedStyle } from '../common/LineFrame.js';
 import { frameDividerStyle, simpleFrameStyle } from '../common/simpleFrame.js';
@@ -225,12 +226,14 @@ const patchNotesButtonVisualStyle: CSSProperties = {
 export function SettingsScreen({
   onClose,
   onLogout,
+  onTutorialRestart,
   open,
   playerId = '',
   playerName = '',
 }: {
   onClose: () => void;
   onLogout: () => void;
+  onTutorialRestart: () => void;
   open: boolean;
   playerId?: string;
   playerName?: string;
@@ -409,6 +412,20 @@ export function SettingsScreen({
               <AmbianceVolumeSlider />
               <SfxVolumeSlider />
               <TipsToggle />
+              <div style={settingRowStyle}>
+                <span>Tutorial</span>
+                <PanelButton
+                  onClick={() => {
+                    playSfx(DEFAULT_BUTTON_SOUND);
+                    restartTutorial();
+                    onTutorialRestart();
+                  }}
+                  pressKey="settings-tutorial"
+                  visualStyle={{ ...actionButtonVisualStyle, padding: '0 14px' }}
+                >
+                  Show the tutorial again
+                </PanelButton>
+              </div>
               <div style={settingRowStyle}>
                 <span>Recovery key</span>
                 <PanelButton

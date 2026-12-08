@@ -236,14 +236,16 @@ export default function SpecializationPicker({
   onBack: () => void;
   onConfirm: (solutionType: number) => void;
 }) {
-  const current = findSpecialization(avatar.specialization);
+  const selectedAtFirst = findSpecialization(avatar.specialization);
+  // One the game chose for a new avatar (D-092) only has to be accepted; the first choice is still free.
+  const current = avatar.specializationPreselected ? undefined : selectedAtFirst;
   const solutions = gameSolutions() as SkillRecords;
   const choices = choosableSpecializations(
     heldSpecializationTypes(avatar.inventory?.spellbook, (id) => solutions[String(id)]),
     current?.solutionType,
   );
   const freeChanges = avatar.specializationFreeChanges ?? 0;
-  const [selectedType, setSelectedType] = useState<number | null>(current?.solutionType ?? choices[0]?.solutionType ?? null);
+  const [selectedType, setSelectedType] = useState<number | null>(selectedAtFirst?.solutionType ?? choices[0]?.solutionType ?? null);
   const selected = findSpecialization(selectedType) ?? choices[0] ?? null;
   const unchanged = current !== undefined && current.solutionType === selected?.solutionType;
   const cost = unchanged ? 0 : specializationChangeCost(current?.solutionType, freeChanges);

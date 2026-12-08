@@ -1,3 +1,4 @@
+import { useTutorialTip } from '../../tutorial/tutorialState.js';
 import {
   forwardRef,
   useEffect,
@@ -1349,6 +1350,12 @@ export const ResultBlock = forwardRef(function ResultBlock(
     return () => timers.forEach((timer) => window.clearTimeout(timer));
     // The items are read when they are needed; their objects change with every render.
   }, [collectMode, encounterSnapshotId, landed, readOnlyWitness, roll, sequenceReady]);
+
+  // The tutorial's result tips (D-092), once everything can be clicked.
+  const resultCollectable = landed && resultShown && collectMode && !readOnlyWitness && !localContinuePressed;
+  useTutorialTip('result', resultCollectable && rewards.length > 0 && collected.size === 0);
+  useTutorialTip('essence-lost', resultCollectable
+    && losses.some((loss) => loss.solution.mSolutionInventoryType === ESSENCE_INVENTORY_TYPE));
 
   // A witness has nothing to collect; their arrow comes once the party may go on.
   useEffect(() => {

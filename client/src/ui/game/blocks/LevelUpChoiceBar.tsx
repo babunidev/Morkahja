@@ -1,3 +1,4 @@
+import { useTutorialTip } from '../../tutorial/tutorialState.js';
 import { createPortal } from 'react-dom';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
@@ -301,6 +302,8 @@ export function LevelUpChoiceBar({
 
   // After 'done' the pick stays until its flight takes over (ResultBlock).
   const shown = revealed && !hidden;
+
+  useTutorialTip('level-up', interactive && chosen === null && !hidden);
 
   return (
     <>

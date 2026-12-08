@@ -1,3 +1,4 @@
+import { useTutorialHold } from '../tutorial/tutorialState.js';
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { menuPreparingClass, useMenuPreparingCheck } from '../transitions/menuReadiness.js';
 import type {
@@ -423,6 +424,7 @@ export function Dashboard({
   // one of its panels is open over the screen.
   const navRef = useRef<HTMLElement | null>(null);
   const anyPanelOpen = activityOpen || settingsOpen || expansionsOpen || friendsOpen || profileOpen || achievementsOpen;
+  useTutorialHold(anyPanelOpen);
   useEffect(() => {
     if (!navOpen || anyPanelOpen || !showChrome) {
       return undefined;
@@ -746,6 +748,11 @@ export function Dashboard({
         <SettingsScreen
           onClose={() => {
             setSettingsOpen(false);
+          }}
+          onTutorialRestart={() => {
+            // Back to the avatars, where the first tip shows.
+            setSettingsOpen(false);
+            setNavOpen(false);
           }}
           onLogout={onLogout}
           open={settingsOpen}

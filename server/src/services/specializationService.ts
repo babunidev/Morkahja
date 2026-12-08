@@ -55,7 +55,8 @@ export async function chooseAvatarSpecialization(
       throw new SpecializationRequestError('Player not found', 404, 'PLAYER_NOT_FOUND');
     }
 
-    const current = readAvatarSpecialization(avatar);
+    // One the game chose for a new avatar (D-092) is not the player's choice yet.
+    const current = avatar.specializationPreselected ? null : readAvatarSpecialization(avatar);
     const currencies = player.currencies ?? {};
     // The inventory row is authoritative; the avatar's copy is a cache.
     const inventory = (await transaction.getInventory<AvatarInventory>(playerId, avatarId)) ?? avatar.inventory;
@@ -84,6 +85,7 @@ export async function chooseAvatarSpecialization(
       specialization,
       specializationTypesSeen: seen,
       specializationFreeChanges: freeChanges,
+      specializationPreselected: false,
     } as never, { merge: true });
     return { specialization, spent: cost, freeChanges, currencies: nextCurrencies };
   });

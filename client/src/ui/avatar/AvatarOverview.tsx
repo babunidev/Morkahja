@@ -1,3 +1,5 @@
+import { useTipsEnabled } from '../tips.js';
+import { useTutorialSeen } from '../tutorial/tutorialState.js';
 import { useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 
 import type { AvatarInventory, PersistedAvatar } from '../../api/http.js';
@@ -513,6 +515,9 @@ export function OverviewEnterButton({ avatarName, disabled, onEnter }: {
   onEnter: () => void;
 }) {
   const { pulse, isPressed, pressAnimation } = useNavButtonPress();
+  // Glows until the player has been in the world once (D-092).
+  const played = useTutorialSeen('played');
+  const tipsEnabled = useTipsEnabled();
   return (
     <button
       aria-label={`Enter the world with ${avatarName}`}
@@ -521,7 +526,7 @@ export function OverviewEnterButton({ avatarName, disabled, onEnter }: {
         playSfx(DEFAULT_BUTTON_SOUND);
         onEnter();
       }}
-      className="morkahja-panel-button"
+      className={`morkahja-panel-button${tipsEnabled && !played ? ' morkahja-continue-glow-gathering' : ''}`}
       onPointerDown={() => pulse('overview-enter')}
       style={playButtonStyle}
       type="button"

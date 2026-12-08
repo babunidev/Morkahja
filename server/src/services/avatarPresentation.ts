@@ -30,6 +30,8 @@ export interface PersistedAvatarDtoShape {
   sacrificeGemCost?: number;
   /** The skill type the avatar is good at (D-056); null when none is chosen. */
   specialization: number | null;
+  /** The game chose it (D-092); the player's first choice is still open and free. */
+  specializationPreselected?: boolean;
   /** Free changes, counting skill types that are new since they were last recorded. */
   specializationFreeChanges: number;
   /** A skill choice to make before playing (D-081). */
@@ -65,6 +67,10 @@ export function toPersistedAvatarDto(avatar: AvatarDocument): PersistedAvatarDto
     specialization: readAvatarSpecialization(avatar),
     specializationFreeChanges: specializationFreeChanges(avatar, avatarHeldSpecializationTypes(avatar.inventory)).free,
   };
+
+  if (avatar.specializationPreselected && dto.specialization !== null) {
+    dto.specializationPreselected = true;
+  }
 
   if (status === 'failed' && avatar.preDeathSnapshot) {
     dto.sacrificeGemCost = sacrificeCostForLevel(avatar.preDeathSnapshot.level);

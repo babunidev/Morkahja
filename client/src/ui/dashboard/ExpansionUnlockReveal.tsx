@@ -1,3 +1,4 @@
+import { useTutorialHold } from '../tutorial/tutorialState.js';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { acknowledgeExpansionReveal, acknowledgeFrameReveal, fetchExpansionReveals, type PersistedAvatar } from '../../api/http.js';
 import { gameExpansions, gameFrames } from '../../data/gameContent.js';
@@ -386,6 +387,9 @@ export function ExpansionRevealHost({ active, avatars, onAvatarEquipped }: {
       acknowledgingRef.current = false;
     }
   }, []);
+
+  // Unlock cards come before the tutorial's tips (D-092).
+  useTutorialHold(active && (expansion !== null || frameQueue.length > 0));
 
   function frameAnswered(frameId: number): void {
     answeredFramesRef.current.add(frameId);
