@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Seraphic Plains individual item
+
+For my individual-item correction queue, the [Pillar Wedge](encounter-item-drafts/20005.md) (10363) is approved for Seraphic Plains. Preserve the existing narrative and shared Grapnel catalog entry; developer integration follows artwork approval.
+
 ## 2026-12-08 — The Silver Cocoon
 
 For my final Combat round, the [approved specification](encounter-drafts/20199.md) pairs a silver-bound tree in the Magical Glens with the dedicated Silverbane Shears (10256) and existing Purge skills. ChatGPT (GPT-6.2) recorded the approved texts and artwork direction. Approval covers the specification, not activation or new mechanics.

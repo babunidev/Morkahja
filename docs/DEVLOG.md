@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Seraphic Plains individual item
+
+For my retrospective item review, the weathered pillar receives its own [Pillar Wedge](encounter-item-drafts/20005.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed drafts and artwork paths at 88b6bf16. Creative approval received; exhaustive draft check limited by connector, artwork and integration pending. No runtime tests, local inbox access or deployment.
+
 ## 2026-12-08 — The Silver Cocoon
 
 The first Purge encounter in my final Combat round is approved with its individual Silverbane Shears. ChatGPT (GPT-6.2) checked both repositories, the catalog, ledger, audit and artwork paths at main be285b80 and recorded the [specification](encounter-drafts/20199.md). Existing Purge skills remain reusable. No game-data change, asset creation, runtime tests or deployment; local unpublished work inaccessible.
