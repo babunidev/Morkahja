@@ -1,5 +1,13 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Ethera’s Vale narrative review
+
+Reading the new encounters together, I kept hearing the same voices and seeing the same gestures. For this pass I wanted the Vale’s older stories to guide the pacing. The letters in The First Journey and the worn buckle in The Ember Caravan let a history emerge before anyone explains it.
+
+Babuni directed the work as creative. ChatGPT drafted the prose and Codex prepared and checked the review branch (exact model versions unrecorded). The branch revises 24 catalog texts and their matching specifications. Only the specifications change for 20198, 20214 and 20236. These proposals await my review and supersede no earlier approval on main.
+
+A parsed comparison against 4fd99386 found no catalog changes outside the 24 selected narrative fields. All 27 narrative sections were checked against the review copy. No playtest, release check or deployment.
+
 ## 2026-12-08 — Hidden Market individual item
 
 For the Hidden Market, my approved item is Lanterncut Amber (10572), a faceted trade good reflecting the existing market's gemstones and lamplight. ChatGPT (GPT-6.2) checked the catalog and relevant reservations and recorded the [individual item specification](encounter-item-drafts/20012.md) in the separate retrospective tracker for Chat 07. The existing encounter narrative, painting, map and Haggling remain unchanged. Documentation only; icon, integration, static-data/runtime tests and deployment pending. Unpublished local work not checked.
