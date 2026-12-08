@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Combat Round 3 Batch B progress (2026-12-08):** [20200 — The Weight of Silk](encounter-drafts/20200.md) and dedicated item 10258 Stoneweave Powder creatively approved and recorded; working Combat coverage 24/27 (8/8/8), subject to legacy reconciliation. Artwork, map point and integration pending; 20203 remains authorized.
+
 **Trick Round 3 Batch B completion (2026-12-08):** [20205 — A Season Behind Glass](encounter-drafts/20205.md) creatively approved with dedicated item 10317 Bloomglass Key and existing Open Lock skills. Working creative coverage 26/27 (Find 9, Open Lock 8, Climb 9), including provisional legacy classifications. Trick Batch B assignment recorded; final 20267 remains gated. No source activation.
 
 **Round 3 Aid Batch B progress (2026-12-08):** [20216 — When the Blossoms Close](encounter-drafts/20216.md) and dedicated item 10389 Bloomrest Tincture creatively approved and recorded; existing Heal skills reused. Working creative coverage 22/27 (Heal 8, Aid 7, Nurture 7); 20223 and 20230 remain queued. Artwork, exact map placement and integration pending. No catalog activation or quota change.

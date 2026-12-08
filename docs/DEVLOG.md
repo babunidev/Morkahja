@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Weight of Silk
+
+For my next Purge encounter, silk loses its suppleness as an enchantment turns it to stone. ChatGPT (GPT-6.2) drafted the encounter and dedicated item, reviewed both repositories and rechecked published catalogs, ledger, audit and artwork paths at 643ba6f6. The [approved specification](encounter-drafts/20200.md) is documentation only; exhaustive draft-content and local inbox inspection unavailable. Artwork, exact map placement and integration pending. No runtime tests or deployment.
+
 ## 2026-12-08 — A Season Behind Glass
 
 The botanical garden in my eastern Vale offers a new kind of lock, with a closed ventilation window and a dedicated copper key. ChatGPT (GPT-6.2) reviewed both repositories, checked the remote catalog, ledger, item audit and artwork paths at 4db0dbda, and recorded the [approved encounter and item texts](encounter-drafts/20205.md). Local unpublished work and inbox inaccessible; artwork and integration pending. Trick Batch B creative assignment complete; Batch C held. No runtime tests or deployment.
