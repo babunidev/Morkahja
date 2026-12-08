@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Ethera’s Vale (2026-12-08)** — Revised the English stories for 24 existing encounters. Updated three additional story specifications pending assets and integration. ChatGPT and Codex contributed the writing and checks (exact models unrecorded).
+
 - **Combat item correction (2026-12-08):** recorded approved 10251 Horncatcher for 20034 Menacing Goldhorn, proposed slot alignment and retrospective tracker/ledger updates. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **The game survives a database restart.** A lost PostgreSQL connection, idle or in the middle of a transaction, is logged and replaced instead of ending the API; system updates had restarted it this way. Implemented by Claude Code (Claude Opus 5.5), covered by `databaseConnectionLoss.test.ts` and tried on the local backend with a database restart.

@@ -1,5 +1,13 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — English encounter stories for the next release
+
+After reviewing the Vale stories, I approved the English revisions for the next release. The details I wanted to keep are the ones that let a scene unfold, like the instructions on a letter in The First Journey.
+
+Babuni led the creative review. ChatGPT drafted the stories and Codex applied the English text from review commit 5a08fc4d to main (exact model versions unrecorded). A JavaScript comparison against 4b8428be verified 27 narrative sections and 24 changed mEncounterText fields, with all other catalog values preserved. The client reads this catalog through GET /game-data/content. The German review notes remain outside the repository.
+
+20198, 20214 and 20236 remain specification-only. Their individual items are absent from the catalog and all six planned WebP paths were missing on GitHub. No playtest, release check or deployment performed.
+
 ## 2026-12-08 — Menacing Goldhorn individual item
 
 For my encounter-item review, Goldhorn receives the Horncatcher shield. ChatGPT (GPT-6.2) reviewed both repositories, checked ID 10251 against the catalog, published ledger, Combat specifications and artwork paths, and recorded the [approved specification](encounter-item-drafts/20034.md). Artwork and developer integration remain pending; no source changes, tests or deployment. Local unpublished work and inbox inaccessible.
