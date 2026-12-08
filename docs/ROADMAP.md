@@ -102,7 +102,7 @@
 **Alpha Player (D-090, [brief](DEVELOPER_BRIEF_ALPHA_PLAYER.md)):**
 - [x] Reliable Legendborn limit, points for achievement ranks, permanent closure and its texts. Built 2026-12-07, on main and running locally.
 - [x] Released 2026-12-07 (0.9.0-beta.100).
-- [ ] Run the read-only report on the live Alpha Player records and show it to Babuni; then, when Babuni says so, `correct` and `credit` (`server/scripts/alpha-player-records.ts`).
+- [x] Live records checked and ranks already earned credited at Babuni's request (2026-12-08): 225 points for 67 accounts, 4 of 100 Legendborn places taken, nothing to correct.
 
 **Achievement frames (D-091, [brief](DEVELOPER_BRIEF_ACHIEVEMENT_FRAMES.md)):**
 - [x] Frame overview in Avatar creation and Edit avatar, with race and role rules. Released in 0.9.0-beta.100.
