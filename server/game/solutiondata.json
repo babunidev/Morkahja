@@ -3243,5 +3243,16 @@
     "mSolutionType": 26,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10385": {
+    "mSolutionID": 10385,
+    "mSolutionIconName": "10385_morningbloom_infusion",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Morningbloom Infusion",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A fragrant mixture of dried flower petals, wild mint and aromatic herbs, preserved within a delicate porcelain jar. When steeped in warm water, the blend releases a rich fragrance particularly nourishing to the Aevis.",
+    "mSolutionType": 34,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }

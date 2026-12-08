@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New encounter, painting by Babuni.** The Fragrance of Morning (20228, Nurture, Air) in the Celestial Fields, with the new item Morningbloom Infusion (10385), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).
 - **Tutorial tips fade in and out** (D-092), with the same fade as the rest of the game, instead of popping up. Asked for by Babuni, built by Claude Code (Claude Opus 5.5).
 - **20201 — The Nameless Letter:** recorded approved Aevis messenger painting, verified WebP export and pending binary upload. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
 
