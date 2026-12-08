@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Aid content (2026-12-08):** recorded approved 20228 The Fragrance of Morning and dedicated item 10385 Morningbloom Infusion; Aid Round 2 creative assignments complete. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **New item, artwork by Babuni.** Horncatcher (10251, Combat) is now the named item of Menacing Goldhorn (20034). As approved, Combat takes the main slots B and C and Ambush A and D; the four categories stay the same. Added by Claude Code (Claude Opus 5.5).
 - **Social content (2026-12-08):** recorded approved 20252 A Canvas of Air and dedicated primary item 10451 Silkdancer's Fan, existing Performance skill category and artwork direction. Social Round 2 creative assignments complete. Documentation only; no catalog, assets, runtime tests or deployment. ChatGPT (GPT-6.2).
 

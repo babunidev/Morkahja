@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Fragrance of Morning and Aid Round 2 completion
+
+For my Vale, the final Round 2 Aid scene draws on the Aevis relationship with aromatic nourishment. ChatGPT (GPT-6.2) drafted the encounter and individual item and checked the published catalogs, ledger, audit and artwork paths at a361e8a6. The [approved specification](encounter-drafts/20228.md) completes the round's creative assignments. Unpublished work and local inbox inaccessible; artwork, map integration and activation pending. No runtime tests or deployment. Round 3 remains subject to Management clearance.
+
 ## 2026-12-08 — A Canvas of Air: Social Round 2 completion
 
 The final Social encounter of my second production round uses silk and wind for an expressive woodland performance. ChatGPT (GPT-6.2) drafted the encounter and Silkdancer's Fan, consulted both repositories and rechecked source IDs and skill compatibility at main 6503e1cd. The [approved specification](encounter-drafts/20252.md) completes the creative assignments for this round; artwork, exact placement, integration and Management clearance for Round 3 remain separate. Local art and unpublished work remain unverified. No game-data change, map integration, artwork, runtime tests or deployment.

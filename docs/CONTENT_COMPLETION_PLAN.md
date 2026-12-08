@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Round 2 Aid creative completion (2026-12-08):** [20228 — The Fragrance of Morning](encounter-drafts/20228.md) and dedicated item 10385 Morningbloom Infusion creatively approved and recorded; existing Nurture skills reused. All three Batch C Aid specifications recorded; working creative coverage 18/27 (6/6/6), conditional on legacy classifications. Artwork, exact map placement and integration pending. Round 3 awaits Management authorization; retrospective corrections remain separate. No catalog activation or quota change.
+
 **Round 2 Social Batch C complete (2026-12-08):** [20252 — A Canvas of Air](encounter-drafts/20252.md) and its dedicated primary item 10451 Silkdancer's Fan creatively approved and recorded; existing Performance skill category reused. Social creative coverage 18/27 (six per subtype), integrated coverage 15/27. All Social Round 2 creative assignments recorded. Batch C artwork and integration pending; Round 3 requires Management clearance. No catalog or quota change.
 
 **Round 2 Aid Batch C progress (2026-12-08):** [20221 — A Place for the Rain](encounter-drafts/20221.md) and dedicated item 10384 Thatchbinder's Needle creatively approved and recorded; 20228 remains queued. Art and integration pending. No catalog change.
