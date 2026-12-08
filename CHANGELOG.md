@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New encounter, painting by Babuni.** Between the Antlers (20202, Ambush, Nature) in the Bucolic Dale, with Meadowveil Balm (10257) as its named item. It keeps the engine's Hunt subtype, like Wild Bloodfang. Added by Claude Code (Claude Opus 5.5).
 - **Seven new items in the catalog, artwork by Babuni.** Meadowveil Balm (10257), Stoneweave Powder (10258), Fieldcall Whistle (10259), Clearwake Beads (10260), Bankwalker's Treads (10313), Rungwright's Loop (10314) and Bloomglass Key (10317). Their encounters follow later. Added by Claude Code (Claude Opus 5.5).
 - **Four new encounters, paintings by Babuni.** In Ethera's Vale, drawn at random, each with its own new item: The Silver Cocoon (20199, Purge, Silverbane Shears 10256), The Silent Bell (20204, Open Lock, Bellkeeper's Crescent 10316), The Hanging Hollow (20209, Climb, Hollowgrip Gauntlets 10315) and The Sleeping Waterwheel (20266, Open Lock, Millkeeper's Key 10312). Added by Claude Code (Claude Opus 5.5).
 - **Three new items, artwork by Babuni.** Meadowlock Pick (10360, Open Lock) is now the named item of Lovely Meadows (20001), Runewake Disc (10361, Open Lock) of Enchanted Glades (20002) and Stonegrip Gloves (10362, Climb) of Mystic Grass (20004). Sage Key, Arboreal Cipher Ring and Climbing Gear stay in the game. Added by Claude Code (Claude Opus 5.5).

@@ -4597,6 +4597,28 @@
     "mEncounterElement": "Nature",
     "mEncounterSubtype": "Purge"
   },
+  "20202": {
+    "mEncounterDifficulty": 1,
+    "mEncounterExpansion": 0,
+    "mEncounterFollow": 0,
+    "mEncounterID": 20202,
+    "mEncounterImageName": "between_the_antlers",
+    "mEncounterRewardAmount": 1,
+    "mEncounterRewardType": 2,
+    "mEncounterSolutiuonA": 0,
+    "mEncounterSolutiuonB": 10257,
+    "mEncounterSolutiuonC": 0,
+    "mEncounterSolutiuonD": 0,
+    "mEncounterSolutiuonTypeA": 0,
+    "mEncounterSolutiuonTypeB": 30,
+    "mEncounterSolutiuonTypeC": 29,
+    "mEncounterSolutiuonTypeD": 0,
+    "mEncounterText": "A sharp clatter of antlers carries across the sheltered slopes of the Bucolic Dale.\n\nTwo magnificent stags stand upon a narrow path between the hills, their heads pressed together. Their hooves scrape the earth as each strives to force the other backward.\n\nLoose petals scatter beneath their feet.\n\nOne stag breaks away and lifts its head, drawing a deep breath through flared nostrils. For a moment, its attention turns toward the surrounding meadow.\n\nThe other lowers its antlers again.\n\nAlongside the path, a shallow hollow winds between flowering shrubs and patches of tall grass. A few butterflies drift above the sheltered ground, undisturbed by the struggle.\n\nThe stags collide once more.\n\nBeneath the shrubs, the evening breeze carries the scent of crushed herbs.",
+    "mEncounterTitle": "Between the Antlers",
+    "mEncounterType": 1,
+    "mEncounterElement": "Nature",
+    "mEncounterSubtype": "Hunt"
+  },
   "20204": {
     "mEncounterDifficulty": 1,
     "mEncounterExpansion": 0,
