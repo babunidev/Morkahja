@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Trick Round 3 Batch A completion (2026-12-08):** [20204 — The Silent Bell](encounter-drafts/20204.md) creatively approved with dedicated item 10316 Bellkeeper's Crescent and existing Open Lock skills. Working creative coverage 25/27 (Find 9, Open Lock 7, Climb 9), including provisional legacy classifications. Both Trick Batch A assignments recorded; 20205 and 20267 remain gated. No source activation.
+
 **Round 3 Trade Batch A progress (2026-12-08):** [20263 — A Little Piece of Sky](encounter-drafts/20263.md) creatively approved with dedicated item 10573 Dawnvein Quartz and existing Haggling. Working creative coverage 5/6; integrated coverage 4/6. Trade Batch A complete. Artwork, exact map placement and integration pending; 20264 held until Management opens Batch B. No catalog activation or quota change.
 
 **Round 3 Social Batch A progress (2026-12-08):** [20237 — The Marks Beneath the Polish](encounter-drafts/20237.md) and its dedicated primary item 10452 Reconciliation Seal creatively approved and recorded; existing Speechcraft skill category reused. Social creative coverage 19/27 (Speechcraft 7, Inspiration 6, Performance 6); 20246 and 20253 remain in Batch A. Artwork and integration pending. No catalog or quota change.

@@ -1,5 +1,11 @@
 # Morkahja — evidence-based roadmap
 
+## Trick content — 2026-12-08 (Round 3 Batch A)
+
+- [x] Record [20204 The Silent Bell](encounter-drafts/20204.md) with Bellkeeper's Crescent (10316). Both Trick Batch A creative assignments recorded.
+- [ ] Approve artworks, confirm exact map placement and validate developer integration.
+- [ ] Await Management opening Batch B for 20205 and Batch C for 20267.
+
 ## 2026-12-08 — Round 3 Trade Batch A
 
 - [x] Record approved [20263 A Little Piece of Sky](encounter-drafts/20263.md) and 10573 Dawnvein Quartz. Trade creative coverage 5/6.

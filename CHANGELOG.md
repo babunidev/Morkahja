@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Trick content (2026-12-08):** recorded approved 20204 The Silent Bell and dedicated item 10316 Bellkeeper's Crescent, existing Open Lock skills and artwork direction. Documentation only; no data, art, runtime tests or deployment. ChatGPT (GPT-6.2).
+
 - **Trade content (2026-12-08):** recorded approved 20263 A Little Piece of Sky and dedicated item 10573 Dawnvein Quartz, existing Haggling and artwork handoff. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Social content (2026-12-08):** recorded approved 20237 The Marks Beneath the Polish and dedicated primary item 10452 Reconciliation Seal, existing Speechcraft skill category and artwork direction. Documentation only; no catalog, assets, runtime tests or deployment. ChatGPT (GPT-6.2).

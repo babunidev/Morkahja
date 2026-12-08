@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — The Silent Bell creative approval
+
+For my Trick production, the [approved specification](encounter-drafts/20204.md) pairs a secured roadside bell with its own Bellkeeper's Crescent (10316) and existing Open Lock skills. ChatGPT (GPT-6.2) prepared and recorded the specification under the approved Round 3 Batch A allocation. No activation or new mechanics.
+
 ## 2026-12-08 — A Little Piece of Sky creative approval
 
 For my Round 3 Trade production, the [approved specification](encounter-drafts/20263.md) records the Grimnir crystal artisan, Dawnvein Quartz (10573), existing Haggling category and Radiant Heath setting. ChatGPT (GPT-6.2) prepared the creative handoff. Exact placement and artwork approval remain separate; no new mechanic or activation authorized.

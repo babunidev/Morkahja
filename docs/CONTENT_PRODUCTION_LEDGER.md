@@ -178,7 +178,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20201 | Combat | Purge | — | — | — | — | — | — |
 | 20202 | Combat | Ambush | — | — | — | — | — | — |
 | 20203 | Combat | Ambush | — | — | — | — | — | — |
-| 20204 | Trick | Open Lock | Round 3 Batch A OPEN; transferred from unused Combat reservation | — | — | — | — | — |
+| 20204 | Trick | Open Lock | [The Silent Bell](encounter-drafts/20204.md); 10316 Bellkeeper's Crescent (new individual item, reserved), existing 10004 category | 2026-12-08 | 2026-12-08 | Specification only | Remote IDs, category, artwork paths and proposed map point checked | Painting and icon pending |
 | 20205 | Trick | Open Lock | Round 3 Batch B held; transferred from unused Combat reservation | — | — | — | — | — |
 | 20206 | Combat | Combat | — | — | — | — | — | — |
 | 20207 | Trick | Climb | [Where the Road Ends](encounter-drafts/20207.md); 10313 Bankwalker's Treads (Management confirmed reservation 2026-12-08), existing 10070 category | 2026-12-08 | 2026-12-08 | Specification only | Remote IDs, category, artwork paths and proposed map point checked | Painting and icon pending |
