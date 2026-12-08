@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Borrowed Shadow individual item
+
+For my encounter-item review, the bewitched lantern receives the Dawnwick Snuffer. ChatGPT (GPT-6.2) reviewed both repositories, checked ID 10254 against the catalog, published ledger, Combat specifications and artwork paths, and recorded the [approved specification](encounter-item-drafts/20196.md). Artwork and developer integration remain pending; no source changes, tests or deployment. Local unpublished work and inbox inaccessible.
+
 ## 2026-12-08 — The Hundredth Crossing: Social Batch C handoff
 
 The next Inspiration scene in my Vale recognizes an older guide's quiet achievement. ChatGPT (GPT-6.2) drafted the encounter and Milestone Clasp, checked both repositories and rechecked source IDs and skill compatibility at main f4905c82. The [approved specification](encounter-drafts/20245.md) records the narrative, dedicated item and artwork direction. Local art and unpublished work remain unverified. No game-data change, map integration, artwork, runtime tests or deployment.

@@ -1,5 +1,7 @@
 # Ethera's Vale — content production ledger
 
+**Retrospective item allocation (2026-12-08):** 20196 The Borrowed Shadow — [10254 Dawnwick Snuffer](encounter-item-drafts/20196.md), Purge item type 28, creatively approved, documentation only. Replace B 10159 only after developer validation; preserve Heartstone Torch and other associations. Icon, integration and verification pending. ID 10254 reserved; do not reuse.
+
 **Retrospective item allocation (2026-12-08):** 20195 The Echoing Pillar — [10253 Hushfork](encounter-item-drafts/20195.md), Purge item type 28, creatively approved, documentation only. Replace B 10200 only after developer validation; preserve Stormqueller Amulet and other associations. Icon, integration and verification pending. ID 10253 reserved; do not reuse.
 
 **Retrospective item allocation (2026-12-08):** 20194 The Upward Stream — [10252 Stillwater Comb](encounter-item-drafts/20194.md), Purge item type 28, creatively approved, documentation only. Replace B 10087 only after developer validation; preserve Verdani Whip and other associations. Icon, integration and verification pending. ID 10252 reserved; do not reuse.

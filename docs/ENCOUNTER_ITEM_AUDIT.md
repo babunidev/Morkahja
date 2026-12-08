@@ -31,7 +31,7 @@ Babuni also authorizes correction of the eight flagged nonzero Slot B category m
 | 20034 — Menacing Goldhorn | Combat | [10251 Horncatcher](encounter-item-drafts/20034.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20194 — The Upward Stream | Combat / Purge | [10252 Stillwater Comb](encounter-item-drafts/20194.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20195 — The Echoing Pillar | Combat / Purge | [10253 Hushfork](encounter-item-drafts/20195.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
-| 20196 — The Borrowed Shadow | Combat | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20196 — The Borrowed Shadow | Combat / Purge | [10254 Dawnwick Snuffer](encounter-item-drafts/20196.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20197 — The Unquenched Iron | Combat | Not drafted / no ID allocated | Pending | Pending | Pending |
 | 20001 — Lovely Meadows | Trick | Not drafted / no ID allocated | Pending | Pending | Pending |
 | 20002 — Enchanted Glades | Trick | Not drafted / no ID allocated | Pending | Pending | Pending |
