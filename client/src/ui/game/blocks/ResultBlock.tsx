@@ -19,6 +19,7 @@ import {
 import { BOTTOM_EDGE_ANCHOR_STYLE } from './decorativeFrameShared.js';
 import { NEXT_PHASE, actPhaseKey, endFramePhase, planFramePhase } from '../frameTimer.js';
 import { CONTINUE_APPEAR_MS, RESULT_REST_MS, itemTravelTimes, resultReadyDelayMs } from '../resultTiming.js';
+import { playSolutionShuffle } from '../solutionShuffle.js';
 import { GameTooltipCard, TooltipDivider, useGameTooltip, type GameTooltipContent } from '../GameTooltip.js';
 import type { CollectedInventoryChange } from '../collectedInventory.js';
 import {
@@ -434,6 +435,7 @@ export const ResultBlock = forwardRef(function ResultBlock(
   /** When this result's items land (`performance.now()`), and which of them are on their way. */
   const landAtRef = useRef<number | null>(null);
   const departedRef = useRef<Set<string>>(new Set());
+  const stopShuffleRef = useRef<(() => void) | null>(null);
   const postPressContinueRef = useRef(false);
   const outcome = roll === null ? null : interpretRoll(roll);
   const isLevelUp = encounterId === LEVEL_UP_ENCOUNTER_ID;
@@ -543,6 +545,10 @@ export const ResultBlock = forwardRef(function ResultBlock(
     setContinuePressAnimationDone(false);
     setContinueFloatingAfterPress(false);
     postPressContinueRef.current = false;
+    return () => {
+      stopShuffleRef.current?.();
+      stopShuffleRef.current = null;
+    };
   }, [roll, encounterSnapshotId]);
 
   useEffect(() => {
@@ -1283,6 +1289,16 @@ export const ResultBlock = forwardRef(function ResultBlock(
       landAtRef.current = now + delayMs;
       if (!readOnlyWitness && delayMs > 0) {
         planFramePhase(phaseKey, delayMs);
+      }
+      // Until the first item leaves (or the arrow appears), the encounter
+      // shuffles through random solutions.
+      if (playsHere && !readOnlyWitness && !levelUpChoiceMadeRef.current && !prefersReducedMotion()) {
+        stopShuffleRef.current?.();
+        stopShuffleRef.current = playSolutionShuffle(
+          Object.values(solutionsById()).filter((solution) => solution?.mSolutionIconName).map(solutionImagePath),
+          now + spentFlightDurationMs(),
+          landAtRef.current - (itemTravelTimes(items.length)[0] ?? CONTINUE_APPEAR_MS),
+        );
       }
     }
     const landAt = landAtRef.current;

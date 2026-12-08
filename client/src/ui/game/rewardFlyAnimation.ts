@@ -155,7 +155,7 @@ export function setResultBehindPanel(behind: boolean): void {
  * visible flyer would show for those frames at the containing block's top-left
  * corner (left: 0, top: 0, no transform).
  */
-function createIconFlyer(imageSrc: string, size: number, boxShadow: string, overPanels = false): HTMLElement {
+export function createIconFlyer(imageSrc: string, size: number, boxShadow: string, overPanels = false): HTMLElement {
   // A solution picture flies with its frame on top; other icons fly as they are.
   const { root: flyer, image } = createSolutionPictureElement(imageSrc, size);
   flyer.style.visibility = 'hidden';
@@ -184,7 +184,7 @@ function createIconFlyer(imageSrc: string, size: number, boxShadow: string, over
 }
 
 /** The picture inside a flyer, whose loading the flight waits for. */
-function flyerImage(flyer: HTMLElement): HTMLImageElement | null {
+export function flyerImage(flyer: HTMLElement): HTMLImageElement | null {
   return flyer instanceof HTMLImageElement ? flyer : flyer.querySelector('img');
 }
 
