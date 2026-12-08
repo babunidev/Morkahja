@@ -3166,5 +3166,16 @@
     "mSolutionType": 8,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10363": {
+    "mSolutionID": 10363,
+    "mSolutionIconName": "10363_pillar_wedge",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Pillar Wedge",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A tapered bronze wedge threaded with a loop of braided rope. Its ridged sides are shaped to lodge firmly within narrow fissures in weathered stone, providing a temporary foothold where the rock offers little purchase.",
+    "mSolutionType": 14,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
