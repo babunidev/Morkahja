@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Combat item correction (2026-12-08):** recorded approved 10255 Emberdraw Tongs for 20197 The Unquenched Iron, preserving Chillshard Gauntlet and all other associations. Updated retrospective tracker and ledger; six Combat item designs now approved. Documentation only; artwork and integration pending for this item. ChatGPT (GPT-6.2).
+
 - **Aid content (2026-12-08):** recorded approved 20228 The Fragrance of Morning and dedicated item 10385 Morningbloom Infusion; Aid Round 2 creative assignments complete. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **New item, artwork by Babuni.** Horncatcher (10251, Combat) is now the named item of Menacing Goldhorn (20034). As approved, Combat takes the main slots B and C and Ambush A and D; the four categories stay the same. Added by Claude Code (Claude Opus 5.5).

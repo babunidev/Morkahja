@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Unquenched Iron individual item
+
+For my encounter-item review, the enchanted ironwork receives the Emberdraw Tongs. ChatGPT (GPT-6.2) reviewed both repositories, checked ID 10255 against the catalog, published ledger, Combat specifications and artwork paths, and recorded the [approved specification](encounter-item-drafts/20197.md). All six Combat item designs are approved; this item's artwork and developer integration remain pending. No source changes, tests or deployment. Local unpublished work and inbox inaccessible.
+
 ## 2026-12-08 — The Fragrance of Morning and Aid Round 2 completion
 
 For my Vale, the final Round 2 Aid scene draws on the Aevis relationship with aromatic nourishment. ChatGPT (GPT-6.2) drafted the encounter and individual item and checked the published catalogs, ledger, audit and artwork paths at a361e8a6. The [approved specification](encounter-drafts/20228.md) completes the round's creative assignments. Unpublished work and local inbox inaccessible; artwork, map integration and activation pending. No runtime tests or deployment. Round 3 remains subject to Management clearance.

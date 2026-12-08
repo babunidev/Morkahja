@@ -1,5 +1,7 @@
 # Ethera's Vale — content production ledger
 
+**Retrospective item allocation (2026-12-08):** 20197 The Unquenched Iron — [10255 Emberdraw Tongs](encounter-item-drafts/20197.md), Purge item type 28, creatively approved, documentation only. Replace B 10214 only after developer validation; preserve Chillshard Gauntlet and other associations. Icon, integration and verification pending. ID 10255 reserved; do not reuse. All six Combat retrospective item specifications are creatively approved; artwork/integration remain separate.
+
 **Aid Round 2 creative completion (2026-12-08):** all nine new Round 2 assignments recorded; working coverage 18/27 (Heal 6, Aid 6, Nurture 6), conditional on established legacy classifications. Batch C 20214/20221/20228 approved, artwork and integration pending. Round 3 remains closed until Management authorizes it. Retrospective corrections remain with Chat 07.
 
 **Retrospective item allocation (2026-12-08):** 20196 The Borrowed Shadow — [10254 Dawnwick Snuffer](encounter-item-drafts/20196.md), Purge item type 28, creatively approved, documentation only. Replace B 10159 only after developer validation; preserve Heartstone Torch and other associations. Icon, integration and verification pending. ID 10254 reserved; do not reuse.
