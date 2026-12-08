@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Wild Bloodfang individual item
+
+For my retrospective review, the approved [Thicket Rattle](encounter-item-drafts/20033.md) gives Wild Bloodfang (20033) a dedicated Ambush item (10250), keeping the legacy Hunt identifier and Combat alternatives. ChatGPT (GPT-6.2) recorded the design and ID reservation. No source activation or new mechanic authorized.
+
 ## 2026-12-08 — The Sleeping Waterwheel specification
 
 For my Round 2 Trick production, the [The Sleeping Waterwheel specification](encounter-drafts/20266.md) pairs a locked mill sluice with its own Millkeeper's Key (10312) and existing Open Lock skills. My instruction to continue is interpreted as creative approval of the previously presented encounter and item texts, not activation. ChatGPT (GPT-6.2) prepared and recorded the specification after reviewing both repositories. Artwork, exact placement integration and developer verification remain separate.

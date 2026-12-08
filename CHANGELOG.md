@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Combat item correction (2026-12-08):** recorded approved 10250 Thicket Rattle for 20033 Wild Bloodfang and updated the retrospective tracker and ledger. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **Trick content (2026-12-08):** recorded 20266 The Sleeping Waterwheel and dedicated item 10312 Millkeeper's Key, existing Open Lock category and artwork direction. Documentation only; no catalog, assets, runtime tests or deployment. ChatGPT (GPT-6.2).
 
 - **Learn content (2026-12-08):** recorded approved 20011 Magic Source vortex narrative reconciliation and Vortex Lens item design; handed candidate ID 10508 to Chat 07 for final allocation in the retrospective tracker. No game data, artwork, mechanics or deployment changes. ChatGPT (GPT-6.2).

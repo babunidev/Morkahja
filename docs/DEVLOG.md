@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Wild Bloodfang individual item
+
+For my encounter-item review, the Bloodfang's dedicated item is the Thicket Rattle. ChatGPT (GPT-6.2) reviewed both repositories, checked ID 10250 against the catalog, published ledger, Combat specifications and artwork paths, and recorded the [approved specification](encounter-item-drafts/20033.md). Artwork and developer integration remain pending; no source changes, tests or deployment. Local unpublished work and inbox inaccessible.
+
 ## 2026-12-08 — The Sleeping Waterwheel: Trick Round 2 handoff
 
 The last encounter in my Round 2 Trick allocation brings an old riverside mill into the Vale with its own Millkeeper's Key. ChatGPT (GPT-6.2) reviewed both repositories, checked the unused IDs 20266 and 10312, existing type-7 skill 10004, artwork paths and Vale map outline at 670ef98d, and recorded the [specification](encounter-drafts/20266.md). The instruction to continue was treated as approval of the draft only. All three Trick Round 2 creative assignments are recorded; retrospective item corrections stay with Chat 07. No runtime tests, asset generation, integration or deployment; unpublished local work and inbox not accessible.

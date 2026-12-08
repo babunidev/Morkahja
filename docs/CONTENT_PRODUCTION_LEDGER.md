@@ -1,5 +1,7 @@
 # Ethera's Vale — content production ledger
 
+**Retrospective item allocation (2026-12-08):** 20033 Wild Bloodfang — [10250 Thicket Rattle](encounter-item-drafts/20033.md), Ambush item type 30, creatively approved, documentation only. Retain legacy Hunt and existing alternatives. Icon, integration and verification pending. ID 10250 reserved; do not reuse.
+
 ## Active Round 2 queue — 2026-12-03
 
 **Retrospective item correction gate (2026-12-08):** Babuni approves all 25 assignments and the five original associations to retain in [the encounter item audit](ENCOUNTER_ITEM_AUDIT.md#management-authorization--2026-12-08), and authorizes correction of the eight nonzero category mismatches after semantic checks. Chat 07 — Encounter Items owns this separate queue, not the family chats. Individual designs, IDs, icons, safe integration and verification remain pending. No new encounter, skill, taxonomy migration, deployment or player-data change. The Slot A exception and key-only fallback slots remain reviews/preservation, not automatic changes.
