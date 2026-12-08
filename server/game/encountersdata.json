@@ -4663,6 +4663,28 @@
     "mEncounterElement": "Nature",
     "mEncounterSubtype": "Hunt"
   },
+  "20203": {
+    "mEncounterDifficulty": 1,
+    "mEncounterExpansion": 0,
+    "mEncounterFollow": 0,
+    "mEncounterID": 20203,
+    "mEncounterImageName": "among_the_golden_grasses",
+    "mEncounterRewardAmount": 1,
+    "mEncounterRewardType": 2,
+    "mEncounterSolutiuonA": 0,
+    "mEncounterSolutiuonB": 10259,
+    "mEncounterSolutiuonC": 0,
+    "mEncounterSolutiuonD": 0,
+    "mEncounterSolutiuonTypeA": 0,
+    "mEncounterSolutiuonTypeB": 30,
+    "mEncounterSolutiuonTypeC": 29,
+    "mEncounterSolutiuonTypeD": 0,
+    "mEncounterText": "Beneath the golden trees of the Tranquil Wilds, a scattering of tiny footprints crosses a patch of dry earth.\n\nAmong the grasses, several plump quails search for fallen seeds. Their mottled feathers blend beautifully with the ochre leaves covering the ground. Every so often, one raises its head and utters a soft, questioning call.\n\nA branch creaks overhead.\n\nThe little gathering disappears beneath the grass, leaving only a few scattered seeds and the gentle movement of the stems.\n\nFor a while, nothing stirs.\n\nThen a familiar call rises from somewhere among the trees. Another answers from the opposite side of the meadow.\n\nClose to the ground, beneath an arch of tangled roots, a narrow trail winds through the fallen leaves. A single speckled feather rests upon the earth, its delicate edges trembling in the breeze.",
+    "mEncounterTitle": "Among the Golden Grasses",
+    "mEncounterType": 1,
+    "mEncounterElement": "Nature",
+    "mEncounterSubtype": "Hunt"
+  },
   "20204": {
     "mEncounterDifficulty": 1,
     "mEncounterExpansion": 0,

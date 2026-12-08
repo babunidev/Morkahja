@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New encounter, painting by Babuni.** Among the Golden Grasses (20203, Ambush, Nature), Tranquil Wilds, with Fieldcall Whistle (10259) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **New item, artwork by Babuni.** Stonewright's Plumb (10387, Aid) is in the catalog; its encounter Where the Roads Meet (20222) follows with its painting. Added by Claude Code (Claude Opus 5.5).
 - **20203 — Among the Golden Grasses:** recorded approved quail painting without visible footprints or loose feather, verified WebP export and pending binary upload. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
 
