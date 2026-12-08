@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Empty Place individual item
+
+For my retrospective item review, the moment of remembrance receives its own [Remembrance Vessel](encounter-item-drafts/20243.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed specifications and artwork paths at 185336e9. Creative approval received; exhaustive draft inspection limited by the connector. Artwork and integration pending. No runtime tests, local inbox access or deployment.
+
 ## 2026-12-08 — A Promise in Passing individual item
 
 For my retrospective item review, the farewell receives its own [Wayfarer's Almanac](encounter-item-drafts/20235.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed specifications and artwork paths at f3d0430b. Creative approval received; exhaustive draft inspection limited by the connector. Artwork and integration pending. No runtime tests, local inbox access or deployment.

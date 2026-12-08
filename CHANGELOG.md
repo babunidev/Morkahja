@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Encounter items (2026-12-08):** recorded approved 10489 Remembrance Vessel for 20243 The Empty Place; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **Encounter items (2026-12-08):** recorded approved 10488 Wayfarer's Almanac for 20235 A Promise in Passing; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Encounter items (2026-12-08):** recorded approved 10427 Fellowship Loaf for 20225 Bread Beneath the Open Sky; all four Aid retrospective designs approved, documentation only, artwork and integration pending. ChatGPT (GPT-6.2).

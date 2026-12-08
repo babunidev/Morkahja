@@ -46,7 +46,7 @@ Babuni also authorizes correction of the eight flagged nonzero Slot B category m
 | 20220 — Against the Wind | Aid / Aid | [10426 Galehold Anchor](encounter-item-drafts/20220.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20225 — Bread Beneath the Open Sky | Aid / Nurture | [10427 Fellowship Loaf](encounter-item-drafts/20225.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20235 — A Promise in Passing | Social / Speechcraft | [10488 Wayfarer's Almanac](encounter-item-drafts/20235.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
-| 20243 — The Empty Place | Social | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20243 — The Empty Place | Social / Inspiration | [10489 Remembrance Vessel](encounter-item-drafts/20243.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20244 — Beyond the Familiar | Social | Not drafted / no ID allocated | Pending | Pending | Pending |
 | 20250 — Rhythm in Stone | Social | Not drafted / no ID allocated | Pending | Pending | Pending |
 | 20011 — Magic Source | Learn | [Vortex Lens](encounter-item-drafts/20011.md); 10508 reserved by Management 2026-12-08 | Approved 2026-12-08; design recorded by Chat 05 | Pending icon | Pending; Chat 07 developer handoff |

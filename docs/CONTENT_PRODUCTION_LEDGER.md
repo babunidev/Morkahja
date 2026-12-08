@@ -1,5 +1,7 @@
 # Ethera's Vale — content production ledger
 
+**Retrospective item allocation (2026-12-08):** 20243 The Empty Place — [10489 Remembrance Vessel](encounter-item-drafts/20243.md), Inspiration item type 40, creatively approved, documentation only. Replace B 10217 only after developer validation; preserve Spiritkindle Amulet and other associations. Icon, integration and verification pending. ID 10489 reserved; do not reuse.
+
 **Retrospective item allocation (2026-12-08):** 20235 A Promise in Passing — [10488 Wayfarer's Almanac](encounter-item-drafts/20235.md), Speechcraft item type 18, creatively approved, documentation only. Replace B 10440 only after developer validation; preserve Wordkeeper's Stone and its dedicated association with 20232. Icon, integration and verification pending. ID 10488 reserved; do not reuse.
 
 **Retrospective item allocation (2026-12-08):** 20225 Bread Beneath the Open Sky — [10427 Fellowship Loaf](encounter-item-drafts/20225.md), Nurture item type 34, creatively approved, documentation only. Replace B 10075 only after developer validation; preserve Verdani Sourdough and other associations. Icon, integration and verification pending. ID 10427 reserved; do not reuse. All four Aid retrospective designs approved; artwork/integration remain separate.

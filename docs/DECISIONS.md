@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — The Empty Place individual item
+
+For my individual-item correction queue, the [Remembrance Vessel](encounter-item-drafts/20243.md) (10489) is approved for The Empty Place. Preserve the narrative and shared amulet catalog entry; developer integration follows artwork approval.
+
 ## 2026-12-08 — A Promise in Passing individual item
 
 For my individual-item correction queue, the [Wayfarer's Almanac](encounter-item-drafts/20235.md) (10488) is approved for A Promise in Passing. Preserve the narrative and Wordkeeper's Stone's dedicated association with Where Two Roads Meet; developer integration follows artwork approval.
