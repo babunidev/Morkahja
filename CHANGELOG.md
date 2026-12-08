@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New item, artwork by Babuni.** Windstead Harness (10367, Climb) is now the named item of Mesmerizing Hillsides (20088), in place of Climbing Gear, which stays in the game. Added by Claude Code (Claude Opus 5.5).
 - **New item, artwork by Babuni.** Petalstep Staff (10366, Climb) is now the named item of Dreamy Valley (20080), in place of Faewoven Ladder, which stays in the game. Added by Claude Code (Claude Opus 5.5).
 - **New item, artwork by Babuni.** Boughcatcher (10365, Climb) is now the named item of Arcane Meadows (20071), in place of Seeker's Grapnel, which stays in the game. Added by Claude Code (Claude Opus 5.5).
 - **Pillar Wedge (10363):** Babuni's newer version of the picture replaces the first one. Added by Claude Code (Claude Opus 5.5).

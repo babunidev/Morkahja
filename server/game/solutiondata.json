@@ -3210,5 +3210,16 @@
     "mSolutionType": 14,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10367": {
+    "mSolutionID": 10367,
+    "mSolutionIconName": "10367_windstead_harness",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Windstead Harness",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A lightweight climbing harness fashioned from overlapping leather straps and woven silver-gray cords. Its broad waistband and adjustable balancing straps help maintain a steady posture upon exposed rock faces where the wind gathers strength.",
+    "mSolutionType": 14,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
