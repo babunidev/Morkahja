@@ -4817,6 +4817,28 @@
     "mEncounterElement": "Fire",
     "mEncounterSubtype": "Heal"
   },
+  "20215": {
+    "mEncounterDifficulty": 1,
+    "mEncounterExpansion": 0,
+    "mEncounterFollow": 0,
+    "mEncounterID": 20215,
+    "mEncounterImageName": "the_thornbound_wings",
+    "mEncounterRewardAmount": 1,
+    "mEncounterRewardType": 2,
+    "mEncounterSolutiuonA": 0,
+    "mEncounterSolutiuonB": 10386,
+    "mEncounterSolutiuonC": 0,
+    "mEncounterSolutiuonD": 0,
+    "mEncounterSolutiuonTypeA": 0,
+    "mEncounterSolutiuonTypeB": 22,
+    "mEncounterSolutiuonTypeC": 21,
+    "mEncounterSolutiuonTypeD": 0,
+    "mEncounterText": "Beneath the flowering hedges of the Arcadian Hills, a small bird sits upon a crooked branch. Its feathers shimmer with shades of violet and gold, changing whenever the sunlight touches them.\n\nFrom somewhere above comes a familiar call.\n\nThe bird spreads its wings, but only one unfolds completely. Between the feathers of the other lies a broken thorn, surrounded by a thin line of dried blood.\n\nIt settles again.\n\nA second bird descends through the blossoms, carrying a slender blade of grass in its beak. It lands beside its companion and carefully tucks the grass into a little nest hidden among the branches.\n\nFor a while, the two sit together.\n\nThen the uninjured bird takes flight, leaving the other beneath a gently swaying canopy of white flowers.",
+    "mEncounterTitle": "The Thornbound Wings",
+    "mEncounterType": 3,
+    "mEncounterElement": "Nature",
+    "mEncounterSubtype": "Heal"
+  },
   "20218": {
     "mEncounterDifficulty": 1,
     "mEncounterExpansion": 0,

@@ -3254,5 +3254,16 @@
     "mSolutionType": 34,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10386": {
+    "mSolutionID": 10386,
+    "mSolutionIconName": "10386_featherweave_dressing",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Featherweave Dressing",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A delicate dressing woven from soft plant fibers and coated with a soothing herbal balm. Its light, flexible weave is particularly suited to tending wounds beneath feathers and fine fur.",
+    "mSolutionType": 22,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }

@@ -1,5 +1,10 @@
 # Morkahja — changelog
 
+## Unreleased
+
+- **New encounter, painting by Babuni.** The Thornbound Wings (20215, Heal, Nature), Arcadian Hills, with the new item Featherweave Dressing (10386), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).
+- **Content records:** the specifications, ledger, item audit and roadmap now say that the content of 8 December is released in 0.9.0-beta.105. Claude Code (Claude Opus 5.5).
+
 ## 2026-12-08 — 0.9.0-beta.105: tutorial (D-092), solution shuffle (D-089), eleven new Ethera's Vale encounters and 29 new items
 
 Player-facing patch note in `PatchNotesOverlay.tsx`. Released on Babuni's go-ahead; record in `docs/DEPLOYMENT.md`.
