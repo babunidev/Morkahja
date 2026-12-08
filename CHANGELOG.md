@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **New encounter, painting by Babuni.** When the Blossoms Close (20216, Heal, Water), Enchanted Glades, with Bloomrest Tincture (10389) as its named item. Added by Claude Code (Claude Opus 5.5).
+- **New encounter, painting by Babuni.** A Canvas of Air (20252, Performance, Air), Ethereal Glades, with the new item Silkdancer's Fan (10451), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** The Wayfarer's Perch (20208, Climb, Air), northern Vale, with Rungwright's Loop (10314) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** The Hundredth Crossing (20245, Inspiration, Air), Mystical Vale, with the new item Milestone Clasp (10450), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).
 - **20208 — The Wayfarer's Perch:** recorded painting approval and verified local WebP; binary upload pending. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
