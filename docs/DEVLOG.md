@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Menacing Goldhorn individual item
+
+For my encounter-item review, Goldhorn receives the Horncatcher shield. ChatGPT (GPT-6.2) reviewed both repositories, checked ID 10251 against the catalog, published ledger, Combat specifications and artwork paths, and recorded the [approved specification](encounter-item-drafts/20034.md). Artwork and developer integration remain pending; no source changes, tests or deployment. Local unpublished work and inbox inaccessible.
+
 ## 2026-12-08 — Wild Bloodfang individual item
 
 For my encounter-item review, the Bloodfang's dedicated item is the Thicket Rattle. ChatGPT (GPT-6.2) reviewed both repositories, checked ID 10250 against the catalog, published ledger, Combat specifications and artwork paths, and recorded the [approved specification](encounter-item-drafts/20033.md). Artwork and developer integration remain pending; no source changes, tests or deployment. Local unpublished work and inbox inaccessible.
