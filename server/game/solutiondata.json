@@ -2968,5 +2968,16 @@
     "mSolutionType": 10,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10252": {
+    "mSolutionID": 10252,
+    "mSolutionIconName": "10252_stillwater_comb",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Stillwater Comb",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A slender comb carved from translucent blue crystal, its widely spaced teeth polished to a silvery sheen. Drawn through entangled currents of magic, it loosens their bonds, allowing the elements to resume their natural flow.",
+    "mSolutionType": 28,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
