@@ -9,7 +9,7 @@
 ## Combat Round 3 Batch A — 2026-12-08
 
 - [x] Record approved [20199 — The Silver Cocoon](encounter-drafts/20199.md) and 10256 Silverbane Shears; artwork and integration pending.
-- [ ] 20202 Ambush creative assignment; B/C remain held.
+- [x] Record approved [20202 — Between the Antlers](encounter-drafts/20202.md) and 10257 Meadowveil Balm; artwork, subtype reconciliation and integration pending. Combat Batch A complete; B/C subject to Management gates.
 
 ## Social Round 3 Batch A — Inspiration (2026-12-08)
 
