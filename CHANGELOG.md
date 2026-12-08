@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Trick content (2026-12-08):** recorded approved 20205 A Season Behind Glass and dedicated item 10317 Bloomglass Key, existing Open Lock skills and artwork direction. Documentation only; no data, art, runtime tests or deployment. ChatGPT (GPT-6.2).
+
 - **Encounter items (2026-12-08):** recorded approved 10424 Reedmender Balm for 20211 A Fox Among the Reeds; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Aid content (2026-12-08):** recorded approved 20216 When the Blossoms Close and dedicated item 10389 Bloomrest Tincture. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).

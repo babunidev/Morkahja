@@ -1,5 +1,11 @@
 # Morkahja — evidence-based roadmap
 
+## Trick content — 2026-12-08 (Round 3 Batch B)
+
+- [x] Record [20205 A Season Behind Glass](encounter-drafts/20205.md) with Bloomglass Key (10317). Trick Batch B creative assignment recorded.
+- [ ] Approve artworks, confirm exact map placement and validate developer integration.
+- [ ] Await Management opening Batch C for 20267.
+
 ## Round 3 Batch B gate — 2026-12-08
 
 - [x] Batch A creatively complete: 11/11, cumulative milestone 101.

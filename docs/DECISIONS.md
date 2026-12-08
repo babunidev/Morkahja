@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — A Season Behind Glass creative approval
+
+For my Trick production, the [approved specification](encounter-drafts/20205.md) pairs a botanical glass dome with its own Bloomglass Key (10317) and existing Open Lock skills. ChatGPT (GPT-6.2) prepared and recorded the specification under the approved Round 3 Batch B allocation. No activation or new mechanics.
+
 ## 2026-12-08 — A Fox Among the Reeds individual item
 
 For my individual-item correction queue, the [Reedmender Balm](encounter-item-drafts/20211.md) (10424) is approved for A Fox Among the Reeds. Preserve the existing narrative and shared wrap catalog entry; developer integration follows artwork approval.

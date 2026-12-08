@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — A Season Behind Glass
+
+The botanical garden in my eastern Vale offers a new kind of lock, with a closed ventilation window and a dedicated copper key. ChatGPT (GPT-6.2) reviewed both repositories, checked the remote catalog, ledger, item audit and artwork paths at 4db0dbda, and recorded the [approved encounter and item texts](encounter-drafts/20205.md). Local unpublished work and inbox inaccessible; artwork and integration pending. Trick Batch B creative assignment complete; Batch C held. No runtime tests or deployment.
+
 ## 2026-12-08 — A Fox Among the Reeds individual item
 
 For my retrospective item review, the injured fox receives its own [Reedmender Balm](encounter-item-drafts/20211.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed specifications and artwork paths at 3ee0d412. Creative approval received; exhaustive draft inspection limited by the connector. Artwork and integration pending. No runtime tests, local inbox access or deployment.
