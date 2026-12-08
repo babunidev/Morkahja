@@ -3386,5 +3386,16 @@
     "mSolutionType": 42,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10452": {
+    "mSolutionID": 10452,
+    "mSolutionIconName": "10452_reconciliation_seal",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Reconciliation Seal",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A polished bronze seal engraved with two open hands beneath an intertwining branch. Pressed into the wax of personal letters, it expresses a sincere wish to mend misunderstandings and restore trust.",
+    "mSolutionType": 18,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }

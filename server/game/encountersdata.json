@@ -4949,6 +4949,28 @@
     "mEncounterElement": "Water",
     "mEncounterSubtype": "Heal"
   },
+  "20217": {
+    "mEncounterDifficulty": 1,
+    "mEncounterExpansion": 0,
+    "mEncounterFollow": 0,
+    "mEncounterID": 20217,
+    "mEncounterImageName": "the_weight_of_years",
+    "mEncounterRewardAmount": 1,
+    "mEncounterRewardType": 2,
+    "mEncounterSolutiuonA": 0,
+    "mEncounterSolutiuonB": 10392,
+    "mEncounterSolutiuonC": 0,
+    "mEncounterSolutiuonD": 0,
+    "mEncounterSolutiuonTypeA": 0,
+    "mEncounterSolutiuonTypeB": 22,
+    "mEncounterSolutiuonTypeC": 21,
+    "mEncounterSolutiuonTypeD": 0,
+    "mEncounterText": "An elderly Grimnir walks slowly through the Lovely Meadows, pausing every few steps to examine the wildflowers growing between the stones.\n\nFrom his shoulder hangs a small basket filled with pale blossoms.\n\nHe bends towards another flower.\n\nA faint grinding sound comes from his knee. He steadies himself against a nearby boulder, then carefully lowers himself onto its moss-covered surface.\n\nBeneath the weathered mineral plates of his knee, a narrow seam has opened. Tiny fragments of crystal gather in the folds of his trousers.\n\nHe brushes them away with practiced patience.\n\n“Not quite as young as I remember.”\n\nA yellow butterfly lands upon the basket beside him.\n\nThe Grimnir looks towards a patch of white flowers farther across the meadow, his walking stick resting across his knees.",
+    "mEncounterTitle": "The Weight of Years",
+    "mEncounterType": 3,
+    "mEncounterElement": "Earth",
+    "mEncounterSubtype": "Heal"
+  },
   "20218": {
     "mEncounterDifficulty": 1,
     "mEncounterExpansion": 0,
