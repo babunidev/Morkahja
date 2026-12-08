@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Remaining Learn specifications
+
+For my Learn production, The Patient Flame (20258) was approved earlier, and my instruction to continue is taken as approval to record Between the Winds (20259). Both have their own new items, Ember Gauge (10506) and Currentweaver Kite (10507), with the existing Learn skill category. ChatGPT (GPT-6.2) reconciled the earlier branch-only specification and recorded both on main without advancing other families. The two legacy missing-item assignments (20011 and 20074) remain subject to individual creative review; approval does not authorize activation.
+
 ## 2026-12-08 — Combat Batch C encounter and individual item
 
 For my Round 2 Combat production, the approved [The Unraveling Ward](encounter-drafts/20198.md) has its own Wardbreaker Chisel rather than the Rosethorn Locket. Existing Purge skills remain reusable. ChatGPT (GPT-6.2) recorded the approved texts and selected reserved ID 10249 to avoid an existing shield artwork at 10248. Approval covers the specification and artwork handoff, not activation or new mechanics. Earlier integrated encounters remain unchanged.

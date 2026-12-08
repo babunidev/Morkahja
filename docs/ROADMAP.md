@@ -1,5 +1,11 @@
 # Morkahja — evidence-based roadmap
 
+## Learn content — 2026-12-08
+
+- [x] Record [20258 The Patient Flame](encounter-drafts/20258.md) and [20259 Between the Winds](encounter-drafts/20259.md); both with dedicated items, specification only.
+- [ ] Verify artwork and integrate approved specifications after separate developer handoff.
+- [ ] Review dedicated item additions for 20011 and 20074 and reconcile Magic Source ending; retain existing records until approved.
+
 ## Encounter item audit — 2026-12-08
 
 - [x] Audit all source encounter records and all four named primary slots against the solution catalog; see [full audit](ENCOUNTER_ITEM_AUDIT.md).

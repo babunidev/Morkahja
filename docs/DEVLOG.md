@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Learn writing reconciliation
+
+With my individual-item rule in place, the four newly developed Learn encounters each have their own named item. ChatGPT (GPT-6.2) rechecked both repositories, the full source catalogs, ledger and tree at 46149b6d, recovered the previously approved 20258 specification from its branch and recorded 20259 following my direction to continue. The two earlier new Learn encounters are already integrated; 20258 and 20259 remain specification-only. The Magic Source ending and the missing primary items for 20011 and 20074 still need individual approval. Local art and unpublished work were not accessible; no runtime tests, asset generation, integration or deployment.
+
 ## 2026-12-08 — The Unraveling Ward: Combat Round 2 handoff
 
 The last encounter in my Round 2 Combat allocation has its own Wardbreaker Chisel, following my individual-item direction. ChatGPT (GPT-6.2) preserved the approved narrative and item description, checked both repositories and the catalogs at main bfd6a062, and allocated 10249 instead of 10248 to preserve existing shield artwork. The [specification](encounter-drafts/20198.md) records the existing Purge skill category and both artwork requirements. All three Combat writing assignments are recorded; no runtime tests, asset generation, integration or deployment. Local unpublished work was not accessible.
