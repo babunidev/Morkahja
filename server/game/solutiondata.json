@@ -3012,5 +3012,16 @@
     "mSolutionType": 28,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10312": {
+    "mSolutionID": 10312,
+    "mSolutionIconName": "10312_millkeepers_key",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Millkeeper's Key",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A sturdy iron key with a forked tip and a rounded bronze handle, worn smooth by years of use. Its unusual shape is fashioned to release the locking mechanism of an old mill's sluice gate.",
+    "mSolutionType": 8,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
