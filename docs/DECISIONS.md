@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Mesmerizing Hillsides individual item
+
+For my individual-item correction queue, the [Windstead Harness](encounter-item-drafts/20088.md) (10367) is approved for Mesmerizing Hillsides. Preserve the existing narrative and shared climbing gear catalog entry; developer integration follows artwork approval.
+
 ## 2026-12-08 — Dreamy Valley individual item
 
 For my individual-item correction queue, the [Petalstep Staff](encounter-item-drafts/20080.md) (10366) is approved for Dreamy Valley. Preserve the existing narrative and shared ladder catalog entry; developer integration follows artwork approval.

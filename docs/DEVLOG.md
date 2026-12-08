@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Mesmerizing Hillsides individual item
+
+For my retrospective item review, the exposed rock receives its own [Windstead Harness](encounter-item-drafts/20088.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed specifications and artwork paths at f9f13fba. Creative approval received; all eight Trick designs approved. Exhaustive draft inspection limited by the connector. Artwork and integration pending. No runtime tests, local inbox access or deployment.
+
 ## 2026-12-08 — Dreamy Valley individual item
 
 For my retrospective item review, the obstructed passage receives its own [Petalstep Staff](encounter-item-drafts/20080.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed specifications and artwork paths; allocation rechecked at cca51a1b after concurrent changes. Creative approval received; exhaustive draft inspection limited by the connector. Artwork and integration pending. No runtime tests, local inbox access or deployment.
