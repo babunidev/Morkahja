@@ -177,6 +177,15 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
 
+## Production release — 2026-12-08, 16:29 UTC (0.9.0-beta.104: level-up D-089, 24 revised Ethera's Vale stories, server fixes)
+
+Released on Babuni's go-ahead by the dev session (Claude Code, Claude Opus 5.5). `main` at `44e77ca1`.
+
+- **Before:** backend `eac64858` (beta.103), frontend `20261207-221758`. No uncommitted live files. Between the live encounter file and `main` only 24 `mEncounterText` values differed. `release:check` exited 0 (client 69, server 175), before the version and patch note commit; the client type check and build ran after it.
+- **Release:** no database dump and no database conversion. Health gate and content endpoint passed, frontend `20261208-162917`, script `index-C_U4yS9e.js` (contains `0.9.0-beta.104`). API and bots online; uploads pruned.
+- **Checked live:** the encounter file is the one from `main`; `.env` is still `morkahja:babuni` 640 with `FOUNDER_SALE=on`; all three bots signed in.
+- **Not checked live:** a level-up or a new avatar by a signed-in player.
+
 ## Production release — 2026-12-07, 22:17 UTC (0.9.0-beta.103: Legendborn frame D-091)
 
 Released on Babuni's go-ahead by the dev session (Claude Code, Claude Opus 5.5). `main` at `eac64858`.
