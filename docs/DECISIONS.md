@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — The Marks Beneath the Polish creative approval
+
+For my Social Round 3 Batch A production, the [approved specification](encounter-drafts/20237.md) records a restoration misunderstanding, individual item 10452 Reconciliation Seal, existing Speechcraft category, Core element and Tranquil Wilds setting. ChatGPT (GPT-6.2) drafted and recorded the creative handoff. Approval does not cover completed artwork, activation or mechanics.
+
 ## 2026-12-08 — Mystic Grass individual item
 
 For my retrospective review, the approved [Stonegrip Gloves](encounter-item-drafts/20004.md) give Mystic Grass (20004) its own Climb item (10362), keeping the original scene and skill category. Climbing Gear and other associations remain intact. ChatGPT (GPT-6.2) recorded the design and ID reservation. No source activation or new mechanic authorized.

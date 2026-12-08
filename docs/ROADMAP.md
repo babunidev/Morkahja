@@ -1,5 +1,10 @@
 # Morkahja — evidence-based roadmap
 
+## Social Round 3 Batch A — 2026-12-08
+
+- [x] Record [20237 The Marks Beneath the Polish](encounter-drafts/20237.md) and dedicated item 10452 Reconciliation Seal.
+- [ ] Complete 20246 and 20253; stop at Batch A boundary. Artwork and integration separate.
+
 ## Ethera's Vale — final Round 3 (2026-12-08)
 
 - [x] Round 2 creative gate closed (28/28); 91/120 creative approvals at handoff.

@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Marks Beneath the Polish: Social Round 3
+
+The first Social scene of my final creative round explores a misunderstanding over a restored traveling chest. ChatGPT (GPT-6.2) drafted the encounter and Reconciliation Seal, consulted both repositories and rechecked source IDs and skill compatibility at main dc3fcb25. The [approved specification](encounter-drafts/20237.md) records the narrative, dedicated item and artwork direction. Local art and unpublished work remain unverified. No game-data change, map integration, artwork, runtime tests or deployment.
+
 ## 2026-12-08 — The Thornbound Wings
 
 For my Vale, the first Round 3 Heal encounter follows a pair of nesting birds, one with an injured wing. ChatGPT (GPT-6.2) drafted the encounter and individual item and checked published catalogs, ledger, audit and artwork paths at 1e0339d4. The [approved specification](encounter-drafts/20215.md) records the handoff. Unpublished work and local inbox inaccessible; artwork, map integration and activation pending. No runtime tests or deployment.

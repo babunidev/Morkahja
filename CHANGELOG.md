@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Social content (2026-12-08):** recorded approved 20237 The Marks Beneath the Polish and dedicated primary item 10452 Reconciliation Seal, existing Speechcraft skill category and artwork direction. Documentation only; no catalog, assets, runtime tests or deployment. ChatGPT (GPT-6.2).
+
 - **Aid content (2026-12-08):** recorded approved 20215 The Thornbound Wings and dedicated item 10386 Featherweave Dressing. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **New item, artwork by Babuni.** Millkeeper's Key (10312, Open Lock) is in the catalog; its encounter 20266 The Sleeping Waterwheel follows with its painting. Added by Claude Code (Claude Opus 5.5).
