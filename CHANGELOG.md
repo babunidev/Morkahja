@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **20208 — The Wayfarer's Perch:** recorded painting approval and verified local WebP; binary upload pending. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
+
 - **New encounter, painting by Babuni.** Where the Road Ends (20207, Climb, Earth), western Vale near Bucolic Dale, with Bankwalker's Treads (10313) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** The Rules of Play (20236, Speechcraft, Core), Dreamy Valley, with the new item Fairplay Marker (10449), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).
 - **20207 — Where the Road Ends:** recorded painting approval and verified local WebP; binary upload pending. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
