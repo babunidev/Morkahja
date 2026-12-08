@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — A Promise in Passing individual item
+
+For my individual-item correction queue, the [Wayfarer's Almanac](encounter-item-drafts/20235.md) (10488) is approved for A Promise in Passing. Preserve the narrative and Wordkeeper's Stone's dedicated association with Where Two Roads Meet; developer integration follows artwork approval.
+
 ## 2026-12-08 — Bread Beneath the Open Sky individual item
 
 For my individual-item correction queue, the [Fellowship Loaf](encounter-item-drafts/20225.md) (10427) is approved for Bread Beneath the Open Sky. Preserve the existing narrative and shared sourdough catalog entry; developer integration follows artwork approval.

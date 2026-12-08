@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — A Promise in Passing individual item
+
+For my retrospective item review, the farewell receives its own [Wayfarer's Almanac](encounter-item-drafts/20235.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed specifications and artwork paths at f3d0430b. Creative approval received; exhaustive draft inspection limited by the connector. Artwork and integration pending. No runtime tests, local inbox access or deployment.
+
 ## 2026-12-08 — Bread Beneath the Open Sky individual item
 
 For my retrospective item review, the roadside meal receives its own [Fellowship Loaf](encounter-item-drafts/20225.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed specifications and artwork paths at 901f3a93. Creative approval received; all four Aid designs approved. Exhaustive draft inspection limited by the connector. Artwork and integration pending. No runtime tests, local inbox access or deployment.

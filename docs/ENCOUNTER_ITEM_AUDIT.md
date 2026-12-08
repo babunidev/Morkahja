@@ -45,7 +45,7 @@ Babuni also authorizes correction of the eight flagged nonzero Slot B category m
 | 20212 — The Fading Current | Aid / Heal | [10425 Tideweave Compress](encounter-item-drafts/20212.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20220 — Against the Wind | Aid / Aid | [10426 Galehold Anchor](encounter-item-drafts/20220.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20225 — Bread Beneath the Open Sky | Aid / Nurture | [10427 Fellowship Loaf](encounter-item-drafts/20225.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
-| 20235 — A Promise in Passing | Social | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20235 — A Promise in Passing | Social / Speechcraft | [10488 Wayfarer's Almanac](encounter-item-drafts/20235.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20243 — The Empty Place | Social | Not drafted / no ID allocated | Pending | Pending | Pending |
 | 20244 — Beyond the Familiar | Social | Not drafted / no ID allocated | Pending | Pending | Pending |
 | 20250 — Rhythm in Stone | Social | Not drafted / no ID allocated | Pending | Pending | Pending |
