@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **20215 — The Thornbound Wings:** approved distant Arcadian Hills landscape with no visible birds; recorded verified WebP export and pending binary upload. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
+
 - **New item, artwork by Babuni.** Windstead Harness (10367, Climb) is now the named item of Mesmerizing Hillsides (20088), in place of Climbing Gear, which stays in the game. Added by Claude Code (Claude Opus 5.5).
 - **New item, artwork by Babuni.** Petalstep Staff (10366, Climb) is now the named item of Dreamy Valley (20080), in place of Faewoven Ladder, which stays in the game. Added by Claude Code (Claude Opus 5.5).
 - **New item, artwork by Babuni.** Boughcatcher (10365, Climb) is now the named item of Arcane Meadows (20071), in place of Seeker's Grapnel, which stays in the game. Added by Claude Code (Claude Opus 5.5).

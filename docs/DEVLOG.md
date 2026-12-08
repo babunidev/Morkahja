@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Thornbound Wings painting
+
+For this encounter, the landscape should establish where the adventurer is without revealing the bird before the text. After reviewing the earlier versions, my final direction was to remove the birds entirely. ChatGPT (GPT-6.2) consulted both repositories, reviewed Arcadian Hills, Lovely Meadows and A Fox Among the Reeds artwork, and used ChatGPT image generation (model version not recorded) to produce the approved painting. The exported WebP was reopened with Pillow and checked for RGB, 1024 × 1024 dimensions, RIFF/WEBP signature and 246438 bytes. The binary could not be uploaded from the workspace; the approval and export hash are recorded in the specification and ledger. No narrative, gameplay, runtime tests or deployment changes.
+
 ## 2026-12-08 — Creative encounter production completed
 
 With The Broken Enclosure and its shepherd's crook approved, my original target of 120 geographic encounters is reached creatively. ChatGPT (GPT-6.2) drafted the last Combat scene and dedicated item, reviewed both repositories and checked the published catalogs, ledger, map CSV and reservations. All 25 retrospective item designs are also approved. At the pinned source snapshot 84 geographic encounters are integrated; 36 approved specifications await integration. The remaining work is quality and integration, including legacy classification verification and artwork; no runtime tests, data activation or deployment changes were made in this step.
