@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Against the Wind individual item
+
+For my retrospective item review, the clothworker receives her own [Galehold Anchor](encounter-item-drafts/20220.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed specifications and artwork paths at 2a42e892. Creative approval received; exhaustive draft inspection limited by the connector. Artwork and integration pending. No runtime tests, local inbox access or deployment.
+
 ## 2026-12-08 — The Fading Current individual item
 
 For my retrospective item review, the wounded healer receives his own [Tideweave Compress](encounter-item-drafts/20212.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed specifications and artwork paths at 0f8a7521. Creative approval received; exhaustive draft inspection limited by the connector. Artwork and integration pending. No runtime tests, local inbox access or deployment.

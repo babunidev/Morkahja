@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Against the Wind individual item
+
+For my individual-item correction queue, the [Galehold Anchor](encounter-item-drafts/20220.md) (10426) is approved for Against the Wind. Preserve the existing narrative and Windward Bulwark's dedicated association with Zephyr's Embrace; developer integration follows artwork approval.
+
 ## 2026-12-08 — The Fading Current individual item
 
 For my individual-item correction queue, the [Tideweave Compress](encounter-item-drafts/20212.md) (10425) is approved for The Fading Current. Preserve the existing narrative and shared elixir catalog entry; developer integration follows artwork approval.

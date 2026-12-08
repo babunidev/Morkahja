@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Encounter items (2026-12-08):** recorded approved 10426 Galehold Anchor for 20220 Against the Wind; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **Encounter items (2026-12-08):** recorded approved 10425 Tideweave Compress for 20212 The Fading Current; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Trick content (2026-12-08):** recorded approved 20205 A Season Behind Glass and dedicated item 10317 Bloomglass Key, existing Open Lock skills and artwork direction. Documentation only; no data, art, runtime tests or deployment. ChatGPT (GPT-6.2).
