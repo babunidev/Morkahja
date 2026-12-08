@@ -3419,5 +3419,16 @@
     "mSolutionType": 42,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10455": {
+    "mSolutionID": 10455,
+    "mSolutionIconName": "10455_accordweavers_cord",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Accordweaver's Cord",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "Two strands of turquoise and ivory silk woven together around a delicate silver bead. Its intertwined pattern symbolizes the meeting of different interests and the search for common understanding.",
+    "mSolutionType": 18,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
