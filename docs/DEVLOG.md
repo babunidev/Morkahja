@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Reviewing encounter items
+
+To give each encounter its own item, my next step is to review the existing catalog. ChatGPT (GPT-6.2) checked every named solution reference in all four slots of 234 source encounter records against 267 solution records. Of 78 geographic encounters in Ethera's Vale, 48 have unique items, 25 share a named item and five lack one. The proposed queue creates 25 items while preserving original associations and existing inventories; individual choices still need approval. The [full audit](ENCOUNTER_ITEM_AUDIT.md) records the source snapshot, every encounter and the limitations. No runtime tests, data changes or deployment.
+
 ## 2026-12-08 — An item of its own for each encounter
 
 For my encounter production, each new encounter should have an individual item created alongside its story, rather than reuse an item designed for another encounter. Existing skills can serve many situations. ChatGPT (GPT-6.2) reviewed the current production rules, both repositories and the live catalogs, recorded this change in the decision record and synchronized the production documents. The revised 20198 item remains a creative proposal. Existing approved content and player holdings are untouched; Management will coordinate the review of reused or missing primary items. Documentation only; no runtime tests, asset generation or deployment. Local unpublished work and the local-only inbox were not accessible to this cloud session.

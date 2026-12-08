@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## Unreleased
+
+- Audited all 234 encounter records (232 geographic) and 267 solution records; documented all named item references, proposed 25 Vale item corrections and recorded slot/fallback review needs in [ENCOUNTER_ITEM_AUDIT](docs/ENCOUNTER_ITEM_AUDIT.md). ChatGPT (GPT-6.2); documentation only, no runtime tests or deployment.
+
 ## 2026-12-08 — Individual encounter item policy (documentation only)
 
 - Recorded the approved requirement for one newly designed named primary item per new geographic encounter, with existing skills reused; normal category matching remains unchanged.

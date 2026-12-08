@@ -1,5 +1,11 @@
 # Morkahja — evidence-based roadmap
 
+## Encounter item audit — 2026-12-08
+
+- [x] Audit all source encounter records and all four named primary slots against the solution catalog; see [full audit](ENCOUNTER_ITEM_AUDIT.md).
+- [ ] Review and approve the proposed 25 Vale individual item corrections; allocate IDs, create icons and integrate safely. Review slot/fallback exceptions separately.
+- [ ] Complete the eight unfinished Batch C encounter/item pairs and verify the final dedicated primary assignments. No changes to future expansions or player ownership.
+
 ## Encounter-specific item production — 2026-12-08
 
 - [x] Record the approved one-original-item-per-new-encounter rule and existing-skill reuse in the active production plan and ledger.
