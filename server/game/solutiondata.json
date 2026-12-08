@@ -3452,5 +3452,16 @@
     "mSolutionType": 10,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10318": {
+    "mSolutionID": 10318,
+    "mSolutionIconName": "10318_celestial_spindle",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Celestial Spindle",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A slender silver instrument with three curved prongs surrounding a polished crystal core. Its precisely fashioned shape is designed to release the locking rings of delicate Aevis instruments.",
+    "mSolutionType": 8,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }

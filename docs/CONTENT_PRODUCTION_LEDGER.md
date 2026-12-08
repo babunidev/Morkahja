@@ -99,7 +99,7 @@ Round 1: 12/13 integrated; 20210 held for missing approved icon 10376. Current g
 | ID | Family | Subtype task | Concept / reserved solution IDs | Drafted | Approved | Committed | Verified | Artwork |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 20266 | Trick | Open Lock | [The Sleeping Waterwheel](encounter-drafts/20266.md); 10312 Millkeeper's Key (new individual item), 10004 existing category skill; southern Vale, Water | 2026-12-08 | 2026-12-08 (continuation) | Game data integrated 2026-12-08 (Expansion 0, difficulty 1, random) | `verify:static-data`, `gameData.test.ts`, `regionalExpansions.test.ts` and `worldMap.test.ts` passed locally 2026-12-08; released in 0.9.0-beta.105 | Painting and item icon by Babuni, added 2026-12-08 |
-| 20267 | Trick | Open Lock | [A Sky Held Still](encounter-drafts/20267.md); 10318 Celestial Spindle (new individual item, reserved), existing 10004 category | 2026-12-08 | 2026-12-08 | Specification only | Remote IDs, category, artwork paths and proposed map point checked | Painting and icon pending |
+| 20267 | Trick | Open Lock | [A Sky Held Still](encounter-drafts/20267.md); 10318 Celestial Spindle (new individual item, reserved), existing 10004 category | 2026-12-08 | 2026-12-08 | Game data integrated 2026-12-08 (Expansion 0, difficulty 1, random) | `verify:static-data`, `gameData.test.ts`, `regionalExpansions.test.ts` and `worldMap.test.ts` passed locally 2026-12-08; not released | Painting and item icon by Babuni, added 2026-12-08 |
 
 **Creative:** Babuni · **Coordinator:** 00 Management · **Baseline:** 2026-11-25, [e8f09155](https://github.com/babunidev/Morkahja/commit/e8f091557463a505b63490003f359563c8922b92). See [completion plan](CONTENT_COMPLETION_PLAN.md).
 
