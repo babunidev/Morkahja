@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Where the Roads Meet
+
+For my Vale, the next Aid scene follows a Grimnir stoneworker setting a waystone for passing travelers. ChatGPT (GPT-6.2) drafted the encounter and individual item and checked published catalogs, ledger, audit and artwork paths at ce34d718. The [approved specification](encounter-drafts/20222.md) records the handoff. Unpublished work and local inbox inaccessible; artwork, map integration and activation pending. No runtime tests or deployment.
+
 ## 2026-12-08 — The Silent Bell
 
 A silent roadside bell provides a different kind of lock in my Vale, with its own crescent-shaped key. ChatGPT (GPT-6.2) reviewed both repositories, checked the remote catalog, ledger, item audit and artwork paths, and recorded the [approved encounter and item texts](encounter-drafts/20204.md). Local unpublished work and inbox inaccessible; artwork and integration pending. Trick Batch A creative assignments complete; B and C held. No runtime tests or deployment.

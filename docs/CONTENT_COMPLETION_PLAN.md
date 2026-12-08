@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Round 3 Aid Batch A progress (2026-12-08):** [20222 — Where the Roads Meet](encounter-drafts/20222.md) and dedicated item 10387 Stonewright's Plumb creatively approved and recorded; existing Aid skills reused. Working creative coverage 20/27 (Heal 7, Aid 7, Nurture 6); 20229 remains queued. Artwork, exact map placement and integration pending. No catalog activation or quota change.
+
 **Trick Round 3 Batch A completion (2026-12-08):** [20204 — The Silent Bell](encounter-drafts/20204.md) creatively approved with dedicated item 10316 Bellkeeper's Crescent and existing Open Lock skills. Working creative coverage 25/27 (Find 9, Open Lock 7, Climb 9), including provisional legacy classifications. Both Trick Batch A assignments recorded; 20205 and 20267 remain gated. No source activation.
 
 **Round 3 Trade Batch A progress (2026-12-08):** [20263 — A Little Piece of Sky](encounter-drafts/20263.md) creatively approved with dedicated item 10573 Dawnvein Quartz and existing Haggling. Working creative coverage 5/6; integrated coverage 4/6. Trade Batch A complete. Artwork, exact map placement and integration pending; 20264 held until Management opens Batch B. No catalog activation or quota change.
