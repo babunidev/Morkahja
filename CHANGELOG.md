@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Trick item correction (2026-12-08):** recorded approved 10360 Meadowlock Pick for 20001 Lovely Meadows, preserving Sage Key and its original association. Reallocated earlier candidates 10313/10314 to avoid concurrent 20207/20208 holds. Updated retrospective tracker and ledger. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **Trick content (2026-12-08):** recorded approved 20208 The Wayfarer's Perch and dedicated Rungwright's Loop, candidate 10314 held for Management confirmation; existing Climb skills. Documentation only; no data, art, runtime tests or deployment. ChatGPT (GPT-6.2).
 
 - **New item, artwork by Babuni.** Stillwater Comb (10252, Purge) is now the named item of The Upward Stream (20194), in place of Verdani Whip, which stays in the game. Added by Claude Code (Claude Opus 5.5).
