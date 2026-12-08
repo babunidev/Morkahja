@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Aid content (2026-12-08):** recorded approved 20229 A Little More Honey and dedicated item 10388 Emberblossom Honey; Aid Round 3 Batch A creative assignments complete. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **Encounter items (2026-12-08):** recorded approved 10364 Bloomwoven Sling for 20068 Fey Greens; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Encounter items (2026-12-08):** recorded approved 10363 Pillar Wedge for 20005 Seraphic Plains; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
