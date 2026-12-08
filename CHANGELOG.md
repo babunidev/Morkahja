@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Trick content (2026-12-08):** recorded approved 20267 A Sky Held Still and dedicated item 10318 Celestial Spindle, existing Open Lock skills and artwork direction. All allocated Trick creative assignments complete (working 27/27, conditional on legacy reconciliation). Documentation only; no data, art, runtime tests or deployment. ChatGPT (GPT-6.2).
+
 - **Aid content (2026-12-08):** recorded approved 20217 The Weight of Years and dedicated item 10392 Quartzbind Poultice. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Encounter items (2026-12-08):** recorded approved 10509 Glyphweaver's Folio for 20074 Mysterious Cube; all 25 retrospective designs creatively approved, documentation only for this item, artwork and integration pending. ChatGPT (GPT-6.2).

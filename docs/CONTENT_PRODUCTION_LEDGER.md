@@ -1,5 +1,7 @@
 # Ethera's Vale — content production ledger
 
+**Trick creative production complete (2026-12-08):** [20267 — A Sky Held Still](encounter-drafts/20267.md) and 10318 Celestial Spindle approved and recorded; all allocated Trick creative assignments complete. Working coverage 27/27 (Find 9, Open Lock 9, Climb 9), conditional on legacy reconciliation. No additional encounter allocations. Artwork, exact map placement and integration remain separate.
+
 **Retrospective item allocation (2026-12-08):** 20074 Mysterious Cube — [10509 Glyphweaver's Folio](encounter-item-drafts/20074.md), Learn item type 2, creatively approved, documentation only. Assign B 10509 in place of primary ID 0 only after developer validation; preserve existing Learn fallbacks and encounter rewards type 1 × 2. Icon, integration and verification pending. ID 10509 reserved; do not reuse. All 25 retrospective item designs creatively approved; artwork, integration and release remain separate.
 
 **Retrospective item allocation (2026-12-08):** 20250 Rhythm in Stone — [10491 Thunderstones](encounter-item-drafts/20250.md), Performance item type 42, creatively approved, documentation only. Replace B 10445 only after developer validation; preserve Meadow Drum and its dedicated association with 20249. Icon, integration and verification pending. ID 10491 reserved; do not reuse. All four Social retrospective designs approved; artwork/integration remain separate.
@@ -89,7 +91,7 @@ Round 1: 12/13 integrated; 20210 held for missing approved icon 10376. Current g
 | ID | Family | Subtype task | Concept / reserved solution IDs | Drafted | Approved | Committed | Verified | Artwork |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 20266 | Trick | Open Lock | [The Sleeping Waterwheel](encounter-drafts/20266.md); 10312 Millkeeper's Key (new individual item), 10004 existing category skill; southern Vale, Water | 2026-12-08 | 2026-12-08 (continuation) | Item 10312 in the catalog 2026-12-08; encounter specification only | Source IDs, types, assets and proposed Vale point checked; `verify:static-data` and `gameData.test.ts` passed with the item 2026-12-08 | Item icon by Babuni, added 2026-12-08; painting pending |
-| 20267 | Trick | Open Lock | Round 3 Batch C OPEN; new exclusive reservation | — | — | — | — | — |
+| 20267 | Trick | Open Lock | [A Sky Held Still](encounter-drafts/20267.md); 10318 Celestial Spindle (new individual item, reserved), existing 10004 category | 2026-12-08 | 2026-12-08 | Specification only | Remote IDs, category, artwork paths and proposed map point checked | Painting and icon pending |
 
 **Creative:** Babuni · **Coordinator:** 00 Management · **Baseline:** 2026-11-25, [e8f09155](https://github.com/babunidev/Morkahja/commit/e8f091557463a505b63490003f359563c8922b92). See [completion plan](CONTENT_COMPLETION_PLAN.md).
 

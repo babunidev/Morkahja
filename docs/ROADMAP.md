@@ -1,5 +1,10 @@
 # Morkahja — evidence-based roadmap
 
+## Trick content — 2026-12-08 (creative production complete)
+
+- [x] Record [20267 A Sky Held Still](encounter-drafts/20267.md) with Celestial Spindle (10318). All allocated Trick creative assignments recorded; working coverage 27/27 (9/9/9).
+- [ ] Complete remaining artwork, exact map placement, legacy category reconciliation and developer integration; keep retrospective item work separate. No additional encounters allocated.
+
 ## Social Round 3 Batch C — Speechcraft complete (2026-12-08)
 
 - [x] Record 20239 and dedicated item 10458; Speechcraft creative coverage 9/9.

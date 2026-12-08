@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — A Sky Held Still creative approval
+
+For the final Trick encounter in my Vale, the [approved specification](encounter-drafts/20267.md) pairs an Aevis astronomical instrument with its own Celestial Spindle (10318) and existing Open Lock skills. ChatGPT (GPT-6.2) prepared and recorded the specification under the approved Round 3 Batch C allocation. Trick creative production reaches the working target of 27/27, conditional on legacy reconciliation. No activation or new mechanics.
+
 ## 2026-12-08 — Mysterious Cube individual item
 
 For my individual-item correction queue, the [Glyphweaver's Folio](encounter-item-drafts/20074.md) (10509) is approved for Mysterious Cube. Preserve the narrative, mystery, category fallbacks and encounter rewards; developer integration follows artwork approval. All 25 retrospective creative approvals are recorded.

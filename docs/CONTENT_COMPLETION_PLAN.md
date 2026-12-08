@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Trick creative production complete (2026-12-08):** [20267 — A Sky Held Still](encounter-drafts/20267.md) creatively approved with dedicated item 10318 Celestial Spindle and existing Open Lock skills. Working creative coverage 27/27 (Find 9, Open Lock 9, Climb 9), including provisional legacy classifications. All Round 3 Trick assignments recorded; no additional encounters planned. Artwork, exact placement, legacy reconciliation and integration remain pending. No source activation.
+
 **Round 3 Aid Batch C progress (2026-12-08):** [20217 — The Weight of Years](encounter-drafts/20217.md) and dedicated item 10392 Quartzbind Poultice creatively approved and recorded; existing Heal skills reused. Working creative coverage 25/27 (Heal 9, Aid 8, Nurture 8); 20224 and 20231 remain queued. Artwork, exact map placement and integration pending. No catalog activation or quota change.
 
 **Round 3 Social Batch C progress (2026-12-08):** [20239 — A Place in the Story](encounter-drafts/20239.md) and its dedicated primary item 10458 Legacy Inscription creatively approved and recorded; existing Speechcraft skill reused. Social creative coverage 25/27 (9/8/8). Remaining Social assignments 20248 and 20255. Artwork and integration pending. No catalog activation.
