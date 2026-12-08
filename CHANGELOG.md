@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Social content (2026-12-08):** recorded approved 20255 The Weight of Nothing and dedicated item 10460 Player's Sash; Social creative allocation complete at 27/27 working coverage. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **Social content (2026-12-08):** recorded approved 20248 The Art of Possibility and dedicated item 10459 Inventor's Links. Inspiration creative allocation complete; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Aid content (2026-12-08):** recorded approved 20231 The Table of Four and dedicated item 10394 Fourfold Seasoning; Aid creative allocation complete at 27/27 working coverage. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
