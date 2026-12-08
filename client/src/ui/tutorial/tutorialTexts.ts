@@ -69,7 +69,7 @@ export const TUTORIAL_TIPS = {
     ],
   },
   atranor: {
-    text: 'Your essences are gone, and you stand in Atranor. Roll well, or use an Atranor item, to return to life.',
+    text: 'Your essences are gone, and you stand in Atranor. Roll well to return to life. An Atranor item brings back more essences.',
   },
   'level-up': { text: 'You grew stronger! Choose a new skill.' },
   result: { text: 'The higher the roll, the better the outcome. {Tap} what you find to collect it.' },

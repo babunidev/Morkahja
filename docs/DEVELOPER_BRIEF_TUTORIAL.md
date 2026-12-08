@@ -48,7 +48,7 @@ One transparent overlay over the whole game screen, with a short label at each p
 |---|---|
 | First result | The higher the roll, the better the outcome. Tap what you find to collect it. |
 | First lost essence | Essences are your lives. Don't lose them all! |
-| First time in Atranor | Your essences are gone, and you stand in Atranor. Roll well, or use an Atranor item, to return to life. |
+| First time in Atranor | Your essences are gone, and you stand in Atranor. Roll well to return to life. An Atranor item brings back more essences. |
 | First level-up | You grew stronger! Choose a new skill. |
 | First gem | Gems open new lands, dice and frames. Claim your Hearth Blessing under Achievements for more. |
 | First return to the main menu after playing | Keep your recovery file safe. It is the only way back to your account. |
