@@ -3353,5 +3353,16 @@
     "mSolutionType": 34,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10449": {
+    "mSolutionID": 10449,
+    "mSolutionIconName": "10449_fairplay_marker",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Fairplay Marker",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A hexagonal hardwood token with polished edges and six engraved symbols filled with colored resin. Its simple markings help companions establish shared rules and settle playful disputes.",
+    "mSolutionType": 18,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
