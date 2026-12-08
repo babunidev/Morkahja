@@ -3298,5 +3298,16 @@
     "mSolutionType": 22,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10390": {
+    "mSolutionID": 10390,
+    "mSolutionIconName": "10390_couriers_folio",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Courier's Folio",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A protective leather folio with overlapping flaps and finely crafted bronze fastenings. Its soft inner lining preserves delicate correspondence during long journeys through the open countryside.",
+    "mSolutionType": 26,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
