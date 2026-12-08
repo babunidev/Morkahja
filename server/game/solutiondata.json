@@ -3463,5 +3463,16 @@
     "mSolutionType": 8,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10424": {
+    "mSolutionID": 10424,
+    "mSolutionIconName": "10424_reedmender_balm",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Reedmender Balm",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A mild herbal balm kept within a small glazed clay vessel, sealed with a woven reed lid. Prepared for the delicate wounds of woodland creatures, its soft consistency allows it to be applied gently between fur and tender skin.",
+    "mSolutionType": 22,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
