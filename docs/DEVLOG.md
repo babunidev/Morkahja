@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Social Batch B: crossing and garden
+
+Two scenes in my Vale explore competing needs at a crossing and the courage to begin a garden. ChatGPT (GPT-6.2) consulted both repositories, drafted the encounters and dedicated items and rechecked IDs at main 0b2138b6. Earlier branch updates returned GitHub errors and were verified absent from main; both approved texts are recorded together here. Local art and unpublished work remain unverified. No game-data change, map integration, artwork, runtime tests or deployment.
+
 ## 2026-12-08 — Salt for the Road and Trade creative completion
 
 For my final Trade encounter, the focus is an everyday exchange of salt and provisions instead of another artisan's demonstration. ChatGPT (GPT-6.2) researched both repositories, drafted the encounter and individual item 10574 Salt of Evergrove, rechecked the catalogs and relevant reservations at d40bafcd, and recorded the [approved specification](encounter-drafts/20264.md). All six Trade encounter concepts and dedicated item designs are approved, including the retrospective Lanterncut Amber for Hidden Market. Artwork, exact placement and integration remain separate. No new game mechanics, runtime tests or deployment; unpublished local work and the inbox were inaccessible.

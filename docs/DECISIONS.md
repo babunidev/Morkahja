@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Social Batch B creative approvals
+
+For my Social production, the [crossing](encounter-drafts/20238.md) and [garden](encounter-drafts/20247.md) specifications record the approved individual scenes, item IDs 10455 and 10456, existing skill categories and artwork direction. ChatGPT (GPT-6.2) drafted and recorded the handoff. Approval does not cover completed artwork, activation or mechanics.
+
 ## 2026-12-08 — Salt for the Road creative approval
 
 My final [Trade specification](encounter-drafts/20264.md) uses an exchange between a Rokur provision merchant and a Verdani traveler, individual item 10574 Salt of Evergrove, existing Haggling and the Arcadian Hills setting. ChatGPT (GPT-6.2) prepared the creative handoff. No new skill or trade mechanic is authorized. All six Trade concepts and item designs are approved; artwork, map placement and activation remain separate.

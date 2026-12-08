@@ -1,5 +1,10 @@
 # Morkahja — evidence-based roadmap
 
+## Social Round 3 Batch B — 2026-12-08
+
+- [x] Record 20238 and 20247 with dedicated items 10455 and 10456.
+- [ ] Complete 20254 and stop at Batch B boundary. Artwork and integration separate.
+
 ## 2026-12-08 — Trade creative allocation complete
 
 - [x] Record approved [20264 Salt for the Road](encounter-drafts/20264.md) and 10574 Salt of Evergrove. Trade creative coverage 6/6; individual item design coverage 6/6.

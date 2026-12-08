@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Round 3 Social Batch B progress (2026-12-08):** [20238 — The Keeper of the Crossing](encounter-drafts/20238.md) and [20247 — The Garden Yet to Grow](encounter-drafts/20247.md) creatively approved and recorded with dedicated items 10455 Accordweaver's Cord and 10456 Dreamseed Pendant. Existing Speechcraft and Inspiration skills reused. Social creative coverage 23/27 (8/8/7); 20254 remains in Batch B. Artwork and integration pending. No catalog or quota change.
+
 **Trade creative allocation complete (2026-12-08):** [20264 — Salt for the Road](encounter-drafts/20264.md) creatively approved with dedicated item 10574 Salt of Evergrove and existing Haggling. All six Trade encounters and their six dedicated item designs approved. Artwork, exact map placement and integration for 20263/20264 and 20012's retrospective item 10572 via Chat 07 remain separately tracked. No Trade Batch C assignment; 20265 remains held. No catalog activation or quota change.
 
 **Trick Round 3 Batch B completion (2026-12-08):** [20205 — A Season Behind Glass](encounter-drafts/20205.md) creatively approved with dedicated item 10317 Bloomglass Key and existing Open Lock skills. Working creative coverage 26/27 (Find 9, Open Lock 8, Climb 9), including provisional legacy classifications. Trick Batch B assignment recorded; final 20267 remains gated. No source activation.
