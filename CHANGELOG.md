@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Encounter items (2026-12-08):** recorded approved 10490 Cloudshaper Prism for 20244 Beyond the Familiar; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
+
 
 - **Encounter production (2026-12-08):** opened final Round 3 Batch C; Batch B open at 7/10. Documentation only; no data or deployment. ChatGPT (GPT-6.2).
 

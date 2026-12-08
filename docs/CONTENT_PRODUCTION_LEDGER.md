@@ -1,5 +1,7 @@
 # Ethera's Vale — content production ledger
 
+**Retrospective item allocation (2026-12-08):** 20244 Beyond the Familiar — [10490 Cloudshaper Prism](encounter-item-drafts/20244.md), Inspiration item type 40, creatively approved, documentation only. Replace B 10443 only after developer validation; preserve Storyspark Tiles and its dedicated association with 20241. Icon, integration and verification pending. ID 10490 reserved; do not reuse.
+
 **Current Management gate — Round 3 Batch C (2026-12-08):** Batch A CLOSED (11/11), Batch B OPEN (7/10), Batch C OPEN (9 final assignments), explicitly authorized by Babuni. Batch B remains open; 20223, 20230, 20254 must be completed first within their respective families. Other families may proceed immediately. Final assignments: 20201/20206 Combat, 20267 Trick, 20217/20224/20231 Aid, 20239/20248/20255 Social. Learn/Trade creatively complete. Follow [active plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-3--final-creative-production-approved-2026-12-08); skip approved rows; no further encounters beyond 120. Earlier gates historical. Artwork, retrospective corrections and integration remain separate.
 
 **Retrospective item allocation (2026-12-08):** 20243 The Empty Place — [10489 Remembrance Vessel](encounter-item-drafts/20243.md), Inspiration item type 40, creatively approved, documentation only. Replace B 10217 only after developer validation; preserve Spiritkindle Amulet and other associations. Icon, integration and verification pending. ID 10489 reserved; do not reuse.

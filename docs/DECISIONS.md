@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Beyond the Familiar individual item
+
+For my individual-item correction queue, the [Cloudshaper Prism](encounter-item-drafts/20244.md) (10490) is approved for Beyond the Familiar. Preserve the narrative and Storyspark Tiles' dedicated association with A Tale Without an Ending; developer integration follows artwork approval.
+
 ## 2026-12-08 — Final Batch C authorization
 
 For my final encounter production round, Batch C may begin now. Batch B remains open; 20223, 20230, 20254 must be completed first within their respective families. Other families may proceed immediately. ChatGPT (GPT-6.2) recorded the authorization in the [active plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-3--final-creative-production-approved-2026-12-08); quotas and creative rules remain unchanged.
