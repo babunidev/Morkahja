@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **20224 — A Hearth Against the Cold:** recorded painting approval and verified local WebP; binary upload pending. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
+
 - **New encounter, painting by Babuni.** A Sky Held Still (20267, Open Lock, Arcana), central-western Vale, with the new item Celestial Spindle (10318), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** Letters to Distant Homes (20223, Aid, Air), Arcane Meadows, with Courier's Folio (10390) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** The Broken Enclosure (20206, Combat, Nature), Bucolic Dale, with the new item Flockwarden's Crook (10261), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).
