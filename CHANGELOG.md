@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Trade content (2026-12-08):** recorded approved 20263 A Little Piece of Sky and dedicated item 10573 Dawnvein Quartz, existing Haggling and artwork handoff. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **Social content (2026-12-08):** recorded approved 20237 The Marks Beneath the Polish and dedicated primary item 10452 Reconciliation Seal, existing Speechcraft skill category and artwork direction. Documentation only; no catalog, assets, runtime tests or deployment. ChatGPT (GPT-6.2).
 
 - **Aid content (2026-12-08):** recorded approved 20215 The Thornbound Wings and dedicated item 10386 Featherweave Dressing. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).

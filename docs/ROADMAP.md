@@ -1,5 +1,11 @@
 # Morkahja — evidence-based roadmap
 
+## 2026-12-08 — Round 3 Trade Batch A
+
+- [x] Record approved [20263 A Little Piece of Sky](encounter-drafts/20263.md) and 10573 Dawnvein Quartz. Trade creative coverage 5/6.
+- [ ] Approve artwork and finalize map placement before developer integration.
+- [ ] Develop 20264 after Management opens Round 3 Batch B.
+
 ## Social Round 3 Batch A — 2026-12-08
 
 - [x] Record [20237 The Marks Beneath the Polish](encounter-drafts/20237.md) and dedicated item 10452 Reconciliation Seal.

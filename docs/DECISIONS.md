@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — A Little Piece of Sky creative approval
+
+For my Round 3 Trade production, the [approved specification](encounter-drafts/20263.md) records the Grimnir crystal artisan, Dawnvein Quartz (10573), existing Haggling category and Radiant Heath setting. ChatGPT (GPT-6.2) prepared the creative handoff. Exact placement and artwork approval remain separate; no new mechanic or activation authorized.
+
 ## 2026-12-08 — The Marks Beneath the Polish creative approval
 
 For my Social Round 3 Batch A production, the [approved specification](encounter-drafts/20237.md) records a restoration misunderstanding, individual item 10452 Reconciliation Seal, existing Speechcraft category, Core element and Tranquil Wilds setting. ChatGPT (GPT-6.2) drafted and recorded the creative handoff. Approval does not cover completed artwork, activation or mechanics.

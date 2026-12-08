@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Round 3 Trade Batch A progress (2026-12-08):** [20263 — A Little Piece of Sky](encounter-drafts/20263.md) creatively approved with dedicated item 10573 Dawnvein Quartz and existing Haggling. Working creative coverage 5/6; integrated coverage 4/6. Trade Batch A complete. Artwork, exact map placement and integration pending; 20264 held until Management opens Batch B. No catalog activation or quota change.
+
 **Round 3 Social Batch A progress (2026-12-08):** [20237 — The Marks Beneath the Polish](encounter-drafts/20237.md) and its dedicated primary item 10452 Reconciliation Seal creatively approved and recorded; existing Speechcraft skill category reused. Social creative coverage 19/27 (Speechcraft 7, Inspiration 6, Performance 6); 20246 and 20253 remain in Batch A. Artwork and integration pending. No catalog or quota change.
 
 **Round 3 Aid Batch A progress (2026-12-08):** [20215 — The Thornbound Wings](encounter-drafts/20215.md) and dedicated item 10386 Featherweave Dressing creatively approved and recorded; existing Heal skills reused. Working creative coverage 19/27 (Heal 7, Aid 6, Nurture 6); 20222 and 20229 remain queued. Artwork, exact map placement and integration pending. No catalog activation or quota change.
