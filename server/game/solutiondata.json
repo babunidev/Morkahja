@@ -3309,5 +3309,16 @@
     "mSolutionType": 26,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10391": {
+    "mSolutionID": 10391,
+    "mSolutionIconName": "10391_oasiswater_essence",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Oasiswater Essence",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "Clear water drawn from the cultivated springs of Evergrove and preserved in a rounded glass vessel. Prized in Verdani cooking, its subtle mineral qualities bring a familiar depth of flavor and elemental nourishment to ordinary meals.",
+    "mSolutionType": 34,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }

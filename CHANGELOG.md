@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New item, artwork by Babuni.** Oasiswater Essence (10391, Nurture) is in the catalog; its encounter A Taste of Home (20230) follows with its painting. Added by Claude Code (Claude Opus 5.5).
 - **New item, artwork by Babuni.** Courier's Folio (10390, Aid) is in the catalog; its encounter Letters to Distant Homes (20223) follows with its painting. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** A Season Behind Glass (20205, Open Lock, Nature), near Captivating Downs, with Bloomglass Key (10317) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **20205 — A Season Behind Glass:** recorded approved glass garden pavilion painting, verified WebP export and pending binary upload. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
