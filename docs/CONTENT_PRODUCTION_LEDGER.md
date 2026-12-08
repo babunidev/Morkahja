@@ -184,7 +184,7 @@ Provisional sequencing; author all new Vale geographic encounters at difficulty 
 | 20199 | Combat | Purge | [The Silver Cocoon](encounter-drafts/20199.md); 10256 Silverbane Shears new item (Purge 28), 10175 existing skill; Magical Glens, Nature | 2026-12-08 | 2026-12-08 | [Specification only](encounter-drafts/20199.md) | Specification, reservation and artwork-path checks; not runtime | Pending encounter painting and item icon 10256 |
 | 20200 | Combat | Purge | — | — | — | — | — | — |
 | 20201 | Combat | Purge | — | — | — | — | — | — |
-| 20202 | Combat | Ambush | — | — | — | — | — | — |
+| 20202 | Combat | Ambush | [Between the Antlers](encounter-drafts/20202.md); 10257 Meadowveil Balm new item (legacy 30), 10192 existing skill (legacy 29); Bucolic Dale, Nature | 2026-12-08 | 2026-12-08 | [Specification only](encounter-drafts/20202.md) | Specification, reservation and artwork-path checks; subtype reconciliation pending; not runtime | Pending encounter painting and item icon 10257 |
 | 20203 | Combat | Ambush | — | — | — | — | — | — |
 | 20204 | Trick | Open Lock | [The Silent Bell](encounter-drafts/20204.md); 10316 Bellkeeper's Crescent (new individual item, reserved), existing 10004 category | 2026-12-08 | 2026-12-08 | Specification only | Remote IDs, category, artwork paths and proposed map point checked | Painting and icon pending |
 | 20205 | Trick | Open Lock | Round 3 Batch B held; transferred from unused Combat reservation | — | — | — | — | — |
