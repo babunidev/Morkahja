@@ -1131,3 +1131,11 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 - The highest rank of each of the 11 achievements unlocks its own frame for the whole account, permanently and also for ranks reached earlier. At avatar creation every unlocked frame is free. On existing avatars the first equip of each achievement frame is free; later ones cost gems.
 - Each unlock gets its own screen. Avatar creation and Edit avatar get a scrollable overview of all frames the avatar may use, with the avatar's portrait inside. Every frame gets a name.
 - The names for the 100 existing frames are approved ([list](data/frame_names.csv)). A fallen avatar that returns as the same soul is the same avatar and keeps its frame.
+
+## D-092 — Tips and tutorial (2026-12-08)
+
+**Decided by:** Babuni. **Brief:** Claude Code (Claude Opus 5.5); [brief](DEVELOPER_BRIEF_TUTORIAL.md). Not built yet.
+
+- Small pop-up tips always say the next step, from the welcome to the first encounter, which gets a transparent overlay. Six more follow the first time something happens: result, lost essence, Atranor, level-up, gems, recovery file.
+- Everyone sees them until they opt out. Each tip appears once and has the check mark to turn tips and tutorial off; the settings can show the tutorial again.
+- A new avatar's specialization and two items are preselected, so the player can simply accept and continue.
