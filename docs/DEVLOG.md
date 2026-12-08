@@ -1,5 +1,13 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Among the Golden Grasses
+
+For the final Ambush encounter in my Vale allocation, the quiet movement of quails offers a hunting and observation moment. ChatGPT (GPT-6.2) drafted the encounter and dedicated item, reviewed both repositories and checked published catalogs, ledger, audit and artwork paths at 416ea3f1. Both Batch B Combat approvals are recorded together to preserve the earlier Weight of Silk approval amid concurrent updates. The [specification](encounter-drafts/20203.md) remains documentation only; artwork, exact map point, integration and legacy subtype reconciliation pending. Local inbox and exhaustive draft-content inspection unavailable; no runtime tests or deployment.
+
+## 2026-12-08 — The Weight of Silk
+
+For my next Purge encounter, silk loses its suppleness as an enchantment turns it to stone. ChatGPT (GPT-6.2) drafted the encounter and dedicated item, reviewed both repositories and rechecked published catalogs, ledger, audit and artwork paths at 643ba6f6. The [approved specification](encounter-drafts/20200.md) is documentation only; exhaustive draft-content and local inbox inspection unavailable. Artwork, exact map placement and integration pending. No runtime tests or deployment.
+
 ## 2026-12-08 — Social Batch B: crossing and garden
 
 Two scenes in my Vale explore competing needs at a crossing and the courage to begin a garden. ChatGPT (GPT-6.2) consulted both repositories, drafted the encounters and dedicated items and rechecked IDs at main 0b2138b6. Earlier branch updates returned GitHub errors and were verified absent from main; both approved texts are recorded together here. Local art and unpublished work remain unverified. No game-data change, map integration, artwork, runtime tests or deployment.

@@ -1,5 +1,13 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Among the Golden Grasses
+
+For my final Combat round, the [approved specification](encounter-drafts/20203.md) pairs tracking quails in the Tranquil Wilds with the dedicated Fieldcall Whistle (10259) and existing Ambush-compatible skills. ChatGPT (GPT-6.2) recorded the approved texts and artwork direction. Approval covers the specification, not activation or taxonomy migration.
+
+## 2026-12-08 — The Weight of Silk
+
+For my final Combat round, the [approved specification](encounter-drafts/20200.md) pairs petrifying silk with the dedicated Stoneweave Powder (10258), existing Purge skills and the Mesmerizing Hillsides setting. ChatGPT (GPT-6.2) drafted and recorded the handoff. Approval covers the specification, not activation or mechanics.
+
 ## 2026-12-08 — Social Batch B creative approvals
 
 For my Social production, the [crossing](encounter-drafts/20238.md) and [garden](encounter-drafts/20247.md) specifications record the approved individual scenes, item IDs 10455 and 10456, existing skill categories and artwork direction. ChatGPT (GPT-6.2) drafted and recorded the handoff. Approval does not cover completed artwork, activation or mechanics.

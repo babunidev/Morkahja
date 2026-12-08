@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Combat content (2026-12-08):** recorded approved 20203 Among the Golden Grasses and dedicated item 10259 Fieldcall Whistle; existing Ambush skills reused via legacy 29/30 types pending reconciliation. Combat Batch B writing complete. Specification only; artwork and integration pending. ChatGPT (GPT-6.2).
+
+- **Combat content (2026-12-08):** recorded approved 20200 The Weight of Silk and dedicated item 10258 Stoneweave Powder; existing Purge skills reused. Specification only; artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **Social content (2026-12-08):** recorded approved 20238 The Keeper of the Crossing and 20247 The Garden Yet to Grow, with dedicated primary items 10455 Accordweaver's Cord and 10456 Dreamseed Pendant and existing skill categories. Documentation only; no catalog, assets, runtime tests or deployment. ChatGPT (GPT-6.2).
 
 - **Trade content (2026-12-08):** recorded approved 20264 Salt for the Road and dedicated item 10574 Salt of Evergrove, existing Haggling and artwork handoff. Six of six Trade encounter concepts and individual item designs approved; artwork and integration remain separate. ChatGPT (GPT-6.2); documentation only, no runtime tests or deployment.
