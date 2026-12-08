@@ -224,6 +224,9 @@ export const ENCOUNTER_LOCATIONS: Readonly<Record<number, EncounterLocation | nu
   20196: { regionId: 'vale', label: "Ethera's Vale", at: [470, 501] },
   20197: { regionId: 'vale', label: "Ethera's Vale", at: [522, 528] },
   20198: { regionId: 'vale', label: "Ethera's Vale", at: [608, 529] },
+  20199: { regionId: 'vale', label: "Ethera's Vale", at: [586, 652] },
+  20204: { regionId: 'vale', label: "Ethera's Vale", at: [572, 497] },
+  20209: { regionId: 'vale', label: "Ethera's Vale", at: [455, 646] },
   20210: { regionId: 'vale', label: "Ethera's Vale", at: [435, 535] },
   20211: { regionId: 'vale', label: "Ethera's Vale", at: [550, 665] },
   20212: { regionId: 'vale', label: "Ethera's Vale", at: [554, 511] },
@@ -251,4 +254,5 @@ export const ENCOUNTER_LOCATIONS: Readonly<Record<number, EncounterLocation | nu
   20260: { regionId: 'vale', label: "Ethera's Vale", at: [503, 511] },
   20261: { regionId: 'vale', label: "Ethera's Vale", at: [650, 589] },
   20262: { regionId: 'vale', label: "Ethera's Vale", at: [428, 677] },
+  20266: { regionId: 'vale', label: "Ethera's Vale", at: [538, 660] },
 };

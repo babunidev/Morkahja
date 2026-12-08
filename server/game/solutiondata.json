@@ -3056,5 +3056,38 @@
     "mSolutionType": 14,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10256": {
+    "mSolutionID": 10256,
+    "mSolutionIconName": "10256_silverbane_shears",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Silverbane Shears",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A pair of slender bronze shears with curved blades inlaid with pale green crystal. Their enchanted edges sever bindings of corrupted magic without harming the living growth beneath.",
+    "mSolutionType": 28,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10315": {
+    "mSolutionID": 10315,
+    "mSolutionIconName": "10315_hollowgrip_gauntlets",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Hollowgrip Gauntlets",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "Soft leather gauntlets reinforced with textured stone inserts along the fingers and palms. Their flexible construction offers a firm grip upon damp rock during climbing and controlled descents.",
+    "mSolutionType": 14,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10316": {
+    "mSolutionID": 10316,
+    "mSolutionIconName": "10316_bellkeepers_crescent",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Bellkeeper's Crescent",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A crescent-shaped brass key with a slender curved stem and finely cut teeth along its inner edge. Tiny engravings of bells decorate its polished surface.",
+    "mSolutionType": 8,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }

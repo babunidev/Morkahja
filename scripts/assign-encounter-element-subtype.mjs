@@ -118,6 +118,10 @@ const SUBTYPE_OVERRIDES = {
   20261: 'Trade',
   20262: 'Trade',
   20198: 'Purge',
+  20266: 'OpenLock',
+  20209: 'Climb',
+  20204: 'OpenLock',
+  20199: 'Purge',
 };
 
 const ELEMENT_OVERRIDES = {
@@ -178,6 +182,10 @@ const ELEMENT_OVERRIDES = {
   20261: 'Water',
   20262: 'Air',
   20198: 'Arcana',
+  20266: 'Water',
+  20209: 'Nature',
+  20204: 'Air',
+  20199: 'Nature',
 };
 
 const ELEMENT_KEYWORDS = {
