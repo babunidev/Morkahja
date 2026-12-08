@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-09 — The Keeper of the Crossing painting
+
+The Verdani's complexion needed correction, and the ducks were removed from the painting at my direction while remaining part of the encounter narrative. ChatGPT (GPT-6.2) researched racial canon and existing game art; ChatGPT image generation (model version not recorded) produced the revisions. Pillow reopened and verified the RGB WebP at 1024 × 1024 and 255786 bytes, including its RIFF/WEBP signature. The binary upload remains pending; the export hash is recorded in the encounter specification. No narrative or gameplay changes, runtime tests or deployment.
+
 ## 2026-12-09 — The Marks Beneath the Polish painting
 
 The quiet misunderstanding between the craftsman and the owner of the restored chest received my creative approval as a painting. ChatGPT (GPT-6.2) researched racial canon and game art, and ChatGPT image generation (model version not recorded) produced the painting. Pillow verified the RGB WebP at 1024 × 1024 and 244860 bytes. Binary upload remains pending; the export hash is recorded in the encounter specification. No narrative or gameplay changes.
