@@ -3441,5 +3441,16 @@
     "mSolutionType": 40,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10261": {
+    "mSolutionID": 10261,
+    "mSolutionIconName": "10261_flockwardens_crook",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Flockwarden's Crook",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A sturdy ashwood staff fitted with a broad, iron-bound hook. Traditionally carried by shepherds, its reinforced shaft serves both as a herding implement and a means of defending livestock against predators.",
+    "mSolutionType": 10,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
