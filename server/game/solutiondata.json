@@ -3188,5 +3188,16 @@
     "mSolutionType": 14,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10365": {
+    "mSolutionID": 10365,
+    "mSolutionIconName": "10365_boughcatcher",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Boughcatcher",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A slender length of braided hemp ending in a crescent-shaped wooden hook. Lined with soft leather, its curved inner surface rests gently against branches, offering a means of ascending trees without piercing their bark.",
+    "mSolutionType": 14,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
