@@ -42,7 +42,7 @@ Babuni also authorizes correction of the eight flagged nonzero Slot B category m
 | 20080 — Dreamy Valley | Trick / Climb | [10366 Petalstep Staff](encounter-item-drafts/20080.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20088 — Mesmerizing Hillsides | Trick / Climb | [10367 Windstead Harness](encounter-item-drafts/20088.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20211 — A Fox Among the Reeds | Aid / Heal | [10424 Reedmender Balm](encounter-item-drafts/20211.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
-| 20212 — The Fading Current | Aid | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20212 — The Fading Current | Aid / Heal | [10425 Tideweave Compress](encounter-item-drafts/20212.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20220 — Against the Wind | Aid | Not drafted / no ID allocated | Pending | Pending | Pending |
 | 20225 — Bread Beneath the Open Sky | Aid | Not drafted / no ID allocated | Pending | Pending | Pending |
 | 20235 — A Promise in Passing | Social | Not drafted / no ID allocated | Pending | Pending | Pending |

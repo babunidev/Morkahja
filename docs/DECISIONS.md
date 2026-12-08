@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — The Fading Current individual item
+
+For my individual-item correction queue, the [Tideweave Compress](encounter-item-drafts/20212.md) (10425) is approved for The Fading Current. Preserve the existing narrative and shared elixir catalog entry; developer integration follows artwork approval.
+
 ## 2026-12-08 — A Season Behind Glass creative approval
 
 For my Trick production, the [approved specification](encounter-drafts/20205.md) pairs a botanical glass dome with its own Bloomglass Key (10317) and existing Open Lock skills. ChatGPT (GPT-6.2) prepared and recorded the specification under the approved Round 3 Batch B allocation. No activation or new mechanics.

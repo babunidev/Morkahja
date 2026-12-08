@@ -1,5 +1,7 @@
 # Ethera's Vale — content production ledger
 
+**Retrospective item allocation (2026-12-08):** 20212 The Fading Current — [10425 Tideweave Compress](encounter-item-drafts/20212.md), Heal item type 22, creatively approved, documentation only. Replace B 10013 only after developer validation; preserve Healing Elixir and other associations. Icon, integration and verification pending. ID 10425 reserved; do not reuse.
+
 **Retrospective item allocation (2026-12-08):** 20211 A Fox Among the Reeds — [10424 Reedmender Balm](encounter-item-drafts/20211.md), Heal item type 22, creatively approved, documentation only. Replace B 10014 only after developer validation; preserve Soothing Wrap and other associations. Icon, integration and verification pending. ID 10424 reserved; do not reuse.
 
 **Retrospective item allocation (2026-12-08):** 20088 Mesmerizing Hillsides — [10367 Windstead Harness](encounter-item-drafts/20088.md), Climb item type 14, creatively approved, documentation only. Replace B 10071 only after developer validation; preserve Climbing Gear and other associations. Icon, integration and verification pending. ID 10367 reserved; do not reuse. All eight Trick retrospective designs now approved; artwork/integration remain separate.
