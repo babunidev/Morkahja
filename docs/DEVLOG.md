@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Silver Cocoon
+
+The first Purge encounter in my final Combat round is approved with its individual Silverbane Shears. ChatGPT (GPT-6.2) checked both repositories, the catalog, ledger, audit and artwork paths at main be285b80 and recorded the [specification](encounter-drafts/20199.md). Existing Purge skills remain reusable. No game-data change, asset creation, runtime tests or deployment; local unpublished work inaccessible.
+
 ## 2026-12-08 — A Feast Beneath the Rain: Social Round 3
 
 A gathering interrupted by rain brings a different kind of encouragement into my Vale. ChatGPT (GPT-6.2) drafted the encounter and Hearthlight Garland, consulted both repositories and rechecked source IDs and skill compatibility at main 249730d5. The [approved specification](encounter-drafts/20246.md) records the narrative, dedicated item and artwork direction. Local art and unpublished work remain unverified. No game-data change, map integration, artwork, runtime tests or deployment.

@@ -1,5 +1,10 @@
 # Morkahja — evidence-based roadmap
 
+## Combat Round 3 Batch A — 2026-12-08
+
+- [x] Record approved [20199 — The Silver Cocoon](encounter-drafts/20199.md) and 10256 Silverbane Shears; artwork and integration pending.
+- [ ] 20202 Ambush creative assignment; B/C remain held.
+
 ## Social Round 3 Batch A — Inspiration (2026-12-08)
 
 - [x] Record [20246 A Feast Beneath the Rain](encounter-drafts/20246.md) and dedicated item 10453 Hearthlight Garland.

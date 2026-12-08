@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Combat content:** approved 20199 The Silver Cocoon and dedicated item 10256 Silverbane Shears; existing Purge skills reused. Specification and artwork handoff only. ChatGPT (GPT-6.2); no runtime tests or deployment.
+
 - **Social content (2026-12-08):** recorded approved 20246 A Feast Beneath the Rain and dedicated primary item 10453 Hearthlight Garland, existing Inspiration skill category and artwork direction. Documentation only; no catalog, assets, runtime tests or deployment. ChatGPT (GPT-6.2).
 
 - **Aid content (2026-12-08):** recorded approved 20222 Where the Roads Meet and dedicated item 10387 Stonewright's Plumb. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).

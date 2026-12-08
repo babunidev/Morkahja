@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — The Silver Cocoon
+
+For my final Combat round, the [approved specification](encounter-drafts/20199.md) pairs a silver-bound tree in the Magical Glens with the dedicated Silverbane Shears (10256) and existing Purge skills. ChatGPT (GPT-6.2) recorded the approved texts and artwork direction. Approval covers the specification, not activation or new mechanics.
+
 ## 2026-12-08 — A Feast Beneath the Rain creative approval
 
 For my Social Round 3 Batch A production, the [approved specification](encounter-drafts/20246.md) records a rain-interrupted gathering, individual item 10453 Hearthlight Garland, existing Inspiration category, Fire element and Celestial Fields setting. ChatGPT (GPT-6.2) drafted and recorded the creative handoff. Approval does not cover completed artwork, activation or mechanics.

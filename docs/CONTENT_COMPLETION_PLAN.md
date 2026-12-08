@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Combat Round 3 Batch A progress (2026-12-08):** [20199 — The Silver Cocoon](encounter-drafts/20199.md) and 10256 Silverbane Shears creatively approved. One of two Combat Batch A assignments recorded; 20202 Ambush remains open. Working Combat coverage 22/27 (8 Combat, 7 Purge, 7 Ambush), conditional on legacy reconciliation. No catalog activation.
+
 **Round 3 Social Batch A progress (2026-12-08):** [20246 — A Feast Beneath the Rain](encounter-drafts/20246.md) and its dedicated primary item 10453 Hearthlight Garland creatively approved and recorded; existing Inspiration skill category reused. Social creative coverage 20/27 (Speechcraft 7, Inspiration 7, Performance 6); 20253 remains in Batch A. Artwork and integration pending. No catalog or quota change.
 
 **Round 3 Aid Batch A progress (2026-12-08):** [20222 — Where the Roads Meet](encounter-drafts/20222.md) and dedicated item 10387 Stonewright's Plumb creatively approved and recorded; existing Aid skills reused. Working creative coverage 20/27 (Heal 7, Aid 7, Nurture 6); 20229 remains queued. Artwork, exact map placement and integration pending. No catalog activation or quota change.
