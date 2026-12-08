@@ -3276,5 +3276,16 @@
     "mSolutionType": 26,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10388": {
+    "mSolutionID": 10388,
+    "mSolutionIconName": "10388_emberblossom_honey",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Emberblossom Honey",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "Golden wildflower honey blended with roasted spices and preserved in a small earthen jar. Its delicate sweetness and smoky warmth complement the traditional flavors of Rokur cooking.",
+    "mSolutionType": 34,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
