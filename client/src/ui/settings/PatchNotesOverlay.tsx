@@ -29,6 +29,31 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-105',
+    version: '0.9.0-beta.105',
+    period: '8 Dec 2026',
+    groups: [
+      {
+        title: 'Tutorial',
+        notes: [
+          'Little tips show you around on your first journey. You can turn them off in any tip, and see them again from Settings.',
+          'A new avatar starts with a specialization and two items already chosen. Keep them or pick your own.',
+        ],
+      },
+      {
+        title: "Ethera's Vale",
+        notes: [
+          'Eleven new encounters, each with its own new item.',
+          'Many familiar encounters have a new item of their own, too.',
+        ],
+      },
+      {
+        title: 'Encounters',
+        notes: ['While you wait for the result, the encounter shuffles through its solutions.'],
+      },
+    ],
+  },
+  {
     id: 'beta-104',
     version: '0.9.0-beta.104',
     period: '8 Dec 2026',

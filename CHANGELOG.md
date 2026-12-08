@@ -1,6 +1,8 @@
 # Morkahja — changelog
 
-## Unreleased
+## 2026-12-08 — 0.9.0-beta.105: tutorial (D-092), solution shuffle (D-089), eleven new Ethera's Vale encounters and 29 new items
+
+Player-facing patch note in `PatchNotesOverlay.tsx`. Released on Babuni's go-ahead; record in `docs/DEPLOYMENT.md`.
 
 - **Solution shuffle while waiting for the result** (continues D-089). After the used solution, the die or the level-up skill has disappeared into the encounter, random solutions pop up in its middle one after another, each drifting a little to another side before it fades, until the reward or the lost essence leaves. Only an effect: the timers and results are unchanged, and it is skipped with reduced motion. Idea by Babuni, built by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** The Nameless Letter (20201, Purge, Spirit), Ethereal Glades, with Clearwake Beads (10260) as its named item. Added by Claude Code (Claude Opus 5.5).
