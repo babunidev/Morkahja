@@ -4751,6 +4751,28 @@
     "mEncounterElement": "Air",
     "mEncounterSubtype": "Heal"
   },
+  "20214": {
+    "mEncounterDifficulty": 1,
+    "mEncounterExpansion": 0,
+    "mEncounterFollow": 0,
+    "mEncounterID": 20214,
+    "mEncounterImageName": "the_embersmiths_rest",
+    "mEncounterRewardAmount": 1,
+    "mEncounterRewardType": 2,
+    "mEncounterSolutiuonA": 0,
+    "mEncounterSolutiuonB": 10383,
+    "mEncounterSolutiuonC": 0,
+    "mEncounterSolutiuonD": 0,
+    "mEncounterSolutiuonTypeA": 0,
+    "mEncounterSolutiuonTypeB": 22,
+    "mEncounterSolutiuonTypeC": 21,
+    "mEncounterSolutiuonTypeD": 0,
+    "mEncounterText": "The grasshoppers fall silent in patches as a shadow passes over the southeastern hills. In the hush beneath a canvas awning, a rasping breath catches halfway through.\n\nA Rokur smith sits on a low stool beside his bench. His sleeves are rolled to the elbow, his tools laid neatly away. Only a copper lantern remains unfinished, one side still open to receive the glass.\n\nWith every breath, flames break along the ridge of his collarbone.\n\nHe presses a folded cloth to his chest. A brown stain spreads across the weave, darkening at the edges until the smell of scorched linen fills the shelter.\n\nThe smith lays the cloth upon a stone.\n\nAcross the bench, the empty lantern brightens and dims with the rise and fall of his chest.",
+    "mEncounterTitle": "The Embersmith's Rest",
+    "mEncounterType": 3,
+    "mEncounterElement": "Fire",
+    "mEncounterSubtype": "Heal"
+  },
   "20218": {
     "mEncounterDifficulty": 1,
     "mEncounterExpansion": 0,

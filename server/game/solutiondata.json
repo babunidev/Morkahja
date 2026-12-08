@@ -3221,5 +3221,16 @@
     "mSolutionType": 14,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10383": {
+    "mSolutionID": 10383,
+    "mSolutionIconName": "10383_stillfire_compress",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Stillfire Compress",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A heat-resistant cloth woven around small porous ceramic beads. Crafted for the care of injured Rokur, it draws away excess heat and supports the restoration of bodily flame containment.",
+    "mSolutionType": 22,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
