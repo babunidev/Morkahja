@@ -3408,5 +3408,16 @@
     "mSolutionType": 40,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10454": {
+    "mSolutionID": 10454,
+    "mSolutionIconName": "10454_embervoice_horn",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Embervoice Horn",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A curved bronze horn decorated with engraved spiral flames and a dark wooden mouthpiece. Its deep, mellow voice complements the resonant harmonies of Rokur singing.",
+    "mSolutionType": 42,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
