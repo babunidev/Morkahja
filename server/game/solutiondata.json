@@ -3364,5 +3364,16 @@
     "mSolutionType": 18,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10450": {
+    "mSolutionID": 10450,
+    "mSolutionIconName": "10450_milestone_clasp",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Milestone Clasp",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "An oval brass clasp engraved with a winding road leading toward a golden sun. Worn in recognition of personal achievements, it honors the quiet perseverance behind every completed journey.",
+    "mSolutionType": 40,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
