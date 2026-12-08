@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — One individual item per encounter
+
+For each encounter in my game, the item should be created together with the scene, with an identity of its own. Existing skills can serve many encounters, but a new encounter should not borrow an existing item as its named primary solution. An item's association with its original encounter does not prevent normal category-based use elsewhere. This replaces the earlier optional-item/reuse approach for Ethera's Vale; existing approved skill limits remain. ChatGPT (GPT-6.2) recorded the direction in the shared production rules. The rule starts with the remaining Batch C encounters; previously approved content is preserved pending an individual review, not automatically replaced. No engine, inventory, artwork or deployment changes. See [Approved individual-item rule](CONTENT_COMPLETION_PLAN.md#2026-12-08--one-individual-item-per-encounter-approved).
+
 ## 2026-12-07 — Adventurer achievement thresholds
 
 The Trailblazer title felt too easy to reach at 800 encounters, so my new milestones are 200, 400, 800 and 1,600 encounters played. The doubling pattern, titles and daily gem bonuses stay the same. No change to earned-rank preservation was approved; existing rank reconciliation still applies.
