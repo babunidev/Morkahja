@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Nameless Letter
+
+For the final Purge encounter in my Vale allocation, an Aevis messenger struggles to recall familiar names while handling enchanted correspondence. ChatGPT (GPT-6.2) drafted the encounter and dedicated item, reviewed both repositories and checked published catalogs, ledger, audit and artwork paths at 338c9e22. The [specification](encounter-drafts/20201.md) remains documentation only; artwork, exact map point and integration pending. Local inbox and exhaustive draft-content inspection unavailable; no runtime tests or deployment.
+
 ## 2026-12-08 — The Water's Melody
 
 A Verdani musical performance in my Vale brings the sounds of water into the final encounter of Social Batch B. ChatGPT (GPT-6.2) drafted the encounter and Ripplechime Bowl, consulted both repositories and rechecked published catalogs and reservations at main e43de2a3. The [approved specification](encounter-drafts/20254.md) records the creative handoff. Batch C is authorized; local unpublished work and art remain unverified. No runtime tests, game-data changes or deployment.

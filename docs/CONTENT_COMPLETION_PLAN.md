@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Combat Round 3 Batch C progress (2026-12-08):** [20201 — The Nameless Letter](encounter-drafts/20201.md) with 10260 Clearwake Beads approved and recorded. Working coverage 26/27 (8 Combat, 9 Purge, 9 Ambush), conditional on legacy reconciliation. Final assignment 20206 authorized; artwork, exact map point and integration pending.
+
 **Round 3 Social Batch B complete (2026-12-08):** [20254 — The Water's Melody](encounter-drafts/20254.md) and its dedicated primary item 10457 Ripplechime Bowl creatively approved and recorded; existing Performance skills reused. Social creative coverage 24/27 (8/8/8). Batch C explicitly open under current Management gate; remaining Social assignments 20239, 20248 and 20255. Artwork and integration pending. No catalog activation.
 
 **Round 3 Aid Batch B progress (2026-12-08):** [20223 — Letters to Distant Homes](encounter-drafts/20223.md) and dedicated item 10390 Courier's Folio creatively approved and recorded; existing Aid skills reused. Working creative coverage 23/27 (Heal 8, Aid 8, Nurture 7); 20230 remains queued. Artwork, exact map placement and integration pending. No catalog activation or quota change.

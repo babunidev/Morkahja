@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Combat content (2026-12-08):** recorded approved 20201 The Nameless Letter and dedicated item 10260 Clearwake Beads; existing Purge skills reused. Final Purge assignment complete; specification only, artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **Social content (2026-12-08):** recorded approved 20254 The Water's Melody and dedicated item 10457 Ripplechime Bowl, existing Performance skills and artwork direction. Social Batch B complete. Documentation only; no catalog, assets, runtime tests or deployment. ChatGPT (GPT-6.2).
 
 - **Aid content (2026-12-08):** recorded approved 20223 Letters to Distant Homes and dedicated item 10390 Courier's Folio. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).

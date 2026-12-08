@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — The Nameless Letter
+
+For my final Purge encounter, the [approved specification](encounter-drafts/20201.md) pairs an Aevis messenger affected by a memory-clouding enchantment with the dedicated Clearwake Beads (10260) and existing Purge skills. ChatGPT (GPT-6.2) recorded the approved texts and artwork direction. Approval covers the specification, not activation or new mechanics.
+
 ## 2026-12-08 — The Water's Melody creative approval
 
 For my Social production, the [approved specification](encounter-drafts/20254.md) records a Verdani water-music performance, individual item 10457 Ripplechime Bowl, existing Performance category, Water element and Fae Pastures setting. ChatGPT (GPT-6.2) drafted and recorded the handoff. No new mechanics or activation authorized.
