@@ -4553,6 +4553,28 @@
     "mEncounterElement": "Fire",
     "mEncounterSubtype": "Purge"
   },
+  "20198": {
+    "mEncounterDifficulty": 1,
+    "mEncounterExpansion": 0,
+    "mEncounterFollow": 0,
+    "mEncounterID": 20198,
+    "mEncounterImageName": "the_unraveling_ward",
+    "mEncounterRewardAmount": 1,
+    "mEncounterRewardType": 2,
+    "mEncounterSolutiuonA": 0,
+    "mEncounterSolutiuonB": 10249,
+    "mEncounterSolutiuonC": 0,
+    "mEncounterSolutiuonD": 0,
+    "mEncounterSolutiuonTypeA": 0,
+    "mEncounterSolutiuonTypeB": 28,
+    "mEncounterSolutiuonTypeC": 27,
+    "mEncounterSolutiuonTypeD": 0,
+    "mEncounterText": "The old shepherd holds the gate wide for his flock.\n\nA ewe at the head of the line stretches out her neck. Where her nose meets the empty air, a sheet of golden light flashes across the opening. She stumbles backwards into a confusion of wool and ringing bells.\n\n“It used to keep the wolves out.”\n\nThe shepherd hooks his crooked staff beneath the rope that binds an engraved stone to the gatepost. The rope falls away. The stone hangs fast.\n\nGold spills along the rails on either side. Far down the enclosure the stakes begin to lean, their buried ends tearing loose from the hillside.\n\nA sharp report cuts through the clamor of bells.\n\nOn the gatepost, a hairline crack runs straight through the inscription.",
+    "mEncounterTitle": "The Unraveling Ward",
+    "mEncounterType": 1,
+    "mEncounterElement": "Arcana",
+    "mEncounterSubtype": "Purge"
+  },
   "20210": {
     "mEncounterDifficulty": 1,
     "mEncounterExpansion": 0,

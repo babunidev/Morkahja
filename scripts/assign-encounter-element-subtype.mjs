@@ -117,6 +117,7 @@ const SUBTYPE_OVERRIDES = {
   20257: 'Learn',
   20261: 'Trade',
   20262: 'Trade',
+  20198: 'Purge',
 };
 
 const ELEMENT_OVERRIDES = {
@@ -176,6 +177,7 @@ const ELEMENT_OVERRIDES = {
   20257: 'Water',
   20261: 'Water',
   20262: 'Air',
+  20198: 'Arcana',
 };
 
 const ELEMENT_KEYWORDS = {
