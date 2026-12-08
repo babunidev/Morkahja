@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — A Place for the Rain
+
+For my Vale, the next Aid encounter centers on repairing a roadside shelter. ChatGPT (GPT-6.2) drafted the narrative and individual item and checked the published catalogs, ledger and artwork paths at fd0b3890. The [approved specification](encounter-drafts/20221.md) records the handoff. Unpublished work and local inbox inaccessible; artwork, map integration and activation pending. No runtime tests or deployment.
+
 ## 2026-12-08 — The Borrowed Shadow individual item
 
 For my encounter-item review, the bewitched lantern receives the Dawnwick Snuffer. ChatGPT (GPT-6.2) reviewed both repositories, checked ID 10254 against the catalog, published ledger, Combat specifications and artwork paths, and recorded the [approved specification](encounter-item-drafts/20196.md). Artwork and developer integration remain pending; no source changes, tests or deployment. Local unpublished work and inbox inaccessible.

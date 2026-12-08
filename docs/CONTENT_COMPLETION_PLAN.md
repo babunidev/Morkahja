@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Round 2 Aid Batch C progress (2026-12-08):** [20221 — A Place for the Rain](encounter-drafts/20221.md) and dedicated item 10384 Thatchbinder's Needle creatively approved and recorded; 20228 remains queued. Art and integration pending. No catalog change.
+
 **Round 2 Social Batch C progress (2026-12-08):** [20245 — The Hundredth Crossing](encounter-drafts/20245.md) and its dedicated primary item 10450 Milestone Clasp creatively approved and recorded; existing Inspiration skill category reused. Social creative coverage 17/27 (Speechcraft 6, Inspiration 6, Performance 5); 20252 remains queued. Artwork and integration pending. No catalog or quota change.
 
 **Round 2 Trick Batch C progress (2026-12-08):** [20266 — The Sleeping Waterwheel](encounter-drafts/20266.md) and individual item 10312 Millkeeper's Key recorded for artwork handoff. All three Trick Round 2 creative assignments recorded; working coverage 21/27 (Find 9, Open Lock 6, Climb 6), including provisional legacy classifications. Integrated working coverage remains 20/27. No catalog activation or quota change. Retrospective corrections remain with Chat 07; Round 3 requires Management clearance.
