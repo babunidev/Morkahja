@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — When the Blossoms Close painting
+
+For this encounter, my approved painting contrasts an ailing Verdani's wilted blossoms with a healthy woodland beside a stream. ChatGPT (GPT-6.2) consulted both repositories, the relevant lore and three game paintings; ChatGPT image generation (model version not recorded) produced the image. Pillow reopened and verified the opaque RGB WebP at 1024 × 1024, with valid RIFF/WEBP signature and 250390 bytes. The binary upload remains pending; the export hash is recorded in the specification. No narrative, gameplay, runtime tests or deployment changes.
+
 ## 2026-12-08 — The Wayfarer's Perch painting
 
 For this encounter, my approved painting shows a weathered timber lookout with a broken ladder and wind-tossed ribbons above two diverging roads. ChatGPT (GPT-6.2) consulted both repositories, the relevant lore and three game paintings; ChatGPT image generation (model version not recorded) produced the image. Pillow reopened and verified the opaque RGB WebP at 1024 × 1024, with valid RIFF/WEBP signature and 254168 bytes. The binary upload remains pending; the export hash is recorded in the specification. No narrative, gameplay, runtime tests or deployment changes.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **20216 — When the Blossoms Close:** recorded painting approval and verified local WebP; binary upload pending. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
+
 - **New encounter, painting by Babuni.** The Wayfarer's Perch (20208, Climb, Air), northern Vale, with Rungwright's Loop (10314) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** The Hundredth Crossing (20245, Inspiration, Air), Mystical Vale, with the new item Milestone Clasp (10450), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).
 - **20208 — The Wayfarer's Perch:** recorded painting approval and verified local WebP; binary upload pending. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
