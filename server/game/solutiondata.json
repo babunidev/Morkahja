@@ -2957,5 +2957,16 @@
     "mSolutionType": 30,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10251": {
+    "mSolutionID": 10251,
+    "mSolutionIconName": "10251_horncatcher",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Horncatcher",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A crescent-shaped shield forged from thick, hammered bronze, with two raised ridges curving outward from its center. Its unusual shape is designed to catch the horns of charging beasts and turn their momentum aside.",
+    "mSolutionType": 10,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }

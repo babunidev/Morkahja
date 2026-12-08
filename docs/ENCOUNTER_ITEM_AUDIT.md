@@ -28,7 +28,7 @@ Babuni also authorizes correction of the eight flagged nonzero Slot B category m
 | Encounter | Family | Item specification | Creative approval | Artwork | Integration / verification |
 | --- | --- | --- | --- | --- | --- |
 | 20033 — Wild Bloodfang | Combat / Ambush (legacy Hunt) | [10250 Thicket Rattle](encounter-item-drafts/20033.md) — specification committed | Approved 2026-12-08 | Final, by Babuni 2026-12-08 | On `main` 2026-12-08; not released |
-| 20034 — Menacing Goldhorn | Combat | [10251 Horncatcher](encounter-item-drafts/20034.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
+| 20034 — Menacing Goldhorn | Combat | [10251 Horncatcher](encounter-item-drafts/20034.md) — specification committed | Approved 2026-12-08 | Final, by Babuni 2026-12-08 | On `main` 2026-12-08; not released |
 | 20194 — The Upward Stream | Combat / Purge | [10252 Stillwater Comb](encounter-item-drafts/20194.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20195 — The Echoing Pillar | Combat / Purge | [10253 Hushfork](encounter-item-drafts/20195.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20196 — The Borrowed Shadow | Combat / Purge | [10254 Dawnwick Snuffer](encounter-item-drafts/20196.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
