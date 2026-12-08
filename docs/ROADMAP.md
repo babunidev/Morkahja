@@ -1,5 +1,11 @@
 # Morkahja — evidence-based roadmap
 
+## Individual encounter items — 2026-12-08
+
+- [x] Record the approved one-new-primary-item rule across all six encounter families; apply immediately to Batch C and later rounds.
+- [ ] Create and approve the new individual item and icon specification for each remaining encounter alongside its narrative.
+- [ ] Audit existing geographic encounters for absent or reused named primary items; present individual corrections for creative approval before integration. Preserve existing player items and IDs.
+
 ## Racial skill category review — 2026-12-04
 
 - [x] Rokur: reclassify Thunderous Roar (10051) as Performance; retain Inferno Eloquence (10187) as Speechcraft. Catalog change only; source-data checks performed.
