@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Rules of Play: Social Batch C handoff
+
+For the next Social encounter, my direction is to let peaceful, playful moments stand alongside more serious interactions, and give every new scene its own primary item. ChatGPT (GPT-6.2) drafted the encounter and Fairplay Marker, consulted both repositories and checked source IDs and skill compatibility at main c0115bbe. The [approved specification](encounter-drafts/20236.md) records the narrative, item and artwork direction; unpublished work and unindexed asset prefixes remain unverified. No game-data change, map integration, artwork, runtime tests or deployment.
+
 ## 2026-12-08 — The Embersmith's Rest: Aid Batch C handoff
 
 The next encounter in my Aid production explores thermal overload in a Rokur smith. Following my new individual-item rule, ChatGPT (GPT-6.2) drafted the encounter and Stillfire Compress (10383), reviewed both repositories and checked the IDs, reservations, artwork prefixes and existing Heal skill types against main 4ef98372. The [approved specification](encounter-drafts/20214.md) is recorded; no new skill, game data, artwork, map integration or deployment changes. Runtime tests not run. The separate retrospective correction queue remains with Chat 07.

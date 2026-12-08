@@ -1,5 +1,10 @@
 # Morkahja — evidence-based roadmap
 
+## Social content — 2026-12-08
+
+- [x] Record [20236 The Rules of Play](encounter-drafts/20236.md) and dedicated item 10449 Fairplay Marker.
+- [ ] Complete 20245 and 20252 within Batch C; artwork and integration separate.
+
 ## Learn content — 2026-12-08
 
 - [x] Record [20258 The Patient Flame](encounter-drafts/20258.md) and [20259 Between the Winds](encounter-drafts/20259.md); both with dedicated items, specification only.
