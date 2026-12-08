@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — An item created with each encounter
+
+Every new encounter should have an item of its own, designed alongside its story, rather than borrowing a familiar item from another scene. My intention is not to restrict where an item can be used; the usual solution categories still apply. Existing skills remain shared. ChatGPT (GPT-6.2) recorded this direction in the decision record and synchronized the production rules and roadmap. The remaining Batch C drafts follow the new rule; earlier approved encounters will be reviewed separately rather than changed without approval. Documentation only; no game data, assets, runtime tests or deployment.
+
 ## 2026-12-07 — Founder sale, achievement frames, and a calmer rhythm
 
 **The map, and Grimnir going home (D-076).** The week started with the map refinement: Sunstone Oasis now lies in the desert, and Rotwood, Stormrift and Deepstone Hollow are small lands of their own. They are closed, so they are red. Four Grimnir encounters moved from the Fyrskar Mountains, the Rokur homeland, to Celesterra. That leaves Fyrskar with three encounters, which is still better than Grimnir in the wrong mountains; Rokur encounters follow later.
