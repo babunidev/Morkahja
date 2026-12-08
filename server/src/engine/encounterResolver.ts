@@ -1,3 +1,4 @@
+import { encounterRewardCandidates } from '@shared/possibleRewards.js';
 import { sameSolutionCategory } from '@shared/solutionCategory.js';
 import { randomInt as cryptoRandomInt } from 'node:crypto';
 import { interpretRoll, isRollFavorable } from './diceInterpreter.js';
@@ -480,8 +481,7 @@ function pickRandomRewards(
     return [];
   }
 
-  const candidates = Object.values(solutions)
-    .filter((solution) => solution.mSolutionRewardType === rewardType);
+  const candidates = encounterRewardCandidates(rewardType, Object.values(solutions));
 
   if (candidates.length === 0) {
     return [];

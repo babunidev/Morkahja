@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { CONTINUE_APPEAR_MS, itemTravelTimes, resultReadyDelayMs } from './resultTiming.js';
-import { SHUFFLE, shuffleStartTimes } from './solutionShuffle.js';
+import { SHUFFLE, shufflePictures, shuffleStartTimes } from './solutionShuffle.js';
 
 test('the shuffle fills every wait and is over before the real items leave', () => {
   const waits = [[0, 0], [1, 0], [0, 1], [5, 0], [2, 1]].map(([rewards, losses]) => (
@@ -18,4 +18,15 @@ test('the shuffle fills every wait and is over before the real items leave', () 
 test('a wait too short for a whole picture shows none', () => {
   assert.deepEqual(shuffleStartTimes(SHUFFLE.lifeMs), []);
   assert.deepEqual(shuffleStartTimes(-100), []);
+});
+
+test('a small pool repeats, but never the same picture twice in a row', () => {
+  for (let run = 0; run < 200; run += 1) {
+    const pictures = shufflePictures(['a', 'b', 'c', 'a'], 7);
+    assert.equal(pictures.length, 7);
+    assert.equal(new Set(pictures.slice(0, 3)).size, 3);
+    pictures.slice(1).forEach((picture, index) => assert.notEqual(picture, pictures[index]));
+  }
+  assert.deepEqual(shufflePictures(['a'], 4), ['a']);
+  assert.deepEqual(shufflePictures([], 4), []);
 });

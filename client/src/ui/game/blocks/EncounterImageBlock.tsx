@@ -1,3 +1,4 @@
+import { possibleRewardIds, type RewardSolutionRecord } from '@shared/possibleRewards';
 import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type Ref } from 'react';
 import type { CollectedInventoryChange } from '../collectedInventory.js';
@@ -39,7 +40,7 @@ import { committedActionFor, committedSolutionSetFor, recordCommittedAction } fr
 import LevelUpChoiceBar from './LevelUpChoiceBar.js';
 import { LEVEL_UP_ENCOUNTER_ID } from '../visibleEncounterRewards.js';
 import { isCommitMoment, type ActionRevealPhase } from './actionRevealPhase.js';
-import { gameEncounters, gameExpansions } from '../../../data/gameContent.js';
+import { gameEncounters, gameExpansions, gameSolutions } from '../../../data/gameContent.js';
 import { plateLabelFor } from '../regionName.js';
 import { ENCOUNTER_LOCATIONS } from '../worldMap/encounterLocations.js';
 import { expansionFromEncounterMap } from '../../music/encounterExpansion.js';
@@ -218,6 +219,7 @@ const witnessFloatingLabelStyle: CSSProperties = {
 export function EncounterImageBlock({
   avatarId,
   avatarLevel,
+  avatarRace,
   continuePending,
   diceButtonAsset,
   continueGlowClass,
@@ -267,6 +269,7 @@ export function EncounterImageBlock({
 }: {
   avatarId: string;
   avatarLevel: number;
+  avatarRace: string;
   continuePending: boolean;
   diceButtonAsset: string;
   continueGlowClass?: string;
@@ -1018,6 +1021,17 @@ export function EncounterImageBlock({
           encounterId={encounter.encounterId}
           encounterDifficulty={encounter.encounterDifficulty ?? 1}
           avatarLevel={avatarLevel}
+          possibleRewardIds={() => {
+            const record = (gameEncounters() as Record<string, { mEncounterRewardType?: number } | undefined>)[String(encounter.encounterId)];
+            return possibleRewardIds({
+              encounterId: encounter.encounterId,
+              rewardType: record?.mEncounterRewardType,
+              rewardAmount: encounter.encounterRewardAmount ?? 1,
+              race: avatarRace,
+              levelUpChoiceIds,
+              solutions: Object.values(gameSolutions() as Record<string, RewardSolutionRecord>),
+            });
+          }}
           hidden={loreOpen || inventoryOpen || skillbookOpen || overviewOpen || mapOpen}
           inventory={inventory}
           localContinuePressed={localContinuePressed}

@@ -5,8 +5,8 @@ import { createIconFlyer, flyerImage, getEncounterArtRect } from './rewardFlyAni
  * result, random solutions pop up in the middle of the encounter one after
  * another, as if it were looking through them: "this one no, this one no, this
  * one". Each grows out of the middle, already drifting a little to one side,
- * then shrinks and fades away there. Only an effect: the pictures have nothing
- * to do with the real result.
+ * then shrinks and fades away there. The pictures are what this encounter can
+ * give the avatar (`possibleRewardIds`), never drawn from the real result.
  */
 
 /** The feel of the shuffle, all in one place. */
@@ -42,11 +42,22 @@ export function shuffleStartTimes(waitMs: number): number[] {
   ));
 }
 
-function pickRandom<T>(from: readonly T[], count: number): T[] {
-  const pool = [...from];
-  return Array.from({ length: Math.min(count, pool.length) }, () => (
-    pool.splice(Math.floor(Math.random() * pool.length), 1)[0]!
-  ));
+/** `count` random pictures: each once before any repeats, and never the same one twice in a row. */
+export function shufflePictures(from: readonly string[], count: number): string[] {
+  const all = [...new Set(from)];
+  const picked: string[] = [];
+  let pool: string[] = [];
+  while (picked.length < count && (all.length > 1 || picked.length < all.length)) {
+    if (pool.length === 0) {
+      pool = [...all];
+    }
+    const next = pool[Math.floor(Math.random() * pool.length)]!;
+    if (next !== picked.at(-1)) {
+      picked.push(next);
+      pool.splice(pool.indexOf(next), 1);
+    }
+  }
+  return picked;
 }
 
 /**
@@ -61,7 +72,7 @@ export function playSolutionShuffle(imageSrcs: readonly string[], startAt: numbe
     return () => undefined;
   }
   const size = Math.round(Math.min(art.width, art.height) * SHUFFLE.size);
-  const flyers = pickRandom([...new Set(imageSrcs)], starts.length).map((src) => (
+  const flyers = shufflePictures(imageSrcs, starts.length).map((src) => (
     createIconFlyer(src, size, '0 0 22px rgba(255, 204, 102, 0.55), 0 6px 14px rgba(0, 0, 0, 0.45)')
   ));
   let angle = Math.random() * 360;

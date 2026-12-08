@@ -1197,6 +1197,7 @@ export function GameEnvironment({
             <EncounterImageBlock
               avatarId={avatar.id}
               avatarLevel={displayAvatarLevel}
+              avatarRace={avatar.race}
               diceButtonAsset={diceButtonAsset}
               continueGlowClass={continueGlow}
               continuePending={continuePending || deathPending || waitingForResolution}

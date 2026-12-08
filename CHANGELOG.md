@@ -41,6 +41,7 @@
 
 Player-facing patch note in `PatchNotesOverlay.tsx`. Released on Babuni's go-ahead; record in `docs/DEPLOYMENT.md`.
 
+- **The solution shuffle shows what the encounter can give.** A level-up shows the skills the avatar can still learn and the essences of its own element, Atranor those essences, and every other encounter its kind of reward (skills, items or rare rewards) and the essences a good roll can add. Server and client share one rule for it (`shared/src/possibleRewards.ts`); what is rolled and won is unchanged. Asked for by Babuni, built by Claude Code (Claude Opus 5.5).
 - **Solution shuffle while waiting for the result** (continues D-089). After the used solution, the die or the level-up skill has disappeared into the encounter, random solutions pop up in its middle one after another, each drifting a little to another side before it fades, until the reward or the lost essence leaves. Only an effect: the timers and results are unchanged, and it is skipped with reduced motion. Idea by Babuni, built by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** The Nameless Letter (20201, Purge, Spirit), Ethereal Glades, with Clearwake Beads (10260) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** The Fragrance of Morning (20228, Nurture, Air) in the Celestial Fields, with the new item Morningbloom Infusion (10385), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).

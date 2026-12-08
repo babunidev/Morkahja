@@ -5,6 +5,7 @@
  * Client must NOT call selection, roll generation, or validation.
  * Client sends actions only; server owns all fate via persisted snapshots.
  */
+import { encounterRewardCandidates, isRolledEssence } from '@shared/possibleRewards.js';
 import { applyLevelUpSkillGrowth, isPermanentSkillId, restoreSkillChargesState, unlearnedSkillIds } from './permanentSkillService.js';
 import { botFixedLevel } from './botAccountService.js';
 import { getPlayer as getPlayerDocument } from '../db/postgresDocumentStore.js';
@@ -427,9 +428,7 @@ export function randomRewardsForEncounter(
     return [];
   }
 
-  const candidates = Object.values(getSolutionMap()).filter(
-    (solution) => solution.mSolutionRewardType === encounter.mEncounterRewardType,
-  );
+  const candidates = encounterRewardCandidates(encounter.mEncounterRewardType, Object.values(getSolutionMap()));
 
   if (candidates.length === 0) {
     return [];
@@ -748,12 +747,7 @@ function randomSolutionByPredicate(
 }
 
 function randomEssenceReward(): number | null {
-  return randomSolutionByPredicate(
-    (solution) =>
-      solution.mSolutionInventoryType === 3 &&
-      solution.mSolutionRewardType === 3 &&
-      solution.mSolutionType === 15,
-  );
+  return randomSolutionByPredicate(isRolledEssence);
 }
 
 

@@ -346,6 +346,7 @@ export const ResultBlock = forwardRef(function ResultBlock(
     disabled = false,
     encounterDifficulty: _encounterDifficulty,
     avatarLevel = 1,
+    possibleRewardIds,
     encounterId,
     encounterSnapshotId,
     hidden = false,
@@ -377,6 +378,8 @@ export const ResultBlock = forwardRef(function ResultBlock(
     disabled?: boolean;
     encounterDifficulty: number;
     avatarLevel?: number;
+    /** What this encounter can give the avatar, for the solution shuffle. */
+    possibleRewardIds?: () => number[];
     encounterId: number;
     encounterSnapshotId?: string;
     hidden?: boolean;
@@ -1291,11 +1294,14 @@ export const ResultBlock = forwardRef(function ResultBlock(
         planFramePhase(phaseKey, delayMs);
       }
       // Until the first item leaves (or the arrow appears), the encounter
-      // shuffles through random solutions.
+      // shuffles through solutions it can give.
       if (playsHere && !readOnlyWitness && !levelUpChoiceMadeRef.current && !prefersReducedMotion()) {
         stopShuffleRef.current?.();
         stopShuffleRef.current = playSolutionShuffle(
-          Object.values(solutionsById()).filter((solution) => solution?.mSolutionIconName).map(solutionImagePath),
+          (possibleRewardIds?.() ?? []).flatMap((id) => {
+            const solution = solutionsById()[String(id)];
+            return solution?.mSolutionIconName ? [solutionImagePath(solution)] : [];
+          }),
           now + spentFlightDurationMs(),
           landAtRef.current - (itemTravelTimes(items.length)[0] ?? CONTINUE_APPEAR_MS),
         );
