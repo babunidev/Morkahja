@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **20237 — The Marks Beneath the Polish:** recorded painting approval and verified local WebP; binary upload pending.
+
 - **20231 — The Table of Four:** recorded painting approval and verified local WebP; binary upload pending.
 
 - **20230 — A Taste of Home:** recorded revised painting approval and verified local WebP; binary upload pending.

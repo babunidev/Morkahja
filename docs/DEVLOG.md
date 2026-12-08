@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-09 — The Marks Beneath the Polish painting
+
+The quiet misunderstanding between the craftsman and the owner of the restored chest received my creative approval as a painting. ChatGPT (GPT-6.2) researched racial canon and game art, and ChatGPT image generation (model version not recorded) produced the painting. Pillow verified the RGB WebP at 1024 × 1024 and 244860 bytes. Binary upload remains pending; the export hash is recorded in the encounter specification. No narrative or gameplay changes.
+
 ## 2026-12-09 — The Table of Four painting
 
 The gathering of four travelers around a stone table with five bowls received my creative approval. ChatGPT (GPT-6.2) researched racial and culinary canon and existing game art, and ChatGPT image generation (model version not recorded) produced the painting. Pillow verified the RGB WebP at 1024 × 1024 and 247536 bytes. Binary upload remains pending; the export hash is recorded in the encounter specification. No narrative or gameplay changes.
