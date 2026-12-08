@@ -373,7 +373,7 @@ Babuni's decisions D-010 and D-011; details in [CHANGELOG.md](../CHANGELOG.md) a
 - [x] Result redesign: spent solutions fly into the encounter, rewards grow out of it into the solution slots (order 3, 2, 4, 1, 5), losses arrive from the avatar or their button, collect-to-continue, ready wobble, cross-faded landings.
 - [x] Fixes found while testing: Call for help skipped players with a paused solo room; endless render loop in the party strip; replaying spending animation.
 - [x] Development bots for multiplayer testing (always playing, waiting helper, on-and-off player), using items, then skills, then dice.
-- [ ] Mobile layout pass: the standalone targeted desktop; phones take a separate full-screen path and some sizes are fixed pixels on the 390-wide canvas.
+- [x] Mobile layout pass: closed by Babuni on 2026-12-08, the game is fine on the phone.
   - [x] First step (2026-11-12): the game screen and notifications are centred and fit the screen on phones; still to check on real devices, and the dashboard and overlays on phones.
   - [x] Welcome screen and avatar creation fit and are centred on phones (2026-11-12); avatar creation rearranged to Babuni's layout.
 - [x] Line frame with wait timer on the bottom edge (D-013): implemented locally 2026-11-12, waiting for Babuni's play test and release. *(Babuni play-tests every change; confirmed 2026-11-24.)*
