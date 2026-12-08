@@ -20,6 +20,16 @@ const connectionString = databaseUrlFromEnvironment ?? DEFAULT_DATABASE_URL;
 
 export const pool = new Pool({ connectionString });
 
+// PostgreSQL restarts with system updates. A lost connection must not end the
+// process, idle or in the middle of a transaction (which then fails); the pool
+// opens a new one for the next query.
+pool.on('connect', (client) => {
+  client.on('error', (error: Error & { code?: string }) => {
+    console.error(`Database connection lost: ${error.message}${error.code ? ` (${error.code})` : ''}`);
+  });
+});
+pool.on('error', () => undefined); // The same error again for an idle connection.
+
 let schemaReady: Promise<void> | null = null;
 
 async function ensureSchema(client: PgPool | PoolClient = pool): Promise<void> {
