@@ -1,5 +1,11 @@
 # Morkahja — evidence-based roadmap
 
+## Ethera's Vale — creative production complete (2026-12-08)
+
+- [x] All 120 geographic encounter concepts approved (27 Combat, Trick, Aid, Social each; 6 Learn and 6 Trade each, working classifications).
+- [x] All 25 retrospective item designs approved.
+- [ ] Final quality and integration: 36 approved new records awaiting source integration; remaining artwork and retrospective replacements, legacy classification reconciliation, narrative/element/map review and developer release verification. See [production plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-3--final-creative-production-approved-2026-12-08). No additional creation round.
+
 ## Trick content — 2026-12-08 (creative production complete)
 
 - [x] Record [20267 A Sky Held Still](encounter-drafts/20267.md) with Celestial Spindle (10318). All allocated Trick creative assignments recorded; working coverage 27/27 (9/9/9).

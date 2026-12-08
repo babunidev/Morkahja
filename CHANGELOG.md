@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+
+- **Encounter production (2026-12-08):** approved 20206 The Broken Enclosure and dedicated item 10261 Flockwarden's Crook; all 120 geographic encounter concepts and 25 retrospective item designs creatively complete. Closed Round 3 and recorded final quality/integration handoff. Documentation only; no source activation, artwork, runtime tests or deployment. ChatGPT (GPT-6.2).
+
 - **New item, artwork by Babuni.** Pillar Wedge (10363, Climb) is now the named item of Seraphic Plains (20005), in place of Seeker's Grapnel, which stays in the game. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** Between the Antlers (20202, Ambush, Nature) in the Bucolic Dale, with Meadowveil Balm (10257) as its named item. It keeps the engine's Hunt subtype, like Wild Bloodfang. Added by Claude Code (Claude Opus 5.5).
 - **Seven new items in the catalog, artwork by Babuni.** Meadowveil Balm (10257), Stoneweave Powder (10258), Fieldcall Whistle (10259), Clearwake Beads (10260), Bankwalker's Treads (10313), Rungwright's Loop (10314) and Bloomglass Key (10317). Their encounters follow later. Added by Claude Code (Claude Opus 5.5).

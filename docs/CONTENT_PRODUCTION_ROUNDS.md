@@ -2,9 +2,9 @@
 
 ## Active Round 3 — final creative production (approved 2026-12-08)
 
-**Management gate: Round 2 CLOSED (28/28). Round 3 Batch A CLOSED (11/11); Batch B OPEN (7/10); Batch C OPEN.** Batch B remains open; 20223, 20230, 20254 must be completed first within their respective families. Other families may proceed immediately. The final target remains 120; four earlier Round 3 approvals counted once. This gate supersedes previous holds.
+**Management gate: CREATIVE PRODUCTION CLOSED (2026-12-08). Round 1 and Round 2 creatively complete; Round 3 Batch A CLOSED (11/11), Batch B CLOSED (10/10), Batch C CLOSED (9/9).** All 120 geographic encounters creatively approved, including 20206 The Broken Enclosure. 84 integrated source records, 36 specification-only at this snapshot; all 25 retrospective item designs approved. No additional creative production. Final quality and integration phase follows; working legacy classifications remain provisional.
 
-| Family / chat | Batch A — CLOSED | Batch B — OPEN | Batch C — OPEN |
+| Family / chat | Batch A — CLOSED | Batch B — CLOSED | Batch C — CLOSED |
 | --- | --- | --- | --- |
 | Combat / 01 | 20199 Purge; 20202 Ambush | 20200 Purge; 20203 Ambush | 20201 Purge; 20206 Combat |
 | Trick / 02 | 20209 Climb (already approved); 20204 Open Lock | 20205 Open Lock | 20267 Open Lock |
@@ -15,7 +15,7 @@
 | Assignments | 11 | 10 | 9 |
 | Cumulative creative target | 101 | 111 | 120 |
 
-Work one encounter at a time in the listed order within each family, skipping completed assignments. Complete any outstanding Batch B assignments within the same family first, then proceed through Batch C. Stop at final allocation. Every new encounter requires an original named primary item, normally B, and existing compatible skills. No additional skills without separate approval. All new authored D1, Expansion 0; dynamic rarity. Keep other expansions and universal events unchanged. Artwork/integration proceed independently.
+All listed assignments have been completed creatively. Do not draft additional geographic encounters; the table below is the historical allocation. Every new encounter requires an original named primary item, normally B, and existing compatible skills. No additional skills without separate approval. All new authored D1, Expansion 0; dynamic rarity. Keep other expansions and universal events unchanged. Artwork/integration proceed independently.
 
 ### Reservation reconciliation and working balance
 
