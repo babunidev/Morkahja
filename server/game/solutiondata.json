@@ -3265,5 +3265,16 @@
     "mSolutionType": 22,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10387": {
+    "mSolutionID": 10387,
+    "mSolutionIconName": "10387_stonewrights_plumb",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Stonewright's Plumb",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A finely balanced bronze weight suspended from a braided cord. Its tapered point and careful craftsmanship allow stoneworkers to establish precise vertical alignment when raising pillars, walls and monuments.",
+    "mSolutionType": 26,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }

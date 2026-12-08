@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New item, artwork by Babuni.** Stonewright's Plumb (10387, Aid) is in the catalog; its encounter Where the Roads Meet (20222) follows with its painting. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** The Thornbound Wings (20215, Heal, Nature), Arcadian Hills, with the new item Featherweave Dressing (10386), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).
 - **Content records:** the specifications, ledger, item audit and roadmap now say that the content of 8 December is released in 0.9.0-beta.105. Claude Code (Claude Opus 5.5).
 
