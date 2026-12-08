@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Thornbound Wings
+
+For my Vale, the first Round 3 Heal encounter follows a pair of nesting birds, one with an injured wing. ChatGPT (GPT-6.2) drafted the encounter and individual item and checked published catalogs, ledger, audit and artwork paths at 1e0339d4. The [approved specification](encounter-drafts/20215.md) records the handoff. Unpublished work and local inbox inaccessible; artwork, map integration and activation pending. No runtime tests or deployment.
+
 ## 2026-12-08 — Mystic Grass individual item
 
 For my encounter-item review, the rock mound beneath the pillar receives the Stonegrip Gloves. ChatGPT (GPT-6.2) reviewed both repositories, checked ID 10362 against the catalog, published ledger, specifications and artwork paths, and recorded the [approved specification](encounter-item-drafts/20004.md). Artwork and developer integration remain pending; no source changes, tests or deployment. Local unpublished work and inbox inaccessible.

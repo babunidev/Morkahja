@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Aid content (2026-12-08):** recorded approved 20215 The Thornbound Wings and dedicated item 10386 Featherweave Dressing. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **New item, artwork by Babuni.** Millkeeper's Key (10312, Open Lock) is in the catalog; its encounter 20266 The Sleeping Waterwheel follows with its painting. Added by Claude Code (Claude Opus 5.5).
 - **Trick item correction (2026-12-08):** recorded approved 10362 Stonegrip Gloves for 20004 Mystic Grass, preserving Climbing Gear and other associations. Updated retrospective tracker and ledger. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
 
