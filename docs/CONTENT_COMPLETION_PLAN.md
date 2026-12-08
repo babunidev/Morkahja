@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Trade creative allocation complete (2026-12-08):** [20264 — Salt for the Road](encounter-drafts/20264.md) creatively approved with dedicated item 10574 Salt of Evergrove and existing Haggling. All six Trade encounters and their six dedicated item designs approved. Artwork, exact map placement and integration for 20263/20264 and 20012's retrospective item 10572 via Chat 07 remain separately tracked. No Trade Batch C assignment; 20265 remains held. No catalog activation or quota change.
+
 **Trick Round 3 Batch B completion (2026-12-08):** [20205 — A Season Behind Glass](encounter-drafts/20205.md) creatively approved with dedicated item 10317 Bloomglass Key and existing Open Lock skills. Working creative coverage 26/27 (Find 9, Open Lock 8, Climb 9), including provisional legacy classifications. Trick Batch B assignment recorded; final 20267 remains gated. No source activation.
 
 **Round 3 Aid Batch B progress (2026-12-08):** [20216 — When the Blossoms Close](encounter-drafts/20216.md) and dedicated item 10389 Bloomrest Tincture creatively approved and recorded; existing Heal skills reused. Working creative coverage 22/27 (Heal 8, Aid 7, Nurture 7); 20223 and 20230 remain queued. Artwork, exact map placement and integration pending. No catalog activation or quota change.

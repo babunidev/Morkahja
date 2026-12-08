@@ -1,5 +1,12 @@
 # Morkahja — evidence-based roadmap
 
+## 2026-12-08 — Trade creative allocation complete
+
+- [x] Record approved [20264 Salt for the Road](encounter-drafts/20264.md) and 10574 Salt of Evergrove. Trade creative coverage 6/6; individual item design coverage 6/6.
+- [ ] Complete paintings and icons for 20263/10573 and 20264/10574; finalize map placement and integrate.
+- [ ] Complete Hidden Market's 10572 icon and safe item assignment via the retrospective tracker.
+- No Trade assignment in Batch C; preserve held reserve 20265.
+
 ## Trick content — 2026-12-08 (Round 3 Batch B)
 
 - [x] Record [20205 A Season Behind Glass](encounter-drafts/20205.md) with Bloomglass Key (10317). Trick Batch B creative assignment recorded.

@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Salt for the Road and Trade creative completion
+
+For my final Trade encounter, the focus is an everyday exchange of salt and provisions instead of another artisan's demonstration. ChatGPT (GPT-6.2) researched both repositories, drafted the encounter and individual item 10574 Salt of Evergrove, rechecked the catalogs and relevant reservations at d40bafcd, and recorded the [approved specification](encounter-drafts/20264.md). All six Trade encounter concepts and dedicated item designs are approved, including the retrospective Lanterncut Amber for Hidden Market. Artwork, exact placement and integration remain separate. No new game mechanics, runtime tests or deployment; unpublished local work and the inbox were inaccessible.
+
 ## 2026-12-08 — Against the Wind individual item
 
 For my retrospective item review, the clothworker receives her own [Galehold Anchor](encounter-item-drafts/20220.md). ChatGPT (GPT-6.2) drafted the item and checked published catalogs, ledger, indexed specifications and artwork paths at 2a42e892. Creative approval received; exhaustive draft inspection limited by the connector. Artwork and integration pending. No runtime tests, local inbox access or deployment.

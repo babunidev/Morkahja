@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Salt for the Road creative approval
+
+My final [Trade specification](encounter-drafts/20264.md) uses an exchange between a Rokur provision merchant and a Verdani traveler, individual item 10574 Salt of Evergrove, existing Haggling and the Arcadian Hills setting. ChatGPT (GPT-6.2) prepared the creative handoff. No new skill or trade mechanic is authorized. All six Trade concepts and item designs are approved; artwork, map placement and activation remain separate.
+
 ## 2026-12-08 — Against the Wind individual item
 
 For my individual-item correction queue, the [Galehold Anchor](encounter-item-drafts/20220.md) (10426) is approved for Against the Wind. Preserve the existing narrative and Windward Bulwark's dedicated association with Zephyr's Embrace; developer integration follows artwork approval.

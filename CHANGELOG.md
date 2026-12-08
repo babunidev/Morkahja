@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Trade content (2026-12-08):** recorded approved 20264 Salt for the Road and dedicated item 10574 Salt of Evergrove, existing Haggling and artwork handoff. Six of six Trade encounter concepts and individual item designs approved; artwork and integration remain separate. ChatGPT (GPT-6.2); documentation only, no runtime tests or deployment.
+
 - **Encounter items (2026-12-08):** recorded approved 10426 Galehold Anchor for 20220 Against the Wind; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Encounter items (2026-12-08):** recorded approved 10425 Tideweave Compress for 20212 The Fading Current; documentation only, artwork and integration pending. ChatGPT (GPT-6.2).
