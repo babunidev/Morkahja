@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Wayfarer's Perch
+
+A roadside lookout offers a view across my northern Vale, with missing ladder rungs forming the climbing obstacle. ChatGPT (GPT-6.2) reviewed both repositories, checked the remote catalog, ledger, item audit and artwork paths at 4673c5e3, and recorded the [approved encounter and item texts](encounter-drafts/20208.md). Local unpublished work and inbox inaccessible; final ID allocation, artwork and integration pending. No runtime tests or deployment.
+
 ## 2026-12-08 — Where the Road Ends
 
 A washed-away road brings a natural climbing obstacle into my western Vale. ChatGPT (GPT-6.2) reviewed both repositories, checked the remote catalog, ledger, item audit and artwork paths at 270194d3, and recorded the [approved encounter and item texts](encounter-drafts/20207.md). Local unpublished work and inbox inaccessible; final ID allocation, artwork and integration pending. No runtime tests or deployment.

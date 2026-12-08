@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Trick content (2026-12-08):** recorded approved 20208 The Wayfarer's Perch and dedicated Rungwright's Loop, candidate 10314 held for Management confirmation; existing Climb skills. Documentation only; no data, art, runtime tests or deployment. ChatGPT (GPT-6.2).
+
 - **New item, artwork by Babuni.** Stillwater Comb (10252, Purge) is now the named item of The Upward Stream (20194), in place of Verdani Whip, which stays in the game. Added by Claude Code (Claude Opus 5.5).
 - **Trick content (2026-12-08):** recorded approved 20207 Where the Road Ends and dedicated Bankwalker's Treads, candidate 10313 held for Management confirmation; existing Climb skills. Documentation only; no data, art, runtime tests or deployment. ChatGPT (GPT-6.2).
 

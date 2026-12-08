@@ -2,6 +2,11 @@
 
 ## Trick content — 2026-12-08 (individual continuation)
 
+- [x] Record [20208 The Wayfarer's Perch](encounter-drafts/20208.md) with Rungwright's Loop.
+- [ ] Confirm candidate 10314, approve artworks and validate developer integration. General Round 3 gate remains unchanged.
+
+## Trick content — 2026-12-08 (individual continuation)
+
 - [x] Record [20207 Where the Road Ends](encounter-drafts/20207.md) with Bankwalker's Treads.
 - [ ] Confirm candidate 10313, approve artworks and validate developer integration. General Round 3 gate remains unchanged.
 

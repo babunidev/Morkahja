@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — The Wayfarer's Perch creative approval
+
+For my Trick production, the [approved specification](encounter-drafts/20208.md) pairs a roadside lookout tower with the dedicated Rungwright's Loop and existing Climb skills. My direction covers this individual assignment, not a general Round 3 opening. ChatGPT (GPT-6.2) prepared and recorded the specification; candidate ID 10314 remains held for Management confirmation. No activation or new mechanics.
+
 ## 2026-12-08 — Where the Road Ends creative approval
 
 For my Trick production, the [approved specification](encounter-drafts/20207.md) pairs a rain-damaged road with the dedicated Bankwalker's Treads and existing Climb skills. My direction to continue applies to the individual assignment, not a general Round 3 opening. ChatGPT (GPT-6.2) prepared and recorded the specification; candidate ID 10313 remains held for Management confirmation. No activation or new mechanics.
