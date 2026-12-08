@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Nameless Letter painting
+
+For this encounter, my approved painting shows the Aevis messenger studying a sealed letter amid scattered correspondence. ChatGPT (GPT-6.2) consulted both repositories, the relevant canon and three existing paintings; ChatGPT image generation (model version not recorded) produced the image. Pillow verified the local opaque RGB WebP at 1024 × 1024, with a valid RIFF/WEBP signature and 254100 bytes. The binary upload remains pending; export hashes are recorded in the specification. No narrative, gameplay, runtime tests or deployment changes.
+
 ## 2026-12-08 — The Weight of Silk painting
 
 The merchant's hair in the earlier paintings looked too human for my Grimnir. After several revisions, the engraved bald mineral scalp and braided mineral beard became the approved interpretation. ChatGPT (GPT-6.2) reviewed both repositories, the relevant lore and three game paintings; ChatGPT image generation (model version not recorded) produced the artwork. Pillow verified the local 1024 × 1024 opaque RGB WebP, its RIFF/WEBP signature and 252882 bytes. The binary upload remains pending; the export hashes are recorded in the specification. No narrative, gameplay, runtime tests or deployment changes.
