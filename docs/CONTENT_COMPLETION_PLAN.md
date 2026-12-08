@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Combat Round 3 creative completion — Management handoff (2026-12-08):** [20206 — The Measure of Strength](encounter-drafts/20206.md) with 10261 Ironwood Sparring Blade approved and recorded; both Batch C Combat assignments complete. Final working creative allocation 27/27 (9 Combat, 9 Purge, 9 Ambush), conditional on legacy reconciliation. No further Combat encounters authorized. Paintings, dedicated icons, exact map placement, integration, and legacy category reconciliation remain separate; no changes to other families or expansions.
+
 **Round 3 Aid Batch C progress (2026-12-08):** [20217 — The Weight of Years](encounter-drafts/20217.md) and dedicated item 10392 Quartzbind Poultice creatively approved and recorded; existing Heal skills reused. Working creative coverage 25/27 (Heal 9, Aid 8, Nurture 8); 20224 and 20231 remain queued. Artwork, exact map placement and integration pending. No catalog activation or quota change.
 
 **Round 3 Social Batch C progress (2026-12-08):** [20239 — A Place in the Story](encounter-drafts/20239.md) and its dedicated primary item 10458 Legacy Inscription creatively approved and recorded; existing Speechcraft skill reused. Social creative coverage 25/27 (9/8/8). Remaining Social assignments 20248 and 20255. Artwork and integration pending. No catalog activation.

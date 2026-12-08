@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — Combat creative completion
+
+The final Combat encounter in my Vale allocation explores strength through a friendly contest rather than another hostile animal. ChatGPT (GPT-6.2) drafted the encounter and dedicated item, reviewed both repositories and checked published catalogs, ledger, audit and artwork paths at 712b68b7. The [approved specification](encounter-drafts/20206.md) completes the working creative allocation of 27 encounters, nine per category, conditional on legacy reconciliation. Artwork, exact map placement, game integration and technical verification remain pending. Local inbox, unpublished work and exhaustive draft-content inspection unavailable; no runtime tests or deployment.
+
 ## 2026-12-08 — The Weight of Years
 
 For my Vale, the final Heal scene follows an elderly Grimnir whose mineral knee needs restorative care. ChatGPT (GPT-6.2) drafted the encounter and individual item and checked published catalogs, ledger, audit and artwork paths at 115857a7. The [approved specification](encounter-drafts/20217.md) records the handoff. Unpublished work and local inbox inaccessible; artwork, map integration and activation pending. No runtime tests or deployment.

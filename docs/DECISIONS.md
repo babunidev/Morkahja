@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — The Measure of Strength
+
+For the final Combat encounter in my Vale allocation, the [approved specification](encounter-drafts/20206.md) pairs a friendly Rokur sparring contest with the dedicated Ironwood Sparring Blade (10261) and existing Combat skills. ChatGPT (GPT-6.2) recorded the approved texts and artwork direction. Approval covers the specification, not activation or new mechanics.
+
 ## 2026-12-08 — Mysterious Cube individual item
 
 For my individual-item correction queue, the [Glyphweaver's Folio](encounter-item-drafts/20074.md) (10509) is approved for Mysterious Cube. Preserve the narrative, mystery, category fallbacks and encounter rewards; developer integration follows artwork approval. All 25 retrospective creative approvals are recorded.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Combat content (2026-12-08):** recorded approved 20206 The Measure of Strength and dedicated item 10261 Ironwood Sparring Blade; existing Combat skills reused. Final Combat creative allocation complete (27/27, conditional on legacy reconciliation); specification only, artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **Aid content (2026-12-08):** recorded approved 20217 The Weight of Years and dedicated item 10392 Quartzbind Poultice. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Encounter items (2026-12-08):** recorded approved 10509 Glyphweaver's Folio for 20074 Mysterious Cube; all 25 retrospective designs creatively approved, documentation only for this item, artwork and integration pending. ChatGPT (GPT-6.2).
