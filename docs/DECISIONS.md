@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Between the Antlers
+
+For my final Combat round, the [approved specification](encounter-drafts/20202.md) pairs rival stags in the Bucolic Dale with the dedicated Meadowveil Balm (10257) and existing Ambush-compatible skills. ChatGPT (GPT-6.2) recorded the approved texts and artwork direction. Approval covers the specification, not activation or taxonomy migration.
+
 ## 2026-12-08 — Arcane Meadows individual item
 
 For my individual-item correction queue, the [Boughcatcher](encounter-item-drafts/20071.md) (10365) is approved for Arcane Meadows. Preserve the existing narrative and shared grapnel catalog entry; developer integration follows artwork approval.
