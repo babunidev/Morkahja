@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-08 — Mystic Grass individual item
+
+For my retrospective review, the approved [Stonegrip Gloves](encounter-item-drafts/20004.md) give Mystic Grass (20004) its own Climb item (10362), keeping the original scene and skill category. Climbing Gear and other associations remain intact. ChatGPT (GPT-6.2) recorded the design and ID reservation. No source activation or new mechanic authorized.
+
 ## 2026-12-08 — Final Ethera's Vale production round
 
 For the remaining encounters, my approval is to finish the 120 geographic target through three final batches, followed by quality and integration rather than another creation round. ChatGPT (GPT-6.2) synchronized the [active Round 3 plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-3--final-creative-production-approved-2026-12-08). The existing Ambush choice for Wild Bloodfang changes the remaining Combat mix to one Combat, three Purge and two Ambush; unused 20204/20205 transfer to Trick, 20267 is reserved, and 20265 remains held. Four existing item holds become exclusive reservations. Legacy classifications remain conditional pending individual semantic review; no source changes or deployment.

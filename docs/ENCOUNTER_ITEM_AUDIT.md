@@ -35,7 +35,7 @@ Babuni also authorizes correction of the eight flagged nonzero Slot B category m
 | 20197 — The Unquenched Iron | Combat / Purge | [10255 Emberdraw Tongs](encounter-item-drafts/20197.md) — specification committed | Approved 2026-12-08 | Final, by Babuni 2026-12-08 | On `main` 2026-12-08; not released |
 | 20001 — Lovely Meadows | Trick / Open Lock | [10360 Meadowlock Pick](encounter-item-drafts/20001.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20002 — Enchanted Glades | Trick / Open Lock | [10361 Runewake Disc](encounter-item-drafts/20002.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
-| 20004 — Mystic Grass | Trick | Not drafted / no ID allocated | Pending | Pending | Pending |
+| 20004 — Mystic Grass | Trick / Climb | [10362 Stonegrip Gloves](encounter-item-drafts/20004.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20005 — Seraphic Plains | Trick | Not drafted / no ID allocated | Pending | Pending | Pending |
 | 20068 — Fey Greens | Trick | Not drafted / no ID allocated | Pending | Pending | Pending |
 | 20071 — Arcane Meadows | Trick | Not drafted / no ID allocated | Pending | Pending | Pending |
