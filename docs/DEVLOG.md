@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — A Taste of Home and Aid Batch B completion
+
+For my Vale, the final Batch B Aid scene follows a Verdani traveler seeking the familiar flavor of Evergrove springwater. ChatGPT (GPT-6.2) drafted the encounter and individual item and checked published catalogs, ledger, audit and artwork paths at 6bb45a1c. The [approved specification](encounter-drafts/20230.md) completes the batch's Aid creative assignments. Unpublished work and local inbox inaccessible; artwork, map integration and activation pending. No runtime tests or deployment.
+
 ## 2026-12-08 — The Nameless Letter
 
 For the final Purge encounter in my Vale allocation, an Aevis messenger struggles to recall familiar names while handling enchanted correspondence. ChatGPT (GPT-6.2) drafted the encounter and dedicated item, reviewed both repositories and checked published catalogs, ledger, audit and artwork paths at 338c9e22. The [specification](encounter-drafts/20201.md) remains documentation only; artwork, exact map point and integration pending. Local inbox and exhaustive draft-content inspection unavailable; no runtime tests or deployment.

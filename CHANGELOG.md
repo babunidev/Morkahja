@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Aid content (2026-12-08):** recorded approved 20230 A Taste of Home and dedicated item 10391 Oasiswater Essence; Aid Round 3 Batch B creative assignments complete. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **Combat content (2026-12-08):** recorded approved 20201 The Nameless Letter and dedicated item 10260 Clearwake Beads; existing Purge skills reused. Final Purge assignment complete; specification only, artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Social content (2026-12-08):** recorded approved 20254 The Water's Melody and dedicated item 10457 Ripplechime Bowl, existing Performance skills and artwork direction. Social Batch B complete. Documentation only; no catalog, assets, runtime tests or deployment. ChatGPT (GPT-6.2).
