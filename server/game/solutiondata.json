@@ -3430,5 +3430,16 @@
     "mSolutionType": 18,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10456": {
+    "mSolutionID": 10456,
+    "mSolutionIconName": "10456_dreamseed_pendant",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Dreamseed Pendant",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A polished amber pendant enclosing a tiny seed, suspended from a cord of braided natural fibers. Its simple beauty serves as a reminder that even the grandest endeavors begin with something small.",
+    "mSolutionType": 40,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }

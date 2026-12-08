@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New item, artwork by Babuni.** Dreamseed Pendant (10456, Inspiration) is in the catalog; its encounter The Garden Yet to Grow (20247) follows with its painting. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** Where the Roads Meet (20222, Aid, Earth), Tranquil Wilds, with Stonewright's Plumb (10387) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **20222 — Where the Roads Meet:** recorded revised painting approval and verified local WebP; binary upload pending. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
 
