@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **20206 — The Broken Enclosure:** recorded painting approval and verified local WebP; binary upload pending. Documentation only; narrative and gameplay unchanged. ChatGPT (GPT-6.2) and ChatGPT image generation (model version not recorded).
+
 - **New item, artwork by Babuni.** Fourfold Seasoning (10394, Nurture) is in the catalog; its encounter The Table of Four (20231) follows with its painting. Added by Claude Code (Claude Opus 5.5).
 - **New item, artwork by Babuni.** Hearthkeeper's Tinder (10393, Aid) is in the catalog; its encounter A Hearth Against the Cold (20224) follows with its painting. Added by Claude Code (Claude Opus 5.5).
 - **New item, artwork by Babuni.** Quartzbind Poultice (10392, Heal) is in the catalog; its encounter The Weight of Years (20217) follows with its painting. Added by Claude Code (Claude Opus 5.5).
