@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Aid content (2026-12-08):** recorded approved 20231 The Table of Four and dedicated item 10394 Fourfold Seasoning; Aid creative allocation complete at 27/27 working coverage. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
+
 - **Aid content (2026-12-08):** recorded approved 20224 A Hearth Against the Cold and dedicated item 10393 Hearthkeeper's Tinder. Documentation only; artwork and integration pending. ChatGPT (GPT-6.2).
 
 - **Trick content (2026-12-08):** recorded approved 20267 A Sky Held Still and dedicated item 10318 Celestial Spindle, existing Open Lock skills and artwork direction. All allocated Trick creative assignments complete (working 27/27, conditional on legacy reconciliation). Documentation only; no data, art, runtime tests or deployment. ChatGPT (GPT-6.2).

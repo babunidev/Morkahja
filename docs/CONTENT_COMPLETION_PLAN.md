@@ -1,5 +1,7 @@
 # Base game content completion plan — Ethera's Vale
 
+**Aid creative allocation complete (2026-12-08):** [20231 — The Table of Four](encounter-drafts/20231.md) and dedicated item 10394 Fourfold Seasoning creatively approved and recorded; existing Nurture skills reused. Round 3 Batch C Aid complete. Working creative coverage 27/27 (9/9/9), conditional on established legacy classifications. No additional Aid encounter assignments. Artwork, exact map placement, integration and separate retrospective corrections remain pending as applicable; final acceptance requires semantic classification and static-data verification. No catalog activation or quota change.
+
 **Round 3 Aid Batch C progress (2026-12-08):** [20224 — A Hearth Against the Cold](encounter-drafts/20224.md) and dedicated item 10393 Hearthkeeper's Tinder creatively approved and recorded; existing Aid skills reused. Working creative coverage 26/27 (Heal 9, Aid 9, Nurture 8); 20231 remains queued. Artwork, exact map placement and integration pending. No catalog activation or quota change.
 
 **Trick creative production complete (2026-12-08):** [20267 — A Sky Held Still](encounter-drafts/20267.md) creatively approved with dedicated item 10318 Celestial Spindle and existing Open Lock skills. Working creative coverage 27/27 (Find 9, Open Lock 9, Climb 9), including provisional legacy classifications. All Round 3 Trick assignments recorded; no additional encounters planned. Artwork, exact placement, legacy reconciliation and integration remain pending. No source activation.

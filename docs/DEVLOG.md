@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-08 — The Table of Four and Aid creative completion
+
+For my Vale, the final Nurture scene brings the four peoples together over a shared meal. ChatGPT (GPT-6.2) drafted the encounter and individual item and checked published catalogs, ledger, audit and artwork paths at 7dec6ee9. The [approved specification](encounter-drafts/20231.md) completes the Aid creative allocation of nine per subtype. Unpublished work and local inbox inaccessible; artwork, map integration, retrospective item work and final semantic verification remain pending as applicable. No runtime tests or deployment.
+
 ## 2026-12-08 — A Hearth Against the Cold
 
 For my Vale, the final practical Aid scene follows travelers sharing a struggling hearth in the Fae Pastures. ChatGPT (GPT-6.2) drafted the encounter and individual item and checked published catalogs, ledger, audit and artwork paths at 1f2df1fe. The [approved specification](encounter-drafts/20224.md) records the handoff. Unpublished work and local inbox inaccessible; artwork, map integration and activation pending. No runtime tests or deployment.
