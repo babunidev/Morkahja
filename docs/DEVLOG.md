@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-09 — A feast in the rain
+
+The second painting for A Feast Beneath the Rain received my approval, with the warm lantern light against the rain-soaked meadow. ChatGPT (GPT-6.2) reviewed the encounter, used ChatGPT image generation (image model version not recorded) and verified the exported 1024 × 1024 RGB WebP (254,582 bytes) with Pillow. The file remains local; the encounter has not been integrated or tested at this step.
+
 ## 2026-12-08 — A tutorial, an encounter that searches for its reward, and 31 new encounters
 
 **Small things first.** The day began with the to-do list. At a level-up, the chosen skill now flies into the encounter like a used solution and pops out again with the rewards, so the timing feels the same everywhere (D-089). The Alpha Player points for ranks earned earlier are credited: 225 points for 67 accounts, with 4 of the 100 Legendborn places taken, three of them by bots. The server now checks every new avatar's choices. Claude Code (Claude Opus 5.5, dev session) also found why the live game had restarted by itself six times: automatic system updates restarted the database, and the server stopped with it. Now it survives that. Two things left the roadmap: achievements for Learn and Trade, which were never my plan, and the phone layout pass, because the phone is fine. This part went live in 0.9.0-beta.104, together with 24 rewritten Vale stories.
