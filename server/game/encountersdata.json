@@ -5917,6 +5917,28 @@
     "mEncounterElement": "Air",
     "mEncounterSubtype": "Trade"
   },
+  "20263": {
+    "mEncounterDifficulty": 1,
+    "mEncounterExpansion": 0,
+    "mEncounterFollow": 0,
+    "mEncounterID": 20263,
+    "mEncounterImageName": "a_little_piece_of_sky",
+    "mEncounterRewardAmount": 1,
+    "mEncounterRewardType": 2,
+    "mEncounterSolutiuonA": 0,
+    "mEncounterSolutiuonB": 10573,
+    "mEncounterSolutiuonC": 0,
+    "mEncounterSolutiuonD": 0,
+    "mEncounterSolutiuonTypeA": 0,
+    "mEncounterSolutiuonTypeB": 4,
+    "mEncounterSolutiuonTypeC": 3,
+    "mEncounterSolutiuonTypeD": 0,
+    "mEncounterText": "Patches of violet, gold and crimson wander across the grasses of the Radiant Heath.\n\nA Grimnir sits beneath a modest wooden shelter, surrounded by delicate frameworks of metal and polished crystal. Suspended from a beam above him, several small latticeworks turn gently in the breeze, scattering their colors among the wildflowers.\n\nBeside the shelter, an elderly traveler unwraps a small collection of minerals. The Grimnir examines each carefully before lifting a rose-colored crystal toward the sunlight.\n\n“Now there is a color worth bringing home.”\n\nHe places a finely crafted ornament before the traveler, who turns it over with evident curiosity.\n\nAmong the artisan's belongings rests an unfinished lattice, its slender metal branches surrounding several empty spaces.\n\nEven the smallest opening seems to have been shaped with a particular color in mind.",
+    "mEncounterTitle": "A Little Piece of Sky",
+    "mEncounterType": 5,
+    "mEncounterElement": "Earth",
+    "mEncounterSubtype": "Trade"
+  },
   "20266": {
     "mEncounterDifficulty": 1,
     "mEncounterExpansion": 0,

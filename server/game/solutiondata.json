@@ -3650,5 +3650,16 @@
     "mSolutionType": 4,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10573": {
+    "mSolutionID": 10573,
+    "mSolutionIconName": "10573_dawnvein_quartz",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Dawnvein Quartz",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A translucent piece of quartz threaded with delicate rose-colored mineral veins. Sought after by Grimnir artisans, its unusual coloration lends itself beautifully to the intricate crystal latticeworks of the Skylands.",
+    "mSolutionType": 4,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
