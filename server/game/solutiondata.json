@@ -3584,5 +3584,16 @@
     "mSolutionType": 40,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10491": {
+    "mSolutionID": 10491,
+    "mSolutionIconName": "10491_thunderstones",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Thunderstones",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "Two hollowed stones of different sizes, carefully polished and reinforced with engraved bronze bands. When struck together, their deep, rolling resonance resembles distant thunder gathering beyond the hills.",
+    "mSolutionType": 42,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
