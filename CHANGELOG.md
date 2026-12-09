@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Content records:** recorded replacement painting approval and verified local WebP export for The Weight of Nothing (20255); binary upload and encounter integration pending. ChatGPT (GPT-6.2).
+
 - **New encounter, painting by Babuni.** The Water's Melody (20254, Performance, Water), Fae Pastures, with Ripplechime Bowl (10457) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **Content records:** recorded replacement painting approval and verified local WebP export for The Water's Melody (20254); binary upload and encounter integration pending. ChatGPT (GPT-6.2).
 
