@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Content records:** recorded creative approval and verified local WebP export for A Feast Beneath the Rain (20246); binary upload and encounter integration pending. ChatGPT (GPT-6.2).
+
 - **New item, artwork by Babuni.** Thunderstones (10491, Performance) is now the named item of Rhythm in Stone (20250), in place of Meadow Drum, which stays in the game. Added by Claude Code (Claude Opus 5.5).
 - **New item, artwork by Babuni.** Cloudshaper Prism (10490, Inspiration) is now the named item of Beyond the Familiar (20244), in place of Storyspark Tiles, which stays in the game. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** A Place in the Story (20239, Speechcraft, Earth), Seraphic Plains, with Legacy Inscription (10458) as its named item. Added by Claude Code (Claude Opus 5.5).
