@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New encounter, painting by Babuni.** Salt for the Road (20264, Trade, Nature), Arcadian Hills, with the new item Salt of Evergrove (10574), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** A Little Piece of Sky (20263, Trade, Earth), Radiant Heath, eastern Vale, with the new item Dawnvein Quartz (10573), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).
 - **Content records:** creative approval and verified local WebP export for Salt for the Road (20264); binary upload and encounter integration pending. ChatGPT (GPT-6.2).
 

@@ -3661,5 +3661,16 @@
     "mSolutionType": 4,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10574": {
+    "mSolutionID": 10574,
+    "mSolutionIconName": "10574_salt_of_evergrove",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Salt of Evergrove",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "Coarse, pale salt crystals gathered from the saltlands of Evergrove and wrapped in tightly woven cloth. Valued among traveling merchants for seasoning and preserving provisions during long journeys.",
+    "mSolutionType": 4,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
