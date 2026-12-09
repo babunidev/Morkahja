@@ -49,7 +49,7 @@ Babuni also authorizes correction of the eight flagged nonzero Slot B category m
 | 20243 — The Empty Place | Social / Inspiration | [10489 Remembrance Vessel](encounter-item-drafts/20243.md) — specification committed | Approved 2026-12-08 | Final, by Babuni 2026-12-09 | On `main` 2026-12-09; not released |
 | 20244 — Beyond the Familiar | Social / Inspiration | [10490 Cloudshaper Prism](encounter-item-drafts/20244.md) — specification committed | Approved 2026-12-08 | Final, by Babuni 2026-12-09 | On `main` 2026-12-09; not released |
 | 20250 — Rhythm in Stone | Social / Performance | [10491 Thunderstones](encounter-item-drafts/20250.md) — specification committed | Approved 2026-12-08 | Final, by Babuni 2026-12-09 | On `main` 2026-12-09; not released |
-| 20011 — Magic Source | Learn | [Vortex Lens](encounter-item-drafts/20011.md); 10508 reserved by Management 2026-12-08 | Approved 2026-12-08; design recorded by Chat 05 | Pending icon | Pending; Chat 07 developer handoff |
+| 20011 — Magic Source | Learn | [Vortex Lens](encounter-item-drafts/20011.md); 10508 reserved by Management 2026-12-08 | Approved 2026-12-08; design recorded by Chat 05 | Final, by Babuni 2026-12-09 | On `main` 2026-12-09; not released |
 | 20074 — Mysterious Cube | Learn / Learn | [10509 Glyphweaver's Folio](encounter-item-drafts/20074.md) — specification committed | Approved 2026-12-08 | Pending | Pending |
 | 20012 — Hidden Market | Trade | [10572 — Lanterncut Amber](encounter-item-drafts/20012.md) | Approved 2026-12-08; specification recorded | Pending icon | Pending; source slot and ID checks only |
 

@@ -3617,5 +3617,16 @@
     "mSolutionType": 2,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10508": {
+    "mSolutionID": 10508,
+    "mSolutionIconName": "10508_vortex_lens",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Vortex Lens",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A finely polished crystal lens held within a silver frame engraved with spiralling patterns. Its surface separates overlapping magical radiance into distinct currents, allowing their intricate relationships to be studied.",
+    "mSolutionType": 2,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }

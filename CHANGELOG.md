@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **New item, artwork by Babuni.** Vortex Lens (10508, Learn) is now the named item of Magic Source (20011), which had no named item before. Added by Claude Code (Claude Opus 5.5).
+- **New encounter, painting by Babuni.** The Art of Possibility (20248, Inspiration, Core), Lovely Meadows, with Inventor's Links (10459) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **Content records:** creative approval and verified local WebP export for The Art of Possibility (20248); binary upload and encounter integration pending. ChatGPT (GPT-6.2).
 
 - **New encounter, painting by Babuni.** Between the Winds (20259, Learn, Air), flowering hills near Arcane Meadows, with the new item Currentweaver Kite (10507), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).

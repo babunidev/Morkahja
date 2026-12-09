@@ -273,6 +273,7 @@ export const ENCOUNTER_LOCATIONS: Readonly<Record<number, EncounterLocation | nu
   20245: { regionId: 'vale', label: "Ethera's Vale", at: [421, 664] },
   20246: { regionId: 'vale', label: "Ethera's Vale", at: [640, 573] },
   20247: { regionId: 'vale', label: "Ethera's Vale", at: [664, 552] },
+  20248: { regionId: 'vale', label: "Ethera's Vale", at: [574, 569] },
   20249: { regionId: 'vale', label: "Ethera's Vale", at: [630, 530] },
   20250: { regionId: 'vale', label: "Ethera's Vale", at: [588, 568] },
   20251: { regionId: 'vale', label: "Ethera's Vale", at: [585, 662] },
