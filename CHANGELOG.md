@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Content records:** creative approval and verified local WebP export for The Art of Possibility (20248); binary upload and encounter integration pending. ChatGPT (GPT-6.2).
+
 - **New encounter, painting by Babuni.** Between the Winds (20259, Learn, Air), flowering hills near Arcane Meadows, with the new item Currentweaver Kite (10507), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** The Garden Yet to Grow (20247, Inspiration, Nature), Arcane Meadows, with Dreamseed Pendant (10456) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** The Patient Flame (20258, Learn, Fire), northern hills of the Vale, with the new item Ember Gauge (10506), also painted by Babuni; it rewards two skills. Added by Claude Code (Claude Opus 5.5).
