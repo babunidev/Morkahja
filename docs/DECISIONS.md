@@ -1318,3 +1318,13 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 - Everyone sees them until they opt out. Each tip appears once and has the check mark to turn tips and tutorial off; the settings can show the tutorial again.
 - A new avatar's specialization and two items are preselected, so the player can simply accept and continue.
 - The tips fade in and out like the rest of the game (Babuni, after trying them).
+
+## D-093 — Two kinds of solution for every encounter, within its group (2026-12-09)
+
+**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5), manager session. Not built yet.
+
+- Every encounter can be solved in at least two ways: two different kinds of solution, each as an item and a skill. "We can be very creative there, and not everything has to make sense 100%."
+- Both kinds come from the encounter's own group: Combat (Combat, Purge, Ambush), Trick (Find, Open Lock, Climb), Aid (Heal, Aid, Nurture), Social (Speechcraft, Inspiration, Performance). A Speechcraft encounter may also take Inspiration or Performance, never a kind from another group.
+- Balance matters: within a group, each kind should solve the same number of encounters. Within that balance, each encounter gets the second kind that fits its story best.
+- Learn and Trade encounters keep their one kind.
+- Ethera's Vale first; the other lands follow later, land by land.
