@@ -168,3 +168,10 @@ The two equipment slots live in the inventory document as `inventory.equipped`, 
 
 `travelToExpansion` (`server/src/services/roomService.ts`) checks and charges in one transaction that locks the room row and then the player row, and for a solo player or a host also swaps the encounter there: `selectEncounterInExpansion` draws from the destination, `resetParticipantsForNewEncounter` clears everyone's choice (nobody has chosen, so no prepared outcome is lost), and the room is reseeded like after Continue. A guest's trip cannot happen in one transaction, since leaving a room and creating one have their own; the gem is charged first and refunded if leaving or creating fails. `shared/src/travel.ts` holds the price rule; the client's map maps lands to expansions in `worldMapData.ts` (`travelTargetFor`).
 
+## Tutorial tips (2026-12-08, D-092)
+
+A screen asks for a tip while its moment lasts (`useTutorialTip`), a hold keeps every tip back, for example while an unlock card is open or others play along (`useTutorialHold`), and `TutorialHost` shows one at a time. All texts are in `client/src/ui/tutorial/tutorialTexts.ts`. What was seen is kept in the browser. The server preselects a new avatar's specialization and marks it `specializationPreselected`, so the player's first own choice stays free.
+
+## Possible rewards (2026-12-08, D-089)
+
+`shared/src/possibleRewards.ts` holds which solutions an encounter's reward type can give and which essences a high roll can add. The server draws from it, and the client's solution shuffle (`client/src/ui/game/solutionShuffle.ts`) takes its pictures from the same pool. Ordinary rewards have no expansion, race or role rule.

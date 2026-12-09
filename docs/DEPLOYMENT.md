@@ -177,6 +177,15 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
 
+## Production release — 2026-12-09, 00:09 UTC (0.9.0-beta.106: twenty new Ethera's Vale encounters, 27 new items, the shuffle shows possible rewards)
+
+Released on Babuni's go-ahead ("release all we have done") by the manager session (Claude Code, Claude Opus 5.5). `main` at `20384cbd`.
+
+- **Before:** backend `de8f8b87` (beta.105), frontend `20261208-201529`. No uncommitted live files. `release:check` exited 0 with the version and patch note in place (client 73, server 178). None of the 47 new pictures is overridden by an admin upload.
+- **Release:** no database dump and no database conversion. Uploads verified by `sha256sum -c`. Health gate and content endpoint passed, frontend `20261209-000915`, script `index-KJtwRqMB.js` (contains `0.9.0-beta.106`). API and bots online; uploads pruned.
+- **Checked live:** the encounter and solution files are the ones from `main`; two of the new pictures load; `.env` is still `morkahja:babuni` 640 with `FOUNDER_SALE=on`; the bots signed in.
+- **Not checked live:** the new encounters and the shuffle as a signed-in player.
+
 ## Production release — 2026-12-08, 20:15 UTC (0.9.0-beta.105: tutorial D-092, solution shuffle D-089, eleven new Ethera's Vale encounters, 29 new items)
 
 Released on Babuni's go-ahead by the manager session (Claude Code, Claude Opus 5.5). `main` at `de8f8b87`.

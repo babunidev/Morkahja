@@ -1291,6 +1291,7 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 - The golden line frames the whole encounter. It opens at the top behind the region plate and shrinks down both sides to the bottom.
 - **Level-up (2026-12-08):** the picked skill behaves like a used solution. It rolls, flies into the level-up encounter and comes out again with the rewards when the timer ends, so timing and movement feel the same everywhere.
 - **Solution shuffle (2026-12-08):** while waiting for the result, random solutions grow out of the middle of the encounter one after another, drift a little to one side and fade again, as if the encounter searched through them. It ends before the reward or the lost essence moves. Only an effect; the timers stay. Released in 0.9.0-beta.105.
+- **What the shuffle shows (2026-12-08):** only what the avatar can get in that encounter. At a level-up, the skills it can still learn and the essences of its own element; elsewhere, what the encounter's reward type can give, plus the essences a high roll can add. Never based on the rolled result. Released in 0.9.0-beta.106.
 
 ## D-090 — Alpha Player: points for achievement ranks, a reliable Legendborn limit, permanent closure (2026-12-07)
 
@@ -1311,8 +1312,9 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 
 ## D-092 — Tips and tutorial (2026-12-08)
 
-**Decided by:** Babuni. **Brief:** Claude Code (Claude Opus 5.5); [brief](DEVELOPER_BRIEF_TUTORIAL.md). Not built yet.
+**Decided by:** Babuni. **Brief:** Claude Code (Claude Opus 5.5); [brief](DEVELOPER_BRIEF_TUTORIAL.md). Built 2026-12-08, tried by Babuni and released in 0.9.0-beta.105.
 
 - Small pop-up tips always say the next step, from the welcome to the first encounter, which gets a transparent overlay. Six more follow the first time something happens: result, lost essence, Atranor, level-up, gems, recovery file.
 - Everyone sees them until they opt out. Each tip appears once and has the check mark to turn tips and tutorial off; the settings can show the tutorial again.
 - A new avatar's specialization and two items are preselected, so the player can simply accept and continue.
+- The tips fade in and out like the rest of the game (Babuni, after trying them).

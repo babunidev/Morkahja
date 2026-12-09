@@ -4,7 +4,7 @@
 
 - [x] All 120 geographic encounter concepts approved (27 Combat, Trick, Aid, Social each; 6 Learn and 6 Trade each, working classifications).
 - [x] All 25 retrospective item designs approved.
-- [ ] Final quality and integration: 31 approved new encounters awaiting artwork and integration, and 11 of the 25 retrospective items awaiting their icon (after 0.9.0-beta.105); remaining artwork and retrospective replacements, legacy classification reconciliation, narrative/element/map review and developer release verification. See [production plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-3--final-creative-production-approved-2026-12-08). No additional creation round.
+- [ ] Final quality and integration: 11 approved new encounters awaiting artwork and integration, and 7 of the 25 retrospective items awaiting their icon (after 0.9.0-beta.106); 20 pictures in all, 9 paintings and 11 item icons; remaining artwork and retrospective replacements, legacy classification reconciliation, narrative/element/map review and developer release verification. See [production plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-3--final-creative-production-approved-2026-12-08). No additional creation round.
 
 ## Trick content — 2026-12-08 (creative production complete)
 
@@ -217,6 +217,9 @@
 - [x] Two timers per encounter, results that land when the timer ends, the golden line around the whole encounter. Built 2026-12-07, on main and running locally.
 - [x] Released 2026-12-07 (0.9.0-beta.100).
 - [x] Solution shuffle while waiting for the result, Babuni's idea. Released 2026-12-08 (0.9.0-beta.105).
+- [x] The shuffle shows only what the encounter can give. Released 2026-12-09 (0.9.0-beta.106).
+- [ ] See the shuffle on a phone and in a party.
+- [ ] Babuni to decide: may items from lands a player hasn't unlocked keep dropping in every item encounter, as today?
 
 **Alpha Player (D-090, [brief](DEVELOPER_BRIEF_ALPHA_PLAYER.md)):**
 - [x] Reliable Legendborn limit, points for achievement ranks, permanent closure and its texts. Built 2026-12-07, on main and running locally.
