@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New encounter, painting by Babuni.** The Song Between the Stones (20253, Performance, Fire), Enchanted Gardens, with Embervoice Horn (10454) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **Content records:** recorded replacement painting approval and verified local WebP export for The Song Between the Stones (20253); binary upload and encounter integration pending. ChatGPT (GPT-6.2).
 
 - **New encounter, painting by Babuni.** Salt for the Road (20264, Trade, Nature), Arcadian Hills, with the new item Salt of Evergrove (10574), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).
