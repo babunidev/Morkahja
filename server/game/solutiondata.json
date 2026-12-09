@@ -3551,5 +3551,16 @@
     "mSolutionType": 42,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10488": {
+    "mSolutionID": 10488,
+    "mSolutionIconName": "10488_wayfarers_almanac",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Wayfarer's Almanac",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A pocket-sized book bound in russet leather, its pages marked with the changing seasons and the roads between distant settlements. Generous spaces beside each entry leave room for names, invitations and promises of future meetings.",
+    "mSolutionType": 18,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
