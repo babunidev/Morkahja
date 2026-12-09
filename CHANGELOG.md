@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New encounter, painting by Babuni.** The Patient Flame (20258, Learn, Fire), northern hills of the Vale, with the new item Ember Gauge (10506), also painted by Babuni; it rewards two skills. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** A Feast Beneath the Rain (20246, Inspiration, Fire), Celestial Fields, with Hearthlight Garland (10453) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **Content records:** recorded creative approval and verified local WebP export for A Feast Beneath the Rain (20246); binary upload and encounter integration pending. ChatGPT (GPT-6.2).
 

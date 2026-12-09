@@ -3595,5 +3595,16 @@
     "mSolutionType": 42,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10506": {
+    "mSolutionID": 10506,
+    "mSolutionIconName": "10506_ember_gauge",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Ember Gauge",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A small refractory clay base holding three slender mineral cones, each responding differently to prolonged heat. Rokur artisans use such instruments to judge the progress of firing within their kilns.",
+    "mSolutionType": 2,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
