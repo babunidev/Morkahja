@@ -3,6 +3,8 @@
 ## Unreleased
 
 - **New encounter, painting by Babuni.** A Little Piece of Sky (20263, Trade, Earth), Radiant Heath, eastern Vale, with the new item Dawnvein Quartz (10573), also painted by Babuni. Added by Claude Code (Claude Opus 5.5).
+- **Content records:** creative approval and verified local WebP export for Salt for the Road (20264); binary upload and encounter integration pending. ChatGPT (GPT-6.2).
+
 - **New item, artwork by Babuni.** Lanterncut Amber (10572, Trade) is now the named item of Hidden Market (20012), which had no named item before. Added by Claude Code (Claude Opus 5.5).
 - **Content records:** creative approval and verified local WebP export for A Little Piece of Sky (20263); binary upload and encounter integration pending. ChatGPT (GPT-6.2).
 
