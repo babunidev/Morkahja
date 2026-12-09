@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## Unreleased
+
+- **Content records:** the specifications, ledger and item audit now say that the 20 encounters and 27 items of 8 and 9 December are released in 0.9.0-beta.106. Claude Code (Claude Opus 5.5).
+
 ## 2026-12-09 — 0.9.0-beta.106: twenty new Ethera's Vale encounters, 27 new items, the shuffle shows possible rewards (D-089)
 
 Player-facing patch note in `PatchNotesOverlay.tsx`. Released on Babuni's go-ahead; record in `docs/DEPLOYMENT.md`.
