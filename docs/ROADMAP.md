@@ -1,5 +1,18 @@
 # Morkahja — evidence-based roadmap
 
+## Two kinds of solution per encounter (D-093) — Vale built 2026-12-10
+
+On main, not released. The 108 Vale encounters except Learn and Trade now each accept two kinds from their own group. Encounters accepting each kind, before → after:
+
+| Group | Kinds | Before | After |
+| --- | --- | --- | --- |
+| Combat | Combat · Purge · Ambush | 15 · 10 · 17 | 19 · 18 · 19 |
+| Trick | Find · Open Lock · Climb | 9 · 9 · 9 | 17 · 17 · 18 |
+| Aid | Heal · Aid · Nurture | 9 · 9 · 9 | 17 · 18 · 17 |
+| Social | Speechcraft · Inspiration · Performance | 9 · 11 · 9 | 19 · 19 · 18 |
+
+Next: the other lands, land by land (D-093).
+
 ## Ethera's Vale — creative production complete (2026-12-08)
 
 - [x] All 120 geographic encounter concepts approved (27 Combat, Trick, Aid, Social each; 6 Learn and 6 Trade each, working classifications).

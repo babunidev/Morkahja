@@ -1321,10 +1321,11 @@ Every small change used to run the full `release:check` (data, typecheck with a 
 
 ## D-093 — Two kinds of solution for every encounter, within its group (2026-12-09)
 
-**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5), manager session. Not built yet.
+**Decided by:** Babuni. **Documented by:** Claude Code (Claude Opus 5.5), manager session. Built 2026-12-10, on main, not released.
 
 - Every encounter can be solved in at least two ways: two different kinds of solution, each as an item and a skill. "We can be very creative there, and not everything has to make sense 100%."
 - Both kinds come from the encounter's own group: Combat (Combat, Purge, Ambush), Trick (Find, Open Lock, Climb), Aid (Heal, Aid, Nurture), Social (Speechcraft, Inspiration, Performance). A Speechcraft encounter may also take Inspiration or Performance, never a kind from another group.
 - Balance matters: within a group, each kind should solve the same number of encounters. Within that balance, each encounter gets the second kind that fits its story best.
 - Learn and Trade encounters keep their one kind.
 - Ethera's Vale first; the other lands follow later, land by land.
+- **Built for the Vale (2026-12-10):** the second kind sits in the free slots A (item) and D (skill) as category fallbacks, without a named item. Each encounter's first kind and named item stay. Babuni approved the list, including three boars (20091, 20093, 20094) that take Purge instead of Ambush, so that the Combat group can balance. Enigmatic Prairies (20070) counts as Purge, the kind of its Rosethorn Locket. The cross-group slots of 20070, 20087, 20187 and 20189 were replaced. One kind per group ends one lower, because the groups have 26 or 28 encounters.
