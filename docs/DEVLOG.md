@@ -1,5 +1,13 @@
 # Morkahja — development-history guide
 
+## 2026-12-09 — Ethera's Vale is complete
+
+Today the last pictures for Ethera's Vale came in, and with them the Vale is finished. The entries below tell each painting's story, made together with ChatGPT (GPT-6.2) and ChatGPT image generation. Each finished picture landed in my Downloads folder. The intern session (Claude Code, Claude Opus 5.5) added it to the game with its item, text and map point, and moved a map point where it sat almost on top of another encounter. The manager session kept the list of what was still missing and checked it against the game.
+
+Eleven new encounters went in today, among them the last two Learn and the two Trade encounters, each with its own new item. The last seven of the 25 individual items for older encounters went in too. Magic Source, Mysterious Cube and Hidden Market had no named item before; A Promise in Passing, The Empty Place, Beyond the Familiar and Rhythm in Stone swapped a shared item for their own. Magic Source also received its approved new story. In two days that makes 42 new encounters and 67 new items; the game now has 276 encounters and 334 solutions, all with pictures in the new frameless style.
+
+**Verification.** The full `npm run release:check` passed before 0.9.0-beta.107 (client 73, server 178), released at 21:16 UTC. The first run failed only because the local database had stopped, probably at a restart of the computer; once started again, every test passed. Checked live: version, game data, two of the new pictures, the founder sale and the bots. Not played live yet: the new encounters as a signed-in player.
+
 ## 2026-12-09 — The weight of nothing
 
 Although the ledger already recorded a painting approval, the asset was absent from GitHub. The replacement painting of the Grimnir and Rokur theatrical performance received my approval. ChatGPT (GPT-6.2) consulted the encounter, racial lore and existing paintings; ChatGPT image generation (image model version not recorded) produced the replacement. Pillow verified the local 1024 × 1024 RGB WebP (255,500 bytes). Binary upload and integration remain outstanding; no runtime tests were performed.

@@ -4,7 +4,8 @@
 
 - [x] All 120 geographic encounter concepts approved (27 Combat, Trick, Aid, Social each; 6 Learn and 6 Trade each, working classifications).
 - [x] All 25 retrospective item designs approved.
-- [ ] Final quality and integration: 11 approved new encounters awaiting artwork and integration, and 7 of the 25 retrospective items awaiting their icon (after 0.9.0-beta.106); 20 pictures in all, 9 paintings and 11 item icons; remaining artwork and retrospective replacements, legacy classification reconciliation, narrative/element/map review and developer release verification. See [production plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-3--final-creative-production-approved-2026-12-08). No additional creation round.
+- [x] Every approved encounter and all 25 retrospective items in the game with Babuni's pictures, released 2026-12-09 (0.9.0-beta.107): 276 encounters and 334 solutions.
+- [ ] Final quality: remaining artwork and retrospective replacements, legacy classification reconciliation, narrative/element/map review and developer release verification. See [production plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-3--final-creative-production-approved-2026-12-08). No additional creation round.
 
 ## Trick content — 2026-12-08 (creative production complete)
 
