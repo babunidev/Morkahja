@@ -3562,5 +3562,16 @@
     "mSolutionType": 18,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10489": {
+    "mSolutionID": 10489,
+    "mSolutionIconName": "10489_remembrance_vessel",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Remembrance Vessel",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A small ceramic vessel decorated with intertwined willow branches and delicate silver blossoms. Beneath its translucent glaze, the painted branches reach toward one another, recalling the quiet beauty of shared moments that endure in memory.",
+    "mSolutionType": 40,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
