@@ -179,7 +179,7 @@ const ELEMENT_OVERRIDES = {
   // Find-to-Climb Round 1 keeps its reviewed elements (2026-11-26).
   20004: 'Arcana',
   20005: 'Earth',
-  20068: 'Void',
+  20068: 'Nature',
   20071: 'Nature',
   20080: 'Arcana',
   20088: 'Air',
@@ -226,6 +226,9 @@ const ELEMENT_OVERRIDES = {
   20263: 'Earth',
   20248: 'Core',
   20259: 'Air',
+  // Final Vale look (Babuni, 2026-12-10): two Nagar boars get fitting elements.
+  20094: 'Earth',
+  20093: 'Force',
   20247: 'Nature',
   20258: 'Fire',
   20246: 'Fire',

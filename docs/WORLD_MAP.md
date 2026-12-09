@@ -8,7 +8,7 @@ The in-game world map (`client/src/ui/game/worldMap/`) opens from the region pla
 | Aetherion | Centre of the Vale | Babuni; `Places/Aetherion.md`, `Places/Ethera.md` (above Ethera's heart) |
 | Eldridia | Central, south of Aetherion | Babuni; `Places/Unplaced_Lands.md` (central; Pantheon Temple south of it) |
 | Pantheon Temple | South of Eldridia, toward Eldertree | `Places/Pantheon_Temple.md` |
-| Lovely Meadows | West part of the Vale | Babuni; in the Vale, no direction in the archive — drawing choice |
+| Lovely Meadows | East of Aetherion, among its encounters (moved from the west on 2026-12-10) | Babuni; in the Vale, no direction in the archive — drawing choice; moved east to the encounters that name it (Babuni, 2026-12-10) |
 | Arcane Meadows | North-east of the Vale | `Places/Vale_Landmarks.md` |
 | Hearthguard Sanctuary | North of the Vale | `Places/Hearthguard_Sanctuary.md` |
 | Nereval's Sanctuary | Central meadows of the Vale | `Places/Nerevals_Sanctuary.md` |
@@ -43,4 +43,4 @@ Roads leave Aetherion toward every land and streams converge on it, after the Va
 
 Babuni's list `docs/data/encounter_locations.csv` places all 210 encounters (203 until seven Round 1 encounters were added on 2026-12-03): a land (`map_region`), how the place was chosen (`placement_basis`: narrative landmark, expansion assignment, or an interpretive proposal not established as canon) and a pixel position measured on the zoomed-out map. `client/src/ui/game/worldMap/encounterLocations.ts` is generated from it: pixels become map units with x = (px − 16) / 0.444 and y = (py + 14) / 0.444, the fit that puts 194 of 195 placed points inside their named land. Points within 12 units of a border move toward the land's middle (19), the five expansion 1004 Aetherion encounters sit on the city, and Atranor (1) and the level-up (2) have no place. A test checks that every encounter in `server/game/encountersdata.json` has an entry and lies in its land. To change a placement, edit the CSV and regenerate the module.
 
-On 2026-11-25, the creative approved moving Hidden Market (20012) away from the Aetherion pin to western Ethera's Vale, southeast of Lovely Meadows near the western trade road. The source CSV (195.82, 231.09) and map entry [405, 552] agree under the documented transform. No separate public site marker was added.
+On 2026-11-25, the creative approved moving Hidden Market (20012) away from the Aetherion pin to western Ethera's Vale, southeast of Lovely Meadows near the western trade road. The source CSV (195.82, 231.09) and map entry [405, 552] agree under the documented transform. No separate public site marker was added. On 2026-12-10 Babuni moved the Lovely Meadows site east, from [392, 530] to [562, 567], among 20001, 20217, 20248 and 20250, which name it. Hidden Market, 20210 The Fractured Hand and 20232 Where Two Roads Meet keep their western points, which were placed relative to the old site; their texts don't name Lovely Meadows.

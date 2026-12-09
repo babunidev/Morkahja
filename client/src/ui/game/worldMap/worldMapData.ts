@@ -228,7 +228,7 @@ export const MAP_SITES: readonly MapSite[] = [
   { id: 'aetherion', name: 'Aetherion', at: [520, 572], kind: 'capital', labelSide: 'below' },
   { id: 'eldridia', name: 'Eldridia', at: [474, 652], kind: 'city', labelSide: 'right' },
   { id: 'pantheon-temple', name: 'Pantheon Temple', at: [468, 700], kind: 'temple', labelSide: 'left' },
-  { id: 'lovely-meadows', name: 'Lovely Meadows', at: [392, 530], kind: 'site', labelSide: 'below' },
+  { id: 'lovely-meadows', name: 'Lovely Meadows', at: [562, 567], kind: 'site', labelSide: 'below' },
   { id: 'arcane-meadows', name: 'Arcane Meadows', at: [626, 506], kind: 'site', labelSide: 'below' },
   { id: 'hearthguard', name: 'Hearthguard Sanctuary', at: [520, 470], kind: 'temple', labelSide: 'below' },
   { id: 'nereval', name: "Nereval's Sanctuary", at: [608, 620], kind: 'temple', labelSide: 'below' },

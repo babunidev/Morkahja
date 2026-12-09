@@ -1249,7 +1249,7 @@
     "mSolutionName": "Frostfire Mantle",
     "mSolutionRewardType": 2,
     "mSolutionText": "A rugged, azure cloak imbued with magic. It radiates a comfortable warmth, protecting its wearer from the biting cold, and glows faintly in the darkness.",
-    "mSolutionType": 32,
+    "mSolutionType": 26,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
   },
@@ -1271,7 +1271,7 @@
     "mSolutionName": "Avalanche Aegis",
     "mSolutionRewardType": 2,
     "mSolutionText": "A sturdy, circular shield shimmering with ethereal blue energy. Its surface gleams with ancient symbols, promising protection.",
-    "mSolutionType": 32,
+    "mSolutionType": 26,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
   },
@@ -1381,7 +1381,7 @@
     "mSolutionName": "Whispering Cowl",
     "mSolutionRewardType": 2,
     "mSolutionText": "A supple, earth-toned hood, intricately woven from the noise-dampening threads of silken-grass.",
-    "mSolutionType": 32,
+    "mSolutionType": 36,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
   },
@@ -1557,7 +1557,7 @@
     "mSolutionName": "Harmony Lyre",
     "mSolutionRewardType": 2,
     "mSolutionText": "An enchanting, weathered wooden lyre, its strings glistening under sunlight. Intricate carvings of Verdani symbols decorate its surface, promising the power to mend hearts and restore harmony.",
-    "mSolutionType": 20,
+    "mSolutionType": 42,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
   },
@@ -1568,7 +1568,7 @@
     "mSolutionName": "Cry of Valor",
     "mSolutionRewardType": 2,
     "mSolutionText": "A brass horn, etched with symbols of strength and unity. It glows warmly when held, and its resonant call can inspire courage in any heart.",
-    "mSolutionType": 20,
+    "mSolutionType": 40,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
   },
@@ -1579,7 +1579,7 @@
     "mSolutionName": "Lullaby Locket",
     "mSolutionRewardType": 2,
     "mSolutionText": "A heart-shaped pendant of lustrous moonstone set in ornate silver. A careful etching of a grove decorates its surface.",
-    "mSolutionType": 20,
+    "mSolutionType": 40,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
   },
@@ -1590,7 +1590,7 @@
     "mSolutionName": "Emberflame Chalice",
     "mSolutionRewardType": 2,
     "mSolutionText": "This ancient cup, carved from luminous onyx stone, glows with a warm internal fire. Intricate runic designs etched onto its surface dance under the chalice's ethereal flame.",
-    "mSolutionType": 20,
+    "mSolutionType": 40,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
   },
