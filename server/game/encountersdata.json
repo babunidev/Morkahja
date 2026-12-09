@@ -5609,6 +5609,28 @@
     "mEncounterElement": "Air",
     "mEncounterSubtype": "Inspiration"
   },
+  "20246": {
+    "mEncounterDifficulty": 1,
+    "mEncounterExpansion": 0,
+    "mEncounterFollow": 0,
+    "mEncounterID": 20246,
+    "mEncounterImageName": "a_feast_beneath_the_rain",
+    "mEncounterRewardAmount": 1,
+    "mEncounterRewardType": 2,
+    "mEncounterSolutiuonA": 0,
+    "mEncounterSolutiuonB": 10453,
+    "mEncounterSolutiuonC": 0,
+    "mEncounterSolutiuonD": 0,
+    "mEncounterSolutiuonTypeA": 0,
+    "mEncounterSolutiuonTypeB": 40,
+    "mEncounterSolutiuonTypeC": 39,
+    "mEncounterSolutiuonTypeD": 0,
+    "mEncounterText": "Rainwater gathers along the edges of a long wooden table in the Celestial Fields. Garlands hang heavily between their poles, and little paper lanterns lie collapsed among the wildflowers.\n\nA Rokur woman stands beneath a dripping canopy, gathering untouched plates into a basket.\n\n“Three days preparing,” she murmurs.\n\nBeyond the canopy, several guests linger beneath the trees. One carries a covered bowl, another a bundle wrapped in linen.\n\nThe woman looks across the ruined decorations.\n\n“Perhaps another evening.”\n\nA child emerges from beneath the table, holding a remarkably dry paper lantern against his chest.\n\n“This one still works.”\n\nShe accepts it carefully. A faint warmth passes through her fingers, illuminating the little lantern from within.\n\nThe rain continues to fall. Beneath the trees, the guests have yet to leave.",
+    "mEncounterTitle": "A Feast Beneath the Rain",
+    "mEncounterType": 6,
+    "mEncounterElement": "Fire",
+    "mEncounterSubtype": "Inspiration"
+  },
   "20249": {
     "mEncounterDifficulty": 1,
     "mEncounterExpansion": 0,
