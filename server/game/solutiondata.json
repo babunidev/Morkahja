@@ -3628,5 +3628,16 @@
     "mSolutionType": 2,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10509": {
+    "mSolutionID": 10509,
+    "mSolutionIconName": "10509_glyphweavers_folio",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Glyphweaver's Folio",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A slender folio containing translucent sheets upon which unfamiliar inscriptions can be traced. Arranged over one another, the sheets reveal recurring shapes and relationships between markings that might otherwise escape notice.",
+    "mSolutionType": 2,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
