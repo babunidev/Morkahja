@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## Unreleased
+
+- **Content records:** the specifications, ledger and item audit now say that the 11 encounters, the Magic Source text and the 11 items of 9 December are released in 0.9.0-beta.107. Claude Code (Claude Opus 5.5).
+
 ## 2026-12-09 — 0.9.0-beta.107: Ethera's Vale complete, eleven new encounters and 11 new items
 
 Player-facing patch note in `PatchNotesOverlay.tsx`. Released on Babuni's go-ahead; record in `docs/DEPLOYMENT.md`.
