@@ -3606,5 +3606,16 @@
     "mSolutionType": 2,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10507": {
+    "mSolutionID": 10507,
+    "mSolutionIconName": "10507_currentweaver_kite",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Currentweaver Kite",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A delicate kite crafted from translucent woven fibers stretched across a lightweight frame. Aevis atmospheric scholars use its movements to observe the direction and changing behavior of air currents.",
+    "mSolutionType": 2,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
