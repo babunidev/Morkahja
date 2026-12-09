@@ -5807,6 +5807,28 @@
     "mEncounterElement": "Water",
     "mEncounterSubtype": "Performance"
   },
+  "20255": {
+    "mEncounterDifficulty": 1,
+    "mEncounterExpansion": 0,
+    "mEncounterFollow": 0,
+    "mEncounterID": 20255,
+    "mEncounterImageName": "the_weight_of_nothing",
+    "mEncounterRewardAmount": 1,
+    "mEncounterRewardType": 2,
+    "mEncounterSolutiuonA": 0,
+    "mEncounterSolutiuonB": 10460,
+    "mEncounterSolutiuonC": 0,
+    "mEncounterSolutiuonD": 0,
+    "mEncounterSolutiuonTypeA": 0,
+    "mEncounterSolutiuonTypeB": 42,
+    "mEncounterSolutiuonTypeC": 41,
+    "mEncounterSolutiuonTypeD": 0,
+    "mEncounterText": "A Grimnir stands among the tall grasses of the Captivating Downs, struggling beneath the weight of an invisible burden.\n\nHis knees bend. His broad shoulders sink, and his fingers tighten around something that isn't there.\n\nSeveral travelers watch from a nearby slope.\n\nWith considerable effort, he lowers his imaginary burden to the ground. A young Rokur approaches, grasps it with one hand and pretends to toss it over her shoulder.\n\nThe Grimnir stares at her in disbelief.\n\nLaughter breaks out among the spectators.\n\nHe straightens his copper-colored beard and produces a long, embroidered sash from his pocket. With a solemn expression, he drapes it over his arm and bows toward the gathering.\n\nThe young Rokur bows in return.\n\nBetween them, the grassy hillside becomes a stage upon which almost anything might exist.",
+    "mEncounterTitle": "The Weight of Nothing",
+    "mEncounterType": 6,
+    "mEncounterElement": "Core",
+    "mEncounterSubtype": "Performance"
+  },
   "20256": {
     "mEncounterDifficulty": 1,
     "mEncounterExpansion": 0,
