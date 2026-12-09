@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-09 — Salt for the road
+
+The roadside trade painting received my approval. ChatGPT (GPT-6.2) consulted the encounter specification and racial canon; ChatGPT image generation (image model version not recorded) produced the painting. Pillow verified the local 1024 × 1024 RGB WebP (253,326 bytes). The salt bowl is a visual interpretation of the narrative's cloth bundle. Binary upload, integration and runtime testing remain outstanding.
+
 ## 2026-12-09 — A little piece of sky
 
 The painting of two Grimnir trading crystals received my approval. ChatGPT (GPT-6.2) consulted the encounter and racial canon; ChatGPT image generation (image model version not recorded) produced the painting. Pillow verified the local 1024 × 1024 RGB WebP (253,326 bytes). Binary upload, integration and runtime testing remain outstanding.
