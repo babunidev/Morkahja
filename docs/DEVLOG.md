@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-09 — The weight of nothing
+
+Although the ledger already recorded a painting approval, the asset was absent from GitHub. The replacement painting of the Grimnir and Rokur theatrical performance received my approval. ChatGPT (GPT-6.2) consulted the encounter, racial lore and existing paintings; ChatGPT image generation (image model version not recorded) produced the replacement. Pillow verified the local 1024 × 1024 RGB WebP (255,500 bytes). Binary upload and integration remain outstanding; no runtime tests were performed.
+
 ## 2026-12-09 — The water's melody
 
 Although the ledger already recorded a painting approval, the asset was absent from GitHub. The replacement painting of the Verdani musician and child received my approval. ChatGPT (GPT-6.2) consulted the encounter, racial and regional lore, and existing paintings; ChatGPT image generation (image model version not recorded) produced the replacement. Pillow verified the local 1024 × 1024 RGB WebP (254,766 bytes). Binary upload and integration remain outstanding; no runtime tests were performed.
