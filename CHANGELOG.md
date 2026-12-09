@@ -1,6 +1,8 @@
 # Morkahja — changelog
 
-## Unreleased
+## 2026-12-09 — 0.9.0-beta.107: Ethera's Vale complete, eleven new encounters and 11 new items
+
+Player-facing patch note in `PatchNotesOverlay.tsx`. Released on Babuni's go-ahead; record in `docs/DEPLOYMENT.md`.
 
 - **New encounter, painting by Babuni.** The Weight of Nothing (20255, Performance, Core), Captivating Downs, with Player's Sash (10460) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **Content records:** recorded replacement painting approval and verified local WebP export for The Weight of Nothing (20255); binary upload and encounter integration pending. ChatGPT (GPT-6.2).

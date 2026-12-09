@@ -29,6 +29,20 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-107',
+    version: '0.9.0-beta.107',
+    period: '9 Dec 2026',
+    groups: [
+      {
+        title: "Ethera's Vale",
+        notes: [
+          "Ethera's Vale is complete: eleven more new encounters, each with its own new item.",
+          'Seven familiar encounters have a new item of their own, and Magic Source has a new story.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'beta-106',
     version: '0.9.0-beta.106',
     period: '9 Dec 2026',
