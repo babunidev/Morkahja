@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **New encounter, painting by Babuni.** The Keeper of the Crossing (20238, Speechcraft, Water), Enchanted Glades, with Accordweaver's Cord (10455) as its named item. Added by Claude Code (Claude Opus 5.5).
+- **New encounter, painting by Babuni.** The Marks Beneath the Polish (20237, Speechcraft, Core), Tranquil Wilds, with Reconciliation Seal (10452) as its named item. Added by Claude Code (Claude Opus 5.5).
+- **New encounter, painting by Babuni.** The Table of Four (20231, Nurture, Core), Mystical Vale, with Fourfold Seasoning (10394) as its named item. Added by Claude Code (Claude Opus 5.5).
+- **New encounter, painting by Babuni.** A Taste of Home (20230, Nurture, Water), Fey Greens, with Oasiswater Essence (10391) as its named item. Added by Claude Code (Claude Opus 5.5).
+- **New item, artwork by Babuni.** Player's Sash (10460, Performance) is in the catalog; its encounter The Weight of Nothing (20255) follows with its painting. Added by Claude Code (Claude Opus 5.5).
+- **New item, artwork by Babuni.** Inventor's Links (10459, Inspiration) is in the catalog; its encounter The Art of Possibility (20248) follows with its painting. Added by Claude Code (Claude Opus 5.5).
+- **New item, artwork by Babuni.** Legacy Inscription (10458, Speechcraft) is in the catalog; its encounter A Place in the Story (20239) follows with its painting. Added by Claude Code (Claude Opus 5.5).
+- **New item, artwork by Babuni.** Ripplechime Bowl (10457, Performance) is in the catalog; its encounter The Water's Melody (20254) follows with its painting. Added by Claude Code (Claude Opus 5.5).
+- **New item, artwork by Babuni.** Fellowship Loaf (10427, Nurture) is now the named item of Bread Beneath the Open Sky (20225), in place of Verdani Sourdough, which stays in the game. Added by Claude Code (Claude Opus 5.5).
+- **New item, artwork by Babuni.** Galehold Anchor (10426, Aid) is now the named item of Against the Wind (20220), in place of Windward Bulwark, which stays in the game. Added by Claude Code (Claude Opus 5.5).
 - **20238 — The Keeper of the Crossing:** recorded revised painting approval and verified local WebP; binary upload pending. Narrative and gameplay unchanged.
 
 - **20237 — The Marks Beneath the Polish:** recorded painting approval and verified local WebP; binary upload pending.

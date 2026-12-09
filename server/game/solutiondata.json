@@ -3485,5 +3485,71 @@
     "mSolutionType": 22,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10426": {
+    "mSolutionID": 10426,
+    "mSolutionIconName": "10426_galehold_anchor",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Galehold Anchor",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "Forged from dark iron, this sturdy ground anchor bears the geometric engravings of Grimnir craftsmanship. A broad fastening ring and twisted shaft make it particularly suited to securing temporary structures against powerful winds.",
+    "mSolutionType": 26,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10427": {
+    "mSolutionID": 10427,
+    "mSolutionIconName": "10427_fellowship_loaf",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Fellowship Loaf",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A round, golden-crusted loaf baked with roasted meadow herbs and crushed grains. Deep grooves divide its fragrant crust into generous portions, making it easy to break apart and share around a roadside fire.",
+    "mSolutionType": 34,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10457": {
+    "mSolutionID": 10457,
+    "mSolutionIconName": "10457_ripplechime_bowl",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Ripplechime Bowl",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A shallow bowl fashioned from translucent azure crystal, decorated with delicate spiral engravings. When filled with water, its resonant tones lend themselves to the flowing melodies of Verdani musical traditions.",
+    "mSolutionType": 42,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10458": {
+    "mSolutionID": 10458,
+    "mSolutionIconName": "10458_legacy_inscription",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Legacy Inscription",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A slender tablet of polished granite bearing an engraved circle of interwoven hands. Its unmarked center leaves room for the names of those whose contributions might otherwise pass into silence.",
+    "mSolutionType": 18,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10459": {
+    "mSolutionID": 10459,
+    "mSolutionIconName": "10459_inventors_links",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Inventor's Links",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A collection of polished wooden links joined by adjustable brass hinges. Their interchangeable connections allow countless shapes to emerge from the same simple pieces, encouraging playful experimentation and inventive thinking.",
+    "mSolutionType": 40,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
+  },
+  "10460": {
+    "mSolutionID": 10460,
+    "mSolutionIconName": "10460_players_sash",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Player's Sash",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A length of deep burgundy silk embroidered with golden theatrical masks. Its flowing fabric serves as a versatile stage prop, taking on countless roles through the gestures and imagination of its wearer.",
+    "mSolutionType": 42,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
