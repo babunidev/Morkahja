@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Magic Source (20011), new text by Babuni.** The encounter now uses its approved revised narrative; painting, map point and rules are unchanged. Added by Claude Code (Claude Opus 5.5).
 - **New item, artwork by Babuni.** Vortex Lens (10508, Learn) is now the named item of Magic Source (20011), which had no named item before. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** The Art of Possibility (20248, Inspiration, Core), Lovely Meadows, with Inventor's Links (10459) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **Content records:** creative approval and verified local WebP export for The Art of Possibility (20248); binary upload and encounter integration pending. ChatGPT (GPT-6.2).
