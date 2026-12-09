@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New item, artwork by Babuni.** Cloudshaper Prism (10490, Inspiration) is now the named item of Beyond the Familiar (20244), in place of Storyspark Tiles, which stays in the game. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** A Place in the Story (20239, Speechcraft, Earth), Seraphic Plains, with Legacy Inscription (10458) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **New item, artwork by Babuni.** Remembrance Vessel (10489, Inspiration) is now the named item of The Empty Place (20243), in place of Spiritkindle Amulet, which stays in the game. Added by Claude Code (Claude Opus 5.5).
 - **New item, artwork by Babuni.** Wayfarer's Almanac (10488, Speechcraft) is now the named item of A Promise in Passing (20235), in place of Wordkeeper's Stone, which stays in the game. Added by Claude Code (Claude Opus 5.5).

@@ -3573,5 +3573,16 @@
     "mSolutionType": 40,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10490": {
+    "mSolutionID": 10490,
+    "mSolutionIconName": "10490_cloudshaper_prism",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Cloudshaper Prism",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A polished prism of Aevis resonance glass, shaped into an irregular arrangement of delicate facets. Held against the open sky, it divides familiar clouds into unexpected patterns, inviting the imagination to wander beyond what the eye first perceives.",
+    "mSolutionType": 40,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
