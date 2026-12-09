@@ -3639,5 +3639,16 @@
     "mSolutionType": 2,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
+  },
+  "10572": {
+    "mSolutionID": 10572,
+    "mSolutionIconName": "10572_lanterncut_amber",
+    "mSolutionInventoryType": 2,
+    "mSolutionName": "Lanterncut Amber",
+    "mSolutionRewardType": 2,
+    "mSolutionText": "A piece of honey-colored amber cut into delicate facets that catch even the faintest lamplight. Its warm glow and exquisite workmanship make it a desirable treasure among merchants of the Hidden Market.",
+    "mSolutionType": 4,
+    "mSolutionUses": 1,
+    "mSolutionIconFrameless": true
   }
 }
