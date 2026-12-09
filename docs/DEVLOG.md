@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-09 — The song between the stones
+
+Although the ledger already recorded a painting approval, the asset was missing from the repository. The replacement painting of two Rokur singers received my approval. ChatGPT (GPT-6.2) consulted the encounter specification; ChatGPT image generation (image model version not recorded) produced the painting. Pillow verified the local 1024 × 1024 RGB WebP (253,124 bytes). Binary upload and integration remain outstanding; no runtime tests were performed.
+
 ## 2026-12-09 — Salt for the road
 
 The roadside trade painting received my approval. ChatGPT (GPT-6.2) consulted the encounter specification and racial canon; ChatGPT image generation (image model version not recorded) produced the painting. Pillow verified the local 1024 × 1024 RGB WebP (253,326 bytes). The salt bowl is a visual interpretation of the narrative's cloth bundle. Binary upload, integration and runtime testing remain outstanding.
