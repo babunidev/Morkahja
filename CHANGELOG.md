@@ -1,6 +1,8 @@
 # Morkahja — changelog
 
-## Unreleased
+## 2026-12-09 — 0.9.0-beta.106: twenty new Ethera's Vale encounters, 27 new items, the shuffle shows possible rewards (D-089)
+
+Player-facing patch note in `PatchNotesOverlay.tsx`. Released on Babuni's go-ahead; record in `docs/DEPLOYMENT.md`.
 
 - **New encounter, painting by Babuni.** The Keeper of the Crossing (20238, Speechcraft, Water), Enchanted Glades, with Accordweaver's Cord (10455) as its named item. Added by Claude Code (Claude Opus 5.5).
 - **New encounter, painting by Babuni.** The Marks Beneath the Polish (20237, Speechcraft, Core), Tranquil Wilds, with Reconciliation Seal (10452) as its named item. Added by Claude Code (Claude Opus 5.5).
