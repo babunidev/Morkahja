@@ -1029,7 +1029,7 @@
     "mSolutionName": "Wisperwind Flute",
     "mSolutionRewardType": 2,
     "mSolutionText": "An enchanting musical instrument crafted from sun-bleached bone.",
-    "mSolutionType": 20,
+    "mSolutionType": 6,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
   },
@@ -1304,7 +1304,7 @@
     "mSolutionName": "Wolfsbane Elixir",
     "mSolutionRewardType": 2,
     "mSolutionText": "A gleaming glass vial containing a luminescent blue potion. Its swirling azure depths hint at potent magical properties and promise safety in the perilous wilderness.",
-    "mSolutionType": 26,
+    "mSolutionType": 36,
     "mSolutionUses": 1,
     "mSolutionIconFrameless": true
   },

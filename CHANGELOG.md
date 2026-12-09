@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Final look at Ethera's Vale; eight solution categories corrected** (approved by Babuni). The six Nagar boars now take their named Combat weapon in a Combat-item slot and Ambush items in the other; Silver Wolf's Wolfsbane Elixir is an Ambush item and Mystical Vale's Wisperwind Flute a Find item, so each fits its encounter's slots. Typos fixed (Seraphic Plains in Rare Treasurechest, Nereval's Sanctuary), and three map points moved inside the Vale or apart from a neighbour (20194, 20203, 20235). Claude Code (Claude Opus 5.5).
 - **Content records:** the specifications, ledger and item audit now say that the 11 encounters, the Magic Source text and the 11 items of 9 December are released in 0.9.0-beta.107. Claude Code (Claude Opus 5.5).
 
 ## 2026-12-09 — 0.9.0-beta.107: Ethera's Vale complete, eleven new encounters and 11 new items
