@@ -5785,6 +5785,28 @@
     "mEncounterElement": "Fire",
     "mEncounterSubtype": "Performance"
   },
+  "20254": {
+    "mEncounterDifficulty": 1,
+    "mEncounterExpansion": 0,
+    "mEncounterFollow": 0,
+    "mEncounterID": 20254,
+    "mEncounterImageName": "the_waters_melody",
+    "mEncounterRewardAmount": 1,
+    "mEncounterRewardType": 2,
+    "mEncounterSolutiuonA": 0,
+    "mEncounterSolutiuonB": 10457,
+    "mEncounterSolutiuonC": 0,
+    "mEncounterSolutiuonD": 0,
+    "mEncounterSolutiuonTypeA": 0,
+    "mEncounterSolutiuonTypeB": 42,
+    "mEncounterSolutiuonTypeC": 41,
+    "mEncounterSolutiuonTypeD": 0,
+    "mEncounterText": "A clear, delicate note rises from the tall grasses of the Fae Pastures.\n\nBetween two vine-covered pillars sits a Verdani musician, surrounded by shallow ceramic bowls filled with varying amounts of water.\n\nShe gently traces the rim of one bowl. A trembling melody escapes its surface, sending tiny ripples across the water.\n\nWith a movement of her fingers, a translucent ribbon of water rises from another vessel, catches the sunlight and curls through the air.\n\nSeveral droplets fall into the surrounding bowls, each producing a different note.\n\nA small Verdani child watches from the grass, holding a wooden mallet between both hands.\n\n“Which one comes next?”\n\nThe musician smiles and gestures toward the remaining bowls.\n\nWithin the smallest vessel, a single droplet trembles above the water's surface.",
+    "mEncounterTitle": "The Water's Melody",
+    "mEncounterType": 6,
+    "mEncounterElement": "Water",
+    "mEncounterSubtype": "Performance"
+  },
   "20256": {
     "mEncounterDifficulty": 1,
     "mEncounterExpansion": 0,
