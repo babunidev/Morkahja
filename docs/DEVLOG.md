@@ -1,5 +1,13 @@
 # Morkahja — development-history guide
 
+## 2026-12-10 — Two ways through every encounter, and a last look at the Vale
+
+**The last look.** With Ethera's Vale complete, Claude Code (Claude Opus 5.5, dev session) went through all of it. Eight older encounters had solution categories that didn't fit their named items, as already noted in the item audit. The six Nagar boars now take their own weapon as a Combat item, the Silver Wolf the Wolfsbane Elixir as Ambush, and Mystical Vale the Whisperwind Flute as Find. The look also turned up two typos and three map points on the Vale's edge or almost on top of another encounter. Three questions came back to me. The Lovely Meadows place on the map lay far west of its own encounters, so it moved east, among them. Fey Greens, Bonecrusher and Nagar Humpback had elements that didn't fit, and now they are Nature, Force and Earth. Seven items could be won, but no encounter took their kind; now each has the kind of the encounter it belongs to. The intern session made those three changes.
+
+**Two ways through every encounter (D-093).** 103 of the 122 Vale encounters could be solved in only one way. Now every encounter except Learn and Trade takes two kinds of solution, both from its own group, so a Speechcraft encounter may also take Inspiration or Performance. It doesn't have to make sense 100%, but the balance matters: within a group, every kind should solve the same number of encounters. The dev session proposed the second kind for each of the 108 encounters, by fit within that balance. For Purge to catch up, three Nagar boars traded Ambush for Purge; their weapons stay. Now each kind solves 17 to 19 encounters. The other lands follow later, land by land.
+
+**Verification.** The full `npm run release:check` passed before 0.9.0-beta.108 (client 73, server 178). A direct check solves The Silent Bell with its new Climb item and skill, and the tests for the solution swap and solution sets pass. The first upload to the server broke off, so nothing was released then; the second went through and was verified. Not played yet: the new second kinds in a real round.
+
 ## 2026-12-09 — Ethera's Vale is complete
 
 Today the last pictures for Ethera's Vale came in, and with them the Vale is finished. The entries below tell each painting's story, made together with ChatGPT (GPT-6.2) and ChatGPT image generation. Each finished picture landed in my Downloads folder. The intern session (Claude Code, Claude Opus 5.5) added it to the game with its item, text and map point, and moved a map point where it sat almost on top of another encounter. The manager session kept the list of what was still missing and checked it against the game.

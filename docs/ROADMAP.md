@@ -1,6 +1,6 @@
 # Morkahja — evidence-based roadmap
 
-## Two kinds of solution per encounter (D-093) — Vale built 2026-12-10
+## Two kinds of solution per encounter (D-093) — Vale released 2026-12-10 (0.9.0-beta.108)
 
 On main, not released. The 108 Vale encounters except Learn and Trade now each accept two kinds from their own group. Encounters accepting each kind, before → after:
 
