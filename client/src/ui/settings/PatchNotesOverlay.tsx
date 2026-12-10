@@ -29,6 +29,20 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-108',
+    version: '0.9.0-beta.108',
+    period: '10 Dec 2026',
+    groups: [
+      {
+        title: "Ethera's Vale",
+        notes: [
+          'Every encounter can now be solved in two ways. A Speechcraft encounter, for example, may also take Inspiration or Performance.',
+          'A few encounters take different solutions than before, some items now fit encounters, and Lovely Meadows has moved on the map.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'beta-107',
     version: '0.9.0-beta.107',
     period: '9 Dec 2026',

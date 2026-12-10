@@ -1,6 +1,8 @@
 # Morkahja — changelog
 
-## Unreleased
+## 2026-12-10 — 0.9.0-beta.108: two kinds of solution for every Vale encounter (D-093), final Vale look
+
+Player-facing patch note in `PatchNotesOverlay.tsx`. Released on Babuni's go-ahead; record in `docs/DEPLOYMENT.md`.
 
 - **Every Vale encounter takes two kinds of solution** (D-093), except Learn and Trade. The second kind comes from the same group (Combat, Trick, Aid or Social) and is accepted as an item or a skill in the two free slots. Within each group every kind is now accepted by nearly the same number of encounters (17 to 19). Three Nagar boars take Purge instead of Ambush, and four encounters that took a kind from another group now take one from their own. Decided by Babuni, built by Claude Code (Claude Opus 5.5).
 - **Ethera's Vale fixes** (approved by Babuni). The Lovely Meadows map site moves east, from [392, 530] to [562, 567], among the encounters that name it. New elements: Nagar Humpback (20094) Earth, Bonecrusher (20093) Force, Fey Greens (20068) Nature. Seven items get a kind that encounters take: Frostfire Mantle (10114) and Avalanche Aegis (10116) Aid (26), Whispering Cowl (10126) Ambush (36), Harmony Lyre (10142) Performance (42), Cry of Valor, Lullaby Locket and Emberflame Chalice (10143–10145) Inspiration (40), instead of the unused types 32 and 20. Copies already in inventories keep their stored type. Claude Code (Claude Opus 5.5).
