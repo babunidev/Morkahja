@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## Unreleased
+
+- Document the proposed Morkahja World Library and add its next steps to the roadmap (documentation only).
+
 ## 2026-12-10 — 0.9.0-beta.108: two kinds of solution for every Vale encounter (D-093), final Vale look
 
 Player-facing patch note in `PatchNotesOverlay.tsx`. Released on Babuni's go-ahead; record in `docs/DEPLOYMENT.md`.

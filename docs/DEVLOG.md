@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-13 — A library of books for the world
+
+For organic discovery, the idea is to present my worldbuilding on babuni.dev as a collection of readable books rather than a conventional wiki. ChatGPT (GPT-6.2) drafted the concept and roadmap from my direction, including a proposed GitHub-backed publication workflow and search visibility measures. The book divisions and technical details remain proposals. Documentation only; no website implementation, runtime tests or deployment.
+
 ## 2026-12-10 — Two ways through every encounter, and a last look at the Vale
 
 **The last look.** With Ethera's Vale complete, Claude Code (Claude Opus 5.5, dev session) went through all of it. Eight older encounters had solution categories that didn't fit their named items, as already noted in the item audit. The six Nagar boars now take their own weapon as a Combat item, the Silver Wolf the Wolfsbane Elixir as Ambush, and Mystical Vale the Whisperwind Flute as Find. The look also turned up two typos and three map points on the Vale's edge or almost on top of another encounter. Three questions came back to me. The Lovely Meadows place on the map lay far west of its own encounters, so it moved east, among them. Fey Greens, Bonecrusher and Nagar Humpback had elements that didn't fit, and now they are Nature, Force and Earth. Seven items could be won, but no encounter took their kind; now each has the kind of the encounter it belongs to. The intern session made those three changes.

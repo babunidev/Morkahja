@@ -1,5 +1,11 @@
 # Morkahja — evidence-based roadmap
 
+## Morkahja World Library — concept, 2026-12-13
+
+- [x] Record the [World Library concept](WORLD_LIBRARY.md): public illustrated books on babuni.dev as an organic discovery channel.
+- [ ] Website developer: review the existing site and MorkahjaWorld source, agree on publication scope and prototype one book.
+- [ ] Verify chapter URLs, indexing, accessibility and links to the game before publishing. No implementation or release yet.
+
 ## Two kinds of solution per encounter (D-093) — Vale released 2026-12-10 (0.9.0-beta.108)
 
 On main, not released. The 108 Vale encounters except Learn and Trade now each accept two kinds from their own group. Encounters accepting each kind, before → after:
