@@ -5,11 +5,14 @@
 ## Initial directory outreach — 2026-12-13
 
 - [BrowserMMORPG listing](https://browsermmorpg.com/game-morkahja--2067): reported active by Babuni; description revised.
-- BrowserGames.cc: submitted; approval not confirmed.
+- [BrowserGames.cc](https://browsergames.cc/): registration reported complete; public listing approval remains unverified. The first reciprocal voting button was reported visible on the portfolio.
+- [ApexWebGaming.net](https://apexwebgaming.net/): submitted; approval unconfirmed.
+- [PBBG.com](https://pbbg.com/): submitted on 13 December using https://www.babuni.dev/Morkahja/. The submission dashboard confirms 22 pending records (one game, five images, 16 tags), zero approved and zero rejected. A logo, distinct summary and description were supplied; public listing remains pending.
+- [BrowserMMORPG article](https://browsermmorpg.com/articles/morkahja--1810): publication confirmed by the moderation email supplied by the creative. Automatic editorial changes introduced incorrect wording (including 'Race alone'); corrections were resubmitted and await review.
 - [Play Morkahja reader](https://www.babuni.dev/#project=morkahja-rpg&bloom=big&read=play): direct voting links with distinct styling and existing newsletter form, visually approved by Babuni. Portfolio implementation: [commit 0493063](https://github.com/babunidev/babuni.dev/commit/0493063e5f8d8caadf81cfff27e3e2a493d1888a).
 - Pending: verify vote submission, newsletter delivery and directory approval. No acquisition metrics yet.
 
-Itch.io, further directories and a press kit remain proposed next steps.
+Itch.io is excluded from this directory-focused round by my choice; further relevant directories and a press kit remain possible next steps. The larger Morkahja-themed Play button was committed in the portfolio at `5fcd6f6`; deployment is unverified. ChatGPT (GPT-6.2) assisted with listing copy, tags and portfolio changes. Status evidence is the creative's reported activity and supplied moderation/submission screens, not an independent live audit.
 
 ## Direction
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Update organic outreach records with ApexWebGaming and PBBG submissions, BrowserMMORPG article moderation, portfolio Play button and directory scope (documentation only; ChatGPT, GPT-6.2).
+
 - Record initial directory listings and the approved portfolio voting and newsletter layout (documentation only; no game code changes).
 
 - Record the organic marketing and SEO plan (documentation only).
