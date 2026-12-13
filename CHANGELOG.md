@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Record the organic marketing and SEO plan (documentation only).
 - Document the proposed Morkahja World Library and add its next steps to the roadmap (documentation only).
 
 ## 2026-12-10 — 0.9.0-beta.108: two kinds of solution for every Vale encounter (D-093), final Vale look

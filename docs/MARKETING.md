@@ -1,0 +1,40 @@
+# Morkahja — Organic marketing and SEO
+
+**Status:** planning, 2026-12-13. No implementation or live SEO audit yet.
+
+## Direction
+
+With no budget for paid advertising, my goal is to make Morkahja discoverable where people already look for games. Social media can remain a channel for existing followers, but the plan should not depend on Instagram or TikTok reach. Reuse existing artwork, lore and development material rather than creating a second production workload.
+
+## Phase 1 — Search visibility foundations
+
+- [ ] Audit babuni.dev and the public Morkahja landing page: current indexed URLs, HTTP status, redirects, robots.txt, noindex directives, canonical URLs, rendered HTML and existing sitemap.
+- [ ] Verify ownership in free Google Search Console; optionally use Bing Webmaster Tools. Submit the sitemap and inspect representative URLs. Keep private game/account routes out of the public sitemap; enforce access controls independently of robots.txt.
+- [ ] Establish baseline impressions, clicks, queries and indexed pages. Search Console access is required; do not invent baseline values.
+- [ ] Give the game a stable public landing page with a clear play link, accurate description, screenshots, descriptive title, meta description, headings and meaningful internal links.
+- [ ] Check mobile usability, keyboard access, image alt text, loading performance and broken links. Prefer server-rendered or static readable HTML. Use accurate structured data where supported; do not promise rich results.
+
+## Phase 2 — Content people can discover
+
+- [ ] Research search intent using Search Console and free search suggestions; test phrases such as free fantasy browser RPG, multiplayer browser RPG and narrative dice RPG. These are hypotheses, not verified search-volume data.
+- [ ] Create useful public pages about gameplay, getting started and what distinguishes Morkahja. Avoid keyword stuffing and duplicate pages.
+- [ ] Prototype the [World Library](WORLD_LIBRARY.md), with approved lore in illustrated books and individually indexable chapters generated from MorkahjaWorld.
+- [ ] Link related chapters and game guides naturally to the game. Preserve spoilers, privacy and canonical lore.
+
+## Phase 3 — External discovery
+
+- [ ] Research relevant free browser-game directories and indie game listings; verify submission rules, eligibility and cost before listing.
+- [ ] Prepare a reusable press kit with game description, screenshots, gameplay footage and public play URL.
+- [ ] Contact a small number of relevant independent RPG reviewers, streamers and gaming sites personally; no mass unsolicited messaging.
+- [ ] Participate in relevant forums and communities where sharing is permitted; seek genuine cross-promotion with compatible independent projects.
+- [ ] Keep existing development updates as optional community communication, not the main acquisition channel. Avoid paid backlinks, spam and engagement manipulation.
+
+## Phase 4 — Review and iterate
+
+Proposed cadence: establish the baseline and technical foundations first, then publish one library book and a small set of game pages, followed by outreach. Review monthly using aggregate Search Console clicks, impressions, queries and indexing coverage, plus privacy-preserving referral and player acquisition counts if available. Avoid invasive analytics and unnecessary personal data. Record time spent and results; prioritize channels that bring relevant visitors. Search rankings and traffic are not guaranteed.
+
+## Ownership and verification
+
+Website implementation belongs with the website developer after reviewing its repository and architecture. MorkahjaWorld remains the lore authority. Before publication, verify public access, correct canonical URLs, sitemap entries, rendered content, mobile readability and working play links; after publication inspect indexing separately. No site changes, submissions, outreach or tests have been performed in this documentation step.
+
+**Attribution:** Babuni supplied the no-paid-advertising constraint and requested a marketing and SEO plan. ChatGPT (GPT-6.2) drafted the proposed tactics, sequencing and verification criteria.
