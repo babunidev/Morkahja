@@ -1,6 +1,15 @@
 # Morkahja — Organic marketing and SEO
 
-**Status:** planning, 2026-12-13. No implementation or live SEO audit yet.
+**Status:** initial directory outreach underway, 2026-12-13. No live SEO audit yet.
+
+## Initial directory outreach — 2026-12-13
+
+- [BrowserMMORPG listing](https://browsermmorpg.com/game-morkahja--2067): reported active by Babuni; description revised.
+- BrowserGames.cc: submitted; approval not confirmed.
+- [Play Morkahja reader](https://www.babuni.dev/#project=morkahja-rpg&bloom=big&read=play): direct voting links with distinct styling and existing newsletter form, visually approved by Babuni. Portfolio implementation: [commit 0493063](https://github.com/babunidev/babuni.dev/commit/0493063e5f8d8caadf81cfff27e3e2a493d1888a).
+- Pending: verify vote submission, newsletter delivery and directory approval. No acquisition metrics yet.
+
+Itch.io, further directories and a press kit remain proposed next steps.
 
 ## Direction
 
@@ -35,6 +44,6 @@ Proposed cadence: establish the baseline and technical foundations first, then p
 
 ## Ownership and verification
 
-Website implementation belongs with the website developer after reviewing its repository and architecture. MorkahjaWorld remains the lore authority. Before publication, verify public access, correct canonical URLs, sitemap entries, rendered content, mobile readability and working play links; after publication inspect indexing separately. No site changes, submissions, outreach or tests have been performed in this documentation step.
+Website implementation belongs with the website developer after reviewing its repository and architecture. MorkahjaWorld remains the lore authority. Before publication, verify public access, correct canonical URLs, sitemap entries, rendered content, mobile readability and working play links; after publication inspect indexing separately. The initial directory and portfolio work is recorded above; the remaining SEO and outreach measures are not yet verified.
 
 **Attribution:** Babuni supplied the no-paid-advertising constraint and requested a marketing and SEO plan. ChatGPT (GPT-6.2) drafted the proposed tactics, sequencing and verification criteria.

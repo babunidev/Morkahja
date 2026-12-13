@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-13 — First game directory listings
+
+To help people discover Morkahja without paid advertising, I registered the game with BrowserMMORPG.com and BrowserGames.cc. The BrowserMMORPG listing was reported active; BrowserGames.cc approval remains unconfirmed. On babuni.dev, I chose voting links beneath the play link, distinct button designs and the existing Follow the journey email form below them. ChatGPT (GPT-6.2) implemented these portfolio changes in commits `f43f3df`, `e6e4295` and `0493063`; the resulting layout received my visual approval. Vote submission, newsletter delivery and referral performance have not been independently tested. No game code or release changed.
+
 ## 2026-12-13 — A library of books for the world
 
 For organic discovery, the idea is to present my worldbuilding on babuni.dev as a collection of readable books rather than a conventional wiki. ChatGPT (GPT-6.2) drafted the concept and roadmap from my direction, including a proposed GitHub-backed publication workflow and search visibility measures. The book divisions and technical details remain proposals. Documentation only; no website implementation, runtime tests or deployment.

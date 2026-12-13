@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Record initial directory listings and the approved portfolio voting and newsletter layout (documentation only; no game code changes).
+
 - Record the organic marketing and SEO plan (documentation only).
 - Document the proposed Morkahja World Library and add its next steps to the roadmap (documentation only).
 

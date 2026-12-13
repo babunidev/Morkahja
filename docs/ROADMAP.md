@@ -3,6 +3,8 @@
 ## Organic marketing and SEO — planned, 2026-12-13
 
 - [x] Record the [marketing and SEO plan](MARKETING.md).
+- [x] Submit to BrowserMMORPG.com and BrowserGames.cc; add portfolio voting links and newsletter form (layout approved by Babuni).
+- [ ] Confirm BrowserGames.cc approval and verify voting and newsletter submission; see the [marketing record](MARKETING.md).
 - [ ] Audit the public website and establish search visibility baseline; implement and verify SEO foundations.
 - [ ] Publish the World Library pilot and game discovery pages; pursue relevant free directories and direct outreach.
 - [ ] Review organic search and referral results monthly before expanding effort.
