@@ -1,5 +1,9 @@
 # Morkahja — decisions and provenance
 
+## 2026-12-14 — Final Vale balance and future taxonomy cleanup
+
+For the completed Vale, the two difficulty-2 sanctuaries are intentional exceptions. The final balance returns Enigmatic Prairies to Find and Ember's Journeykindler to Aid; Veilwalker and Slumbering Ogru belong to Combat/Ambush. Mystical Vale is Find, and Silver Wolf is Ambush. All 27/27/27/27/6/6 family targets and nine-per-primary-kind targets stand, with two same-family kinds per principal encounter (18 accepting each kind). Existing narratives and named item IDs remain. ChatGPT (GPT-6.2) selected the two secondary adjustments and revised the Rosethorn Locket's text under my direction to achieve exact balance. The Hunt/Stealth identifiers remain temporarily because of code and data dependencies, but the eventual goal is one consistent Ambush identifier. Protect became Aid; Travel is retired, not a kind of solution for ordinary travel. The remaining internal aliases must be cleaned up in a later compatible developer migration, not in this content pass. The [production ledger](CONTENT_PRODUCTION_LEDGER.md#final-management-closure--2026-12-14) records the verified source counts and remaining release checks. No change to player data or deployment.
+
 ## 2026-12-13 — Directory discovery and newsletter placement
 
 For organic discovery, I chose reciprocal voting links on the public portfolio play reader, not inside the game, with distinct directory styling and the existing newsletter form beneath them. Direct voting links avoid additional third-party voting scripts; the existing newsletter retains its hosted form. ChatGPT (GPT-6.2) implemented the portfolio changes and recorded my visual approval. No game implementation change.

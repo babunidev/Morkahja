@@ -1309,10 +1309,10 @@
     "mEncounterSolutiuonB": 10105,
     "mEncounterSolutiuonC": 0,
     "mEncounterSolutiuonD": 0,
-    "mEncounterSolutiuonTypeA": 10,
+    "mEncounterSolutiuonTypeA": 28,
     "mEncounterSolutiuonTypeB": 30,
     "mEncounterSolutiuonTypeC": 29,
-    "mEncounterSolutiuonTypeD": 9,
+    "mEncounterSolutiuonTypeD": 27,
     "mEncounterText": "A thunderous pounding shakes the ground, growing louder with every heartbeat.\n\nThrough the wild undergrowth of Ethera's Vale, an enormous boar comes hurtling forward. Despite its hulking frame, it moves with astonishing speed, powerful muscles rippling beneath its coarse hide as its hooves tear into the earth.\n\nIts crimson eyes burn beneath a heavy brow, fixed fiercely upon the path ahead. Two massive tusks curve from its snarling jaws, their sharpened edges marked by old stains and scars. Hot breath bursts from its nostrils, accompanied by a deep, guttural growl that carries through the surrounding wilderness.\n\nGrass bends beneath the rush of its passing, and loose stones scatter across the trembling ground. The creature's broad shoulders drive its immense weight forward with a force that seems impossible to halt.\n\nFor an instant, its blood-red gaze catches the light. The great boar lowers its head, bringing its terrible tusks forward as the thunder of its charge closes in.",
     "mEncounterTitle": "Nagar Charger",
     "mEncounterType": 1,
@@ -1727,15 +1727,15 @@
     "mEncounterSolutiuonB": 10082,
     "mEncounterSolutiuonC": 0,
     "mEncounterSolutiuonD": 0,
-    "mEncounterSolutiuonTypeA": 30,
-    "mEncounterSolutiuonTypeB": 28,
-    "mEncounterSolutiuonTypeC": 27,
-    "mEncounterSolutiuonTypeD": 29,
+    "mEncounterSolutiuonTypeA": 8,
+    "mEncounterSolutiuonTypeB": 6,
+    "mEncounterSolutiuonTypeC": 5,
+    "mEncounterSolutiuonTypeD": 7,
     "mEncounterText": "A single, delicate note rings through the trees, so faint it might be mistaken for birdsong. Then it sounds again, lower this time, from somewhere among the flowers.\n\nAcross the gentle hills northeast of Ethera's Vale, the afternoon breeze carries the fragrance of wild blossoms and warm grass. Bees wander among the petals, and sunlight filters through the scattered groves.\n\nYet near a shallow hollow, something unusual disturbs the meadow's familiar rhythm.\n\nThe flowers there stand strangely upright, their heads turned toward the same patch of earth. Even as the breeze passes through them, they remain almost perfectly still.\n\nAnother soft note rises. A scattering of pale petals loosens from the surrounding blossoms and drifts toward a moss-covered stone, half-concealed among the roots of an ancient tree.\n\nFor a fleeting moment, something beneath the moss catches the light, revealing a delicate pattern almost lost to time.\n\nThe sound fades, and the flowers gently stir again.\n\nOnly the little stone remains strangely luminous beneath its covering of moss.",
     "mEncounterTitle": "Enigmatic Prairies",
     "mEncounterType": 2,
     "mEncounterElement": "Arcana",
-    "mEncounterSubtype": "Purge"
+    "mEncounterSubtype": "Find"
   },
   "20071": {
     "mEncounterDifficulty": 1,
@@ -2043,7 +2043,7 @@
     "mEncounterTitle": "Mystical Vale",
     "mEncounterType": 2,
     "mEncounterElement": "Arcana",
-    "mEncounterSubtype": "Travel"
+    "mEncounterSubtype": "Find"
   },
   "20085": {
     "mEncounterDifficulty": 1,
@@ -2549,7 +2549,7 @@
     "mEncounterTitle": "Silver Wolf",
     "mEncounterType": 1,
     "mEncounterElement": "Nature",
-    "mEncounterSubtype": "Protect"
+    "mEncounterSubtype": "Hunt"
   },
   "20108": {
     "mEncounterDifficulty": 1,
@@ -4279,15 +4279,15 @@
     "mEncounterSolutiuonB": 10237,
     "mEncounterSolutiuonC": 0,
     "mEncounterSolutiuonD": 0,
-    "mEncounterSolutiuonTypeA": 18,
-    "mEncounterSolutiuonTypeB": 40,
-    "mEncounterSolutiuonTypeC": 39,
-    "mEncounterSolutiuonTypeD": 17,
+    "mEncounterSolutiuonTypeA": 22,
+    "mEncounterSolutiuonTypeB": 26,
+    "mEncounterSolutiuonTypeC": 25,
+    "mEncounterSolutiuonTypeD": 21,
     "mEncounterText": "A weary greeting breaks into a fit of coughing, sending a little cloud of black smoke into the evening air.\n\nA Rokur woman stands upon a winding path through Ethera's Vale, her sturdy shoulders illuminated by the orange and purple colors of sunset.\n\nThe fire within her has grown faint.\n\nShe attempts another step, but her foot catches against a stone. For a moment, she struggles to remain standing, then lowers her head to gather what little strength remains.\n\nA warm breeze moves through the grass, gently carrying away the smoke.\n\nShe looks toward the distant hills, where the last sunlight lingers upon the road.\n\nAnother breath escapes her lips, followed by a single, fading ember.",
     "mEncounterTitle": "Ember's Journeykindler",
     "mEncounterType": 3,
     "mEncounterElement": "Metal",
-    "mEncounterSubtype": "Inspiration"
+    "mEncounterSubtype": "Protect"
   },
   "20188": {
     "mEncounterDifficulty": 1,
@@ -4351,7 +4351,7 @@
     "mEncounterSolutiuonTypeD": 27,
     "mEncounterText": "A broad shadow passes over the wildflowers of eastern Ethera's Vale, though nothing seems to obstruct the afternoon sun.\n\nHigh above the meadow, an immense, translucent figure drifts among the treetops. Its vast body has no certain shape, dissolving into the pale sky before gathering once more into a faint, shimmering silhouette. Through its shifting form, the distant forest appears strangely distorted.\n\nTwo enormous, lidless eyes hover within the veil, their silent gaze wandering across the land below.\n\nFrom beneath the creature trail countless slender tentacles, some reaching far into the spaces between the trees, others curling gently through the open air. Their movements are slow and weightless, like strands of silk carried by an unseen current.\n\nThe surrounding leaves begin to tremble, though the air remains perfectly still.\n\nFor a moment, the enormous being fades until only its eyes remain visible against the sky.\n\nThen a pale tendril descends between the branches, hovering above the wildflowers as the great eyes slowly turn toward the clearing.",
     "mEncounterTitle": "Veilwalker",
-    "mEncounterType": 2,
+    "mEncounterType": 1,
     "mEncounterElement": "Nature",
     "mEncounterSubtype": "Stealth"
   },
@@ -4373,7 +4373,7 @@
     "mEncounterSolutiuonTypeD": 27,
     "mEncounterText": "A tremendous snore rumbles beneath an old willow, setting its drooping branches trembling.\n\nAmong the gnarled roots sleeps an enormous grey Ogru, its rough, hulking body resembling a great boulder in the afternoon shade.\n\nEach heavy breath rises from its broad chest, followed by a long, rumbling exhale.\n\nBeside one massive arm rests a weathered leather pouch, its opening revealing the unmistakable glimmer of gold.\n\nSunlight slips between the willow leaves, illuminating several coins within.\n\nSuddenly, the sleeping giant shifts.\n\nThe pouch tilts against a root, and a golden coin slides dangerously close to its edge.\n\nFor a moment, the snoring stops.\n\nThen another thunderous breath shakes the hanging branches, and the enormous creature settles deeper into its slumber.",
     "mEncounterTitle": "Slumbering Ogru",
-    "mEncounterType": 2,
+    "mEncounterType": 1,
     "mEncounterElement": "Nature",
     "mEncounterSubtype": "Stealth"
   },
@@ -4939,10 +4939,10 @@
     "mEncounterSolutiuonB": 10386,
     "mEncounterSolutiuonC": 0,
     "mEncounterSolutiuonD": 0,
-    "mEncounterSolutiuonTypeA": 26,
+    "mEncounterSolutiuonTypeA": 34,
     "mEncounterSolutiuonTypeB": 22,
     "mEncounterSolutiuonTypeC": 21,
-    "mEncounterSolutiuonTypeD": 25,
+    "mEncounterSolutiuonTypeD": 33,
     "mEncounterText": "Beneath the flowering hedges of the Arcadian Hills, a small bird sits upon a crooked branch. Its feathers shimmer with shades of violet and gold, changing whenever the sunlight touches them.\n\nFrom somewhere above comes a familiar call.\n\nThe bird spreads its wings, but only one unfolds completely. Between the feathers of the other lies a broken thorn, surrounded by a thin line of dried blood.\n\nIt settles again.\n\nA second bird descends through the blossoms, carrying a slender blade of grass in its beak. It lands beside its companion and carefully tucks the grass into a little nest hidden among the branches.\n\nFor a while, the two sit together.\n\nThen the uninjured bird takes flight, leaving the other beneath a gently swaying canopy of white flowers.",
     "mEncounterTitle": "The Thornbound Wings",
     "mEncounterType": 3,

@@ -1,5 +1,9 @@
 # Encounter-specific item audit — 2026-12-08
 
+## Closure — 2026-12-14
+
+All 25 retrospective item designs approved and released by beta.107; eight prior category corrections released in beta.108. Final source audit confirms 120/120 geographic encounters each have one distinct named item, with matching normalized category and family. The final approved changes to 10082 Rosethorn Locket (Find) and 10237 Flameheart Amulet (Aid) are in the next-release data. See the [final production closure](CONTENT_PRODUCTION_LEDGER.md#final-management-closure--2026-12-14). All prior statuses and pending rows below are historical, not active assignments. Existing owned item types and release checks remain a developer compatibility task; no player data changed.
+
 **Creative:** Babuni · **Management:** ChatGPT (GPT-6.2) · **Status:** Catalog audit complete; 25 correction assignments and category correction scope approved; individual designs and integration pending.
 
 ## Management authorization — 2026-12-08

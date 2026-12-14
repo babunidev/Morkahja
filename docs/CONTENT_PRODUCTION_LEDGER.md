@@ -1,5 +1,27 @@
 # Ethera's Vale — content production ledger
 
+## Final Management closure — 2026-12-14
+
+**Content production CLOSED.** All 120 geographic encounters and 25 retrospective item designs are approved, integrated and released as of 0.9.0-beta.107 (2026-12-09); the two-kind solution pass was released in beta.108. This final balance correction is committed for the next release, not deployed.
+
+| Family | Encounters | Primary kinds | Accepting each kind |
+| --- | ---: | --- | --- |
+| Combat | 27 | Combat 9 / Purge 9 / Ambush 9 | 18 / 18 / 18 |
+| Trick | 27 | Find 9 / Open Lock 9 / Climb 9 | 18 / 18 / 18 |
+| Aid | 27 | Heal 9 / Aid 9 / Nurture 9 | 18 / 18 / 18 |
+| Social | 27 | Speechcraft 9 / Inspiration 9 / Performance 9 | 18 / 18 / 18 |
+| Learn | 6 | Learn 6 | 6 |
+| Trade | 6 | Trade 6 | 6 |
+| **Total** | **120** | | |
+
+All 120 have one distinct named primary item within the Vale. Every principal-family encounter accepts two kinds from that same family; Learn and Trade accept one. Three deliberate key-only item fallbacks (20032, 20098, 20119) remain unchanged. 118 geographic records are authored at difficulty 1; Nereval's Sanctuary (19001) and Hearthguard Sanctuary (19444) intentionally remain difficulty 2, as approved by Babuni. Atranor and Level Up are excluded from the geographic quota.
+
+Final decisions: 20070 Enigmatic Prairies returns to Find/Open Lock, with Rosethorn Locket (10082) retyped to Find and its description adjusted to discovery; 20187 Ember's Journeykindler returns to Aid/Heal, with Flameheart Amulet (10237) retyped to Aid and its existing text retained. 20190 Veilwalker and 20191 Slumbering Ogru become Combat/Ambush, retaining Purge alternatives. 20084 Mystical Vale uses Find subtype; 20107 Silver Wolf uses the existing Hunt identifier for Ambush. To balance secondary access exactly, ChatGPT (GPT-6.2) selected Purge as the alternative for 20051 Nagar Charger and Nurture for 20215 The Thornbound Wings. No encounter narratives, IDs, images, map positions, rewards, follow links or future-expansion encounters changed.
+
+Legacy internal names remain temporarily for compatibility (Hunt/Stealth → Ambush, Protect → Aid, Speech → Speechcraft). Travel and Protect are not desired final categories; retire Travel and consolidate the old identifiers in a separate developer migration, including persisted-data compatibility. No new Travel or Protect solutions are authorized. Player-owned copies of the two retyped items need compatibility verification before release; no player data was modified. Do not reopen creative production for this engineering task.
+
+Verification: ChatGPT (GPT-6.2) parsed both complete catalogs and the map CSV, checked all 120 named items and normalized primary subtypes, family and alternative counts, difficulty exceptions, follow references, map rows and scope of changed records. Repository test scripts, live gameplay, binary artwork and deployment were not independently tested during this closure. Developer release gate remains separate. All earlier production assignments, unchecked historical checklists, draft-only approvals, integration holds and provisional counts below are retained as historical evidence, superseded for current Vale creative production by this closure. No additional encounter or item assignments.
+
 **Current Management gate — creative production CLOSED (2026-12-08):** all 120/120 geographic encounter concepts creatively approved; Round 1 and Round 2 complete creatively; Round 3 A 11/11, B 10/10, C 9/9. Final [20206 The Broken Enclosure](encounter-drafts/20206.md) and 10261 Flockwarden's Crook approved and recorded. All 25 retrospective item designs approved. At this snapshot 84 geographic encounters in source and 36 approved specifications awaiting integration. No Round 4 or additional geographic encounter assignments. Final quality and integration phase is next: artwork, legacy classifications, dedicated item coverage, narrative and geographic/elemental review, map/data integration and developer verification. Working subtype counts remain conditional; no data activation or release implied. Earlier production gates historical. See [final production plan](CONTENT_PRODUCTION_ROUNDS.md#active-round-3--final-creative-production-approved-2026-12-08).
 
 **Social creative allocation complete (2026-12-08):** all 24 reserved Social encounters 20232–20255 creatively approved and recorded, including the final [20255 The Weight of Nothing](encounter-drafts/20255.md) and 10460 Player's Sash. Working creative coverage 27/27 (Speechcraft 9, Inspiration 9, Performance 9), including three legacy encounters and subject to final classification verification. All four retrospective Social item designs also approved; artwork, exact map placement and integration remain pending as applicable. Stop new Social production; Management coordinates final quality and integration. No catalog activation or quota change.

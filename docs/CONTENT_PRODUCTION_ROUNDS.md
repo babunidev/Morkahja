@@ -1,5 +1,9 @@
 # Ethera's Vale — staged content production
 
+## Closed — 2026-12-14
+
+All creative work, artwork handoffs and original integrations are complete. The [final production closure](CONTENT_PRODUCTION_LEDGER.md#final-management-closure--2026-12-14) supersedes every historical allocation, pending approval and checklist below for the Vale. Final source balance: 27 Combat, Trick, Aid and Social each; 6 Learn and 6 Trade; 9 primary and 18 accepting encounters per principal kind. Two intentional difficulty-2 sanctuaries. No Round 4. Final classification corrections await release verification; future taxonomy cleanup is a separate engineering task.
+
 ## Active Round 3 — final creative production (approved 2026-12-08)
 
 **Management gate: CREATIVE PRODUCTION CLOSED (2026-12-08). Round 1 and Round 2 creatively complete; Round 3 Batch A CLOSED (11/11), Batch B CLOSED (10/10), Batch C CLOSED (9/9).** All 120 geographic encounters creatively approved, including 20206 The Broken Enclosure. 84 integrated source records, 36 specification-only at this snapshot; all 25 retrospective item designs approved. No additional creative production. Final quality and integration phase follows; working legacy classifications remain provisional.
