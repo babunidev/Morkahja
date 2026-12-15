@@ -1,16 +1,16 @@
 # Morkahja — Organic marketing and SEO
 
-**Status:** initial directory outreach underway, 2026-12-13. No live SEO audit yet.
+**Status:** directory outreach underway, updated 2026-12-15. No live SEO audit yet.
 
 ## Initial directory outreach — 2026-12-13
 
 - [BrowserMMORPG listing](https://browsermmorpg.com/game-morkahja--2067): reported active by Babuni; description revised.
-- [BrowserGames.cc](https://browsergames.cc/): registration reported complete; public listing approval remains unverified. The first reciprocal voting button was reported visible on the portfolio.
+- [BrowserGames.cc](https://browsergames.cc/): not published: on 15 December I reported that the directory did not accept the backlink placement. The reciprocal button was removed from the portfolio source ([commit ecbf4cb](https://github.com/babunidev/babuni.dev/commit/ecbf4cb3a9abe185a77927d3fb6bc7269f60351d)); deployment remains unverified.
 - [ApexWebGaming.net](https://apexwebgaming.net/): submitted; approval unconfirmed.
 - [PBBG.com](https://pbbg.com/): submitted on 13 December using https://www.babuni.dev/Morkahja/. The submission dashboard confirms 22 pending records (one game, five images, 16 tags), zero approved and zero rejected. A logo, distinct summary and description were supplied; public listing remains pending.
 - [BrowserMMORPG article](https://browsermmorpg.com/articles/morkahja--1810): publication confirmed by the moderation email supplied by the creative. Automatic editorial changes introduced incorrect wording (including 'Race alone'); corrections were resubmitted and await review.
-- [Play Morkahja reader](https://www.babuni.dev/#project=morkahja-rpg&bloom=big&read=play): direct voting links with distinct styling and existing newsletter form, visually approved by Babuni. Portfolio implementation: [commit 0493063](https://github.com/babunidev/babuni.dev/commit/0493063e5f8d8caadf81cfff27e3e2a493d1888a).
-- Pending: verify vote submission, newsletter delivery and directory approval. No acquisition metrics yet.
+- [Play Morkahja reader](https://www.babuni.dev/#project=morkahja-rpg&bloom=big&read=play): original direct voting links with distinct styling and existing newsletter form, visually approved by Babuni on 13 December; only BrowserMMORPG remains in current portfolio source. Portfolio implementation: [commit 0493063](https://github.com/babunidev/babuni.dev/commit/0493063e5f8d8caadf81cfff27e3e2a493d1888a).
+- Pending: verify remaining vote submission, newsletter delivery and ApexWebGaming/PBBG approval. No acquisition metrics yet.
 
 Itch.io is excluded from this directory-focused round by my choice; further relevant directories and a press kit remain possible next steps. The larger Morkahja-themed Play button was committed in the portfolio at `5fcd6f6`; deployment is unverified. ChatGPT (GPT-6.2) assisted with listing copy, tags and portfolio changes. Status evidence is the creative's reported activity and supplied moderation/submission screens, not an independent live audit.
 

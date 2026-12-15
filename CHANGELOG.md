@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Record BrowserGames.cc non-publication and removal of its portfolio backlink (documentation only; ChatGPT, GPT-6.2).
+
 - Close Ethera's Vale encounter production: reconcile eight encounter records and two named items, restore exact 27/27/27/27/6/6 family balance, nine primary and eighteen accepting encounters per principal kind, preserve intentional D2 sanctuary exceptions, and document future legacy-identifier cleanup. Source catalog and map-row checks passed; runtime/release checks and owned-item compatibility remain pending. ChatGPT (GPT-6.2).
 
 - Update organic outreach records with ApexWebGaming and PBBG submissions, BrowserMMORPG article moderation, portfolio Play button and directory scope (documentation only; ChatGPT, GPT-6.2).

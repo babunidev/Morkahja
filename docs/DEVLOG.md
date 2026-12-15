@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-15 — Directory outreach correction
+
+Because BrowserGames.cc did not accept my backlink placement or publish Morkahja, I chose to remove its button from the portfolio. ChatGPT (GPT-6.2) implemented the removal in babuni.dev commit `ecbf4cb` and updated the marketing record. BrowserMMORPG voting and the newsletter remain. The directory outcome is my report; source inspection confirms the removal, but no build, browser test or deployment was performed. No game code changed.
+
 ## 2026-12-14 — Closing Ethera's Vale encounter production
 
 With all 120 encounters already released, the last source review revealed four family-to-solution discrepancies and two stale subtype descriptions. The balance matters to me, so Enigmatic Prairies returns to Find and Ember's Journeykindler to Aid, while Veilwalker and Slumbering Ogru join Combat. The two sanctuaries keep difficulty 2. ChatGPT (GPT-6.2) reconciled the eight encounter records and two item records, choosing two secondary adjustments to reach an exact 18 compatible encounters per principal kind. The Vale has 27 encounters in each principal family, six Learn and six Trade, and one distinct named item per geographic encounter. The full catalog and map rows were parsed and checked for counts, category consistency, item uniqueness, follow references and difficulty; no runtime or release test scripts were run. The old internal category names should eventually disappear, but their compatibility migration belongs to a later developer task. The [production ledger](CONTENT_PRODUCTION_LEDGER.md#final-management-closure--2026-12-14) closes the creative phase. No player data or deployment changed.
