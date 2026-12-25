@@ -4,7 +4,7 @@
 
 - [x] All 120 encounters and 25 retrospective item designs approved, integrated and released; final narrative and artwork pass recorded in beta.107 and beta.108.
 - [x] Final catalog correction: 27 encounters per principal family, 9 primary encounters and 18 accepted encounters per principal subcategory; 6 Learn and 6 Trade. All named items distinct within the Vale. Two authored D2 sanctuary exceptions accepted. See [final production closure](CONTENT_PRODUCTION_LEDGER.md#final-management-closure--2026-12-14).
-- [ ] Developer: verify existing owned Rosethorn Locket and Flameheart Amulet compatibility after category retyping; run static-data, encounter, achievement and release checks and deploy the final correction with approval. Preserve historic achievement counts and player data.
+- [x] Owned Rosethorn Locket and Flameheart Amulet checked (no conversion needed: the kind is read from the catalog), release checks run, and the final correction released in 0.9.0-beta.109 (2026-12-25). No player data changed.
 - [ ] Future taxonomy cleanup: consolidate Hunt/Stealth into Ambush, Protect/Help into Aid, Speech into Speechcraft and retire Travel (and other retired category references) safely across engine, catalogs, UI, inference, saves and other expansions. Preserve numeric compatibility and player ownership. No new Travel/Protect solutions. Scope separately; no global migration in this content closure.
 
 The previous Vale production checklists and beta.108 balance figures below are historical snapshots; no unfinished creative assignments remain. Other-land production remains separate.

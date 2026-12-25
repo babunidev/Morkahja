@@ -177,6 +177,15 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
 
+## Production release — 2026-12-25, 03:51 UTC (0.9.0-beta.109: final Ethera's Vale balance)
+
+Released on Babuni's go-ahead ("prepare the release and then release") by the manager session (Claude Code, Claude Opus 5.5). `main` at `8700ef97`.
+
+- **Before:** backend `355f3104` (beta.108), frontend `20261210-001751`. No uncommitted live files. The game change is the 2026-12-14 Vale balance (`48b4305c`): eight encounter records and two items (Rosethorn Locket, Flameheart Amulet) retyped. Owned copies of those items need no conversion: encounters read an item's kind from the catalog by its id; the kind stored with an inventory entry only affects sort order, and neither item is an essence. `release:check` ran once: static data, typecheck and client tests (73) passed; one server test failed (177 of 178) because `regionalExpansions.test.ts` still expected seven base-game Find encounters; the balance makes nine. The count was updated and that file rerun alone, passing. The full suite was not run a second time. No new pictures.
+- **Release:** no database dump and no database conversion. Uploads verified by `sha256sum -c`. Health gate passed, frontend `20261225-035134`, script `index-k3jWof7O.js` (contains `0.9.0-beta.109`). API and bots online; uploads pruned.
+- **Checked live:** the encounter and solution files match `main`; `.env` is still `morkahja:babuni` 640 with `FOUNDER_SALE=on`; the bots signed in.
+- **Not checked live:** the eight changed encounters as a signed-in player.
+
 ## Production release — 2026-12-10, 00:17 UTC (0.9.0-beta.108: two kinds of solution for every Vale encounter D-093, final Vale look)
 
 Released on Babuni's go-ahead ("release when it's done") by the manager session (Claude Code, Claude Opus 5.5). `main` at `355f3104`.

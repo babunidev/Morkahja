@@ -1,5 +1,9 @@
 # Morkahja — development-history guide
 
+## 2026-12-25 — The final Vale balance goes live
+
+The last balance of Ethera's Vale from 14 December was still waiting on `main`, so I asked for it to be prepared and released. Claude Code (Claude Opus 5.5), as the manager session, checked first that players who already own the Rosethorn Locket or the Flameheart Amulet keep working items after the two changed kind: an encounter reads an item's kind from the catalog, and the copy kept in the inventory only decides the sort order. The release check found one outdated test that still counted seven Find encounters in the Vale; with the balance there are nine, so the count was updated and that test passed on its own. The patch note says it plainly: eight encounters take different solutions, so every kind now fits the same number of encounters. It went out as 0.9.0-beta.109 ([release record](DEPLOYMENT.md)).
+
 ## 2026-12-15 — Directory outreach correction
 
 Because BrowserGames.cc did not accept my backlink placement or publish Morkahja, I chose to remove its button from the portfolio. ChatGPT (GPT-6.2) implemented the removal in babuni.dev commit `ecbf4cb` and updated the marketing record. BrowserMMORPG voting and the newsletter remain. The directory outcome is my report; source inspection confirms the removal, but no build, browser test or deployment was performed. No game code changed.
