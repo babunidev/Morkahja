@@ -29,6 +29,20 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-110',
+    version: '0.9.0-beta.110',
+    period: '25 Dec 2026',
+    groups: [
+      {
+        title: 'New journey',
+        notes: [
+          'The recovery key explanation is bigger and clearer, and the most important parts are underlined.',
+          'Ticking the recovery key box now opens that explanation first. Read it, then choose I understand.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'beta-109',
     version: '0.9.0-beta.109',
     period: '25 Dec 2026',

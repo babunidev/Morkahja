@@ -502,7 +502,14 @@ export function OnboardingGateway({
               <label style={checkboxLabelStyle}>
                 <input
                   checked={keyAcknowledged}
-                  onChange={(event) => setKeyAcknowledged(event.target.checked)}
+                  onChange={(event) => {
+                    // Ticking opens the explanation; only its "I understand" ticks the box.
+                    if (event.target.checked) {
+                      setRecoveryInfoOpen(true);
+                    } else {
+                      setKeyAcknowledged(false);
+                    }
+                  }}
                   type="checkbox"
                 />
                 I understand that my Morkahja recovery key is required to restore access.
@@ -587,6 +594,10 @@ export function OnboardingGateway({
       </section>
       <RecoveryKeyInfoOverlay
         onClose={() => {
+          setRecoveryInfoOpen(false);
+        }}
+        onUnderstood={() => {
+          setKeyAcknowledged(true);
           setRecoveryInfoOpen(false);
         }}
         open={recoveryInfoOpen}

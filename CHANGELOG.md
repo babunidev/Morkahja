@@ -1,5 +1,10 @@
 # Morkahja — changelog
 
+## 2026-12-25 — 0.9.0-beta.110: the recovery key explanation before a new journey
+
+- **Sign-up (Babuni's direction):** some new players did not understand the recovery key. Ticking "I understand that my Morkahja recovery key is required" now opens the Recovery Key window instead of ticking the box; only its new centred **I understand** button ticks it. Closing the window leaves the box empty; unticking works as before. The Info button still opens the same window. The window's text is larger (1.08rem, was 0.92rem) and split into short paragraphs, with the key points underlined in gold: the file is the only way back into the account, keep a copy somewhere safe, losing it loses the account and avatars for good. It also says the key can be downloaded again in Settings on the same device. Claude Code (Claude Opus 5.5).
+- **Verification:** client typecheck (`npx tsc -b`) and client tests (73) passed. Not looked at in a browser before the release; no screenshot.
+
 ## 2026-12-25 — 0.9.0-beta.109: final Ethera's Vale balance
 
 - Release the final Vale balance from 2026-12-14 as 0.9.0-beta.109, with a patch note. Owned copies of the two retyped items need no conversion: encounters read the kind from the catalog by item id; the stored copy only affects inventory sort order. The base-game Find count in `regionalExpansions.test.ts` updated from 7 to 9 to match the balance. Claude Code (Claude Opus 5.5).
