@@ -29,6 +29,20 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-109',
+    version: '0.9.0-beta.109',
+    period: '25 Dec 2026',
+    groups: [
+      {
+        title: "Ethera's Vale",
+        notes: [
+          'Eight encounters take different solutions than before, so every kind of solution now fits the same number of encounters.',
+          'The Rosethorn Locket and the Flameheart Amulet are now different kinds of item, and the Rosethorn Locket has a new description.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'beta-108',
     version: '0.9.0-beta.108',
     period: '10 Dec 2026',

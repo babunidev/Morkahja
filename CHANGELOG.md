@@ -1,6 +1,8 @@
 # Morkahja — changelog
 
-## Unreleased
+## 2026-12-25 — 0.9.0-beta.109: final Ethera's Vale balance
+
+- Release the final Vale balance from 2026-12-14 as 0.9.0-beta.109, with a patch note. Owned copies of the two retyped items need no conversion: encounters read the kind from the catalog by item id; the stored copy only affects inventory sort order. The base-game Find count in `regionalExpansions.test.ts` updated from 7 to 9 to match the balance. Claude Code (Claude Opus 5.5).
 
 - Record BrowserGames.cc non-publication and removal of its portfolio backlink (documentation only; ChatGPT, GPT-6.2).
 

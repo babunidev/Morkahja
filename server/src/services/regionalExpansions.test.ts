@@ -86,7 +86,7 @@ assert.equal(base.length, 118, '122 Vale encounters less the four set aside');
 assert.ok([20218, 20232, 20233, 20240, 20241, 20242, 20249, 20194, 20195, 20210, 20211, 20225, 20260,
   20196, 20197, 20212, 20213, 20219, 20220, 20226, 20227, 20234, 20235, 20243, 20244, 20250, 20251, 20256, 20257, 20261, 20262, 20198, 20199, 20204, 20209, 20266, 20202, 20214, 20221, 20200, 20228, 20201, 20215, 20203, 20205, 20236, 20207, 20245, 20208, 20252, 20216, 20217, 20222, 20206, 20223, 20267, 20224, 20229, 20230, 20231, 20237, 20238, 20239, 20246, 20258, 20247, 20259, 20248, 20263, 20264, 20253, 20254, 20255].every((id) => base.some((record) => record.mEncounterID === id)),
   'the Round 1 and Round 2 encounters added since 2026-12-03 are drawn in the base game');
-assert.equal(base.filter((record) => record.mEncounterSubtype === 'Find').length, 7, 'seven Find encounters: nine (Babuni, 2026-11-26) less 20001 and 20002, converted to Open Lock (Management, 2026-12-03)');
+assert.equal(base.filter((record) => record.mEncounterSubtype === 'Find').length, 9, 'nine Find encounters: nine (Babuni, 2026-11-26) less 20001 and 20002, converted to Open Lock (Management, 2026-12-03), plus Enigmatic Prairies and one more back to Find in the final Vale balance (2026-12-14)');
 assert.ok(base.every((record) => record.mEncounterExpansion === 0 && !assignedIds.has(record.mEncounterID)),
   'no out-of-Vale encounter in a base-game draw');
 assert.ok(base.some((record) => record.mEncounterID === 20191) && base.some((record) => record.mEncounterID === 20033),
