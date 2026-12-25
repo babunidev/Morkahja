@@ -177,6 +177,15 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
 
+## Production release — 2026-12-25, 05:23 UTC (0.9.0-beta.110: recovery key explanation before a new journey)
+
+Released on Babuni's explicit permission for the release command, by the manager session (Claude Code, Claude Opus 5.5). `main` at `c5177db1`.
+
+- **Before:** backend `8700ef97` (beta.109), frontend `20261225-035134`. No uncommitted live files. Client-only change. `release:check` exited 0 with the version and patch note in place (client 73, server 178).
+- **Release:** no database dump and no database conversion. Uploads verified by `sha256sum -c`. Health gate passed, frontend `20261225-052334`, script `index-pBkzD7Ze.js` (contains `0.9.0-beta.110` and the new recovery key text). API and bots online; uploads pruned.
+- **Checked live:** `.env` is still `morkahja:babuni` 640 with `FOUNDER_SALE=on`; the bots signed in.
+- **Not checked live:** the sign-up flow in a browser.
+
 ## Production release — 2026-12-25, 03:51 UTC (0.9.0-beta.109: final Ethera's Vale balance)
 
 Released on Babuni's go-ahead ("prepare the release and then release") by the manager session (Claude Code, Claude Opus 5.5). `main` at `8700ef97`.
