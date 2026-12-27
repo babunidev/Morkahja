@@ -9,6 +9,7 @@ import type { NextFunction, Request, Response } from 'express';
 
 import { sweepAbandonedRooms, validatePostgresConnection } from './db/postgresDocumentStore.js';
 import { authMiddleware, requireAuth } from './middleware/authMiddleware.js';
+import { createAuthRateLimit } from './middleware/authRateLimit.js';
 import { getRecentActivityController } from './controllers/activityController.js';
 import {
   claimPlayerDailyRewardController,
@@ -102,9 +103,7 @@ const app = express();
 app.set('trust proxy', resolveTrustProxySetting(process.env.TRUST_PROXY));
 const PORT = Number(process.env.PORT) || 3000;
 const CLIENT_ORIGINS = loadAllowedClientOrigins();
-const AUTH_RATE_LIMIT_WINDOW_MS = 60_000;
-const AUTH_RATE_LIMIT_MAX_REQUESTS = 25;
-const authRateLimitBuckets = new Map<string, { count: number; resetAt: number }>();
+const authRateLimit = createAuthRateLimit();
 
 loadStaticGameEnvironment();
 
@@ -136,30 +135,6 @@ app.post(
 );
 
 app.use(express.json({ limit: '32kb' }));
-
-function authRateLimitKey(req: Request): string {
-  const ip = req.ip || req.socket.remoteAddress || 'unknown';
-  return `${ip}:${req.path}`;
-}
-
-function authRateLimit(req: Request, res: Response, next: NextFunction): void {
-  const now = Date.now();
-  const key = authRateLimitKey(req);
-  const current = authRateLimitBuckets.get(key);
-  const bucket = !current || current.resetAt <= now
-    ? { count: 0, resetAt: now + AUTH_RATE_LIMIT_WINDOW_MS }
-    : current;
-
-  bucket.count += 1;
-  authRateLimitBuckets.set(key, bucket);
-  if (bucket.count > AUTH_RATE_LIMIT_MAX_REQUESTS) {
-    res.status(429).json({ error: 'RATE_LIMITED' });
-    return;
-  }
-
-  next();
-}
-
 
 /** Uses existing nginx proxy for `/game-data` — no extra nginx rules needed */
 app.use('/game-data/admin', adminRoutes);
@@ -200,7 +175,7 @@ app.get('/game-data/status', (_req: Request, res: Response) => {
   });
 });
 
-app.post('/session/challenge', authRateLimit, async (req: Request, res: Response) => {
+app.post('/session/challenge', authRateLimit('challenge'), async (req: Request, res: Response) => {
   const body = (req.body ?? {}) as Record<string, unknown>;
   const challenge = await issueSessionChallenge({
     devicePublicKey: typeof body.devicePublicKey === 'string' ? body.devicePublicKey : '',
@@ -210,7 +185,7 @@ app.post('/session/challenge', authRateLimit, async (req: Request, res: Response
   res.status(201).json(challenge);
 });
 
-app.post('/session/bootstrap', authRateLimit, async (req: Request, res: Response) => {
+app.post('/session/bootstrap', authRateLimit('bootstrap'), async (req: Request, res: Response) => {
   const body = req.body as Record<string, unknown>;
   const devicePublicKey = typeof body.devicePublicKey === 'string'
     ? body.devicePublicKey
@@ -256,7 +231,7 @@ app.post('/session/bootstrap', authRateLimit, async (req: Request, res: Response
   res.status(201).json(session);
 });
 
-app.post('/session/heartbeat', authRateLimit, async (req: Request, res: Response) => {
+app.post('/session/heartbeat', authRateLimit('heartbeat'), async (req: Request, res: Response) => {
   const header = req.headers.authorization;
   const token = header?.startsWith('Bearer ') ? header.slice('Bearer '.length).trim() : '';
 
@@ -288,7 +263,7 @@ app.post('/session/logout', async (req: Request, res: Response) => {
 
 // Public: the inviter's name on a Soul Link invite, before sign-in (D-068).
 // The id travels as a query parameter so the rate limit counts one path.
-app.get('/player/soul-link/invite', authRateLimit, getSoulLinkInviteController);
+app.get('/player/soul-link/invite', authRateLimit('invite'), getSoulLinkInviteController);
 
 // Mount authenticated game API.
 app.use(authMiddleware);

@@ -1,5 +1,9 @@
 # Morkahja — changelog
 
+## [Unreleased]
+
+- **Security (2026-12-27):** Harden authentication request limits with bounded memory, expired-entry cleanup and fixed server-defined operation budgets. Preserve existing per-client request allowances; add three regression tests. ChatGPT (GPT-6.2), CI verification pending; no deployment or player-data change.
+
 ## 2026-12-25 — 0.9.0-beta.110: the recovery key explanation before a new journey
 
 - **Sign-up (Babuni's direction):** some new players did not understand the recovery key. Ticking "I understand that my Morkahja recovery key is required" now opens the Recovery Key window instead of ticking the box; only its new centred **I understand** button ticks it. Closing the window leaves the box empty; unticking works as before. The Info button still opens the same window. The window's text is larger (1.08rem, was 0.92rem) and split into short paragraphs, with the key points underlined in gold: the file is the only way back into the account, keep a copy somewhere safe, losing it loses the account and avatars for good. It also says the key can be downloaded again in Settings on the same device. Claude Code (Claude Opus 5.5).
