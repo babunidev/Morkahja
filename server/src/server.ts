@@ -138,6 +138,11 @@ app.post(
 );
 
 app.use(jsonBody);
+// A request without a JSON body reads as an empty one, so each route answers 400 for what is missing.
+app.use((req: Request, _res: Response, next: NextFunction) => {
+  req.body ??= {};
+  next();
+});
 
 /** Uses existing nginx proxy for `/game-data` — no extra nginx rules needed */
 app.use('/game-data/admin', adminRoutes);

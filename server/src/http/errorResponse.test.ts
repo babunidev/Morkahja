@@ -67,6 +67,12 @@ withNodeEnv('development', () => {
 });
 
 assert.equal(resolveHttpErrorStatus(new SessionError()), 401);
+const withStatus = (error: Error, fields: object): Error => Object.assign(error, fields);
+assert.equal(resolveHttpErrorStatus(withStatus(new SyntaxError('x'), { status: 400, type: 'entity.parse.failed' })), 400);
+assert.equal(resolveHttpErrorStatus(withStatus(new URIError('x'), { status: 400 })), 400);
+// A status from another service says nothing about the player's request or session.
+assert.equal(resolveHttpErrorStatus(withStatus(new Error('x'), { statusCode: 401, type: 'StripeAuthenticationError' })), 500);
+assert.equal(resolveHttpErrorStatus(withStatus(new Error('x'), { status: 400 })), 500);
 assert.equal(isClientSafeError(new LoreGemError('test')), true);
 assert.equal(isClientSafeError(new Error('password authentication failed')), false);
 

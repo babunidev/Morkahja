@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- **Server (2027-01-01):** Requests that cannot be read (broken or too large JSON, an unsupported encoding, a missing body) are answered with a matching 4xx instead of 500. They are logged with method, path and status only. New tests start the real server process. Claude Code (Claude Opus 5.6).
 - **Server (2027-01-01):** The API listens on `127.0.0.1` by default; `MORKAHJA_API_HOST` names another address. Local, phone and proxied use work without a change. The process now ends with an error when it cannot listen, instead of reporting that it runs. Claude Code (Claude Opus 5.6).
 - **Security (2027-01-01):** Refine the authentication request limits: a full table drops its oldest entry instead of refusing new players, used-up budgets are kept longest, and an IPv6 connection counts as one client by its /64 network. The allowance stays 25 requests a minute per action. Replaces one limiter test and adds three. Claude Code (Claude Opus 5.6).
 - **Security (2027-01-01):** Harden request body parsing: the API and the Stripe webhook accept only uncompressed bodies, which is all that browsers, the bots and Stripe send. Update `body-parser` to 2.4.0 with its own dependencies; no other package changes. Three tests added, including a signed webhook body. Claude Code (Claude Opus 5.6).

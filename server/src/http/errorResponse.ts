@@ -14,6 +14,8 @@ const GENERIC_CLIENT_MESSAGES: Record<number, string> = {
   403: 'Forbidden',
   404: 'Not found',
   409: 'Conflict',
+  413: 'Payload too large',
+  415: 'Unsupported media type',
   500: 'Internal server error',
 };
 
@@ -43,6 +45,24 @@ function hasClientStatusCode(
   return statusCode !== undefined && statusCode >= 400 && statusCode < 600;
 }
 
+/**
+ * The 4xx status of a request Express or its body parser could not read, or
+ * null. Only their own errors count: a status on any other error (such as one
+ * from the Stripe API) says nothing about the player's request.
+ */
+export function unreadableRequestStatus(error: unknown): number | null {
+  if (!(error instanceof Error)) {
+    return null;
+  }
+  const { status, type } = error as Error & { status?: unknown; type?: unknown };
+  const fromBodyParser = typeof type === 'string'
+    && /^(?:entity|encoding|charset|request|stream|parameters|querystring)\./.test(type);
+  if (!fromBodyParser && !(error instanceof URIError)) {
+    return null;
+  }
+  return typeof status === 'number' && status >= 400 && status < 500 ? status : null;
+}
+
 /** True when the error message is safe to return to clients in production. */
 export function isClientSafeError(error: unknown): boolean {
   if (!(error instanceof Error)) {
@@ -61,6 +81,11 @@ export function isClientSafeError(error: unknown): boolean {
 }
 
 export function resolveHttpErrorStatus(error: unknown): number {
+  const unreadable = unreadableRequestStatus(error);
+  if (unreadable !== null) {
+    return unreadable;
+  }
+
   if (error instanceof SessionError) {
     return error.statusCode;
   }
@@ -135,6 +160,11 @@ export function logAndFormatRequestError(
   req: Pick<Request, 'method' | 'path'>,
 ): { status: number; body: ClientErrorBody } {
   const status = resolveHttpErrorStatus(error);
+  if (unreadableRequestStatus(error) !== null) {
+    // The error object holds the request body, so neither it nor its message is logged or returned.
+    console.warn(`[${req.method} ${req.path} ${status}] Unreadable request refused`);
+    return { status, body: { error: genericClientMessage(status) } };
+  }
   logServerError(error, { method: req.method, path: req.path, status });
   return { status, body: formatErrorResponse(error, status) };
 }
