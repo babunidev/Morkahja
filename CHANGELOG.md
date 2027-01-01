@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- **Verification (2027-01-01):** `release:check` passed locally on a throwaway PostgreSQL 16 (client 73 tests, server 196). The production build and the dev server over https were opened in headless Chrome, up to a newly created journey. Not merged or released. Claude Code (Claude Opus 5.6).
 - **Development tools (2027-01-01):** Update Vite from 8.0.13 to 8.4.6 with its bundler (lockfile only, same major version). Claude Code (Claude Opus 5.6).
 - **Names (2027-01-01):** New player names and new avatar names are saved with at most 32 characters, single spaces and no control characters, as the avatar editor already did; the sign-up and creation fields stop at the same length. Stored names stay as they are, and editing the portrait or frame of an avatar with a longer stored name no longer counts as renaming it.
 - **Player search (2027-01-01):** An exact player id comes before a name; an empty legacy record still leads to the account that carries its name. Of several players with one name, one with an avatar comes first, then the oldest. New names cannot start with `player_`, and the sign-up screen says so. Six tests added. Claude Code (Claude Opus 5.6).
