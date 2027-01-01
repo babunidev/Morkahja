@@ -95,6 +95,7 @@ import { syncHomecomingForAllAvatars } from './domain/achievements/homecomingPro
 import { ALL_EXPANSIONS_SKUS } from './domain/commerce/catalog.js';
 import { loadAllowedClientOrigins } from './config/corsOrigins.js';
 import { resolveTrustProxySetting } from './config/trustProxy.js';
+import { jsonBody, stripeWebhookBody } from './http/bodyParsers.js';
 import { logAndFormatRequestError } from './http/errorResponse.js';
 
 const app = express();
@@ -130,11 +131,11 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 // must be registered before the JSON body parser and before auth middleware.
 app.post(
   '/stripe/webhook',
-  express.raw({ type: 'application/json' }),
+  stripeWebhookBody,
   stripeWebhookController,
 );
 
-app.use(express.json({ limit: '32kb' }));
+app.use(jsonBody);
 
 /** Uses existing nginx proxy for `/game-data` — no extra nginx rules needed */
 app.use('/game-data/admin', adminRoutes);

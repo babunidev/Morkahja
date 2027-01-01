@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- **Security (2027-01-01):** Harden request body parsing: the API and the Stripe webhook accept only uncompressed bodies, which is all that browsers, the bots and Stripe send. Update `body-parser` to 2.4.0 with its own dependencies; no other package changes. Three tests added, including a signed webhook body. Claude Code (Claude Opus 5.6).
 - **Documentation (2027-01-01):** at Babuni's request, rewrite passages that describe their own server setup as general descriptions. Dates, decisions, results and attribution are unchanged; the original details are kept in the git-ignored `docs/private/OPERATIONS.md`. Claude Code (Claude Opus 5.6).
 - **Security (2026-12-27):** Harden authentication request limits with bounded memory, expired-entry cleanup and fixed server-defined operation budgets. Preserve existing per-client request allowances; add three regression tests. ChatGPT (GPT-6.2), CI verification pending; no deployment or player-data change.
 
