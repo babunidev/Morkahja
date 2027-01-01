@@ -94,6 +94,7 @@ import { syncAchievementFramesForAllPlayers } from './domain/achievements/achiev
 import { syncHomecomingForAllAvatars } from './domain/achievements/homecomingProgress.js';
 import { ALL_EXPANSIONS_SKUS } from './domain/commerce/catalog.js';
 import { loadAllowedClientOrigins } from './config/corsOrigins.js';
+import { resolveListenHost } from './config/listenHost.js';
 import { resolveTrustProxySetting } from './config/trustProxy.js';
 import { jsonBody, stripeWebhookBody } from './http/bodyParsers.js';
 import { logAndFormatRequestError } from './http/errorResponse.js';
@@ -103,6 +104,7 @@ const app = express();
 // (from X-Forwarded-For), not the proxy's, for the per-IP auth rate limit.
 app.set('trust proxy', resolveTrustProxySetting(process.env.TRUST_PROXY));
 const PORT = Number(process.env.PORT) || 3000;
+const HOST = resolveListenHost(process.env.MORKAHJA_API_HOST);
 const CLIENT_ORIGINS = loadAllowedClientOrigins();
 const authRateLimit = createAuthRateLimit();
 
@@ -772,8 +774,13 @@ try {
     }, 10 * 60 * 1000).unref();
   }
 
-  app.listen(PORT, () => {
-    console.log(`Morkahja server running on port ${PORT}`);
+  // Express also calls back when it cannot listen, with the error.
+  app.listen(PORT, HOST, (error?: Error) => {
+    if (error) {
+      console.error(`Could not listen on ${HOST}:${PORT}`, error);
+      process.exit(1);
+    }
+    console.log(`Morkahja server running on ${HOST}:${PORT}`);
     console.log(
       `CORS allowed origins: ${[...CLIENT_ORIGINS].join(', ') || '(none — set CLIENT_ORIGINS)'}`,
     );

@@ -86,6 +86,7 @@ npm run build --prefix client
 | `CLIENT_ORIGINS` | `https://www.babuni.dev` | Origins only, never paths. Same-origin requests do not need CORS; this mainly affects any cross-origin use. |
 | `CLIENT_URL` | `https://www.babuni.dev/Morkahja` | Stripe returns players to `${CLIENT_URL}/?purchase=success…` / `?purchase=cancel`. |
 | `TRUST_PROXY` | unset (`loopback`) | Set to the proxy's address/subnet only if Nginx runs on another host. |
+| `MORKAHJA_API_HOST` | unset (`127.0.0.1`) | The address the API listens on. Set it only if the proxy runs on another host, together with `TRUST_PROXY`. Local and phone development need nothing: Vite forwards to the API on the same computer. |
 | `FOUNDER_SALE` | `on` | Since 2026-12-07 (D-088). `off` stops new founder and complete package checkouts; restart the API afterwards. |
 | `DATABASE_URL`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PORT` | unchanged | Keep the existing production values. Do not copy them into the repository or documentation. |
 
