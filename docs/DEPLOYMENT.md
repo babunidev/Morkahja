@@ -178,6 +178,16 @@ Babuni: "don't back up anything on the server anymore … download them to the c
 - **`prune`** (also after every release) removes old backup folders, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
 - **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged for review; Babuni installs it as administrator, since the release login cannot change the tool.
 
+## Production release — 2027-01-01, 21:50 UTC (0.9.0-beta.111: steadier server, names and player search)
+
+Released on Babuni's go-ahead by Claude Code (Claude Opus 5.6). Release commit `3fd8281f`.
+
+- **Before:** backend `c5177db1` (beta.110), frontend `20261225-052334`. No uncommitted live files. `release:check` parts passed with the version and patch note in place (static data, typecheck and build, client 73, server 196). The production build opened in headless Chrome.
+- **Database:** a fresh dump was downloaded to Babuni's computer before the release and restored completely into a throwaway PostgreSQL 18. No database conversion.
+- **Release:** uploads verified by checksum, health gate passed, frontend `20270101-214958`, script `index-CotSuRKH.js` (contains `0.9.0-beta.111`). API and bots online; uploads pruned.
+- **Checked live:** the API listens on the local address only, unreadable requests are answered with 4xx, health is ok, and all three bots signed in.
+- **Not checked live:** sign-up and play as a signed-in player, a real phone, a real Stripe delivery.
+
 ## Production release — 2026-12-25, 05:23 UTC (0.9.0-beta.110: recovery key explanation before a new journey)
 
 Released on Babuni's explicit permission for the release command, by the manager session (Claude Code, Claude Opus 5.5). `main` at `c5177db1`.
