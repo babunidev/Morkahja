@@ -1,4 +1,4 @@
-import { PORTRAIT_RACE_IDS, PORTRAIT_ROLE_IDS, frameIdFromFile, portraitIdFromFile } from '@shared/avatarEdit.js';
+import { PORTRAIT_RACE_IDS, PORTRAIT_ROLE_IDS, frameIdFromFile, normalizeAvatarName, portraitIdFromFile } from '@shared/avatarEdit.js';
 import { ANY_ACCOUNT, mayUseFrame } from '@shared/avatarFrames.js';
 import { PERMANENT_SKILLS_VERSION, restoreDueSkillCharges, skillRestoreDue } from './permanentSkillService.js';
 import type { AvatarDocument, AvatarInventory } from '../types/avatar.js';
@@ -694,7 +694,7 @@ export async function savePlayerAvatar(
     // role never change, and only Edit avatar changes name, portrait and frame (D-091).
     const identity: PersistedAvatarPayload = {
       ...payload,
-      name: existing?.name || payload.name,
+      name: existing?.name || normalizeAvatarName(payload.name),
       race: existing?.race ?? payload.race,
       role: existing?.role ?? payload.role,
       portrait: existing?.portrait || payload.portrait,

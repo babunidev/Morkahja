@@ -1,3 +1,5 @@
+import { normalizeName } from './playerName.js';
+
 /**
  * Edit avatar (D-056, Babuni, 2026-11-23): in the main menu an avatar can get
  * a new portrait of the same race, role and gender, a new frame and a new
@@ -35,7 +37,7 @@ export function frameIdFromFile(file: string | null | undefined): number | null 
 
 /** A name as it is saved: trimmed, at most 32 characters; empty when there is none. */
 export function normalizeAvatarName(name: string): string {
-  return name.trim().replace(/\s+/g, ' ').slice(0, AVATAR_NAME_MAX_LENGTH);
+  return normalizeName(name, AVATAR_NAME_MAX_LENGTH);
 }
 
 /** The portrait data's race and role ids (`avatarRace`, `avatarRole`). */

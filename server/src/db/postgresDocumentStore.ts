@@ -217,6 +217,12 @@ export async function findPlayerByIdentityPublicKey<T>(
   return result.rows[0] ?? null;
 }
 
+/**
+ * The player a typed name or an id (also from an invite link) means. An exact
+ * id wins over a name. Only a legacy id without any avatar comes after names:
+ * it can be an empty stub whose real account carries the same name. Of several
+ * players with one name, one with an avatar comes first, then the oldest.
+ */
 export async function findPlayerByNameOrId<T>(
   query: string,
 ): Promise<{ id: string; data: T } | null> {
@@ -229,10 +235,18 @@ export async function findPlayerByNameOrId<T>(
 
   const result = await pool.query<{ id: string; data: T }>(
     `SELECT id, data FROM players
-     WHERE lower(data->>'playerName') = lower($1) OR id = $2
-     ORDER BY CASE WHEN lower(data->>'playerName') = lower($1) THEN 0 ELSE 1 END
+     WHERE lower(data->>'playerName') = lower($1) OR id = $1
+     ORDER BY
+       CASE
+         WHEN id = $1 AND (starts_with(id, 'player_') OR EXISTS (SELECT 1 FROM avatars WHERE player_id = players.id)) THEN 0
+         WHEN lower(data->>'playerName') = lower($1) THEN 1
+         ELSE 2
+       END,
+       EXISTS (SELECT 1 FROM avatars WHERE player_id = players.id) DESC,
+       CASE WHEN jsonb_typeof(data->'createdAt') = 'number' THEN (data->>'createdAt')::numeric END ASC NULLS LAST,
+       id
      LIMIT 1`,
-    [trimmed, trimmed],
+    [trimmed],
   );
 
   return result.rows[0] ?? null;

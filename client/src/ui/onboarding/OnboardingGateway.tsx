@@ -26,6 +26,7 @@ import PrivacyPolicyOverlay from './PrivacyPolicyOverlay.js';
 import RecoveryKeyInfoOverlay from './RecoveryKeyInfoOverlay.js';
 import TermsOfServiceOverlay from './TermsOfServiceOverlay.js';
 import { assetUrl } from '../../assetUrl.js';
+import { PLAYER_NAME_MAX_LENGTH, isReservedPlayerName, normalizePlayerName } from '@shared/playerName.js';
 import { LineFrame, framedStyle } from '../common/LineFrame.js';
 import { simpleFrameStyle } from '../common/simpleFrame.js';
 import { pendingSoulLinkInviter } from '../dashboard/soulLinkInvite.js';
@@ -292,9 +293,10 @@ export function OnboardingGateway({
   const [inviterName, setInviterName] = useState<string | null>(null);
   const restoreInputRef = useRef<HTMLInputElement>(null);
   const stepFadeInCleanupRef = useRef<(() => void) | null>(null);
-  const trimmedPlayerName = playerName.trim();
+  const trimmedPlayerName = normalizePlayerName(playerName);
+  const nameReserved = isReservedPlayerName(playerName);
   const recoveryFileName = recoveryKeyFilename(trimmedPlayerName);
-  const canCreate = trimmedPlayerName.length > 0 && policyAccepted && termsAccepted && keyAcknowledged && !busy;
+  const canCreate = trimmedPlayerName.length > 0 && !nameReserved && policyAccepted && termsAccepted && keyAcknowledged && !busy;
 
   useEffect(() => {
     setScreenVisible(false);
@@ -493,6 +495,7 @@ export function OnboardingGateway({
             />
             <input
               aria-label="Player Name"
+              maxLength={PLAYER_NAME_MAX_LENGTH}
               onChange={(event) => setPlayerName(event.target.value)}
               placeholder="Player Name"
               style={centeredFieldStyle}
@@ -589,6 +592,7 @@ export function OnboardingGateway({
             </PanelButton>
           </div>
         ) : null}
+        {mode === 'new' && nameReserved ? <p style={warningStyle}>A name cannot start with “player_”.</p> : null}
         {message ? <p style={warningStyle}>{message}</p> : null}
         </div>
       </section>

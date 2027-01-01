@@ -91,7 +91,8 @@ export async function editAvatarLook(
 
     const portraitChanged = nextPortrait.avatarID !== currentPortrait?.avatarID;
     const frameChanged = nextFrame.frameID !== frameIdFromFile(avatar.frame);
-    const nameChanged = name !== (avatar.name?.trim() ?? '');
+    // A stored name from before the length limit counts as unchanged when only the limit differs.
+    const nameChanged = name !== normalizeAvatarName(avatar.name ?? '');
     const player = await transaction.getPlayer<Partial<PlayerDocument>>(playerId);
     if (!player) {
       throw new AvatarEditRequestError('Player not found', 404, 'PLAYER_NOT_FOUND');
@@ -135,7 +136,7 @@ export async function editAvatarLook(
     const changes = {
       portrait: `avatar_${nextPortrait.avatarID}.webp`,
       frame: `frame_${nextFrame.frameID}.webp`,
-      name,
+      ...(nameChanged ? { name } : {}),
     };
     await transaction.setAvatar(playerId, avatarId, changes as never, { merge: true });
     return { avatar: { ...avatar, ...changes }, spent: cost, currencies: nextCurrencies };

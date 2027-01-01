@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Names (2027-01-01):** New player names and new avatar names are saved with at most 32 characters, single spaces and no control characters, as the avatar editor already did; the sign-up and creation fields stop at the same length. Stored names stay as they are, and editing the portrait or frame of an avatar with a longer stored name no longer counts as renaming it.
+- **Player search (2027-01-01):** An exact player id comes before a name; an empty legacy record still leads to the account that carries its name. Of several players with one name, one with an avatar comes first, then the oldest. New names cannot start with `player_`, and the sign-up screen says so. Six tests added. Claude Code (Claude Opus 5.6).
 - **Server (2027-01-01):** Requests that cannot be read (broken or too large JSON, an unsupported encoding, a missing body) are answered with a matching 4xx instead of 500. They are logged with method, path and status only. New tests start the real server process. Claude Code (Claude Opus 5.6).
 - **Server (2027-01-01):** The API listens on `127.0.0.1` by default; `MORKAHJA_API_HOST` names another address. Local, phone and proxied use work without a change. The process now ends with an error when it cannot listen, instead of reporting that it runs. Claude Code (Claude Opus 5.6).
 - **Security (2027-01-01):** Refine the authentication request limits: a full table drops its oldest entry instead of refusing new players, used-up budgets are kept longest, and an IPv6 connection counts as one client by its /64 network. The allowance stays 25 requests a minute per action. Replaces one limiter test and adds three. Claude Code (Claude Opus 5.6).

@@ -90,6 +90,11 @@ function friendIdMatchesPlayer(playerId: string, friendId: string): boolean {
  * Friend lists may still reference the empty stub — resolve to the populated player row.
  */
 async function resolveCanonicalFriendId(friendId: string): Promise<string> {
+  // A generated id is the account itself, never a legacy stub.
+  if (friendId.startsWith('player_')) {
+    return friendId;
+  }
+
   const record = await getPlayer<Partial<PlayerDocument>>(friendId);
 
   if (!record) {

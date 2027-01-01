@@ -872,16 +872,17 @@ export function AvatarCreation({
   }
 
   const editName = normalizeAvatarName(avatarName);
+  const nameChanged = editName !== normalizeAvatarName(editAvatar?.name ?? '');
   const editChanged = editing && (
     portrait.avatarID !== originalPortraitId
     || frame.frameID !== originalFrameId
-    || editName !== (editAvatar?.name.trim() ?? '')
+    || nameChanged
   );
   const editCost = editing
     ? avatarEditCost({
       portraitGems: portrait.avatarID !== originalPortraitId ? portrait.avatarGems : null,
       frameGems: frame.frameID !== originalFrameId ? frame.frameGem : null,
-      nameChanged: editName !== (editAvatar?.name.trim() ?? ''),
+      nameChanged,
     })
     : 0;
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -1199,7 +1200,7 @@ export function AvatarCreation({
                   const name = event.target.value;
                   setHistory((existing) => amendStep(existing, { ...existing.entries[existing.index]!, avatarName: name }));
                 }}
-                maxLength={editing ? AVATAR_NAME_MAX_LENGTH : undefined}
+                maxLength={AVATAR_NAME_MAX_LENGTH}
                 style={nameInputStyle}
                 type="text"
                 value={avatarName}

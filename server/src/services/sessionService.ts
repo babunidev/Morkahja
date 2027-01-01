@@ -13,6 +13,7 @@ import {
   storeSessionAuthChallenge,
   withDocumentTransaction,
 } from '../db/postgresDocumentStore.js';
+import { isReservedPlayerName, normalizePlayerName } from '@shared/playerName.js';
 import { assertPlayerCanPlay } from './adminPlayerService.js';
 import type { PlayerDocument } from '../types/player.js';
 import type { DeviceDocument, SessionDocument, SignedIdentityChallenge } from '../types/session.js';
@@ -204,9 +205,12 @@ async function resolvePlayer(input: BootstrapSessionInput, now: number): Promise
     throw new SessionError('Player identity already exists', 409);
   }
 
-  const playerName = input.playerName?.trim();
+  const playerName = normalizePlayerName(input.playerName ?? '');
   if (!playerName) {
     throw new SessionError('playerName is required', 400);
+  }
+  if (isReservedPlayerName(playerName)) {
+    throw new SessionError('PLAYER_NAME_RESERVED', 400);
   }
 
   return createPlayer(playerName, input.identityPublicKey, now);
