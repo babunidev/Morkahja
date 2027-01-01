@@ -29,6 +29,24 @@ interface PatchRelease {
 /** Newest release first; oldest last. */
 const PATCH_RELEASES: PatchRelease[] = [
   {
+    id: 'beta-111',
+    version: '0.9.0-beta.111',
+    period: '1 Jan 2027',
+    groups: [
+      {
+        title: 'Names and friends',
+        notes: [
+          'New player and avatar names can have up to 32 characters. Existing names stay as they are.',
+          'Searching for a player by ID now always finds exactly that player.',
+        ],
+      },
+      {
+        title: 'Server',
+        notes: ['The game server is more stable and better protected.'],
+      },
+    ],
+  },
+  {
     id: 'beta-110',
     version: '0.9.0-beta.110',
     period: '25 Dec 2026',
