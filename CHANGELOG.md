@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- **Documentation (2027-01-01):** at Babuni's request, rewrite passages that describe their own server setup as general descriptions. Dates, decisions, results and attribution are unchanged; the original details are kept in the git-ignored `docs/private/OPERATIONS.md`. Claude Code (Claude Opus 5.6).
 - **Security (2026-12-27):** Harden authentication request limits with bounded memory, expired-entry cleanup and fixed server-defined operation budgets. Preserve existing per-client request allowances; add three regression tests. ChatGPT (GPT-6.2), CI verification pending; no deployment or player-data change.
 
 ## 2026-12-25 — 0.9.0-beta.110: the recovery key explanation before a new journey
@@ -1222,10 +1223,10 @@ Added the approved encounter painting at `client/public/game/encounterimages/a_b
 - **Helper:** `nextEmptyEquipSlot` (`client/src/ui/avatar/equipmentSlots.ts`) with `equipmentSlots.test.ts`.
 - **Verification:** `npm run release:check` passed (client 53/53, server 78/78). In the local game a new Verdani test avatar got the specialization picker first, then the two item questions, then its card with both items and Play (`~/Pictures/Development Screenshots/MorkahjaWebApp/2026-11-26/2026-11-26-prompt-*.png`). The in-game question after a broken item was not seen in the browser (an item has to run out in play). Local backend and Vite restarted. Claude Code (Claude Opus 5.5).
 
-## 2026-11-26 — No backups on the server
+## 2026-11-26 — Backups are downloaded, not kept on the server
 
 - **Babuni's direction:** no more backups on the server; download them to the computer instead.
-- **Change (server tool `morkahja-deploy`, outside the repository):** releases make no database dump; `backup` writes one dump into the upload folder for download only; `prune` removes all backup folders and dumps and, after a release, the uploads. Rollback keeps working (it never restored the database). The new tool is staged on the server for Babuni to install with `sudo`. Today's uploaded release files (326 MB) were removed. Documented in `docs/DEPLOYMENT.md`. Claude Code (Claude Opus 5.5).
+- **Change (server tool `morkahja-deploy`, outside the repository):** `backup` now prepares one download only; `prune` removes old server-side copies and, after a release, the uploads. Rollback keeps working (it never restored the database). The new tool is staged on the server for Babuni to install with `sudo`. Today's uploaded release files (326 MB) were removed. Documented in `docs/DEPLOYMENT.md`. Claude Code (Claude Opus 5.5).
 - **Verification:** `bash -n` syntax check; checksum of the staged file matches (`f88bd7d5…`). Not yet run on the server.
 
 ## 2026-11-26 — Released: 0.9.0-beta.84
@@ -2223,7 +2224,7 @@ Added the approved encounter painting at `client/public/game/encounterimages/a_b
 ## 2026-11-11 — Deployed: game content from the server (`main` at `5e5481f7`)
 
 - Production now runs `main` for both backend and frontend, so the server-owned game content from #18 is live: the client loads it from `/Morkahja/api/game-data/content`. The server's checkout is back on `main`.
-- Added a server-side release command, `morkahja-deploy` (outside the repository), with `status`, `backup`, `release`, `rollback`, `frontend` and `frontend-rollback`. The deploy login may run only that command through `sudo` without a password (D-009). See `docs/DEPLOYMENT.md`.
+- Added a server-side release command, `morkahja-deploy` (outside the repository), with `status`, `backup`, `release`, `rollback`, `frontend` and `frontend-rollback`. Its authorization covers only that command (D-009). See `docs/DEPLOYMENT.md`.
 - **Verification:** backup restored with matching row counts; health gate and public checks passed; live content matches `server/game`, is gzip-compressed and answers `304` to a repeat request; a fresh browser reached the welcome screen. A played turn, multiplayer and Stripe were not verified by AI.
 
 ## 2026-11-10 — Test fix: random failures in `systemEventInventory.test.ts` and `roomService.test.ts`

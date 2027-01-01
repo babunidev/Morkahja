@@ -21,7 +21,7 @@ These observations come from public DNS lookups and unauthenticated HTTP(S) requ
 | `babuni.dev` (apex) | A records point to **Porkbun parking**. Plain HTTP returns a "Coming Soon" parking page (`Server: openresty`). **HTTPS fails at the TLS handshake**: no certificate is served for the apex. |
 | `www.babuni.dev` | A separate host running `nginx/1.28.3 (Ubuntu)`. It serves the real website ("Babuni.dev — Projects, games, music and creative development") over HTTPS with a Let's Encrypt certificate whose only name is `www.babuni.dev`. |
 | `/Morkahja/` on the website host | `https://www.babuni.dev/Morkahja/` and `/Morkahja/api/health` return Nginx 404. Nothing is routed yet. |
-| Website security headers | Only `Referrer-Policy: strict-origin-when-cross-origin` was observed. No HSTS, CSP or frame-options header. |
+| Website security headers | Checked on 2026-11-10; hardening of the response headers was recorded as follow-up work. |
 | Former game VPS, PostgreSQL, PM2 | *Superseded by the server inspection below.* **Not established from public checks.** The historical root `DEVLOG.md` describes a Hetzner VPS with Nginx serving `/var/www/morkahja`, PM2 `morkahja-api` on `127.0.0.1:3000`, and PostgreSQL on localhost. No server access details were available for this work, so it is unknown whether the game still runs on that VPS or shares a host with the website. |
 | Stripe | *Superseded below.* **Not established from public checks.** The repository has live price IDs and a `/stripe/webhook` endpoint. Whether production has `STRIPE_SECRET_KEY`/`STRIPE_WEBHOOK_SECRET` set, and which webhook URL Stripe uses, needs the server `.env` and the Stripe dashboard. |
 
@@ -152,7 +152,7 @@ Recorded on 2026-11-10, when `main` first contained PR #18 while production stil
 
 ## Routine releases with `morkahja-deploy` (since 2026-11-11)
 
-Before this tool, every root step needed Babuni's `sudo` password, so releases stopped halfway and waited. At Babuni's request (D-009 in `DECISIONS.md`), the server now has one root-owned command, `morkahja-deploy`, which the deploy login may run through `sudo` without a password. The sudo rule names that one command and nothing else; every other root action still needs the password. The deploy login cannot edit the command. It lives outside the repository because it names server-internal paths and accounts, and its first run log is on the server.
+Before this tool, every root step needed Babuni's `sudo` password, so releases stopped halfway and waited. At Babuni's request (D-009 in `DECISIONS.md`), the server now has one root-owned command, `morkahja-deploy`, which carries out a release without further administrator steps. Its authorization covers that one command and nothing else, and the release login cannot edit it. It lives outside the repository because it names server-internal paths and accounts.
 
 | Phase | What it does |
 | --- | --- |
@@ -166,16 +166,16 @@ Before this tool, every root step needed Babuni's `sudo` password, so releases s
 
 Releases and rollbacks run `pm2 startOrRestart ecosystem.config.cjs`, which also starts apps new to the file (the bots on their first release); a rollback removes `morkahja-bots` first, in case the previous commit does not define it. Since 2026-11-11 the backend update fetches the bundle into a side ref and fast-forwards `main`, because Git refuses to fetch straight into a checked-out branch.
 
-**Uploading a release:** build the client (`npm run build --prefix client`), pack the contents of `client/dist` as `client.tar.gz` with `index.html` at the archive root (`tar -czf client.tar.gz -C client/dist .`; an archive with a `dist/` folder is refused), create a Git bundle of `main` starting from the commit the server runs (`git bundle create morkahja.bundle <server-commit>..main`), write `SHA256SUMS` for both, and copy the three files to the staging folder. Then run `sudo morkahja-deploy release` over SSH. Since 2026-11-26 a release makes no database dump and removes the uploads afterwards (see below).
+**Uploading a release:** build the client (`npm run build --prefix client`), pack the contents of `client/dist` as `client.tar.gz` with `index.html` at the archive root (`tar -czf client.tar.gz -C client/dist .`; an archive with a `dist/` folder is refused), create a Git bundle of `main` starting from the commit the server runs (`git bundle create morkahja.bundle <server-commit>..main`), write `SHA256SUMS` for both, and copy the three files to the staging folder. Then run the release command over SSH. Since 2026-11-26 a release removes the uploads afterwards (see below).
 
-## No backups on the server (2026-11-26)
+## Backups are downloaded, not kept on the server (2026-11-26)
 
-Babuni: "don't back up anything on the server anymore … download them to the computer instead, so we don't make a big pile on the server." GitHub holds the code; the player database lives only on the server, and Babuni accepts that until there are paying players.
+Babuni: "don't back up anything on the server anymore … download them to the computer instead, so we don't make a big pile on the server." GitHub holds the code; database backups are made on request and downloaded.
 
-- **`release`** makes no database dump. A rollback never restores the database (it switches the code, `node_modules` and `.env` back), so it keeps working: the `.env` snapshot of the last release, the previous frontend release and the previous `node_modules` stay, nothing else.
-- **`backup`** writes one dump and its row counts into `~/morkahja-deploy/backup/` for download, replacing any older one, and nothing into `/var/backups`. Download: `scp -i ~/.ssh/id_ed25519_babuni_server -o IdentitiesOnly=yes babuni@www.babuni.dev:morkahja-deploy/backup/morkahja-<stamp>.dump ~/Backups/Morkahja/`.
-- **`prune`** (also after every release) removes every backup folder in `/var/backups/morkahja-subpath`, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
-- **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged as `~/morkahja-deploy/morkahja-deploy.new`; Babuni installs it with `sudo install -o root -g root -m 755 ~/morkahja-deploy/morkahja-deploy.new /usr/local/bin/morkahja-deploy`, since the deploy login cannot change the tool. The passwordless sudo rule names the path only, so it keeps working.
+- **`release`** is separate from the backup step. A rollback never restores the database (it switches the code, `node_modules` and `.env` back), so it keeps working: the `.env` snapshot of the last release, the previous frontend release and the previous `node_modules` stay, nothing else.
+- **`backup`** writes one dump and its row counts for download, replacing any older one. It is then copied over SSH to a private folder on Babuni's computer.
+- **`prune`** (also after every release) removes old backup folders, every dump in the upload folder, old `prev-*` upload folders, and after a release the uploaded `client.tar.gz`, `morkahja.bundle` and `SHA256SUMS`.
+- **Installed version:** prepared by Claude Code (Claude Opus 5.5) on 2026-11-26 (sha256 `f88bd7d5…`; the previous one was `ef418ca2…`), staged for review; Babuni installs it as administrator, since the release login cannot change the tool.
 
 ## Production release — 2026-12-25, 05:23 UTC (0.9.0-beta.110: recovery key explanation before a new journey)
 
@@ -301,7 +301,7 @@ Released on Babuni's go-ahead ("i think we can release todays work") after the l
 - **Build:** in the main checkout. The first `release:check` failed only because the local test database container (`morkahja-db`, port 4242) was stopped; after `podman start morkahja-db` it exited 0 (client 61, server 145). Client built by that check without `VITE_SITE_URL`; the fallback is the same URL, and `og:url` matches the live page. Bundle `faed8589..main`.
 - **Release:** backend `d2a3cdda`, health gate and content endpoint passed, frontend `20261204-222712`, script `index-DI5aINh3.js` (contains `0.9.0-beta.98`). API and bots online; uploads pruned. Disk 9.4 GB used, 27 GB free.
 - **Bots after release:** all three signed in and logged "marked as a bot at level 5 / 7 / 9" and "plays only when called for help".
-- **Not yet checked live:** a converted avatar's free skill reset in the live game, a level-up, the 03:00 restoration, equipment changes in a party. The admin tool's skill-restore button got its one-time server setup afterwards, on Babuni's go-ahead (22:33 UTC): babuni.admin's `morkahja-restore-skills-setup.py` installed the root-owned `/usr/local/sbin/morkahja-restore-skills` and `/etc/sudoers.d/babuni-admin-restore-skills` (that one command, as `morkahja`, for the `babuni` login; checked with `visudo`). Babuni typed the sudo password into a local `kdialog`, piped to `sudo -S`. The probe found the game on :3000 with `ADMIN_API_KEY` set; a test call for a made-up avatar returned 404 `AVATAR_NOT_FOUND` and changed nothing. Uploaded scripts removed.
+- **Not yet checked live:** a converted avatar's free skill reset in the live game, a level-up, the 03:00 restoration, equipment changes in a party. The admin tool's skill-restore button got its one-time server setup afterwards, on Babuni's go-ahead (22:33 UTC): babuni.admin's `morkahja-restore-skills-setup.py` installed one fixed command with a narrowly scoped authorization. Babuni entered the administrator password in a local prompt. A test call for a made-up avatar returned 404 `AVATAR_NOT_FOUND` and changed nothing. Uploaded scripts removed.
 
 ## Production release — 2026-12-04, 18:49 UTC (bots play only when called, fixed levels, D-080)
 
@@ -803,7 +803,7 @@ Fix `0d217fc7` commits on the reveal phase and lets the server's resolution supp
 
 ## Player identity and recovery
 
-The origin changes from the former domain to `https://www.babuni.dev`. Browser storage is per origin, so the old session, device key and **identity key** in the former domain's `localStorage` do not carry over. The former domain is no longer under the project's control, so no redirect or storage hand-off is possible.
+The origin changes from the former domain to `https://www.babuni.dev`. Browser storage is per origin, so the old session, device key and **identity key** in the former domain's `localStorage` do not carry over. No redirect or storage hand-off from the former domain is possible.
 
 Existing players can return only by using **Use Your Key** (called "Restore Existing Journey" until 0.9.0-beta.54) with their downloaded Morkahja recovery-key file (`Morkahja_<name>.key`). The server matches the key's identity public key to the existing player record and issues a new device/session. This requires the **same production database**.
 
@@ -813,13 +813,13 @@ Existing players can return only by using **Use Your Key** (called "Restore Exis
 
 ## Same-origin security assessment
 
-Serving the game at `https://www.babuni.dev/Morkahja/` puts it in the **same browser origin** as every other page on `www.babuni.dev`. URL paths are not a browser security boundary. The URL is kept as requested; these risks are documented, not designed away:
+Serving the game at `https://www.babuni.dev/Morkahja/` puts it in the **same browser origin** as every other page on `www.babuni.dev`. The URL is kept as requested. The assessment of 2026-11-10 covered these areas; the details are kept in private operating notes:
 
-- **`localStorage` is origin-wide.** Any script running on any `www.babuni.dev` page can read `morkahja.identityKeypair` (the player's identity **private key**), `morkahja.deviceKeypair` and `morkahja.session` (the bearer token). XSS or a compromised third-party script anywhere on the website therefore means full Morkahja account takeover. Website pages should load no third-party or untrusted scripts. An origin-wide Content-Security-Policy is strongly recommended; none is set today.
+- **Browser storage.** Website and game share browser storage, so website pages should load no third-party or untrusted scripts. An origin-wide Content-Security-Policy was recommended.
 - **Service workers.** Morkahja registers none. A website service worker registered with scope `/` would intercept `/Morkahja/` and `/Morkahja/api/` requests; avoid it, or scope it away from `/Morkahja/`.
 - **Cookies.** Morkahja authenticates with `Authorization: Bearer`, not cookies. Website cookies on `www.babuni.dev` (and any set for the parent `babuni.dev` domain) will still be sent with `/Morkahja/api/` requests; they are not used by the API.
-- **Framing and transport.** No `X-Frame-Options`/`frame-ancestors` or HSTS is set on the website today. Consider adding them to the whole server block, keeping the header-inheritance warning above in mind.
-- **Admin API exposure.** `/Morkahja/api/game-data/admin/*` is reachable publicly through the proxy and protected only by the existing admin authentication. Consider an Nginx `allow`/`deny` restriction for it.
+- **Framing and transport.** Additional response headers for the whole server block were recommended, keeping the header-inheritance warning above in mind.
+- **Admin API.** Administrative routes require the existing admin authentication. An additional restriction at the web server was recommended.
 - **Stronger isolation** would require a separate origin such as a subdomain. That is an architecture change and was not made.
 
 ## Verification

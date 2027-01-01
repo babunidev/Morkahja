@@ -14,3 +14,6 @@ client/.dev-cert/
 
 # Raw documentation notes, local only (AGENTS.md, D-086)
 docs/INBOX.md
+
+# Private operating notes, never published
+/docs/private/

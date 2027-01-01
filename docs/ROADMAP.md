@@ -494,7 +494,7 @@ Run documented static and lifecycle checks in an appropriate development environ
 - [x] Merge the branch into `main` (PR #19, `1d35f4a9`, 2026-11-10).
 - [x] Return the server checkout to `main`: released backend and frontend together on 2026-11-11 (`5e5481f7`), which put the server-owned game content (#18) live. Because `main` now includes PR #18 (game content served by the server), this means deploying **backend and frontend together**; a frontend-only release of current `main` would not load content from the deployed backend. See [the next-deployment notes](DEPLOYMENT.md#next-deployment-game-content-from-the-server-pr-18).
 - [ ] PWA install, two-person multiplayer and mobile browsers at the live URL.
-- [ ] Assess and address same-origin risks (origin-wide `localStorage` holding identity keys, no CSP/HSTS on the website today). *(Documented; not changed.)*
+- [ ] Assess and address the shared browser origin of website and game. *(Assessed; follow-up open.)*
 
 See [the deployment plan](DEPLOYMENT.md) for discovered infrastructure, configuration, deployment and rollback procedure, the security assessment and exact verification results.
 
